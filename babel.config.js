@@ -1,24 +1,15 @@
 module.exports = {
-  presets: ["module:metro-react-native-babel-preset"],
-  env: {
-    production: {
-      plugins: ["react-native-paper/babel"]
-    }
-  },
+  presets: ['module:@react-native/babel-preset'],
   plugins: [
     [
-      "module:react-native-dotenv",
+      'module-resolver',
       {
-        moduleName: "react-native-dotenv",
-        path: ".env",
-        blocklist: null,
-        allowlist: null,
-        safe: false,
-        allowUndefined: true
-      }
+        root: ['./src'],
+        extensions: ['.ios.js', '.android.js', '.js', '.ts', '.tsx', '.json'],
+        alias: {
+          '@': './src',
+        },
+      },
     ],
-    "import-glob-meta",
-    "@babel/plugin-proposal-export-namespace-from",
-    "react-native-reanimated/plugin"
-  ]
-}
+  ],
+};

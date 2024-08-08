@@ -1,161 +1,79 @@
-# euki_47432
+This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
-Welcome to your new Crowdbotics app.
+# Getting Started
 
-## What is Crowdbotics?
+>**Note**: Make sure you have completed the [React Native - Environment Setup](https://reactnative.dev/docs/environment-setup) instructions till "Creating a new application" step, before proceeding.
 
-Crowdbotics is an easy way to build software applications of all kinds. You can build production, high-caliber software applications in minutes, rather than weeks or months, even if you're not a software developer.
+## Step 1: Start the Metro Server
 
-The reason this works is that most software applications and features we want to build are similar to applications that have been built before. We've crawled hundreds of thousands of public code repositories to teach the Crowdbotics engine how to create software.
+First, you will need to start **Metro**, the JavaScript _bundler_ that ships _with_ React Native.
 
-As a result, Crowdbotics can generate new applications automatically in a standardized way.
+To start Metro, run the following command from the _root_ of your React Native project:
 
-### Useful Links
+```bash
+# using npm
+npm start
 
-[App Dashboard](https://app.crowdbotics.com/)
-·
-[Knowledgebase](https://knowledge.crowdbotics.com/)
-·
-[Developer Training](https://knowledge.crowdbotics.com/crowdbotics-developer-training)
-·
-[Forum](https://discuss.crowdbotics.com/)
-·
-[Tech Support](https://crowdbotics.slack.com/archives/CGSAV319V)
-
-## Table of Contents
-
-1. [Project Description](#project-description)
-2. [Project Structure](#project-structure)
-3. [Modules](#modules)
-4. [Getting Started: Frontend](#getting-started-frontend)
-   - [Installation](#installation)
-   - [Running with Fastlane](#running-with-fastlane)
-     - [Android](#android-1)
-     - [iOS](#ios-1)
-     - [React Native Web](#react-native-web)
-5. [Getting Started: Backend](backend#readme)
-6. [License](#license)
-
-## Project Description
-
-This react_native application was built with Crowdbotics www.crowdbotics.com
-
-## Project Structure
-
-    .
-    ├── ...
-    ├── android                 # Android native files
-    ├── backend                 # Django backend REST API
-    ├── ios                     # iOS native files
-    ├── modules                 # Modules
-    ├── public
-    ├── screens
-    ├── store                   # Application state storage
-    ├── ...
-    ├── README.md
-    └── ...
-
-## Modules (THIS SECTION IS AUTO-GENERATED, PLEASE DO NOT EDIT)
-
-This section will show any installed modules you add from the Storyboard Modules section.
-
-# Getting started: Frontend
-
-This section outlines instructions on setting up a local development environment for the frontend of your application.
-
-## Installation
-
-### Metro
-
-After cloning the repo, install the dependencies locally with [Yarn](https://yarnpkg.com/):
-
-```sh
-yarn install
+# OR using Yarn
+yarn start
 ```
 
-Start your [Metro](https://facebook.github.io/metro/) server:
+## Step 2: Start your Application
 
-```sh
-npx react-native start
+Let Metro Bundler run in its _own_ terminal. Open a _new_ terminal from the _root_ of your React Native project. Run the following command to start your _Android_ or _iOS_ app:
+
+### For Android
+
+```bash
+# using npm
+npm run android
+
+# OR using Yarn
+yarn android
 ```
 
-### Android
+### For iOS
 
-```sh
-npx react-native run-android
+```bash
+# using npm
+npm run ios
+
+# OR using Yarn
+yarn ios
 ```
 
-### iOS
+If everything is set up _correctly_, you should see your new app running in your _Android Emulator_ or _iOS Simulator_ shortly provided you have set up your emulator/simulator correctly.
 
-```sh
-pod install --repo-update --project-directory=ios
-npx react-native run-ios
-```
+This is one way to run your app — you can also run it directly from within Android Studio and Xcode respectively.
 
-### Setup react-native-vector-icons
+## Step 3: Modifying your App
 
-Follow instructions at their [README.md](https://github.com/oblador/react-native-vector-icons/blob/master/README.md#installation)
+Now that you have successfully run the app, let's modify it.
 
-## Running with Fastlane
+1. Open `App.tsx` in your text editor of choice and edit some lines.
+2. For **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Developer Menu** (<kbd>Ctrl</kbd> + <kbd>M</kbd> (on Window and Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (on macOS)) to see your changes!
 
-[Fastlane](https://fastlane.tools/) makes testing, building, and deploying apps
-easier.
+   For **iOS**: Hit <kbd>Cmd ⌘</kbd> + <kbd>R</kbd> in your iOS Simulator to reload the app and see your changes!
 
-Install fastlane globally (`npm i -g fastlane` or `yarn i -g fastlane`).
-Android and iOS dependencies are the same as React Native CLI.
+## Congratulations! :tada:
 
-All fastlane commands are run from the platform directory. For example, Android
-commands must be run from `android/`. Fastlane should be executed using `bundle exec` to ensure dependencies are managed correctly.
+You've successfully run and modified your React Native App. :partying_face:
 
-The commands for Android and iOS are the same:
+### Now what?
 
-- Run tests: `bundle exec fastlane tests`
-- Local build: `bundle exec fastlane build`
-- Build and upload a beta (requires signing): `bundle exec fastlane beta`
-- Build or promote a release: `bundle exec fastlane deploy`
+- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
+- If you're curious to learn more about React Native, check out the [Introduction to React Native](https://reactnative.dev/docs/getting-started).
 
-### Android
+# Troubleshooting
 
-Publish an Android app you must first create an app in the Play Console and
-manually upload an APK. After the first upload run `bundle exec fastlane supply init` from `android/` to sync with the Play store. All future releases will be
-uploaded automatically.
+If you can't get this to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
 
-Android uses tracks. A beta release will build the app and upload to the beta
-track. Deploying will promote from beta to production.
+# Learn More
 
-### iOS
+To learn more about React Native, take a look at the following resources:
 
-CB developers must follow fastlane's [codesigning guide](https://codesigning.guide/) for using match.
-Match will automatically sign iOS builds.
-
-New CB developers should get access to the codesigning repo and run `bundle exec fastlane match development` from `ios/`.
-
-Not a CB developer? Create an [Apple developer](https://developer.apple.com)
-and follow the instructions on [codesigning guide](https://codesigning.guide/)
-to setup your certificates.
-
-## React Native Web
-
-You can build and deploy your React Native app in the web too!
-
-To get started run:
-
-```sh
-yarn run web
-```
-
-This will start a local development server so that you can iterate and preview your changes. Visit it at [localhost:8080](http://localhost:8080).
-
-To build the web version of the project you can run:
-
-```sh
-yarn run web:build
-```
-
-And then commit/push the output created at `backend/web_build` to the git repository.
-
-# License
-
-The use of code in this repository is governed by Crowdbotics [Terms and Conditions](https://www.crowdbotics.com/terms-of-service).
-
-Created with ❤️ by [Crowdbotics](https://www.crowdbotics.com/)
+- [React Native Website](https://reactnative.dev) - learn more about React Native.
+- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
+- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
+- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
+- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
