@@ -1,4 +1,4 @@
-import {Button, View} from 'react-native';
+import {Button, SafeAreaView, View} from 'react-native';
 
 type ProfileScreenProps = {
   navigation: any;
@@ -6,12 +6,14 @@ type ProfileScreenProps = {
 
 const ProfileScreen = ({navigation}: ProfileScreenProps) => {
   return (
-    <View>
-      <Button
-        title="Go to Jane's profile"
-        onPress={() => navigation.navigate('Profile', {name: 'Jane'})}
-      />
-    </View>
+    <SafeAreaView>
+      <View>
+        <Button
+          title="Go to Jane's profile"
+          onPress={() => navigation.navigate('Profile', {name: 'Jane'})}
+        />
+      </View>
+    </SafeAreaView>
   );
 };
 

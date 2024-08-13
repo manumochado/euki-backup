@@ -1,0 +1,48 @@
+import Colors from '@/lib/constants/Colors';
+import {StyleSheet, View, ViewStyle} from 'react-native';
+
+type ProgressBarProps = {
+  progress: number;
+  containerStyle?: ViewStyle;
+  barStyle?: ViewStyle;
+};
+
+export const ProgressBar = ({
+  progress,
+  containerStyle,
+  barStyle,
+}: ProgressBarProps) => {
+  const getWidth = () => {
+    if (progress > 100) {
+      return 100;
+    }
+
+    if (progress < 0) {
+      return 0;
+    }
+
+    return progress;
+  };
+
+  return (
+    <View>
+      <View style={[style.container, containerStyle]}>
+        <View style={[style.bar, barStyle, {width: `${getWidth()}%`}]} />
+      </View>
+    </View>
+  );
+};
+
+const style = StyleSheet.create({
+  container: {
+    borderRadius: 100,
+    height: 16,
+    width: '100%',
+    backgroundColor: `${Colors.light.primary}33`,
+  },
+  bar: {
+    height: 16,
+    borderRadius: 100,
+    backgroundColor: `${Colors.light.primary}75`,
+  },
+});

@@ -1,17 +1,34 @@
-import {Pressable, PressableProps} from 'react-native';
+import Colors from '@/lib/constants/Colors';
+import {ReactNode} from 'react';
+import {Pressable, PressableProps, StyleSheet} from 'react-native';
 
 type ButtonProps = PressableProps & {
-  children?: React.ReactNode;
+  children?: ReactNode;
   onPress?: () => void;
+  type?: 'primary';
 };
 
 const Button = (props: ButtonProps) => {
-  const {onPress, children, ...rest} = props;
+  const {children, onPress, type = 'primary', ...rest} = props;
   return (
-    <Pressable onPress={onPress} {...rest}>
+    <Pressable
+      style={[styles.button, styles[type]]}
+      className="items-center justify-center rounded-md bg-slate-300 p-3"
+      onPress={onPress}
+      {...rest}>
       {children && children}
     </Pressable>
   );
 };
 
-export default Button;
+const styles = StyleSheet.create({
+  button: {
+    color: Colors.white,
+    borderRadius: 100,
+  },
+  primary: {
+    backgroundColor: Colors.light.primary,
+  },
+});
+
+export {Button};

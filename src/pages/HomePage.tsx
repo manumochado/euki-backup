@@ -1,18 +1,34 @@
-import {Button, View, Text} from 'react-native';
+import {useState} from 'react';
+import ModalComponent from '@/components/ui/Modal';
+import {SafeAreaView, View} from 'react-native';
+import {NavigationProp, ParamListBase} from '@react-navigation/native';
+import {Button} from '@/components/ui/Button';
+import {Text} from '@/components/ui/CustomText';
+import {ProgressBar} from '@/components/ui/ProgressBar';
 
 type HomeScreenProps = {
-  navigation: any;
+  navigation: NavigationProp<ParamListBase>;
 };
 
-const HomeScreen = ({navigation}: HomeScreenProps) => {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const HomeScreen = (props: HomeScreenProps) => {
+  const [modalVisible, setModalVisible] = useState<boolean>(true);
   return (
-    <View className="bg-red-600">
-      <Text>HOLA</Text>
-      <Button
-        title="Go to Jane's profile"
-        onPress={() => navigation.navigate('Profile', {name: 'Jane'})}
-      />
-    </View>
+    <SafeAreaView>
+      <View>
+        <ModalComponent isVisible={modalVisible}>
+          <View>
+            <Button onPress={() => setModalVisible(!modalVisible)}>
+              <Text>CloseModal</Text>
+            </Button>
+            <ProgressBar progress={10} />
+          </View>
+        </ModalComponent>
+        <Button onPress={() => setModalVisible(!modalVisible)}>
+          <Text>OPEN MODAL</Text>
+        </Button>
+      </View>
+    </SafeAreaView>
   );
 };
 
