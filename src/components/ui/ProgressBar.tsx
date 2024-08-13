@@ -36,12 +36,12 @@ export const ProgressBar = ({
 const style = StyleSheet.create({
   container: {
     borderRadius: 100,
-    height: 16,
+    height: 8,
     width: '100%',
     backgroundColor: `${Colors.light.primary}33`,
   },
   bar: {
-    height: 16,
+    height: 8,
     borderRadius: 100,
     backgroundColor: `${Colors.light.primary}75`,
   },

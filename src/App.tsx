@@ -10,7 +10,7 @@ import ProfileScreen from '@/pages/ProfileScreen';
 
 const Stack = createNativeStackNavigator();
 
-function App(): React.JSX.Element {
+const App: React.FC = (): React.JSX.Element => {
   const isDarkMode = useColorScheme() === 'dark';
 
   const backgroundStyle = {
@@ -24,7 +24,10 @@ function App(): React.JSX.Element {
           <Stack.Screen
             name="/"
             component={HomeScreen}
-            options={{title: 'Welcome'}}
+            options={{
+              title: 'Welcome',
+              headerShown: false,
+            }}
           />
           <Stack.Screen name="Profile" component={ProfileScreen} />
         </Stack.Navigator>
@@ -37,6 +40,6 @@ function App(): React.JSX.Element {
       </NavigationContainer>
     </StrictMode>
   );
-}
+};
 
 export default App;

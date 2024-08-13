@@ -1,6 +1,5 @@
 import Colors from '@/lib/constants/Colors';
 import {Alert, Modal, StyleSheet, View} from 'react-native';
-import {blue} from 'react-native-reanimated/lib/typescript/Colors';
 
 type ModalProps = {
   children?: React.ReactNode;
