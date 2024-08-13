@@ -1,5 +1,5 @@
 import Colors from '@/lib/constants/Colors';
-import {Alert, Modal, StyleSheet, View} from 'react-native';
+import { Alert, Modal, StyleSheet, View } from 'react-native';
 
 type ModalProps = {
   children?: React.ReactNode;
@@ -7,7 +7,7 @@ type ModalProps = {
 };
 
 const ModalComponent = (props: ModalProps) => {
-  const {children, isVisible = false} = props;
+  const { children, isVisible = false } = props;
   // const [modalVisible, setModalVisible] = useState(isVisible);
   return (
     <View style={styles.centeredView}>

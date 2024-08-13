@@ -1,15 +1,15 @@
-import {FC, ReactElement, useRef, useState} from 'react';
-import {StyleSheet, Dimensions, View, Pressable} from 'react-native';
-import {SwiperFlatList} from 'react-native-swiper-flatlist';
-import {ProgressBar} from '@/components/ui/ProgressBar';
-import {Text} from '@/components/ui/CustomText';
+import { FC, ReactElement, useRef, useState } from 'react';
+import { StyleSheet, Dimensions, View, Pressable } from 'react-native';
+import { SwiperFlatList } from 'react-native-swiper-flatlist';
+import { ProgressBar } from '@/components/ui/ProgressBar';
+import { Text } from '@/components/ui/CustomText';
 import Colors from '@/lib/constants/Colors';
 
 type InitialFormProps = {
   onCancel?: () => void;
 };
 
-const InitialForm: FC<InitialFormProps> = ({onCancel}: InitialFormProps) => {
+const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
   const [currentPosition, setCurrentPosition] = useState(1);
   const scrollRef = useRef<SwiperFlatList>(null);
 
@@ -28,16 +28,16 @@ const InitialForm: FC<InitialFormProps> = ({onCancel}: InitialFormProps) => {
   };
 
   const sliders: ReactElement[] = [
-    <View style={[{backgroundColor: 'tomato'}]}>
+    <View style={{ backgroundColor: 'tomato' }}>
       <Text style={styles.text}>1</Text>
     </View>,
-    <View style={[{backgroundColor: 'thistle'}]}>
+    <View style={{ backgroundColor: 'thistle' }}>
       <Text style={styles.text}>2</Text>
     </View>,
-    <View style={[{backgroundColor: 'skyblue'}]}>
+    <View style={{ backgroundColor: 'skyblue' }}>
       <Text style={styles.text}>3</Text>
     </View>,
-    <View style={[{backgroundColor: 'teal'}]}>
+    <View style={{ backgroundColor: 'teal' }}>
       <Text style={styles.text}>4</Text>
     </View>,
   ];
@@ -71,7 +71,7 @@ const InitialForm: FC<InitialFormProps> = ({onCancel}: InitialFormProps) => {
         disableGesture={true}
         ref={scrollRef}
         showPagination
-        onChangeIndex={({index}) => handleOnChangeIndex(index)}>
+        onChangeIndex={({ index }) => handleOnChangeIndex(index)}>
         {sliders.map((slider, index) => (
           <View style={styles.child} key={index}>
             {slider}
@@ -82,7 +82,7 @@ const InitialForm: FC<InitialFormProps> = ({onCancel}: InitialFormProps) => {
   );
 };
 
-const {width, height} = Dimensions.get('window');
+const { width, height } = Dimensions.get('window');
 
 const styles = StyleSheet.create({
   headerContainer: {

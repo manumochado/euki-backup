@@ -1,5 +1,5 @@
 import Colors from '@/lib/constants/Colors';
-import {StyleSheet, View, ViewStyle} from 'react-native';
+import { StyleSheet, View, ViewStyle } from 'react-native';
 
 type ProgressBarProps = {
   progress: number;
@@ -27,7 +27,7 @@ export const ProgressBar = ({
   return (
     <View>
       <View style={[style.container, containerStyle]}>
-        <View style={[style.bar, barStyle, {width: `${getWidth()}%`}]} />
+        <View style={[style.bar, barStyle, { width: `${getWidth()}%` }]} />
       </View>
     </View>
   );

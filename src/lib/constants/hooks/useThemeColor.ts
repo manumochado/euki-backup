@@ -1,4 +1,4 @@
-import {useColorScheme} from 'react-native';
+import { useColorScheme } from 'react-native';
 import Colors from '@/lib/constants/Colors';
 
 const useThemeColor = () => {

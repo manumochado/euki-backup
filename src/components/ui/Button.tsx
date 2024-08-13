@@ -1,6 +1,6 @@
 import Colors from '@/lib/constants/Colors';
-import {ReactNode} from 'react';
-import {Pressable, PressableProps, StyleSheet} from 'react-native';
+import { ReactNode } from 'react';
+import { Pressable, PressableProps, StyleSheet } from 'react-native';
 
 type ButtonProps = PressableProps & {
   children?: ReactNode;
@@ -9,7 +9,7 @@ type ButtonProps = PressableProps & {
 };
 
 const Button = (props: ButtonProps) => {
-  const {children, onPress, type = 'primary', ...rest} = props;
+  const { children, onPress, type = 'primary', ...rest } = props;
   return (
     <Pressable
       style={[styles.button, styles[type]]}
@@ -31,4 +31,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export {Button};
+export { Button };
