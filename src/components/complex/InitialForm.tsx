@@ -4,6 +4,9 @@ import { SwiperFlatList } from 'react-native-swiper-flatlist';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { Text } from '@/components/ui/CustomText';
 import Colors from '@/lib/constants/Colors';
+import SimpleForm from '@/components/complex/simpleForm';
+import { Button } from '@/components/ui/Button';
+import KeyboardSafeView from '@/components/ui/KeyboardSafeView';
 
 type InitialFormProps = {
   onCancel?: () => void;
@@ -15,10 +18,22 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
 
   const goToPrev = (): void => {
     const currentIndex: number = scrollRef.current?.getCurrentIndex() as number;
-    const nextIndex: number = currentIndex - 1;
-    scrollRef.current?.scrollToIndex({
-      index: nextIndex,
-    });
+    const prevIndex: number = currentIndex - 1;
+    if (prevIndex >= 0) {
+      scrollRef.current?.scrollToIndex({
+        index: prevIndex,
+      });
+    }
+  };
+
+  const goToNext = (): void => {
+    const currentIndex: number = scrollRef.current?.getCurrentIndex() as number;
+    const nextIndex: number = currentIndex + 1;
+    if (sliders.length !== nextIndex) {
+      scrollRef.current?.scrollToIndex({
+        index: nextIndex,
+      });
+    }
   };
 
   const handleCancel = (): void => {
@@ -28,26 +43,41 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
   };
 
   const sliders: ReactElement[] = [
-    <View style={{ backgroundColor: 'tomato' }}>
-      <Text style={styles.text}>1</Text>
+    <View style={styles.sliderItem}>
+      <View style={styles.sliderItemHeader}>
+        <Text style={{ fontSize: 20 }}>
+          When was the first day of your last period?
+        </Text>
+      </View>
+      <View style={styles.sliderItemBody}>
+        <SimpleForm />
+      </View>
+      <View style={styles.sliderItemFooter}>
+        <Button onPress={goToNext}>
+          <Text color={'white'}>NEXT</Text>
+        </Button>
+      </View>
     </View>,
-    <View style={{ backgroundColor: 'thistle' }}>
-      <Text style={styles.text}>2</Text>
-    </View>,
-    <View style={{ backgroundColor: 'skyblue' }}>
-      <Text style={styles.text}>3</Text>
-    </View>,
-    <View style={{ backgroundColor: 'teal' }}>
-      <Text style={styles.text}>4</Text>
+    <View style={styles.sliderItem}>
+      <View style={styles.sliderItemBody}>
+        <Text style={{ fontSize: 30 }}>2</Text>
+        <SimpleForm />
+      </View>
+      <View style={styles.sliderItemFooter}>
+        <Button onPress={goToNext}>
+          <Text color={'white'}>NEXT</Text>
+        </Button>
+      </View>
     </View>,
   ];
-  const [progressForm, setProgressForm] = useState(
+
+  const [progress, setProgress] = useState(
     (currentPosition * 100) / sliders.length,
   );
 
   const handleOnChangeIndex = (index: number): void => {
     setCurrentPosition(index + 1);
-    setProgressForm((currentPosition * 100) / sliders.length);
+    setProgress((currentPosition * 100) / sliders.length);
   };
 
   return (
@@ -57,7 +87,9 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
           <Pressable
             style={styles.headerContainerActionsButton}
             onPress={goToPrev}>
-            <Text style={styles.headerContainerActionsButtonLabel}>BACK</Text>
+            <Text style={styles.headerContainerActionsButtonLabel}>
+              {'<'} BACK
+            </Text>
           </Pressable>
           <Pressable
             style={styles.headerContainerActionsButton}
@@ -65,16 +97,17 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
             <Text style={styles.headerContainerActionsButtonLabel}>CANCEL</Text>
           </Pressable>
         </View>
-        <ProgressBar progress={progressForm} />
+        <ProgressBar progress={progress} />
       </View>
+
       <SwiperFlatList
         disableGesture={true}
         ref={scrollRef}
-        showPagination
+        showPagination={false}
         onChangeIndex={({ index }) => handleOnChangeIndex(index)}>
         {sliders.map((slider, index) => (
           <View style={styles.child} key={index}>
-            {slider}
+            <KeyboardSafeView>{slider}</KeyboardSafeView>
           </View>
         ))}
       </SwiperFlatList>
@@ -86,7 +119,12 @@ const { width, height } = Dimensions.get('window');
 
 const styles = StyleSheet.create({
   headerContainer: {
+    left: 0,
     paddingHorizontal: 24,
+    position: 'absolute',
+    top: 0,
+    width: '100%',
+    zIndex: 100,
   },
   headerContainerActions: {
     flexDirection: 'row',
@@ -103,12 +141,16 @@ const styles = StyleSheet.create({
   child: {
     height,
     width,
-    justifyContent: 'center',
   },
-  text: {
-    fontSize: width * 0.5,
-    textAlign: 'center',
+  sliderItem: {
+    padding: 24,
+    paddingTop: 60,
+    flex: 1,
+    justifyContent: 'space-between',
   },
+  sliderItemHeader: {},
+  sliderItemBody: {},
+  sliderItemFooter: {},
 });
 
 export default InitialForm;

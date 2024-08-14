@@ -1,6 +1,6 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import React, { StrictMode } from 'react';
+import React from 'react';
 import { SafeAreaView, StatusBar, useColorScheme } from 'react-native';
 import { Colors } from 'react-native/Libraries/NewAppScreen';
 import '../global.css';
@@ -18,27 +18,25 @@ const App: React.FC = (): React.JSX.Element => {
   };
 
   return (
-    <StrictMode>
-      <NavigationContainer>
-        <Stack.Navigator>
-          <Stack.Screen
-            name="/"
-            component={HomeScreen}
-            options={{
-              title: 'Welcome',
-              headerShown: false,
-            }}
-          />
-          <Stack.Screen name="Profile" component={ProfileScreen} />
-        </Stack.Navigator>
-        <SafeAreaView style={backgroundStyle}>
-          <StatusBar
-            barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-            backgroundColor={backgroundStyle.backgroundColor}
-          />
-        </SafeAreaView>
-      </NavigationContainer>
-    </StrictMode>
+    <NavigationContainer>
+      <Stack.Navigator>
+        <Stack.Screen
+          name="/"
+          component={HomeScreen}
+          options={{
+            title: 'Welcome',
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen name="Profile" component={ProfileScreen} />
+      </Stack.Navigator>
+      <SafeAreaView style={backgroundStyle}>
+        <StatusBar
+          barStyle={isDarkMode ? 'light-content' : 'dark-content'}
+          backgroundColor={backgroundStyle.backgroundColor}
+        />
+      </SafeAreaView>
+    </NavigationContainer>
   );
 };
 

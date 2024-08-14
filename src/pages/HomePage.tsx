@@ -1,4 +1,4 @@
-import { SafeAreaView, View } from 'react-native';
+import { SafeAreaView } from 'react-native';
 import { NavigationProp, ParamListBase } from '@react-navigation/native';
 import InitialForm from '@/components/complex/InitialForm';
 
@@ -12,9 +12,7 @@ const HomeScreen = (props: HomeScreenProps) => {
   };
   return (
     <SafeAreaView>
-      <View>
-        <InitialForm onCancel={onCancel} />
-      </View>
+      <InitialForm onCancel={onCancel} />
     </SafeAreaView>
   );
 };
