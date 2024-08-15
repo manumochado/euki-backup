@@ -57,7 +57,10 @@ const Select: FC<SelectProps> = ({ options }) => {
 };
 
 const styles = StyleSheet.create({
-  container: {},
+  container: {
+    position: 'relative',
+    zIndex: 500,
+  },
   selectButton: {
     padding: 12,
     backgroundColor: `${Colors.light.primary}1A`,
@@ -70,6 +73,7 @@ const styles = StyleSheet.create({
     fontWeight: 600,
   },
   dropdown: {
+    zIndex: 600,
     marginTop: -1,
     top: '100%',
     width: '100%',
@@ -77,7 +81,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.light.primary,
     maxHeight: 165,
-    overflow: 'hidden',
+    overflow: 'scroll',
+    backgroundColor: Colors.white,
   },
   option: {
     padding: 12,

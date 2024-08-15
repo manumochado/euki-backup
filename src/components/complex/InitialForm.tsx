@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/Button';
 import KeyboardSafeView from '@/components/ui/KeyboardSafeView';
 import RadioButtons from '@/components/ui/RadioButtons';
 import Select from '@/components/ui/Select';
+import DatePicker from '@/components/ui/DatePicker';
 
 type InitialFormProps = {
   onCancel?: () => void;
@@ -83,6 +84,7 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
             },
           ]}
         />
+        <DatePicker></DatePicker>
         <RadioButtons
           activeItem={selectedItem}
           onSelectItem={handleSelect}
