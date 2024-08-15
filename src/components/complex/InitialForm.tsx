@@ -7,6 +7,7 @@ import Colors from '@/lib/constants/Colors';
 import SimpleForm from '@/components/complex/simpleForm';
 import { Button } from '@/components/ui/Button';
 import KeyboardSafeView from '@/components/ui/KeyboardSafeView';
+import RadioButtons from '@/components/ui/RadioButtons';
 
 type InitialFormProps = {
   onCancel?: () => void;
@@ -42,12 +43,37 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
     }
   };
 
+  const [selectedItem, setSelectedItem] = useState('osaka');
+
+  const handleSelect = (itemValue: string) => {
+    setSelectedItem(itemValue);
+  };
+
   const sliders: ReactElement[] = [
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
-        <Text style={{ fontSize: 20 }}>
-          When was the first day of your last period?
-        </Text>
+        <Text size={20}>When was the first day of your last period?</Text>
+        <RadioButtons
+          activeItem={selectedItem}
+          onSelectItem={handleSelect}
+          options={[
+            {
+              key: 'lastTracked',
+              label: 'Last tracked: Jan 24 2023 ',
+              value: 'lastTracked',
+            },
+            {
+              key: 'date',
+              label: 'Select date',
+              value: 'date',
+            },
+            {
+              key: 'estimate',
+              label: 'Not sure? Make an estimate',
+              value: 'estimate',
+            },
+          ]}
+        />
       </View>
       <View style={styles.sliderItemBody}>
         <SimpleForm />
