@@ -43,7 +43,7 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
     }
   };
 
-  const [selectedItem, setSelectedItem] = useState('osaka');
+  const [selectedItem, setSelectedItem] = useState('lastTracked');
 
   const handleSelect = (itemValue: string) => {
     setSelectedItem(itemValue);
@@ -62,11 +62,23 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
               label: 'Last tracked: Jan 24 2023 ',
               value: 'lastTracked',
             },
+          ]}
+        />
+        <RadioButtons
+          activeItem={selectedItem}
+          onSelectItem={handleSelect}
+          options={[
             {
               key: 'date',
               label: 'Select date',
               value: 'date',
             },
+          ]}
+        />
+        <RadioButtons
+          activeItem={selectedItem}
+          onSelectItem={handleSelect}
+          options={[
             {
               key: 'estimate',
               label: 'Not sure? Make an estimate',

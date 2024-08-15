@@ -5,6 +5,7 @@ import {
   ViewStyle,
   TextStyle,
 } from 'react-native';
+import Colors from '@/lib/constants/Colors';
 import { Text } from '@/components/ui/CustomText';
 
 type RadioButtonsItem = {
@@ -40,11 +41,7 @@ const RadioButtons = ({
             key={option.key}
             onPress={() => onSelectItem(option.value)}
             style={[styles.item, itemStyle]}>
-            <View
-              style={[
-                styles.radioOuter,
-                { borderColor: isActive ? '#3b82f6' : '#d1d5db' },
-              ]}>
+            <View style={[styles.radioOuter]}>
               {isActive && <View style={styles.radioInner} />}
             </View>
             <Text style={[textStyle]}>{option.label}</Text>
@@ -67,17 +64,18 @@ const styles = StyleSheet.create({
   },
   radioOuter: {
     alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
+    borderColor: Colors.light.primary,
     borderRadius: 9999,
-    width: 20,
+    borderWidth: 1,
     height: 20,
+    justifyContent: 'center',
+    width: 20,
   },
   radioInner: {
-    backgroundColor: '#3b82f6',
+    backgroundColor: Colors.light.primary,
     borderRadius: 9999,
-    width: 16,
     height: 16,
+    width: 16,
   },
 });
 
