@@ -73,11 +73,7 @@ const styles = StyleSheet.create({
     fontWeight: 600,
   },
   dropdown: {
-    zIndex: 600,
     marginTop: -1,
-    top: '100%',
-    width: '100%',
-    position: 'absolute',
     borderWidth: 1,
     borderColor: Colors.light.primary,
     maxHeight: 165,

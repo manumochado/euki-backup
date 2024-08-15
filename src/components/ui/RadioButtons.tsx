@@ -56,6 +56,7 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'column',
     gap: 16,
+    marginVertical: 8,
   },
   item: {
     flexDirection: 'row',
