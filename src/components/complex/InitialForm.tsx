@@ -8,6 +8,7 @@ import SimpleForm from '@/components/complex/simpleForm';
 import { Button } from '@/components/ui/Button';
 import KeyboardSafeView from '@/components/ui/KeyboardSafeView';
 import RadioButtons from '@/components/ui/RadioButtons';
+import Select from '@/components/ui/Select';
 
 type InitialFormProps = {
   onCancel?: () => void;
@@ -44,6 +45,13 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
   };
 
   const [selectedItem, setSelectedItem] = useState('lastTracked');
+
+  const optionsSelect = [
+    { label: 'Less than 6 weeks ago', value: '1' },
+    { label: '6 - 10 weeks ago', value: '2' },
+    { label: '10 - 12 weeks ago', value: '3' },
+    { label: 'More than 12 weeks ago', value: '4' },
+  ];
 
   const handleSelect = (itemValue: string) => {
     setSelectedItem(itemValue);
@@ -86,6 +94,7 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
             },
           ]}
         />
+        <Select options={optionsSelect} />
       </View>
       <View style={styles.sliderItemBody}>
         <SimpleForm />
