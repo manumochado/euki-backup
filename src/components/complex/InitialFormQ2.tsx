@@ -1,7 +1,8 @@
 import { FC } from 'react';
-import { StyleSheet, View, TextInput, Platform } from 'react-native';
+import { StyleSheet, View, Platform } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
 import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/Input';
 
 type InitialFormQ2Props = {
   handleNext?: () => void;
@@ -17,7 +18,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
         <Text size={20}>What zip code are you looking for care in?</Text>
       </View>
       <View style={styles.sliderItemBody}>
-        <TextInput
+        <Input
           placeholder="Zip code"
           keyboardType={Platform.OS === 'android' ? 'numeric' : 'number-pad'}
         />
