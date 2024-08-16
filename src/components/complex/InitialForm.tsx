@@ -6,6 +6,9 @@ import { Text } from '@/components/ui/CustomText';
 import Colors from '@/lib/constants/Colors';
 import KeyboardSafeView from '@/components/ui/KeyboardSafeView';
 import InitialFormQ1 from '@/components/complex/InitialFormQ1';
+import InitialFormQ2 from '@/components/complex/InitialFormQ2';
+import InitialFormQ3 from '@/components/complex/InitialFormQ3';
+import InitialFormQ4 from '@/components/complex/InitialFormQ4';
 
 type InitialFormProps = {
   onCancel?: () => void;
@@ -43,7 +46,9 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
 
   const sliders: ReactElement[] = [
     <InitialFormQ1 handleNext={goToNext} />,
-    <InitialFormQ1 handleNext={goToNext} />,
+    <InitialFormQ2 handleNext={goToNext} />,
+    <InitialFormQ3 handleNext={goToNext} />,
+    <InitialFormQ4 handleNext={goToNext} />,
   ];
 
   const [progress, setProgress] = useState(

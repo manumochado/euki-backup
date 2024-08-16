@@ -6,34 +6,45 @@ import {
   FlatList,
   StyleSheet,
   ListRenderItemInfo,
+  ViewStyle,
 } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
 
-type Option = {
+export type OptionType = {
   label: string;
   value: string;
 };
 
 type SelectProps = {
-  options: Option[];
+  placeholder?: string;
+  options: OptionType[];
+  containerStyle?: ViewStyle;
+  onChange?: (value: OptionType) => void;
 };
 
-const Select: FC<SelectProps> = ({ options }) => {
-  const [selectedOption, setSelectedOption] = useState<Option | null>(null);
+const Select: FC<SelectProps> = (props: SelectProps) => {
+  const {
+    options,
+    onChange,
+    containerStyle,
+    placeholder = 'Select a range',
+  } = props;
+  const [selectedOption, setSelectedOption] = useState<OptionType | null>(null);
   const [isDropdownVisible, setDropdownVisible] = useState<boolean>(false);
 
-  const handleOptionSelect = (option: Option) => {
+  const handleOptionSelect = (option: OptionType) => {
     setSelectedOption(option);
+    onChange && onChange(option);
     setDropdownVisible(false);
   };
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, containerStyle]}>
       <TouchableOpacity
         style={styles.selectButton}
         onPress={() => setDropdownVisible(!isDropdownVisible)}>
         <Text style={styles.selectText}>
-          {selectedOption ? selectedOption.label : 'Select a range'}
+          {selectedOption ? selectedOption.label : placeholder}
         </Text>
       </TouchableOpacity>
 
@@ -42,7 +53,7 @@ const Select: FC<SelectProps> = ({ options }) => {
           <FlatList
             data={options}
             keyExtractor={item => item.value}
-            renderItem={({ item }: ListRenderItemInfo<Option>) => (
+            renderItem={({ item }: ListRenderItemInfo<OptionType>) => (
               <TouchableOpacity
                 style={styles.option}
                 onPress={() => handleOptionSelect(item)}>
