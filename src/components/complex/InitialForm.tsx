@@ -9,6 +9,7 @@ import InitialFormQ1 from '@/components/complex/InitialFormQ1';
 import InitialFormQ2 from '@/components/complex/InitialFormQ2';
 import InitialFormQ3 from '@/components/complex/InitialFormQ3';
 import InitialFormQ4 from '@/components/complex/InitialFormQ4';
+import InitialFormQ5 from '@/components/complex/InitialFormQ5';
 
 type InitialFormProps = {
   onCancel?: () => void;
@@ -49,6 +50,7 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
     <InitialFormQ2 handleNext={goToNext} />,
     <InitialFormQ3 handleNext={goToNext} />,
     <InitialFormQ4 handleNext={goToNext} />,
+    <InitialFormQ5 handleNext={goToNext} />,
   ];
 
   const [progress, setProgress] = useState(
