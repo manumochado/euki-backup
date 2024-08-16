@@ -5,6 +5,7 @@ import { ProgressBar } from '@/components/ui/ProgressBar';
 import { Text } from '@/components/ui/CustomText';
 import Colors from '@/lib/constants/Colors';
 import KeyboardSafeView from '@/components/ui/KeyboardSafeView';
+import InitialFormQ0 from '@/components/complex/InitialFormQ0';
 import InitialFormQ1 from '@/components/complex/InitialFormQ1';
 import InitialFormQ2 from '@/components/complex/InitialFormQ2';
 import InitialFormQ3 from '@/components/complex/InitialFormQ3';
@@ -46,6 +47,7 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
   };
 
   const sliders: ReactElement[] = [
+    <InitialFormQ0 handleNext={goToNext} />,
     <InitialFormQ1 handleNext={goToNext} />,
     <InitialFormQ2 handleNext={goToNext} />,
     <InitialFormQ3 handleNext={goToNext} />,

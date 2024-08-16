@@ -108,7 +108,9 @@ const styles = StyleSheet.create({
     marginTop: '50%',
     flex: 1,
   },
-  sliderItemFooter: {},
+  sliderItemFooter: {
+    gap: 12,
+  },
   paragraph: {
     marginLeft: 30,
     gap: 10,

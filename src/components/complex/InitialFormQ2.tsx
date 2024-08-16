@@ -47,7 +47,9 @@ const styles = StyleSheet.create({
     marginTop: '70%',
     flex: 1,
   },
-  sliderItemFooter: {},
+  sliderItemFooter: {
+    gap: 12,
+  },
 });
 
 export default InitialFormQ2;

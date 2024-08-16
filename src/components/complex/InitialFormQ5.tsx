@@ -2,44 +2,30 @@ import { FC, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
 import { Button } from '@/components/ui/Button';
-import RadioButtons from '@/components/ui/RadioButtons';
-import Select, { OptionType } from '@/components/ui/Select';
+import { SliderButton } from '@/components/ui/SliderButton';
+import dayjs from 'dayjs';
 
 type InitialFormQ5Props = {
   handleNext?: () => void;
-  onChange?: (value: string) => void;
+  onChange?: (value: number) => void;
 };
 
 const InitialFormQ5: FC<InitialFormQ5Props> = ({
   handleNext,
   onChange,
 }: InitialFormQ5Props) => {
-  const [selectedRadioItem, setSelectedRadioItem] =
-    useState<string>('anywhereWithinUS');
-  const [finalValue, setFinalValue] = useState<string>('anywhereWithinUS');
+  const [finalValue, setFinalValue] = useState<number>(1);
 
-  const handleOnSelectRadio = (itemValue: string) => {
-    setSelectedRadioItem(itemValue);
-  };
-
-  const handleOnChangeSelect = (option: OptionType) => {
-    setFinalValue(option.value);
+  const onValueChange = (value: Array<number>) => {
+    const [slideValue] = value;
+    setFinalValue(slideValue);
     onChange && onChange(finalValue);
   };
-
-  const optionsSelect = [
-    { label: 'Within 25 miles ', value: '1' },
-    { label: 'Within 50 miles ', value: '2' },
-    { label: 'Within 100 miles ', value: '3' },
-    { label: 'Within 500 miles ', value: '4' },
-  ];
 
   return (
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
         <Text size={20}>Delete your Care Navigator results</Text>
-      </View>
-      <View style={styles.sliderItemHeader}>
         <Text style={styles.paragraph}>
           It can take time to find the right abortion care option. To protect
           your privacy, Euki automatically deletes your Care Navigator results
@@ -52,50 +38,17 @@ const InitialFormQ5: FC<InitialFormQ5Props> = ({
       </View>
       <View style={styles.sliderItemBody}>
         <View>
-          <RadioButtons
-            activeItem={selectedRadioItem}
-            onSelectItem={handleOnSelectRadio}
-            options={[
-              {
-                key: 'anywhereWithinUS',
-                label: 'I can travel anywhere within the US.',
-                value: 'anywhereWithinUS',
-              },
-            ]}
+          <Text style={[styles.bold, styles.weeks]}>{finalValue} Weeks</Text>
+          <SliderButton
+            onValueChange={onValueChange}
+            value={1}
+            step={1}
+            minimumValue={1}
+            maximumValue={6}
           />
-        </View>
-        <View>
-          <RadioButtons
-            activeItem={selectedRadioItem}
-            onSelectItem={handleOnSelectRadio}
-            options={[
-              {
-                key: 'certainDistance',
-                label: 'I can travel within a certain distance:',
-                value: 'certainDistance',
-              },
-            ]}
-          />
-          {selectedRadioItem === 'certainDistance' && (
-            <Select
-              placeholder="Select distance"
-              onChange={handleOnChangeSelect}
-              options={optionsSelect}
-            />
-          )}
-        </View>
-        <View>
-          <RadioButtons
-            activeItem={selectedRadioItem}
-            onSelectItem={handleOnSelectRadio}
-            options={[
-              {
-                key: 'canNottAll',
-                label: 'I can’t travel at all.',
-                value: 'canNottAll',
-              },
-            ]}
-          />
+          <Text size={12} style={styles.weeks}>
+            {dayjs().add(1, 'w').format('MMM DD YYYY')}
+          </Text>
         </View>
       </View>
       <View style={styles.sliderItemFooter}>
@@ -119,9 +72,18 @@ const styles = StyleSheet.create({
     marginTop: '50%',
     flex: 1,
   },
-  sliderItemFooter: {},
+  sliderItemFooter: {
+    gap: 12,
+  },
   paragraph: {
     marginTop: 12,
+  },
+  bold: {
+    fontWeight: 500,
+  },
+  weeks: {
+    textAlign: 'center',
+    marginVertical: 16,
   },
 });
 

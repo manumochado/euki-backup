@@ -5,7 +5,7 @@ import { Pressable, PressableProps, StyleSheet } from 'react-native';
 type ButtonProps = PressableProps & {
   children?: ReactNode;
   onPress?: () => void;
-  type?: 'primary';
+  type?: 'primary' | 'primaryInverse';
 };
 
 const Button = (props: ButtonProps) => {
@@ -35,6 +35,11 @@ const styles = StyleSheet.create({
   },
   primary: {
     backgroundColor: Colors.light.primary,
+  },
+  primaryInverse: {
+    backgroundColor: Colors.white,
+    borderColor: Colors.light.primary,
+    borderWidth: 1,
   },
 });
 
