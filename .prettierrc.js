@@ -7,4 +7,5 @@ module.exports = {
   endOfLine: 'auto',
   bracketSpacing: true,
   arrowFunctionParentheses: 'avoid',
+  noImplicitAny: false,
 };
