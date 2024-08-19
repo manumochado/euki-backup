@@ -6,10 +6,12 @@ import Colors from '@/lib/constants/Colors';
 
 type InitialFormQ0Props = {
   handleNext?: () => void;
+  handleCancel?: () => void;
 };
 
 const InitialFormQ0: FC<InitialFormQ0Props> = ({
   handleNext,
+  handleCancel,
 }: InitialFormQ0Props) => {
   return (
     <View style={styles.sliderItem}>
@@ -28,7 +30,7 @@ const InitialFormQ0: FC<InitialFormQ0Props> = ({
         <Button onPress={handleNext}>
           <Text color={'white'}>YES, LET’S START</Text>
         </Button>
-        <Button type="primaryInverse" onPress={handleNext}>
+        <Button type="primaryInverse" onPress={handleCancel}>
           <Text color={Colors.light.primary}>NOT NOW</Text>
         </Button>
       </View>

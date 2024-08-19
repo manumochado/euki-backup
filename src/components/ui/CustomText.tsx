@@ -4,12 +4,22 @@ import { Text as DefaultText, type TextProps, ColorValue } from 'react-native';
 export type CustomTextProps = TextProps & {
   color?: ColorValue;
   size?: number;
+  weight?: TextProps['style']['fontWeight'];
 };
 
 export const Text = (props: CustomTextProps) => {
-  const { style, color = Colors.black, size = 16, ...rest } = props;
+  const {
+    style,
+    color = Colors.black,
+    weight = 'normal',
+    size = 16,
+    ...rest
+  } = props;
 
   return (
-    <DefaultText style={[{ color: color, fontSize: size }, style]} {...rest} />
+    <DefaultText
+      style={[{ color: color, fontSize: size, fontWeight: weight }, style]}
+      {...rest}
+    />
   );
 };

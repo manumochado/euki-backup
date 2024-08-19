@@ -47,7 +47,7 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
   };
 
   const sliders: ReactElement[] = [
-    <InitialFormQ0 handleNext={goToNext} />,
+    <InitialFormQ0 handleCancel={handleCancel} handleNext={goToNext} />,
     <InitialFormQ1 handleNext={goToNext} />,
     <InitialFormQ2 handleNext={goToNext} />,
     <InitialFormQ3 handleNext={goToNext} />,

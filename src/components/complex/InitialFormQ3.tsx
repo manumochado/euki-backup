@@ -13,8 +13,7 @@ const InitialFormQ3: FC<InitialFormQ3Props> = ({
   handleNext,
   onChange,
 }: InitialFormQ3Props) => {
-  const [selectedRadioItem, setSelectedRadioItem] =
-    useState<string>('anywhereWithinUS');
+  const [selectedRadioItem, setSelectedRadioItem] = useState<string>('yes');
   const [finalValue, setFinalValue] = useState<string>('anywhereWithinUS');
 
   const handleOnSelectRadio = (itemValue: string) => {
