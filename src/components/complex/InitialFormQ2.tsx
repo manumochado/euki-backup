@@ -3,6 +3,9 @@ import { StyleSheet, View, Platform } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { WarningBox } from '@/components/ui/WarningBox';
+import Icon from '@/components/ui/Icon';
+import Colors from '@/lib/constants/Colors';
 
 type InitialFormQ2Props = {
   handleNext?: () => void;
@@ -26,6 +29,25 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
           Some restrictions apply to this zip code—but you still have options.
           Your answers to the next questions will help find them.
         </Text>
+        <WarningBox className="mt-5" title="Georgia state laws">
+          <View style={styles.warningItem}>
+            <Icon name="warning" color={Colors.light.warningYellow} />
+            <Text>Abortion up to 6 weeks</Text>
+          </View>
+          <View style={styles.warningItem}>
+            <Icon name="warning" color={Colors.light.warningYellow} />
+            <Text>48 hrs waiting period</Text>
+          </View>
+          <View style={styles.warningItem}>
+            <Icon name="warning" color={Colors.light.warningYellow} />
+            <Text>Parental consent required</Text>
+          </View>
+          <View style={styles.warningItem}>
+            <Text className="ml-5" size={12}>
+              AboParental consent required
+            </Text>
+          </View>
+        </WarningBox>
       </View>
       <View style={styles.sliderItemFooter}>
         <Button onPress={handleNext}>
@@ -50,6 +72,11 @@ const styles = StyleSheet.create({
   },
   sliderItemFooter: {
     gap: 12,
+  },
+  warningItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
   },
 });
 

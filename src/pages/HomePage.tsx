@@ -143,7 +143,7 @@ type HomeScreenProps = {
 };
 
 const HomeScreen = (props: HomeScreenProps) => {
-  const [showInitalForm, setShowInitalForm] = useState(true);
+  const [showInitalForm, setShowInitalForm] = useState(false);
   const onCancel = (): void => {
     console.log('cancel', props.navigation);
     setShowInitalForm(false);

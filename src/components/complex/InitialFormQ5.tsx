@@ -53,7 +53,7 @@ const InitialFormQ5: FC<InitialFormQ5Props> = ({
       </View>
       <View style={styles.sliderItemFooter}>
         <Button onPress={handleNext}>
-          <Text color={'white'}>NEXT</Text>
+          <Text color={'white'}>SHOW RESULTS</Text>
         </Button>
       </View>
     </View>

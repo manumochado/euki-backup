@@ -1,6 +1,7 @@
 import { FC, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
+import { InfoText } from '@/components/ui/InfoText';
 import { Button } from '@/components/ui/Button';
 import RadioButtons from '@/components/ui/RadioButtons';
 
@@ -25,7 +26,11 @@ const InitialFormQ3: FC<InitialFormQ3Props> = ({
   return (
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
-        <Text size={20}>Are you a minor?</Text>
+        <InfoText
+          size={20}
+          label="In most states this means you’re under 18 years old. In Alabama & Nebraska, it means you’re under 19. In Kansas, it means you’re under 18 (unless you’re 16 and married).">
+          Are you a minor?
+        </InfoText>
       </View>
       <View style={styles.sliderItemBody}>
         <View>

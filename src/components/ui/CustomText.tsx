@@ -1,10 +1,15 @@
 import Colors from '@/lib/constants/Colors';
-import { Text as DefaultText, type TextProps, ColorValue } from 'react-native';
+import {
+  Text as DefaultText,
+  type TextProps,
+  TextStyle,
+  ColorValue,
+} from 'react-native';
 
 export type CustomTextProps = TextProps & {
   color?: ColorValue;
   size?: number;
-  weight?: TextProps['style']['fontWeight'];
+  weight?: TextStyle['fontWeight'];
 };
 
 export const Text = (props: CustomTextProps) => {

@@ -1,6 +1,7 @@
 import { FC, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
+import { InfoText } from '@/components/ui/InfoText';
 import { Button } from '@/components/ui/Button';
 import RadioButtons from '@/components/ui/RadioButtons';
 import Select from '@/components/ui/Select';
@@ -41,7 +42,11 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
   return (
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
-        <Text size={20}>When was the first day of your last period?</Text>
+        <InfoText
+          size={20}
+          label="This helps determine how far along you are in your pregnancy.">
+          When was the first day of your last period?
+        </InfoText>
       </View>
       <View style={styles.sliderItemBody}>
         <View>
