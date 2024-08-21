@@ -1,20 +1,28 @@
+import { useEffect } from 'react';
 import { SafeAreaView, View } from 'react-native';
 import BoxProviderItem from '@/components/complex/BoxProviderItem';
 import { AlertBox } from '@/components/ui/AlertBox';
 import { Text } from '@/components/ui/CustomText';
+import { getProviders } from '@/adapters/providers';
+import { Button } from '@/components/ui/Button';
 
 type ProfileScreenProps = {
   navigation: any;
 };
 
 const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
+  useEffect(() => {
+    getProviders().then(providers => {
+      console.log('providers', providers);
+    });
+  }, []);
   return (
     <SafeAreaView>
       <View>
-        {/* <Button
-          title="Go to Welcome Page"
-          onPress={() => navigation.navigate('welcome', { name: 'Jane' })}
-        /> */}
+        <Button
+          onPress={() => navigation.navigate('welcome', { name: 'Jane' })}>
+          <Text style={{ color: 'white' }}>Home page</Text>
+        </Button>
         <View>
           <AlertBox type="success" title="National">
             <Text>

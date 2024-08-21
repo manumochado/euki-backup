@@ -5,6 +5,7 @@ import {
   View,
   StyleSheet,
   ScrollView,
+  NativeModules,
 } from 'react-native';
 import { NavigationProp, ParamListBase } from '@react-navigation/native';
 import InitialForm from '@/components/complex/initialForm/InitialForm';
@@ -147,6 +148,7 @@ const HomeScreen = (props: HomeScreenProps) => {
   const onCancel = (): void => {
     console.log('cancel', props.navigation);
     setShowInitalForm(false);
+    NativeModules.EukiNavigation.dismiss();
   };
   const onActionCLick = (): void => {
     setShowInitalForm(true);

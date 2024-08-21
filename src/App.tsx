@@ -16,15 +16,14 @@ const App: React.FC = (): React.JSX.Element => {
   return (
     <NavigationContainer>
       <Stack.Navigator>
+        <Stack.Screen name="providers" component={ProvidersPage} />
         <Stack.Screen
           name="welcome"
           component={WelcomePage}
           options={{
-            title: 'Welcome',
             headerShown: false,
           }}
         />
-        <Stack.Screen name="Profile" component={ProvidersPage} />
       </Stack.Navigator>
       <SafeAreaView style={{ backgroundColor: Colors.white }}>
         <StatusBar
