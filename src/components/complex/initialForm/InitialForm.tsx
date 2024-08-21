@@ -1,16 +1,22 @@
 import { FC, ReactElement, useRef, useState } from 'react';
-import { StyleSheet, Dimensions, View, Pressable } from 'react-native';
+import {
+  StyleSheet,
+  Dimensions,
+  View,
+  Pressable,
+  ScrollView,
+} from 'react-native';
 import { SwiperFlatList } from 'react-native-swiper-flatlist';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { Text } from '@/components/ui/CustomText';
 import Colors from '@/lib/constants/Colors';
 import KeyboardSafeView from '@/components/ui/KeyboardSafeView';
-import InitialFormQ0 from '@/components/complex/InitialFormQ0';
-import InitialFormQ1 from '@/components/complex/InitialFormQ1';
-import InitialFormQ2 from '@/components/complex/InitialFormQ2';
-import InitialFormQ3 from '@/components/complex/InitialFormQ3';
-import InitialFormQ4 from '@/components/complex/InitialFormQ4';
-import InitialFormQ5 from '@/components/complex/InitialFormQ5';
+import InitialFormQ0 from '@/components/complex/initialForm/InitialFormQ0';
+import InitialFormQ1 from '@/components/complex/initialForm/InitialFormQ1';
+import InitialFormQ2 from '@/components/complex/initialForm/InitialFormQ2';
+import InitialFormQ3 from '@/components/complex/initialForm/InitialFormQ3';
+import InitialFormQ4 from '@/components/complex/initialForm/InitialFormQ4';
+import InitialFormQ5 from '@/components/complex/initialForm/InitialFormQ5';
 
 type InitialFormProps = {
   onCancel?: () => void;
@@ -90,9 +96,11 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
         showPagination={false}
         onChangeIndex={({ index }) => handleOnChangeIndex(index)}>
         {sliders.map((slider, index) => (
-          <View style={styles.child} key={index}>
-            <KeyboardSafeView>{slider}</KeyboardSafeView>
-          </View>
+          <ScrollView>
+            <View style={styles.child} key={index}>
+              <KeyboardSafeView>{slider}</KeyboardSafeView>
+            </View>
+          </ScrollView>
         ))}
       </SwiperFlatList>
     </View>

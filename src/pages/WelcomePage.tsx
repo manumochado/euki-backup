@@ -7,7 +7,7 @@ import {
   ScrollView,
 } from 'react-native';
 import { NavigationProp, ParamListBase } from '@react-navigation/native';
-import InitialForm from '@/components/complex/InitialForm';
+import InitialForm from '@/components/complex/initialForm/InitialForm';
 import { useState } from 'react';
 import { Text } from '@/components/ui/CustomText';
 import { Button } from '@/components/ui/Button';
