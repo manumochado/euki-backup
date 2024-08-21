@@ -3,15 +3,16 @@ import { Text } from './CustomText';
 import { View, ViewProps, StyleSheet } from 'react-native';
 import Colors from '@/lib/constants/Colors';
 
-export type WarningBoxProps = ViewProps & {
+export type AlertBoxProps = ViewProps & {
   title?: string;
+  type?: 'warning' | 'success';
 };
 
-const WarningBox: FC<WarningBoxProps> = (props: WarningBoxProps) => {
-  const { title, children, ...rest } = props;
+const AlertBox: FC<AlertBoxProps> = (props: AlertBoxProps) => {
+  const { title, type = 'warning', children, ...rest } = props;
 
   return (
-    <View style={styles.container} {...rest}>
+    <View style={[styles[type], styles.container]} {...rest}>
       {title && <Text style={styles.title}>{title}</Text>}
       <View style={styles.content}>{children}</View>
     </View>
@@ -20,8 +21,13 @@ const WarningBox: FC<WarningBoxProps> = (props: WarningBoxProps) => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: Colors.light.warningYellowLight,
     padding: 16,
+  },
+  warning: {
+    backgroundColor: Colors.light.warningYellowLight,
+  },
+  success: {
+    backgroundColor: Colors.light.successGreenLight,
   },
   title: {
     fontSize: 20,
@@ -33,4 +39,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export { WarningBox };
+export { AlertBox };

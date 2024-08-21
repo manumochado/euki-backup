@@ -3,7 +3,7 @@ import { StyleSheet, View, Platform } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-import { WarningBox } from '@/components/ui/WarningBox';
+import { AlertBox } from '@/components/ui/AlertBox';
 import Icon from '@/components/ui/Icon';
 import Colors from '@/lib/constants/Colors';
 
@@ -29,7 +29,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
           Some restrictions apply to this zip code—but you still have options.
           Your answers to the next questions will help find them.
         </Text>
-        <WarningBox className="mt-5" title="Georgia state laws">
+        <AlertBox className="mt-5" title="Georgia state laws">
           <View style={styles.warningItem}>
             <Icon name="warning" color={Colors.light.warningYellow} />
             <Text>Abortion up to 6 weeks</Text>
@@ -47,7 +47,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
               AboParental consent required
             </Text>
           </View>
-        </WarningBox>
+        </AlertBox>
       </View>
       <View style={styles.sliderItemFooter}>
         <Button onPress={handleNext}>

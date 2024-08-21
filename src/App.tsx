@@ -4,8 +4,8 @@ import React from 'react';
 import { SafeAreaView, StatusBar, useColorScheme } from 'react-native';
 import '../global.css';
 
-import HomeScreen from '@/pages/HomePage';
-import ProfileScreen from '@/pages/ProfileScreen';
+import WelcomePage from '@/pages/WelcomePage';
+import ProvidersPage from '@/pages/ProvidersPage';
 import Colors from '@/lib/constants/Colors';
 
 const Stack = createNativeStackNavigator();
@@ -17,14 +17,14 @@ const App: React.FC = (): React.JSX.Element => {
     <NavigationContainer>
       <Stack.Navigator>
         <Stack.Screen
-          name="/"
-          component={HomeScreen}
+          name="welcome"
+          component={WelcomePage}
           options={{
             title: 'Welcome',
             headerShown: false,
           }}
         />
-        <Stack.Screen name="Profile" component={ProfileScreen} />
+        <Stack.Screen name="Profile" component={ProvidersPage} />
       </Stack.Navigator>
       <SafeAreaView style={{ backgroundColor: Colors.white }}>
         <StatusBar
