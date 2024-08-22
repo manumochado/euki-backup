@@ -1,23 +1,17 @@
 import { FC, ReactElement, useRef, useState } from 'react';
-import {
-  StyleSheet,
-  Dimensions,
-  View,
-  Pressable,
-  ScrollView,
-} from 'react-native';
+import { StyleSheet, Dimensions, View, Pressable } from 'react-native';
 import { SwiperFlatList } from 'react-native-swiper-flatlist';
-import { getStatusBarHeight } from 'react-native-safearea-height';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { Text } from '@/components/ui/CustomText';
 import Colors from '@/lib/constants/Colors';
-import KeyboardSafeView from '@/components/ui/KeyboardSafeView';
 import InitialFormQ0 from '@/components/complex/initialForm/InitialFormQ0';
 import InitialFormQ1 from '@/components/complex/initialForm/InitialFormQ1';
 import InitialFormQ2 from '@/components/complex/initialForm/InitialFormQ2';
 import InitialFormQ3 from '@/components/complex/initialForm/InitialFormQ3';
 import InitialFormQ4 from '@/components/complex/initialForm/InitialFormQ4';
 import InitialFormQ5 from '@/components/complex/initialForm/InitialFormQ5';
+
+const { width } = Dimensions.get('window');
 
 type InitialFormProps = {
   onCancel?: () => void;
@@ -72,7 +66,7 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
   };
 
   return (
-    <View>
+    <View style={styles.container}>
       <View style={styles.headerContainer}>
         <View style={styles.headerContainerActions}>
           <Pressable
@@ -92,32 +86,27 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
       </View>
 
       <SwiperFlatList
+        style={styles.container}
         disableGesture={true}
         ref={scrollRef}
         showPagination={false}
         onChangeIndex={({ index }) => handleOnChangeIndex(index)}>
         {sliders.map((slider, index) => (
-          <ScrollView>
-            <View style={styles.child} key={index}>
-              {slider}
-            </View>
-          </ScrollView>
+          <View style={styles.child} key={index}>
+            {slider}
+          </View>
         ))}
       </SwiperFlatList>
     </View>
   );
 };
 
-const { width, height } = Dimensions.get('window');
-
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
   headerContainer: {
-    left: 0,
     paddingHorizontal: 24,
-    position: 'absolute',
-    top: 0,
-    width: '100%',
-    zIndex: 100,
   },
   headerContainerActions: {
     flexDirection: 'row',
@@ -132,8 +121,9 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   child: {
-    height: height - getStatusBarHeight(),
+    flex: 1,
     width,
+    padding: 24,
   },
 });
 

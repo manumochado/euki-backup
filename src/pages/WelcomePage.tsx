@@ -1,7 +1,6 @@
 import {
   Image,
   ImageSourcePropType,
-  SafeAreaView,
   View,
   StyleSheet,
   ScrollView,
@@ -26,8 +25,8 @@ const WelcomePage = (props: WelcomePageProps) => {
     onActionCLick();
   };
   return (
-    <ScrollView>
-      <View style={stylesWelcome.container}>
+    <View style={stylesWelcome.container}>
+      <ScrollView>
         <Text size={20}>Find abortion care now</Text>
         <View style={stylesWelcome.containerCenter}>
           <Image style={{ width: 216, height: 200 }} source={imageUrl} />
@@ -134,8 +133,8 @@ const WelcomePage = (props: WelcomePageProps) => {
             <Text color={Colors.white}>Find care now</Text>
           </Button>
         </View>
-      </View>
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 };
 
@@ -154,15 +153,21 @@ const HomeScreen = (props: HomeScreenProps) => {
     setShowInitalForm(true);
   };
   return (
-    <SafeAreaView>
+    <View style={stylesHomeScreen.container}>
       {showInitalForm ? (
         <InitialForm onCancel={onCancel} />
       ) : (
         <WelcomePage onActionCLick={onActionCLick} />
       )}
-    </SafeAreaView>
+    </View>
   );
 };
+
+const stylesHomeScreen = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+});
 
 const stylesWelcome = StyleSheet.create({
   container: {
