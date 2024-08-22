@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { SafeAreaView, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import BoxProviderItem from '@/components/complex/BoxProviderItem';
 import { AlertBox } from '@/components/ui/AlertBox';
 import { Text } from '@/components/ui/CustomText';
@@ -17,24 +17,27 @@ const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
     });
   }, []);
   return (
-    <SafeAreaView>
+    <View style={styles.container}>
+      <Button onPress={() => navigation.navigate('welcome', { name: 'Jane' })}>
+        <Text style={{ color: 'white' }}>Home page</Text>
+      </Button>
       <View>
-        <Button
-          onPress={() => navigation.navigate('welcome', { name: 'Jane' })}>
-          <Text style={{ color: 'white' }}>Home page</Text>
-        </Button>
-        <View>
-          <AlertBox type="success" title="National">
-            <Text>
-              These providers serve all states, but accessing care may come with
-              some legal risk.
-            </Text>
-          </AlertBox>
-          <BoxProviderItem title="Aid Access via US-based provider in “shield law” state" />
-        </View>
+        <AlertBox type="success" title="National">
+          <Text>
+            These providers serve all states, but accessing care may come with
+            some legal risk.
+          </Text>
+        </AlertBox>
+        <BoxProviderItem title="Aid Access via US-based provider in “shield law” state" />
       </View>
-    </SafeAreaView>
+    </View>
   );
 };
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+});
 
 export default ProfileScreen;

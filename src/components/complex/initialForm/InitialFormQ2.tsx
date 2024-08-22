@@ -62,12 +62,10 @@ const styles = StyleSheet.create({
   sliderItem: {
     flex: 1,
     justifyContent: 'space-between',
-    padding: 24,
-    paddingTop: 60,
   },
   sliderItemHeader: {},
   sliderItemBody: {
-    marginTop: '70%',
+    marginTop: '30%',
     flex: 1,
   },
   sliderItemFooter: {

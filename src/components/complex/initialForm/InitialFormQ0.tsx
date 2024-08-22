@@ -42,8 +42,6 @@ const styles = StyleSheet.create({
   sliderItem: {
     flex: 1,
     justifyContent: 'space-between',
-    padding: 24,
-    paddingTop: 60,
   },
   sliderItemHeader: {},
   sliderItemBody: {
