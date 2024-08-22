@@ -5,13 +5,13 @@ import {
   View,
   Pressable,
   ScrollView,
+  Platform,
 } from 'react-native';
 import { SwiperFlatList } from 'react-native-swiper-flatlist';
 import { getStatusBarHeight } from 'react-native-safearea-height';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { Text } from '@/components/ui/CustomText';
 import Colors from '@/lib/constants/Colors';
-import KeyboardSafeView from '@/components/ui/KeyboardSafeView';
 import InitialFormQ0 from '@/components/complex/initialForm/InitialFormQ0';
 import InitialFormQ1 from '@/components/complex/initialForm/InitialFormQ1';
 import InitialFormQ2 from '@/components/complex/initialForm/InitialFormQ2';
@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   child: {
-    height: height - getStatusBarHeight(),
+    height: Platform.OS === 'ios' ? height - 50 - getStatusBarHeight() : height,
     width,
   },
 });

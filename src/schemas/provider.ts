@@ -44,7 +44,7 @@ interface Clinic {
   zipcode: string;
 }
 
-export interface ProvidersInterface {
+export type ProvidersSchemas = {
   clinics: Clinic[];
   next: string;
-}
+};
