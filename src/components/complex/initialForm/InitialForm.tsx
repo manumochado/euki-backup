@@ -7,6 +7,7 @@ import {
   ScrollView,
 } from 'react-native';
 import { SwiperFlatList } from 'react-native-swiper-flatlist';
+import { getStatusBarHeight } from 'react-native-safearea-height';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { Text } from '@/components/ui/CustomText';
 import Colors from '@/lib/constants/Colors';
@@ -131,7 +132,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   child: {
-    height,
+    height: height - getStatusBarHeight(),
     width,
   },
 });
