@@ -99,7 +99,7 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
         {sliders.map((slider, index) => (
           <ScrollView>
             <View style={styles.child} key={index}>
-              <KeyboardSafeView>{slider}</KeyboardSafeView>
+              {slider}
             </View>
           </ScrollView>
         ))}
