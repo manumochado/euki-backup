@@ -46,7 +46,5 @@ export type ClinicSchema = {
 
 export type ProvidersSchema = {
   clinics: ClinicSchema[];
-  next: string;
+  next: string | null;
 };
-
-export default ProvidersSchema;

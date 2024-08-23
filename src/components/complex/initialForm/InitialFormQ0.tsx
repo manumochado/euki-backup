@@ -30,7 +30,7 @@ const InitialFormQ0: FC<InitialFormQ0Props> = ({
         <Button onPress={handleNext}>
           <Text color={'white'}>YES, LET’S START</Text>
         </Button>
-        <Button type="primaryInverse" onPress={handleCancel}>
+        <Button color="primaryInverse" onPress={handleCancel}>
           <Text color={Colors.light.primary}>NOT NOW</Text>
         </Button>
       </View>

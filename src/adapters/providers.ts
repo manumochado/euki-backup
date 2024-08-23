@@ -7,10 +7,9 @@ const HEADERS = new Headers({
   Authorization: `Bearer ${token}`,
 });
 
-import ProvidersSchema from '@/schemas/provider';
-import TelehealthProvidersSchema from '@/schemas/provider';
+import { ProvidersSchema } from '@/schemas/provider';
+import { TelehealthProvidersSchema } from '@/schemas/telehealthProvider';
 import { QueryFunctionContext, useQuery } from '@tanstack/react-query';
-
 
 /**
  * Custom React hook that fetches and manages providers data.
@@ -25,15 +24,24 @@ export function useGetProviders(state: string) {
 export async function getProviders(
   context: QueryFunctionContext<['getProviders', string]>,
 ) {
-  const response = await fetch(
-    `${API_URL}providers?state=${context.queryKey[1]}&locale=en-US`,
-    {
+  let providersData: ProvidersSchema = { clinics: [], next: null };
+  let nextUrl:
+    | string
+    | null = `${API_URL}providers?state=${context.queryKey[1]}&locale=en-US`;
+
+  while (nextUrl) {
+    const response = await fetch(nextUrl, {
       method: 'GET',
       headers: HEADERS,
-    },
-  );
+    });
 
-  return (await response.json()) as ProvidersSchema;
+    const data = (await response.json()) as ProvidersSchema;
+
+    providersData.clinics = providersData.clinics.concat(data.clinics);
+    nextUrl = data.next;
+  }
+
+  return providersData;
 }
 
 /**
@@ -44,18 +52,34 @@ export async function getProviders(
  * @returns A `useQuery` result object containing the fetched data and various status properties.
  */
 export function useGetTeleHealthProviders(state: string) {
-  return useQuery({ queryKey: ['getProviders', state], queryFn: getProviders });
+  return useQuery({
+    queryKey: ['getTeleHealthProviders', state],
+    queryFn: GetTeleHealthProviders,
+  });
 }
 export async function GetTeleHealthProviders(
-  context: QueryFunctionContext<['getProviders', string]>,
+  context: QueryFunctionContext<['getTeleHealthProviders', string]>,
 ) {
-  const response = await fetch(
-    `${API_URL}telehealth-providers?state=${context.queryKey[1]}&locale=en-US`,
-    {
+  let providersData: TelehealthProvidersSchema = {
+    telehealthProviders: [],
+    next: null,
+  };
+  let nextUrl:
+    | string
+    | null = `${API_URL}telehealth-providers?state=${context.queryKey[1]}&locale=en-US`;
+
+  while (nextUrl) {
+    const response = await fetch(nextUrl, {
       method: 'GET',
       headers: HEADERS,
-    },
-  );
+    });
 
-  return (await response.json()) as TelehealthProvidersSchema;
+    const data = (await response.json()) as TelehealthProvidersSchema;
+
+    providersData.telehealthProviders =
+      providersData.telehealthProviders.concat(data.telehealthProviders);
+    nextUrl = data.next;
+  }
+
+  return providersData;
 }

@@ -34,13 +34,13 @@ const App: React.FC = (): React.JSX.Element => {
         <NavigationContainer>
           <Stack.Navigator>
             <Stack.Screen
-              name="welcome"
-              component={WelcomePage}
+              name="providers"
+              component={ProvidersPage}
               options={pagesOption}
             />
             <Stack.Screen
-              name="providers"
-              component={ProvidersPage}
+              name="welcome"
+              component={WelcomePage}
               options={pagesOption}
             />
           </Stack.Navigator>

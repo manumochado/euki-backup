@@ -1,23 +1,39 @@
 import Colors from '@/lib/constants/Colors';
 import { ReactNode } from 'react';
-import { Pressable, PressableProps, StyleSheet } from 'react-native';
+import {
+  Pressable,
+  PressableProps,
+  StyleProp,
+  StyleSheet,
+  ViewStyle,
+} from 'react-native';
 
 type ButtonProps = PressableProps & {
+  style?: StyleProp<ViewStyle>;
   children?: ReactNode;
   onPress?: () => void;
-  type?: 'primary' | 'primaryInverse';
+  color?: 'primary' | 'primaryInverse' | 'white';
+  shape?: 'default' | 'square';
 };
 
 const Button = (props: ButtonProps) => {
-  const { children, onPress, type = 'primary', ...rest } = props;
+  const {
+    children,
+    onPress,
+    shape = 'default',
+    color = 'primary',
+    style,
+    ...rest
+  } = props;
   return (
     <Pressable
       style={[
         styles.button,
-        styles[type],
+        styles[color],
+        styles[`shape_${shape}`],
         props.disabled && styles.buttonDisabled,
+        style,
       ]}
-      className="items-center justify-center rounded-md bg-slate-300 p-3"
       onPress={onPress}
       {...rest}>
       {children && children}
@@ -27,11 +43,18 @@ const Button = (props: ButtonProps) => {
 
 const styles = StyleSheet.create({
   button: {
-    color: Colors.white,
-    borderRadius: 100,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 12,
   },
   buttonDisabled: {
     backgroundColor: 'gray',
+  },
+  shape_default: {
+    borderRadius: 100,
+  },
+  shape_square: {
+    borderRadius: 0,
   },
   primary: {
     backgroundColor: Colors.light.primary,
@@ -39,6 +62,11 @@ const styles = StyleSheet.create({
   primaryInverse: {
     backgroundColor: Colors.white,
     borderColor: Colors.light.primary,
+    borderWidth: 1,
+  },
+  white: {
+    backgroundColor: Colors.white,
+    borderColor: Colors.black,
     borderWidth: 1,
   },
 });
