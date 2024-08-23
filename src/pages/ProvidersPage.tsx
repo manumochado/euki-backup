@@ -4,20 +4,29 @@ import Colors from '@/lib/constants/Colors';
 import BoxProviderItem from '@/components/complex/BoxProviderItem';
 import { AlertBox } from '@/components/ui/AlertBox';
 import { Text } from '@/components/ui/CustomText';
+import { Button } from '@/components/ui/Button';
+import LoadingScreen from '@/components/ui/LoadingScreen';
+
 import {
   useGetProviders,
   useGetTeleHealthProviders,
 } from '@/adapters/providers';
-import { Button } from '@/components/ui/Button';
 
 type ProfileScreenProps = {
   navigation: any;
 };
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
-  const { data: providers } = useGetProviders('CA');
-  const { data: teleHealthProviders } = useGetTeleHealthProviders('CA');
+  const { data: providers, isLoading: isLoadingProviders } =
+    useGetProviders('CA');
+
+  const { data: teleHealthProviders, isLoading: isLoadingTeleProviders } =
+    useGetTeleHealthProviders('CA');
+
+  if (isLoadingProviders || isLoadingTeleProviders) {
+    return <LoadingScreen />;
+  }
+
   return (
     <View style={styles.container}>
       <View>
@@ -31,6 +40,7 @@ const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
         </View>
         <View style={styles.containerButtons}>
           <Button
+            onPress={() => navigation.navigate('welcome')}
             style={[styles.buttons, styles.buttons_simple, styles.buttons_left]}
             shape="square"
             color="white"

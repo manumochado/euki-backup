@@ -1,5 +1,6 @@
 import { FC } from 'react';
 import { StyleSheet, View } from 'react-native';
+
 import { Text } from '@/components/ui/CustomText';
 import { Button } from '@/components/ui/Button';
 import Colors from '@/lib/constants/Colors';

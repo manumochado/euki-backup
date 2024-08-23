@@ -143,11 +143,10 @@ type HomeScreenProps = {
 };
 
 const HomeScreen = (props: HomeScreenProps) => {
+  const { navigation } = props;
   const [showInitalForm, setShowInitalForm] = useState(false);
   const onCancel = (): void => {
-    console.log('cancel', props.navigation);
-    setShowInitalForm(false);
-    NativeModules.EukiNavigation.dismiss();
+    navigation.navigate('providers');
   };
   const onActionCLick = (): void => {
     setShowInitalForm(true);
