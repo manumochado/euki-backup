@@ -1,25 +1,33 @@
 import { FC, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+
 import { Text } from '@/components/ui/CustomText';
 import { Button } from '@/components/ui/Button';
 import { SliderButton } from '@/components/ui/SliderButton';
+
 import dayjs from 'dayjs';
+import Colors from '@/lib/constants/Colors';
 
 type InitialFormQ5Props = {
-  handleNext?: () => void;
   onChange?: (value: number) => void;
 };
 
 const InitialFormQ5: FC<InitialFormQ5Props> = ({
-  handleNext,
   onChange,
 }: InitialFormQ5Props) => {
+  const navigation = useNavigation<any>();
   const [finalValue, setFinalValue] = useState<number>(1);
 
   const onValueChange = (value: Array<number>) => {
     const [slideValue] = value;
     setFinalValue(slideValue);
     onChange && onChange(finalValue);
+  };
+
+  const handleFinishButton = (): void => {
+    console.log(navigation.navigate('providers'));
+    navigation.navigate('providers');
   };
 
   return (
@@ -52,8 +60,8 @@ const InitialFormQ5: FC<InitialFormQ5Props> = ({
         </View>
       </View>
       <View style={styles.sliderItemFooter}>
-        <Button onPress={handleNext}>
-          <Text color={'white'}>SHOW RESULTS</Text>
+        <Button onPress={handleFinishButton}>
+          <Text color={Colors.white}>SHOW RESULTS</Text>
         </Button>
       </View>
     </View>

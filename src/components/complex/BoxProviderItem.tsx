@@ -1,22 +1,25 @@
 import { FC } from 'react';
 import { View, StyleSheet } from 'react-native';
+
+import { ClinicSchema } from '@/schemas/provider';
+
 import Colors from '@/lib/constants/Colors';
 import Icon from '@/components/ui/Icon';
 import { Text } from '@/components/ui/CustomText';
 
 interface BoxProviderItemProps {
-  title: string;
+  clinic: ClinicSchema;
 }
 
 const BoxProviderItem: FC<BoxProviderItemProps> = (
   props: BoxProviderItemProps,
 ) => {
-  const { title } = props;
+  const { clinic } = props;
   return (
     <View style={styles.container}>
       <View style={[styles.header]}>
         <View className="basis-11/12">
-          <Text color={Colors.light.primary}>{title}</Text>
+          <Text color={Colors.light.primary}>{clinic.name}</Text>
           <Text size={14}>Online provider, no travel required</Text>
         </View>
         <View className="basis-1/12">
@@ -26,17 +29,25 @@ const BoxProviderItem: FC<BoxProviderItemProps> = (
       <View style={styles.body}>
         <View style={styles.justifyBetween}>
           <View style={[styles.inlineItems]}>
-            <Icon size={24} name="pin" color={Colors.light.primary} />
+            <Icon
+              size={24}
+              name="medication-abortion"
+              color={Colors.light.secondary}
+            />
             <Text>Medication: </Text>
-            <Icon size={24} name="pin" color={Colors.light.primary} />
+            <Icon
+              size={24}
+              name="pills-by-mail"
+              color={Colors.light.secondary}
+            />
           </View>
           <View style={[styles.inlineItems]}>
-            {/* TODO STARTS COMPONENT */}
-            <Icon name="pin" color={Colors.light.primary} />
-            <Icon name="pin" color={Colors.light.primary} />
-            <Icon name="pin" color={Colors.light.primary} />
-            <Icon name="pin" color={Colors.light.primary} />
-            <Icon name="pin" color={Colors.light.primary} />
+            {/* TODO STARS COMPONENT */}
+            <Icon name="dollar-sign" color={Colors.light.secondary} />
+            <Icon name="dollar-sign" color={Colors.light.secondary} />
+            <Icon name="dollar-sign" color={Colors.light.secondary} />
+            <Icon name="dollar-sign" color={Colors.light.secondary} />
+            <Icon name="dollar-sign" color={Colors.light.secondary} />
           </View>
         </View>
       </View>
@@ -53,6 +64,8 @@ const BoxProviderItem: FC<BoxProviderItemProps> = (
 
 const styles = StyleSheet.create({
   container: {
+    borderTopColor: Colors.black,
+    borderTopWidth: 1,
     backgroundColor: Colors.white,
     paddingVertical: 16,
     paddingHorizontal: 12,

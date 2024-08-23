@@ -53,7 +53,7 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
     <InitialFormQ2 handleNext={goToNext} />,
     <InitialFormQ3 handleNext={goToNext} />,
     <InitialFormQ4 handleNext={goToNext} />,
-    <InitialFormQ5 handleNext={goToNext} />,
+    <InitialFormQ5 />,
   ];
 
   const [progress, setProgress] = useState(

@@ -7,45 +7,55 @@ const HEADERS = new Headers({
   Authorization: `Bearer ${token}`,
 });
 
-// const getProviders = async (): Promise<ProvidersInterface> => {
-//   try {
-//     const response = await fetch(`${API_URL}providers?state=CA&locale=en-US`, {
-//       method: 'GET',
-//       headers: HEADERS,
-//     });
-
-//     if (!response.ok) {
-//       throw new Error(`Error: ${response.statusText}`);
-//     }
-
-//     const data = await response.json();
-//     return data as ProvidersInterface;
-//   } catch (error) {
-//     throw error;
-//   }
-// };
-
-// export { getProviders };
-
-import { ProvidersSchemas } from '@/schemas/provider';
+import ProvidersSchema from '@/schemas/provider';
+import TelehealthProvidersSchema from '@/schemas/provider';
 import { QueryFunctionContext, useQuery } from '@tanstack/react-query';
 
-export type User = {
-  name: string;
-  email?: string | undefined;
-};
 
-export function useGetProviders() {
-  return useQuery({ queryKey: ['getProviders'], queryFn: getProviders });
+/**
+ * Custom React hook that fetches and manages providers data.
+ * It uses the `useQuery` hook from `@tanstack/react-query` to handle caching and fetching.
+ *
+ * @param state - The state for which to fetch providers.
+ * @returns A `useQuery` result object containing the fetched data and various status properties.
+ */
+export function useGetProviders(state: string) {
+  return useQuery({ queryKey: ['getProviders', state], queryFn: getProviders });
+}
+export async function getProviders(
+  context: QueryFunctionContext<['getProviders', string]>,
+) {
+  const response = await fetch(
+    `${API_URL}providers?state=${context.queryKey[1]}&locale=en-US`,
+    {
+      method: 'GET',
+      headers: HEADERS,
+    },
+  );
+
+  return (await response.json()) as ProvidersSchema;
 }
 
-export async function getProviders(
-  context: QueryFunctionContext<['getUser', number]>,
+/**
+ * Custom React hook that fetches and manages telehealth providers data.
+ * It uses the `useQuery` hook from `@tanstack/react-query` to handle caching and fetching.
+ *
+ * @param state - The state for which to fetch telehealth providers.
+ * @returns A `useQuery` result object containing the fetched data and various status properties.
+ */
+export function useGetTeleHealthProviders(state: string) {
+  return useQuery({ queryKey: ['getProviders', state], queryFn: getProviders });
+}
+export async function GetTeleHealthProviders(
+  context: QueryFunctionContext<['getProviders', string]>,
 ) {
-  const response = await fetch(`${API_URL}/users/${context.queryKey[1]}`, {
-    method: 'GET',
-    headers: HEADERS,
-  });
+  const response = await fetch(
+    `${API_URL}telehealth-providers?state=${context.queryKey[1]}&locale=en-US`,
+    {
+      method: 'GET',
+      headers: HEADERS,
+    },
+  );
 
-  return (await response.json()) as ProvidersSchemas;
+  return (await response.json()) as TelehealthProvidersSchema;
 }

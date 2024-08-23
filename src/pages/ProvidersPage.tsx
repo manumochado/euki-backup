@@ -1,35 +1,34 @@
-import { useEffect } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
+
 import BoxProviderItem from '@/components/complex/BoxProviderItem';
 import { AlertBox } from '@/components/ui/AlertBox';
 import { Text } from '@/components/ui/CustomText';
-import { getProviders } from '@/adapters/providers';
-import { Button } from '@/components/ui/Button';
+import { useGetProviders } from '@/adapters/providers';
 
 type ProfileScreenProps = {
   navigation: any;
 };
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
-  useEffect(() => {
-    getProviders().then(providers => {
-      console.log('providers', providers);
-    });
-  }, []);
+  const { data } = useGetProviders('CA');
   return (
     <View style={styles.container}>
-      <Button onPress={() => navigation.navigate('welcome', { name: 'Jane' })}>
-        <Text style={{ color: 'white' }}>Home page</Text>
-      </Button>
-      <View>
-        <AlertBox type="success" title="National">
-          <Text>
-            These providers serve all states, but accessing care may come with
-            some legal risk.
-          </Text>
-        </AlertBox>
-        <BoxProviderItem title="Aid Access via US-based provider in “shield law” state" />
-      </View>
+      <ScrollView>
+        <View>
+          <AlertBox type="success" title="National">
+            <Text>
+              These providers serve all states, but accessing care may come with
+              some legal risk.
+            </Text>
+          </AlertBox>
+        </View>
+        {data?.clinics.map(clinic => (
+          <View>
+            <BoxProviderItem clinic={clinic} />
+          </View>
+        ))}
+      </ScrollView>
     </View>
   );
 };

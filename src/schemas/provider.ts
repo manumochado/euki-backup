@@ -1,4 +1,4 @@
-interface Hours {
+export type HoursSchema = {
   source: string;
   Monday: string;
   Tuesday: string;
@@ -8,9 +8,9 @@ interface Hours {
   Saturday: string;
   Sunday: string;
   timeZone: string;
-}
+};
 
-interface Services {
+export type ServicesSchema = {
   additionalinfo: string;
   earliest: number;
   medicaid: boolean;
@@ -19,21 +19,21 @@ interface Services {
   surgical: boolean;
   translation: string;
   overallLmp: number;
-}
+};
 
-interface Clinic {
+export type ClinicSchema = {
   id: string;
   addressLink: string;
   city: string;
   formattedCityState: string;
-  hours: Hours;
+  hours: HoursSchema;
   dateupdated: string;
   driveTime: number | null;
   latitude: number;
   longitude: number;
   name: string;
   phone: string;
-  services: Services;
+  services: ServicesSchema;
   state: string;
   streetAddress: string;
   teleServiceStates: string[];
@@ -42,9 +42,11 @@ interface Clinic {
   website: string;
   yelp: string;
   zipcode: string;
-}
+};
 
-export type ProvidersSchemas = {
-  clinics: Clinic[];
+export type ProvidersSchema = {
+  clinics: ClinicSchema[];
   next: string;
 };
+
+export default ProvidersSchema;

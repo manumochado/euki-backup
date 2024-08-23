@@ -1,6 +1,8 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import React from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+const queryClient = new QueryClient();
+
 import {
   SafeAreaView,
   StatusBar,
@@ -15,28 +17,36 @@ import Colors from '@/lib/constants/Colors';
 
 const Stack = createNativeStackNavigator();
 
+const pagesOption = {
+  headerShown: false,
+};
+
 const App: React.FC = (): React.JSX.Element => {
   const isDarkMode = useColorScheme() === 'dark';
 
   return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar
-        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={Colors.white}
-      />
-      <NavigationContainer>
-        <Stack.Navigator>
-          <Stack.Screen name="providers" component={ProvidersPage} />
-          <Stack.Screen
-            name="welcome"
-            component={WelcomePage}
-            options={{
-              headerShown: false,
-            }}
-          />
-        </Stack.Navigator>
-      </NavigationContainer>
-    </SafeAreaView>
+    <QueryClientProvider client={queryClient}>
+      <SafeAreaView style={styles.container}>
+        <StatusBar
+          barStyle={isDarkMode ? 'light-content' : 'dark-content'}
+          backgroundColor={Colors.white}
+        />
+        <NavigationContainer>
+          <Stack.Navigator>
+            <Stack.Screen
+              name="welcome"
+              component={WelcomePage}
+              options={pagesOption}
+            />
+            <Stack.Screen
+              name="providers"
+              component={ProvidersPage}
+              options={pagesOption}
+            />
+          </Stack.Navigator>
+        </NavigationContainer>
+      </SafeAreaView>
+    </QueryClientProvider>
   );
 };
 
