@@ -1,3 +1,6 @@
+import { ProvidersItemSchema } from '@/components/complex/BoxProviderItem';
+import { USA_STATES } from '@/lib/constants/Info';
+
 export type HoursSchema = {
   source: string;
   Monday: string;
@@ -34,7 +37,7 @@ export type ClinicSchema = {
   name: string;
   phone: string;
   services: ServicesSchema;
-  state: string;
+  state: keyof typeof USA_STATES;
   streetAddress: string;
   teleServiceStates: string[];
   url: string;
@@ -44,7 +47,13 @@ export type ClinicSchema = {
   zipcode: string;
 };
 
-export type ProvidersSchema = {
+export type ProvidersSchemaResponse = {
   clinics: ClinicSchema[];
   next: string | null;
+};
+
+export type ProvidersFormatedList = {
+  state: string;
+  stateName: string;
+  clinics: ProvidersItemSchema[];
 };

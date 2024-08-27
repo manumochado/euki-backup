@@ -68,20 +68,22 @@ const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
               some legal risk.
             </Text>
           </AlertBox>
-          {teleHealthProviders?.telehealthProviders.map(clinic => (
+          {/* {teleHealthProviders?.telehealthProviders.map(clinic => (
             <View key={clinic.id}>
               <BoxProviderItem title={clinic.name} />
             </View>
-          ))}
+          ))} */}
         </View>
-        <View>
-          <AlertBox type="success" title="Alabama" />
-          {providers?.clinics.map(clinic => (
-            <View key={clinic.id}>
-              <BoxProviderItem title={clinic.name} />
-            </View>
-          ))}
-        </View>
+        {providers?.map(({ stateName, clinics }) => (
+          <View>
+            <AlertBox type="success" title={stateName} />
+            {clinics?.map(clinic => (
+              <View key={clinic.id}>
+                <BoxProviderItem provider={clinic} />
+              </View>
+            ))}
+          </View>
+        ))}
       </ScrollView>
     </View>
   );

@@ -6,21 +6,27 @@ import Icon from '@/components/ui/Icon';
 import { Text } from '@/components/ui/CustomText';
 import { RankingIcons } from '@/components/ui/RankingIcons';
 
+export type ProvidersItemSchema = {
+  id: string;
+  name: string;
+  location: string;
+  services: string[];
+};
+
 interface BoxProviderItemProps {
-  // clinic: ClinicSchema;
-  title: string;
+  provider: ProvidersItemSchema;
 }
 
 const BoxProviderItem: FC<BoxProviderItemProps> = (
   props: BoxProviderItemProps,
 ) => {
-  const { title } = props;
+  const { provider } = props;
   return (
     <View style={styles.container}>
       <View style={[styles.header]}>
         <View className="basis-11/12">
-          <Text color={Colors.light.primary}>{title}</Text>
-          <Text size={14}>Online provider, no travel required</Text>
+          <Text color={Colors.light.primary}>{provider.name}</Text>
+          <Text size={14}>{provider.location}</Text>
         </View>
         <View className="basis-1/12">
           <Icon size={24} name="pin" color={Colors.light.primary} />

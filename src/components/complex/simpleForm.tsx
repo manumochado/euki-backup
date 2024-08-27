@@ -22,7 +22,7 @@ const SimpleForm = () => {
   });
 
   const onSubmit: SubmitHandler<FormValues> = data => {
-    console.log('XXXXXXXXX', data);
+    console.log(data);
   };
 
   return (

@@ -7,9 +7,15 @@ const HEADERS = new Headers({
   Authorization: `Bearer ${token}`,
 });
 
-import { ProvidersSchema } from '@/schemas/provider';
-import { TelehealthProvidersSchema } from '@/schemas/telehealthProvider';
+import {
+  ProvidersSchemaResponse,
+  ProvidersFormatedList,
+} from '@/schemas/provider';
+
 import { QueryFunctionContext, useQuery } from '@tanstack/react-query';
+import { formatProviders } from '@/lib/utils/providersUtils';
+
+import { TelehealthProvidersSchema } from '@/schemas/telehealthProvider';
 
 /**
  * Custom React hook that fetches and manages providers data.
@@ -23,25 +29,30 @@ export function useGetProviders(state: string) {
 }
 export async function getProviders(
   context: QueryFunctionContext<['getProviders', string]>,
-) {
-  let providersData: ProvidersSchema = { clinics: [], next: null };
-  let nextUrl:
-    | string
-    | null = `${API_URL}providers?state=${context.queryKey[1]}&locale=en-US`;
-
-  while (nextUrl) {
-    const response = await fetch(nextUrl, {
+): Promise<ProvidersFormatedList[]> {
+  const fetchProviders = async (
+    url: string,
+    accumulatedData: ProvidersSchemaResponse = { clinics: [], next: null },
+  ): Promise<ProvidersFormatedList[]> => {
+    const response = await fetch(url, {
       method: 'GET',
       headers: HEADERS,
     });
 
-    const data = (await response.json()) as ProvidersSchema;
+    const data = (await response.json()) as ProvidersSchemaResponse;
 
-    providersData.clinics = providersData.clinics.concat(data.clinics);
-    nextUrl = data.next;
-  }
+    accumulatedData.clinics = accumulatedData.clinics.concat(data.clinics);
 
-  return providersData;
+    if (data.next) {
+      return fetchProviders(data.next, accumulatedData);
+    } else {
+      return formatProviders(accumulatedData.clinics);
+    }
+  };
+
+  // const initialUrl = `${API_URL}providers?state=${context.queryKey[1]}&locale=en-US`;
+  const initialUrl = `${API_URL}providers?locale=en-US`;
+  return fetchProviders(initialUrl);
 }
 
 /**
@@ -59,27 +70,31 @@ export function useGetTeleHealthProviders(state: string) {
 }
 export async function GetTeleHealthProviders(
   context: QueryFunctionContext<['getTeleHealthProviders', string]>,
-) {
-  let providersData: TelehealthProvidersSchema = {
-    telehealthProviders: [],
-    next: null,
-  };
-  let nextUrl:
-    | string
-    | null = `${API_URL}telehealth-providers?state=${context.queryKey[1]}&locale=en-US`;
-
-  while (nextUrl) {
-    const response = await fetch(nextUrl, {
+): Promise<TelehealthProvidersSchema> {
+  const fetchTeleHealthProviders = async (
+    url: string,
+    accumulatedData: TelehealthProvidersSchema = {
+      telehealthProviders: [],
+      next: null,
+    },
+  ): Promise<TelehealthProvidersSchema> => {
+    const response = await fetch(url, {
       method: 'GET',
       headers: HEADERS,
     });
 
     const data = (await response.json()) as TelehealthProvidersSchema;
 
-    providersData.telehealthProviders =
-      providersData.telehealthProviders.concat(data.telehealthProviders);
-    nextUrl = data.next;
-  }
+    accumulatedData.telehealthProviders =
+      accumulatedData.telehealthProviders.concat(data.telehealthProviders);
 
-  return providersData;
+    if (data.next) {
+      return fetchTeleHealthProviders(data.next, accumulatedData);
+    } else {
+      return accumulatedData;
+    }
+  };
+
+  const initialUrl = `${API_URL}telehealth-providers?state=${context.queryKey[1]}&locale=en-US`;
+  return fetchTeleHealthProviders(initialUrl);
 }
