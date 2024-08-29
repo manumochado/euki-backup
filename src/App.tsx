@@ -11,12 +11,15 @@ import {
 } from 'react-native';
 import '../global.css';
 
+import { AppRootShema } from '@/schemas/appRouterShemas';
+
 import WelcomePage from '@/pages/WelcomePage';
 import ProvidersPage from '@/pages/ProvidersPage';
 import ProviderDetailPage from '@/pages/ProviderDetailPage';
+
 import Colors from '@/lib/constants/Colors';
 
-const Stack = createNativeStackNavigator();
+const Stack = createNativeStackNavigator<AppRootShema>();
 
 const pagesOption = {
   headerShown: false,

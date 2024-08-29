@@ -7,13 +7,17 @@ import {
   useGetProviderBySlug,
 } from '@/adapters/providers';
 
-import { transformToPhoneNumber } from '@/lib/utils/stringUtils';
+import {
+  transformToPhoneNumber,
+  convertToSentence,
+} from '@/lib/utils/stringUtils';
+
+import { AppRootShema } from '@/schemas/appRouterShemas';
+import { HoursSchema } from '@/schemas/providerSchemas';
 
 import { Text } from '@/components/ui/CustomText';
 import LoadingScreen from '@/components/ui/LoadingScreen';
 import Icon from '@/components/ui/Icon';
-import { convertToSentence } from '@/lib/utils/stringUtils';
-import { HoursSchema } from '@/schemas/providerSchemas';
 import { Button } from '@/components/ui/Button';
 
 export type ProviderDetailPageSchema = {
@@ -36,9 +40,7 @@ export type ProviderDetailPageSchema = {
 
 type ProfileScreenProps = {
   navigation: NavigationProp<any>;
-  route: RouteProp<{
-    params: { urlSlug: string; providerType: 'provider' | 'teleProvider' };
-  }>;
+  route: RouteProp<AppRootShema, 'providerDetail'>;
 };
 
 const ProfileScreen = ({ route }: ProfileScreenProps) => {
