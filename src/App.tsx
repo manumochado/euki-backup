@@ -13,6 +13,7 @@ import '../global.css';
 
 import WelcomePage from '@/pages/WelcomePage';
 import ProvidersPage from '@/pages/ProvidersPage';
+import ProviderDetailPage from '@/pages/ProviderDetailPage';
 import Colors from '@/lib/constants/Colors';
 
 const Stack = createNativeStackNavigator();
@@ -34,13 +35,18 @@ const App: React.FC = (): React.JSX.Element => {
         <NavigationContainer>
           <Stack.Navigator>
             <Stack.Screen
-              name="welcome"
-              component={WelcomePage}
+              name="providers"
+              component={ProvidersPage}
               options={pagesOption}
             />
             <Stack.Screen
-              name="providers"
-              component={ProvidersPage}
+              name="providerDetail"
+              component={ProviderDetailPage}
+              options={pagesOption}
+            />
+            <Stack.Screen
+              name="welcome"
+              component={WelcomePage}
               options={pagesOption}
             />
           </Stack.Navigator>

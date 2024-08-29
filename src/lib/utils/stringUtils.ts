@@ -1,21 +1,36 @@
 import { KeyValueType } from '@/schemas/commonShemas';
 
 const convertToSentence = (string: string): string => {
-  let words = string.split('_');
-  words = words.map(word => word.charAt(0).toUpperCase() + word.slice(1));
-  return words.join(' ');
+  const pascalCamelRegex = /([a-z])([A-Z])/g;
+
+  const camelCaseString = string.replace(/_/g, ' ');
+
+  const spacedString = camelCaseString.replace(pascalCamelRegex, '$1 $2');
+
+  const capitalizedString =
+    spacedString.charAt(0).toUpperCase() + spacedString.slice(1).toLowerCase();
+
+  return capitalizedString;
 };
 
-const convertToQuery = (data: Array<KeyValueType>): string => {
-  if (data.length === 0) return '';
+const convertToQuery = (params: KeyValueType): string => {
+  if (!params) {
+    return '';
+  }
 
-  const queryString = data
-    .map(
-      item =>
-        `${encodeURIComponent(item.key)}=${encodeURIComponent(item.value)}`,
-    )
+  const queryString = Object.entries(params)
+    .map(([key, value]) => {
+      return `${encodeURIComponent(key)}=${encodeURIComponent(
+        value.toString(),
+      )}`;
+    })
     .join('&');
   return `?${queryString}`;
 };
 
-export { convertToSentence, convertToQuery };
+const transformToPhoneNumber = (number: string): string => {
+  const digitsOnly = number.replace(/\D/g, '');
+  return `tel:+${digitsOnly}`;
+};
+
+export { convertToSentence, convertToQuery, transformToPhoneNumber };

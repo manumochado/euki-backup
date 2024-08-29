@@ -1,6 +1,8 @@
+import { ReactNode, useCallback } from 'react';
 import Colors from '@/lib/constants/Colors';
-import { ReactNode } from 'react';
 import {
+  GestureResponderEvent,
+  Linking,
   Pressable,
   PressableProps,
   StyleProp,
@@ -14,6 +16,7 @@ type ButtonProps = PressableProps & {
   onPress?: () => void;
   color?: 'primary' | 'primaryInverse' | 'white';
   shape?: 'default' | 'square';
+  linkingUrl?: string;
 };
 
 const Button = (props: ButtonProps) => {
@@ -22,9 +25,22 @@ const Button = (props: ButtonProps) => {
     onPress,
     shape = 'default',
     color = 'primary',
+    linkingUrl,
     style,
     ...rest
   } = props;
+
+  const handleLinkingUrl = useCallback(async () => {
+    if (linkingUrl) {
+      await Linking.openURL(linkingUrl);
+    }
+  }, [linkingUrl]);
+
+  const handlePress = (event: GestureResponderEvent) => {
+    onPress && onPress(event);
+    linkingUrl && handleLinkingUrl();
+  };
+
   return (
     <Pressable
       style={[
@@ -34,7 +50,7 @@ const Button = (props: ButtonProps) => {
         props.disabled && styles.buttonDisabled,
         style,
       ]}
-      onPress={onPress}
+      onPress={event => handlePress(event)}
       {...rest}>
       {children && children}
     </Pressable>

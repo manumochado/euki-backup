@@ -4,7 +4,6 @@ import {
   View,
   StyleSheet,
   ScrollView,
-  NativeModules,
 } from 'react-native';
 import { NavigationProp, ParamListBase } from '@react-navigation/native';
 import InitialForm from '@/components/complex/initialForm/InitialForm';

@@ -1,4 +1,5 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { NavigationProp } from '@react-navigation/native';
 
 import Colors from '@/lib/constants/Colors';
 import BoxProviderItem from '@/components/complex/BoxProviderItem';
@@ -13,19 +14,33 @@ import {
 } from '@/adapters/providers';
 
 type ProfileScreenProps = {
-  navigation: any;
+  navigation: NavigationProp<any>;
 };
 
 const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
+  const getProvidersPayload = {
+    state: 'CA',
+    locale: 'en-US',
+  };
   const { data: providers, isLoading: isLoadingProviders } =
-    useGetProviders('CA');
+    useGetProviders(getProvidersPayload);
 
   const { data: teleHealthProviders, isLoading: isLoadingTeleProviders } =
-    useGetTeleHealthProviders('CA');
+    useGetTeleHealthProviders(getProvidersPayload);
 
   if (isLoadingProviders || isLoadingTeleProviders) {
     return <LoadingScreen />;
   }
+
+  const handleOnPressProvider = (
+    urlSlug: string,
+    providerType: string,
+  ): void => {
+    navigation.navigate('providerDetail', {
+      urlSlug,
+      providerType,
+    });
+  };
 
   return (
     <View style={styles.container}>
@@ -62,24 +77,35 @@ const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
       </View>
       <ScrollView>
         <View>
-          <AlertBox type="success" title="National">
+          <AlertBox style={styles.alertBox} type="success" title="National">
             <Text>
               These providers serve all states, but accessing care may come with
               some legal risk.
             </Text>
           </AlertBox>
-          {/* {teleHealthProviders?.telehealthProviders.map(clinic => (
+          {teleHealthProviders?.clinics.map(clinic => (
             <View key={clinic.id}>
-              <BoxProviderItem title={clinic.name} />
+              <BoxProviderItem
+                onPress={handleOnPressProvider}
+                provider={clinic}
+              />
             </View>
-          ))} */}
+          ))}
         </View>
-        {providers?.map(({ stateName, clinics }) => (
-          <View>
-            <AlertBox type="success" title={stateName} />
+
+        {providers?.map(({ state, stateName, clinics }) => (
+          <View key={state}>
+            <AlertBox
+              style={styles.alertBox}
+              type="success"
+              title={stateName}
+            />
             {clinics?.map(clinic => (
               <View key={clinic.id}>
-                <BoxProviderItem provider={clinic} />
+                <BoxProviderItem
+                  onPress={handleOnPressProvider}
+                  provider={clinic}
+                />
               </View>
             ))}
           </View>
@@ -107,6 +133,10 @@ const styles = StyleSheet.create({
   },
   buttons_right: {
     alignItems: 'flex-end',
+  },
+  alertBox: {
+    borderTopColor: Colors.black,
+    borderTopWidth: 1,
   },
 });
 

@@ -8,26 +8,30 @@ export type TelehealthServicesSchema = {
 };
 
 export type TelehealthProviderSchema = {
-  id: string;
-  name: string;
-  dateUpdated: string;
-  currentStatus: string;
-  website: string;
-  teleServiceStates: string[];
-  legalStatus: string;
-  naf: boolean;
-  phone: string;
+  acn: boolean;
   appointmentForm: string;
-  medLmp: number;
-  serviceEarliest: number;
-  quickLinkToUpdate: string;
-  url: string;
-  twitter: string;
-  instagram: string;
-  facebook: string;
-  displayOnSite: boolean;
+  costPills: number;
+  currentStatus: string;
+  dateUpdated: string;
   deliveryTimeInDays: number;
+  displayOnSite: boolean;
+  facebook: string;
+  id: string;
+  instagram: string;
+  legalStatus: string;
+  medLmp: number;
+  minimumAge: number;
+  naf: boolean;
+  name: string;
+  phone: string;
+  priceList: string;
+  quickLinkToUpdate: string;
+  serviceEarliest: number;
   services: TelehealthServicesSchema;
+  teleServiceStates: string[];
+  twitter: string;
+  url: string;
+  website: string;
 };
 
 export type TelehealthProvidersSchema = {

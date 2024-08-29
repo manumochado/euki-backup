@@ -1,28 +1,41 @@
 import { FC } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, Pressable } from 'react-native';
 
 import Colors from '@/lib/constants/Colors';
+import { convertToSentence } from '@/lib/utils/stringUtils';
+
 import Icon from '@/components/ui/Icon';
 import { Text } from '@/components/ui/CustomText';
 import { RankingIcons } from '@/components/ui/RankingIcons';
 
+const icons = new Map<string, string>([
+  ['test1', 'RankingIcons.AmbulatoryCare'],
+  ['test', 'RankingIcons.ambulatoryCare'],
+]);
+
 export type ProvidersItemSchema = {
   id: string;
-  name: string;
   location: string;
+  name: string;
   services: string[];
+  urlSlug: string;
+  providerType: 'provider' | 'teleProvider';
 };
 
 interface BoxProviderItemProps {
   provider: ProvidersItemSchema;
+  onPress?: Function;
 }
 
 const BoxProviderItem: FC<BoxProviderItemProps> = (
   props: BoxProviderItemProps,
 ) => {
-  const { provider } = props;
+  const { provider, onPress } = props;
+  const handleOnpress = (): void => {
+    onPress && onPress(provider.urlSlug, provider.providerType);
+  };
   return (
-    <View style={styles.container}>
+    <Pressable onPress={handleOnpress} style={styles.container}>
       <View style={[styles.header]}>
         <View className="basis-11/12">
           <Text color={Colors.light.primary}>{provider.name}</Text>
@@ -33,24 +46,26 @@ const BoxProviderItem: FC<BoxProviderItemProps> = (
         </View>
       </View>
       <View style={styles.body}>
-        <View style={styles.justifyBetween}>
-          <View style={[styles.inlineItems]}>
-            <Icon
-              size={24}
-              name="medication-abortion"
-              color={Colors.light.secondary}
-            />
-            <Text>Medication: </Text>
-            <Icon
-              size={24}
-              name="pills-by-mail"
-              color={Colors.light.secondary}
-            />
+        {provider.services.map(service => (
+          <View key={service} style={styles.justifyBetween}>
+            <View style={[styles.inlineItems]}>
+              <Icon
+                size={24}
+                name="medication-abortion"
+                color={Colors.light.secondary}
+              />
+              <Text>{convertToSentence(service)}: </Text>
+              <Icon
+                size={24}
+                name="pills-by-mail"
+                color={Colors.light.secondary}
+              />
+            </View>
+            <View style={[styles.inlineItems]}>
+              <RankingIcons value={2} />
+            </View>
           </View>
-          <View style={[styles.inlineItems]}>
-            <RankingIcons value={2} />
-          </View>
-        </View>
+        ))}
       </View>
       {/* <View style={[styles.inlineItems, styles.footer]}>
         <Icon size={24} name="pin" color={Colors.light.primary} />
@@ -59,7 +74,7 @@ const BoxProviderItem: FC<BoxProviderItemProps> = (
           they do ultrasound and visit on the same day.
         </Text>
       </View> */}
-    </View>
+    </Pressable>
   );
 };
 

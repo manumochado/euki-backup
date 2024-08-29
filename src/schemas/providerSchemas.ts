@@ -14,28 +14,41 @@ export type HoursSchema = {
 };
 
 export type ServicesSchema = {
+  adaCompliant: boolean;
   additionalinfo: string;
+  counseling: boolean;
   earliest: number;
+  freepregnancytest: boolean;
+  highRisk: boolean;
   medicaid: boolean;
+  medical: boolean;
   medicalByMail: boolean;
-  surgicalLmp: number;
-  surgical: boolean;
-  translation: string;
   overallLmp: number;
+  surgical: boolean;
+  surgicalLmp: number;
+  translation: string;
 };
 
 export type ClinicSchema = {
-  id: string;
+  acn: boolean;
   addressLink: string;
+  appointmentForm: string;
+  canWaiveWaitingPeriod: boolean;
   city: string;
-  formattedCityState: string;
-  hours: HoursSchema;
   dateupdated: string;
+  distance: string;
   driveTime: number | null;
+  formattedCityState: string;
+  fundingAssistance: string[];
+  hours: HoursSchema;
+  id: string;
   latitude: number;
   longitude: number;
+  maxCostPills: number;
+  naf: boolean;
   name: string;
   phone: string;
+  pricelist: string;
   services: ServicesSchema;
   state: keyof typeof USA_STATES;
   streetAddress: string;
@@ -55,5 +68,6 @@ export type ProvidersSchemaResponse = {
 export type ProvidersFormatedList = {
   state: string;
   stateName: string;
+  next: string | null;
   clinics: ProvidersItemSchema[];
 };

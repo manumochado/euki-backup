@@ -9,10 +9,10 @@ export type AlertBoxProps = ViewProps & {
 };
 
 const AlertBox: FC<AlertBoxProps> = (props: AlertBoxProps) => {
-  const { title, type = 'warning', children, ...rest } = props;
+  const { style, title, type = 'warning', children, ...rest } = props;
 
   return (
-    <View style={[styles[type], styles.container]} {...rest}>
+    <View style={[style, styles[type], styles.container]} {...rest}>
       {title && <Text style={styles.title}>{title}</Text>}
       <View style={styles.content}>{children}</View>
     </View>
