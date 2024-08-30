@@ -17,7 +17,7 @@ const InitialFormQ5: FC<InitialFormQ5Props> = ({
   onChange,
 }: InitialFormQ5Props) => {
   const navigation = useNavigation<any>();
-  const [finalValue, setFinalValue] = useState<number>(1);
+  const [finalValue, setFinalValue] = useState<number>(2);
 
   const onValueChange = (value: Array<number>) => {
     const [slideValue] = value;
@@ -29,6 +29,11 @@ const InitialFormQ5: FC<InitialFormQ5Props> = ({
     console.log(navigation.navigate('providers'));
     navigation.navigate('providers');
   };
+
+  const weeksLabel = finalValue < 7 ? finalValue : Math.floor(finalValue / 7);
+  const pluralLabel = weeksLabel === 1 ? '' : 's';
+  // const weeksLabel =
+  //   finalValue < 7 ? finalValue : Math.round((finalValue / 7) * 10) / 10;
 
   return (
     <View style={styles.sliderItem}>
@@ -46,16 +51,19 @@ const InitialFormQ5: FC<InitialFormQ5Props> = ({
       </View>
       <View style={styles.sliderItemBody}>
         <View>
-          <Text style={[styles.bold, styles.weeks]}>{finalValue} Weeks</Text>
+          <Text style={[styles.bold, styles.weeks]}>
+            {weeksLabel}{' '}
+            {finalValue < 7 ? `Day${pluralLabel}` : `Week${pluralLabel}`}
+          </Text>
           <SliderButton
             onValueChange={onValueChange}
-            value={1}
+            value={finalValue}
             step={1}
             minimumValue={1}
-            maximumValue={6}
+            maximumValue={42}
           />
           <Text size={12} style={styles.weeks}>
-            {dayjs().add(1, 'w').format('MMM DD YYYY')}
+            {dayjs().add(finalValue, 'd').format('MMM DD YYYY')}
           </Text>
         </View>
       </View>
