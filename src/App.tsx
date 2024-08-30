@@ -39,8 +39,8 @@ const App: React.FC = (): React.JSX.Element => {
         <NavigationContainer>
           <Stack.Navigator>
             <Stack.Screen
-              name="support"
-              component={SupportPage}
+              name="welcome"
+              component={WelcomePage}
               options={pagesOption}
             />
             <Stack.Screen
@@ -49,13 +49,13 @@ const App: React.FC = (): React.JSX.Element => {
               options={pagesOption}
             />
             <Stack.Screen
-              name="providerDetail"
-              component={ProviderDetailPage}
+              name="support"
+              component={SupportPage}
               options={pagesOption}
             />
             <Stack.Screen
-              name="welcome"
-              component={WelcomePage}
+              name="providerDetail"
+              component={ProviderDetailPage}
               options={pagesOption}
             />
           </Stack.Navigator>

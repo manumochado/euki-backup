@@ -35,10 +35,22 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
     <View style={styles.container}>
       <View>
         <View style={styles.containerButtons}>
-          <Button style={styles.buttons} shape="square" color="white">
+          <Button
+            onPress={() => {
+              navigation.navigate('providers');
+            }}
+            style={styles.buttons}
+            shape="square"
+            color="white">
             <Text color={Colors.black}>PROVIDERS</Text>
           </Button>
-          <Button style={styles.buttons} shape="square" color="white">
+          <Button
+            onPress={() => {
+              navigation.navigate('support');
+            }}
+            style={styles.buttons}
+            shape="square"
+            color="white">
             <Text color={Colors.black}>SUPPORT</Text>
           </Button>
         </View>
