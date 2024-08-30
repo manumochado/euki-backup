@@ -115,7 +115,7 @@ const formatSingleTeleProviderDetailPage = (response: {
     location: 'Online provider, no travel required',
     services: createServices(telehealthProvider.services),
     paymentInfo: {
-      financialSupport: telehealthProvider.pricelist
+      financialSupport: telehealthProvider.priceList
         ? 'Offers financial support'
         : undefined,
     },
@@ -124,7 +124,7 @@ const formatSingleTeleProviderDetailPage = (response: {
       phone: telehealthProvider.phone,
     },
     about: telehealthProvider.services.additionalInfo,
-    dateupdated: telehealthProvider.dateupdated,
+    dateupdated: telehealthProvider.dateUpdated,
   };
   return result;
 };

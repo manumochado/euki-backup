@@ -11,7 +11,7 @@ import LoadingScreen from '@/components/ui/LoadingScreen';
 import {
   useGetProviders,
   useGetTeleHealthProviders,
-} from '@/adapters/providers';
+} from '@/adapters/providersAdapters';
 
 type ProfileScreenProps = {
   navigation: NavigationProp<any>;

@@ -8,10 +8,10 @@ import Icon from '@/components/ui/Icon';
 import { Text } from '@/components/ui/CustomText';
 import { RankingIcons } from '@/components/ui/RankingIcons';
 
-const icons = new Map<string, string>([
-  ['test1', 'RankingIcons.AmbulatoryCare'],
-  ['test', 'RankingIcons.ambulatoryCare'],
-]);
+// const icons = new Map<string, string>([
+//   ['test1', 'RankingIcons.AmbulatoryCare'],
+//   ['test', 'RankingIcons.ambulatoryCare'],
+// ]);
 
 export type ProvidersItemSchema = {
   id: string;
@@ -31,9 +31,11 @@ const BoxProviderItem: FC<BoxProviderItemProps> = (
   props: BoxProviderItemProps,
 ) => {
   const { provider, onPress } = props;
+
   const handleOnpress = (): void => {
     onPress && onPress(provider.urlSlug, provider.providerType);
   };
+
   return (
     <Pressable onPress={handleOnpress} style={styles.container}>
       <View style={[styles.header]}>

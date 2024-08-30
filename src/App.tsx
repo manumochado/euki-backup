@@ -16,6 +16,7 @@ import { AppRootShema } from '@/schemas/appRouterShemas';
 import WelcomePage from '@/pages/WelcomePage';
 import ProvidersPage from '@/pages/ProvidersPage';
 import ProviderDetailPage from '@/pages/ProviderDetailPage';
+import SupportPage from '@/pages/SupportPage';
 
 import Colors from '@/lib/constants/Colors';
 
@@ -37,6 +38,11 @@ const App: React.FC = (): React.JSX.Element => {
         />
         <NavigationContainer>
           <Stack.Navigator>
+            <Stack.Screen
+              name="support"
+              component={SupportPage}
+              options={pagesOption}
+            />
             <Stack.Screen
               name="providers"
               component={ProvidersPage}

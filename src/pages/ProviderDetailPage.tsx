@@ -5,7 +5,7 @@ import Colors from '@/lib/constants/Colors';
 import {
   useGetTeleProviderBySlug,
   useGetProviderBySlug,
-} from '@/adapters/providers';
+} from '@/adapters/providersAdapters';
 
 import {
   transformToPhoneNumber,

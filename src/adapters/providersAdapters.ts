@@ -1,10 +1,4 @@
-const API_URL = 'https://www.ineedana.com/api/v2';
-const token = 'b65cfd40-675e-41db-a490-8fb12d09f4d2';
-const HEADERS = new Headers({
-  Accept: 'application/json',
-  'Content-Type': 'application/json',
-  Authorization: `Bearer ${token}`,
-});
+import { API_URL, HEADERS } from '@/lib/constants/envConstants';
 
 import { KeyValueType } from '@/schemas/commonShemas';
 

@@ -1,0 +1,71 @@
+import { FC } from 'react';
+import { View, StyleSheet, Pressable } from 'react-native';
+
+import Colors from '@/lib/constants/Colors';
+
+import Icon from '@/components/ui/Icon';
+import { Text } from '@/components/ui/CustomText';
+import { SupportFormated } from '@/schemas/supportSchemas';
+
+interface BoxSuppportItemProps {
+  support: SupportFormated;
+  onPress?: Function;
+}
+
+const BoxSuppportItem: FC<BoxSuppportItemProps> = (
+  props: BoxSuppportItemProps,
+) => {
+  const { support, onPress } = props;
+
+  const handleOnpress = (): void => {
+    onPress && onPress(support.urlSlug);
+  };
+
+  return (
+    <Pressable onPress={handleOnpress} style={styles.container}>
+      <View style={[styles.header]}>
+        <View className="basis-11/12">
+          <Text color={Colors.light.primary}>{support.name}</Text>
+          <Text size={14}>{support.regions}</Text>
+        </View>
+        <View className="basis-1/12">
+          <Icon size={24} name="pin" color={Colors.light.primary} />
+        </View>
+      </View>
+      <View style={styles.body}>
+        <View style={styles.containerIcons}>
+          {support.services.map(service => (
+            <Icon
+              key={service}
+              size={24}
+              name="pills-by-mail"
+              color={Colors.light.secondary}
+            />
+          ))}
+        </View>
+      </View>
+    </Pressable>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    borderTopColor: Colors.black,
+    borderTopWidth: 1,
+    backgroundColor: Colors.white,
+    paddingVertical: 16,
+    paddingHorizontal: 12,
+    gap: 12,
+  },
+  containerIcons: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  header: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  body: {},
+});
+
+export default BoxSuppportItem;
