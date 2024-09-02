@@ -1,36 +1,45 @@
 import { FC, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
-import { InfoText } from '@/components/ui/InfoText';
+import { ExpandedText } from '@/components/ui/ExpandedText';
 import { Button } from '@/components/ui/Button';
 import RadioButtons from '@/components/ui/RadioButtons';
 
 type InitialFormQ3Props = {
   handleNext?: () => void;
-  onChange?: (value: string) => void;
+  onChange?: (value?: string) => void;
 };
 
 const InitialFormQ3: FC<InitialFormQ3Props> = ({
   handleNext,
   onChange,
 }: InitialFormQ3Props) => {
-  const [selectedRadioItem, setSelectedRadioItem] = useState<string>('yes');
-  const [finalValue, setFinalValue] = useState<string>('anywhereWithinUS');
+  const [selectedRadioItem, setSelectedRadioItem] = useState<string>();
+  const [finalValue, setFinalValue] = useState<string | undefined>();
 
   const handleOnSelectRadio = (itemValue: string) => {
     setSelectedRadioItem(itemValue);
     setFinalValue(itemValue);
+  };
+
+  const handleNextClick = () => {
+    handleNext && handleNext();
     onChange && onChange(finalValue);
   };
 
   return (
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
-        <InfoText
-          size={20}
-          label="In most states this means you’re under 18 years old. In Alabama & Nebraska, it means you’re under 19. In Kansas, it means you’re under 18 (unless you’re 16 and married).">
-          Are you a minor?
-        </InfoText>
+        <ExpandedText
+          isAbsoluteContent
+          labelProps={{ size: 20 }}
+          label="Are you a minor?">
+          <Text className="mt-3" size={16}>
+            In most states this means you’re under 18 years old. In Alabama &
+            Nebraska, it means you’re under 19. In Kansas, it means you’re under
+            18 (unless you’re 16 and married).
+          </Text>
+        </ExpandedText>
       </View>
       <View style={styles.sliderItemBody}>
         <View>
@@ -53,7 +62,7 @@ const InitialFormQ3: FC<InitialFormQ3Props> = ({
         </View>
       </View>
       <View style={styles.sliderItemFooter}>
-        <Button onPress={handleNext}>
+        <Button disabled={!finalValue} onPress={handleNextClick}>
           <Text color={'white'}>NEXT</Text>
         </Button>
       </View>

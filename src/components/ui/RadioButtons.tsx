@@ -16,7 +16,7 @@ type RadioButtonsItem = {
 
 type RadioButtonsProps = {
   options: RadioButtonsItem[];
-  activeItem: string;
+  activeItem?: string;
   onSelectItem: (selectedItem: string) => void;
   containerStyle?: ViewStyle;
   itemStyle?: ViewStyle;

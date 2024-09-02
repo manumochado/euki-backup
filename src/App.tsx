@@ -46,17 +46,17 @@ const App: React.FC = (): React.JSX.Element => {
             <Stack.Screen
               name="providers"
               component={ProvidersPage}
-              options={pagesOption}
+              options={{ headerShown: true }}
             />
             <Stack.Screen
               name="support"
               component={SupportPage}
-              options={pagesOption}
+              options={{ headerShown: true }}
             />
             <Stack.Screen
               name="providerDetail"
               component={ProviderDetailPage}
-              options={pagesOption}
+              options={{ headerShown: true }}
             />
           </Stack.Navigator>
         </NavigationContainer>

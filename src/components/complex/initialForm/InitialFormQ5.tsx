@@ -17,7 +17,7 @@ const InitialFormQ5: FC<InitialFormQ5Props> = ({
   onChange,
 }: InitialFormQ5Props) => {
   const navigation = useNavigation<any>();
-  const [finalValue, setFinalValue] = useState<number>(2);
+  const [finalValue, setFinalValue] = useState<number>(14);
 
   const onValueChange = (value: Array<number>) => {
     const [slideValue] = value;
@@ -32,8 +32,6 @@ const InitialFormQ5: FC<InitialFormQ5Props> = ({
 
   const weeksLabel = finalValue < 7 ? finalValue : Math.floor(finalValue / 7);
   const pluralLabel = weeksLabel === 1 ? '' : 's';
-  // const weeksLabel =
-  //   finalValue < 7 ? finalValue : Math.round((finalValue / 7) * 10) / 10;
 
   return (
     <View style={styles.sliderItem}>
@@ -58,7 +56,7 @@ const InitialFormQ5: FC<InitialFormQ5Props> = ({
           <SliderButton
             onValueChange={onValueChange}
             value={finalValue}
-            step={1}
+            step={finalValue <= 7 ? 1 : 7}
             minimumValue={1}
             maximumValue={42}
           />

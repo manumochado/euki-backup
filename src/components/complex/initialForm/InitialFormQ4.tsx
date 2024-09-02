@@ -7,23 +7,27 @@ import Select, { OptionType } from '@/components/ui/Select';
 
 type InitialFormQ4Props = {
   handleNext?: () => void;
-  onChange?: (value: string) => void;
+  onChange?: (value?: string) => void;
 };
 
 const InitialFormQ4: FC<InitialFormQ4Props> = ({
   handleNext,
   onChange,
 }: InitialFormQ4Props) => {
-  const [selectedRadioItem, setSelectedRadioItem] =
-    useState<string>('anywhereWithinUS');
-  const [finalValue, setFinalValue] = useState<string>('anywhereWithinUS');
+  const [selectedRadioItem, setSelectedRadioItem] = useState<string>();
+  const [finalValue, setFinalValue] = useState<string>();
 
   const handleOnSelectRadio = (itemValue: string) => {
+    setFinalValue(undefined);
     setSelectedRadioItem(itemValue);
   };
 
   const handleOnChangeSelect = (option: OptionType) => {
     setFinalValue(option.value);
+  };
+
+  const handleNextClick = () => {
+    handleNext && handleNext();
     onChange && onChange(finalValue);
   };
 
@@ -38,12 +42,16 @@ const InitialFormQ4: FC<InitialFormQ4Props> = ({
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
         <Text size={20}>How far can you travel?</Text>
+        <Text size={20}>{finalValue}</Text>
       </View>
       <View style={styles.sliderItemBody}>
         <View>
           <RadioButtons
             activeItem={selectedRadioItem}
-            onSelectItem={handleOnSelectRadio}
+            onSelectItem={option => {
+              handleOnSelectRadio(option);
+              setFinalValue(option);
+            }}
             options={[
               {
                 key: 'anywhereWithinUS',
@@ -76,7 +84,10 @@ const InitialFormQ4: FC<InitialFormQ4Props> = ({
         <View>
           <RadioButtons
             activeItem={selectedRadioItem}
-            onSelectItem={handleOnSelectRadio}
+            onSelectItem={option => {
+              handleOnSelectRadio(option);
+              setFinalValue(option);
+            }}
             options={[
               {
                 key: 'canNottAll',
@@ -88,7 +99,7 @@ const InitialFormQ4: FC<InitialFormQ4Props> = ({
         </View>
       </View>
       <View style={styles.sliderItemFooter}>
-        <Button onPress={handleNext}>
+        <Button disabled={!finalValue} onPress={handleNextClick}>
           <Text color={'white'}>NEXT</Text>
         </Button>
       </View>

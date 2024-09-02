@@ -18,7 +18,7 @@ type InitialFormProps = {
 };
 
 const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
-  const [currentPosition, setCurrentPosition] = useState(1);
+  const [currentPosition, setCurrentPosition] = useState(0);
   const scrollRef = useRef<SwiperFlatList>(null);
 
   const goToPrev = (): void => {
@@ -56,13 +56,11 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
     <InitialFormQ5 />,
   ];
 
-  const [progress, setProgress] = useState(
-    (currentPosition * 100) / sliders.length,
-  );
+  const [progress, setProgress] = useState(0);
 
   const handleOnChangeIndex = (index: number): void => {
-    setCurrentPosition(index + 1);
-    setProgress((currentPosition * 100) / sliders.length);
+    setCurrentPosition(index);
+    setProgress((currentPosition * 100) / (sliders.length - 1));
   };
 
   return (
@@ -72,9 +70,11 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
           <Pressable
             style={styles.headerContainerActionsButton}
             onPress={goToPrev}>
-            <Text style={styles.headerContainerActionsButtonLabel}>
-              {'<'} BACK
-            </Text>
+            {currentPosition > 1 && (
+              <Text style={styles.headerContainerActionsButtonLabel}>
+                {'<'} BACK
+              </Text>
+            )}
           </Pressable>
           <Pressable
             style={styles.headerContainerActionsButton}
@@ -82,7 +82,7 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
             <Text style={styles.headerContainerActionsButtonLabel}>CANCEL</Text>
           </Pressable>
         </View>
-        <ProgressBar progress={progress} />
+        {currentPosition > 0 && <ProgressBar progress={progress} />}
       </View>
 
       <SwiperFlatList

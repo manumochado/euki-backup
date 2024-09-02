@@ -1,13 +1,25 @@
 import { FC, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { DateType } from 'react-native-ui-datepicker';
+
 import { Text } from '@/components/ui/CustomText';
-import { InfoText } from '@/components/ui/InfoText';
+import { ExpandedText } from '@/components/ui/ExpandedText';
 import { Button } from '@/components/ui/Button';
 import RadioButtons from '@/components/ui/RadioButtons';
 import Select from '@/components/ui/Select';
 import DatePicker from '@/components/ui/DatePicker';
-import { DateType } from 'react-native-ui-datepicker';
+
 import dayjs from 'dayjs';
+import { calculateGestationalAge } from '@/lib/utils/dateUtils';
+
+const PregnantTime = ({ time }: { time: string }): JSX.Element => {
+  const pregnantCalculated = calculateGestationalAge(time);
+  return (
+    <Text style={styles.paragraph} size={14}>
+      {pregnantCalculated?.weeks} weeks {pregnantCalculated?.days} days pregnant
+    </Text>
+  );
+};
 
 type InitialFormQ1Props = {
   handleNext?: () => void;
@@ -16,17 +28,17 @@ type InitialFormQ1Props = {
 
 const InitialFormQ1: FC<InitialFormQ1Props> = ({
   handleNext,
+  onChange,
 }: InitialFormQ1Props) => {
   const [showDataPicker, setShowDataPicker] = useState<boolean>(false);
-  const [selectedRadioItem, setSelectedRadioItem] =
-    useState<string>('lastTracked');
+  const [selectedRadioItem, setSelectedRadioItem] = useState<string>('');
   const [finalValue, setFinalValue] = useState<string>('');
 
   const optionsSelect = [
-    { label: 'Less than 6 weeks ago', value: '1' },
-    { label: '6 - 10 weeks ago', value: '2' },
-    { label: '10 - 12 weeks ago', value: '3' },
-    { label: 'More than 12 weeks ago', value: '4' },
+    { label: 'Less than 6 weeks ago', value: '6' },
+    { label: '6 - 10 weeks ago', value: '6-10' },
+    { label: '10 - 12 weeks ago', value: '10-12' },
+    { label: 'More than 12 weeks ago', value: '12' },
   ];
 
   const handleOnSelectRadio = (itemValue: string) => {
@@ -34,19 +46,29 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
     setSelectedRadioItem(itemValue);
   };
 
-  const handleOnChangeDatePicker = (itemValue: DateType) => {
+  const handleOnChangeDatePicker = (dataPickerValue: DateType) => {
     setShowDataPicker(false);
-    setFinalValue(dayjs(itemValue).format('DD-MM-YYYY'));
+    setFinalValue(dayjs(dataPickerValue).format('YYYY-MM-DD'));
+  };
+
+  const handleNextClick = () => {
+    handleNext && handleNext();
+    onChange && onChange(finalValue);
   };
 
   return (
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
-        <InfoText
-          size={20}
-          label="This helps determine how far along you are in your pregnancy.">
-          When was the first day of your last period?
-        </InfoText>
+        <ExpandedText
+          icon={{ icon: 'info', iconExpanded: 'info-fill', size: 36 }}
+          isAbsoluteContent
+          labelProps={{ size: 20 }}
+          label="When was the first day of your last period?">
+          <Text className="mt-3" size={16}>
+            This helps determine how far along you are in your pregnancy.
+          </Text>
+          {selectedRadioItem}
+        </ExpandedText>
       </View>
       <View style={styles.sliderItemBody}>
         <View>
@@ -60,14 +82,12 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
               {
                 key: 'lastTracked',
                 label: 'Last tracked: Jan 24 2023 ',
-                value: 'lastTracked',
+                value: '2024-08-01',
               },
             ]}
           />
-          {selectedRadioItem === 'lastTracked' && (
-            <Text style={styles.paragraph} size={14}>
-              9 weeks, 1 day pregnant
-            </Text>
+          {selectedRadioItem === '2024-08-01' && (
+            <PregnantTime time="2024-07-01" />
           )}
         </View>
         <View>
@@ -85,16 +105,13 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
           {selectedRadioItem === 'date' && showDataPicker && (
             <DatePicker
               mode="single"
+              maxDate={dayjs().add(1, 'day')}
               onChange={params => {
                 handleOnChangeDatePicker(params.date);
               }}
             />
           )}
-          {selectedRadioItem === 'date' && (
-            <Text style={styles.paragraph} size={14}>
-              {finalValue}
-            </Text>
-          )}
+          {selectedRadioItem === 'date' && <PregnantTime time={finalValue} />}
         </View>
         <View>
           <RadioButtons
@@ -109,10 +126,15 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
             ]}
           />
           {selectedRadioItem === 'estimate' && (
-            <Select options={optionsSelect} />
+            <Select
+              onChange={value => {
+                setFinalValue(value.value);
+              }}
+              options={optionsSelect}
+            />
           )}
           {selectedRadioItem === 'estimate' && (
-            <View style={styles.paragraph}>
+            <View className="mt-4" style={styles.paragraph}>
               <Text size={14}>
                 An ultrasound can tell you how far along your pregnancy is,
                 which will also determine where you can receive care in your
@@ -126,7 +148,7 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
         </View>
       </View>
       <View style={styles.sliderItemFooter}>
-        <Button onPress={handleNext}>
+        <Button disabled={!finalValue} onPress={handleNextClick}>
           <Text color={'white'}>NEXT</Text>
         </Button>
       </View>

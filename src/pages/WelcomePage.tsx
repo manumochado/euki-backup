@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Image,
   ImageSourcePropType,
@@ -6,11 +7,13 @@ import {
   ScrollView,
 } from 'react-native';
 import { NavigationProp, ParamListBase } from '@react-navigation/native';
+
+import Colors from '@/lib/constants/Colors';
+
 import InitialForm from '@/components/complex/initialForm/InitialForm';
-import { useState } from 'react';
 import { Text } from '@/components/ui/CustomText';
 import { Button } from '@/components/ui/Button';
-import Colors from '@/lib/constants/Colors';
+import { ExpandedText } from '@/components/ui/ExpandedText';
 
 const imageUrl: ImageSourcePropType = require('@/assets/images/find_abortion_care_now.png');
 
@@ -24,8 +27,8 @@ const WelcomePage = (props: WelcomePageProps) => {
     onActionCLick();
   };
   return (
-    <View style={stylesWelcome.container}>
-      <ScrollView>
+    <ScrollView>
+      <View style={stylesWelcome.container}>
         <Text size={20}>Find abortion care now</Text>
         <View style={stylesWelcome.containerCenter}>
           <Image style={{ width: 216, height: 200 }} source={imageUrl} />
@@ -40,19 +43,33 @@ const WelcomePage = (props: WelcomePageProps) => {
             and need—no matter where you live.
           </Text>
         </View>
-        <View style={stylesWelcome.buttonContainer}>
-          <Button onPress={handlePress}>
-            <Text color={Colors.white}>Find care now</Text>
-          </Button>
-        </View>
+      </View>
 
-        <View>
-          <Text
-            weight={500}
-            color={Colors.light.primary}
-            style={stylesWelcome.buttonContainer}>
-            How does Euki protect my privacy as I search for care?
-          </Text>
+      <View style={stylesWelcome.container}>
+        <Button onPress={handlePress}>
+          <Text color={Colors.white}>Find care now</Text>
+        </Button>
+      </View>
+
+      <View style={stylesWelcome.container}>
+        <Text size={20} style={stylesWelcome.paragraph}>
+          How Euki helps you find care
+        </Text>
+        <Text style={stylesWelcome.paragraph}>
+          You may be wondering how Euki finds the best care options for you.
+          Here are answers to the most common questions:
+        </Text>
+      </View>
+
+      <View>
+        <ExpandedText
+          style={stylesWelcome.expandedText}
+          label="How does Euki protect my privacy as I search for care?"
+          labelProps={{
+            weight: 500,
+            color: Colors.light.primary,
+          }}
+          icon={{ size: 16 }}>
           <Text weight={500} style={stylesWelcome.paragraph}>
             Personal information
           </Text>
@@ -61,6 +78,7 @@ const WelcomePage = (props: WelcomePageProps) => {
             care and support options for you. This includes zip code and
             gestational age.
           </Text>
+
           <Text weight={500} style={stylesWelcome.paragraph}>
             External links
           </Text>
@@ -69,6 +87,7 @@ const WelcomePage = (props: WelcomePageProps) => {
             secure, in-app browser. Because links don’t open in the browser you
             usually use, they will leave no search history on your device.
           </Text>
+
           <Text weight={500} style={stylesWelcome.paragraph}>
             Privacy policy
           </Text>
@@ -76,15 +95,16 @@ const WelcomePage = (props: WelcomePageProps) => {
             Read more about how Euki protects your privacy when using other
             parts of the app.
           </Text>
-        </View>
+        </ExpandedText>
 
-        <View>
-          <Text
-            weight={500}
-            color={Colors.light.primary}
-            style={stylesWelcome.buttonContainer}>
-            Where does Euki get information about care options?
-          </Text>
+        <ExpandedText
+          style={stylesWelcome.expandedText}
+          label="Where does Euki get information about care options?"
+          labelProps={{
+            weight: 500,
+            color: Colors.light.primary,
+          }}
+          icon={{ size: 16 }}>
           <Text style={stylesWelcome.paragraph}>
             Euki’s Care Navigator uses information from I Need an A, a nonprofit
             that maintains an up-to-date database of abortion care providers and
@@ -99,15 +119,16 @@ const WelcomePage = (props: WelcomePageProps) => {
             Searches in the Care Navigator cannot be traced, and all search
             results or data entered are stored locally in Euki.
           </Text>
-        </View>
+        </ExpandedText>
 
-        <View>
-          <Text
-            weight={500}
-            color={Colors.light.primary}
-            style={stylesWelcome.buttonContainer}>
-            What care options are available to people in restrictive states?
-          </Text>
+        <ExpandedText
+          style={stylesWelcome.expandedText}
+          label="What care options are available to people in restrictive states?"
+          labelProps={{
+            weight: 500,
+            color: Colors.light.primary,
+          }}
+          icon={{ size: 16 }}>
           <Text style={stylesWelcome.paragraph}>
             People in states where abortion is banned or restricted still have
             options for care.
@@ -126,14 +147,15 @@ const WelcomePage = (props: WelcomePageProps) => {
             and effective, but receiving them in the mail may come with legal
             risk depending on the state.
           </Text>
-        </View>
-        <View style={stylesWelcome.buttonContainer}>
-          <Button onPress={handlePress}>
-            <Text color={Colors.white}>Find care now</Text>
-          </Button>
-        </View>
-      </ScrollView>
-    </View>
+        </ExpandedText>
+      </View>
+
+      <View style={stylesWelcome.container}>
+        <Button onPress={handlePress}>
+          <Text color={Colors.white}>Find care now</Text>
+        </Button>
+      </View>
+    </ScrollView>
   );
 };
 
@@ -171,15 +193,18 @@ const stylesWelcome = StyleSheet.create({
   container: {
     padding: 24,
   },
+  expandedText: {
+    padding: 24,
+    backgroundColor: Colors.white,
+    borderColor: Colors.black,
+    borderWidth: 1,
+  },
   paragraph: {
     marginVertical: 6,
   },
   containerCenter: {
     justifyContent: 'center',
     alignItems: 'center',
-  },
-  buttonContainer: {
-    marginVertical: 24,
   },
 });
 

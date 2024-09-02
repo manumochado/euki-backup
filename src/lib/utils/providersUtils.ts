@@ -10,7 +10,7 @@ import {
   TelehealthServicesSchema,
 } from '@/schemas/telehealthProvider';
 import { ProvidersItemSchema } from '@/components/complex/BoxProviderItem';
-import { USA_STATES } from '@/lib/constants/Info';
+import { USA_STATES } from '@/lib/constants/usaStates';
 import { ProviderDetailPageSchema } from '@/pages/ProviderDetailPage';
 
 const createServices = (

@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, useState } from 'react';
 import { StyleSheet, View, Platform } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
 import { Button } from '@/components/ui/Button';
@@ -14,7 +14,20 @@ type InitialFormQ2Props = {
 
 const InitialFormQ2: FC<InitialFormQ2Props> = ({
   handleNext,
+  onChange,
 }: InitialFormQ2Props) => {
+  const [zipCode, setZipCode] = useState('');
+  const handleOnChange = (value: string) => {
+    setZipCode(value);
+  };
+
+  const handleNextClick = () => {
+    handleNext && handleNext();
+    onChange && onChange(zipCode);
+  };
+
+  const isValidZipCode: boolean = zipCode.length >= 5;
+
   return (
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
@@ -22,35 +35,44 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
       </View>
       <View style={styles.sliderItemBody}>
         <Input
+          defaultValue={zipCode}
+          onChangeText={newText => {
+            handleOnChange(newText);
+          }}
           placeholder="Zip code"
           keyboardType={Platform.OS === 'android' ? 'numeric' : 'number-pad'}
         />
-        <Text>
-          Some restrictions apply to this zip code—but you still have options.
-          Your answers to the next questions will help find them.
-        </Text>
-        <AlertBox className="mt-5" title="Georgia state laws">
-          <View style={styles.warningItem}>
-            <Icon name="warning" color={Colors.light.warningYellow} />
-            <Text>Abortion up to 6 weeks</Text>
-          </View>
-          <View style={styles.warningItem}>
-            <Icon name="warning" color={Colors.light.warningYellow} />
-            <Text>48 hrs waiting period</Text>
-          </View>
-          <View style={styles.warningItem}>
-            <Icon name="warning" color={Colors.light.warningYellow} />
-            <Text>Parental consent required</Text>
-          </View>
-          <View style={styles.warningItem}>
-            <Text className="ml-5" size={12}>
-              AboParental consent required
+
+        {isValidZipCode && (
+          <View>
+            <Text>
+              Some restrictions apply to this zip code—but you still have
+              options. Your answers to the next questions will help find them.
             </Text>
+            <AlertBox className="mt-5" title="Georgia state laws">
+              <View style={styles.warningItem}>
+                <Icon name="warning" color={Colors.light.warningYellow} />
+                <Text>Abortion up to 6 weeks</Text>
+              </View>
+              <View style={styles.warningItem}>
+                <Icon name="warning" color={Colors.light.warningYellow} />
+                <Text>48 hrs waiting period</Text>
+              </View>
+              <View style={styles.warningItem}>
+                <Icon name="warning" color={Colors.light.warningYellow} />
+                <Text>Parental consent required</Text>
+              </View>
+              <View style={styles.warningItem}>
+                <Text className="ml-5" size={12}>
+                  AboParental consent required
+                </Text>
+              </View>
+            </AlertBox>
           </View>
-        </AlertBox>
+        )}
       </View>
       <View style={styles.sliderItemFooter}>
-        <Button onPress={handleNext}>
+        <Button disabled={!isValidZipCode} onPress={handleNextClick}>
           <Text color={'white'}>NEXT</Text>
         </Button>
       </View>
