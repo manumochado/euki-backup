@@ -11,6 +11,7 @@ import DatePicker from '@/components/ui/DatePicker';
 
 import dayjs from 'dayjs';
 import { calculateGestationalAge } from '@/lib/utils/dateUtils';
+import Colors from '@/lib/constants/Colors';
 
 const PregnantTime = ({ time }: { time: string }): JSX.Element => {
   const pregnantCalculated = calculateGestationalAge(time);
@@ -46,9 +47,10 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
     setSelectedRadioItem(itemValue);
   };
 
-  const handleOnChangeDatePicker = (dataPickerValue: DateType) => {
+  const handleOnChangeDatePicker = (dataPickerValue: any) => {
+    const date = dataPickerValue.date as DateType;
     setShowDataPicker(false);
-    setFinalValue(dayjs(dataPickerValue).format('YYYY-MM-DD'));
+    setFinalValue(dayjs(date).format('YYYY-MM-DD'));
   };
 
   const handleNextClick = () => {
@@ -67,7 +69,6 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
           <Text className="mt-3" size={16}>
             This helps determine how far along you are in your pregnancy.
           </Text>
-          {selectedRadioItem}
         </ExpandedText>
       </View>
       <View style={styles.sliderItemBody}>
@@ -103,13 +104,13 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
             ]}
           />
           {selectedRadioItem === 'date' && showDataPicker && (
-            <DatePicker
-              mode="single"
-              maxDate={dayjs().add(1, 'day')}
-              onChange={params => {
-                handleOnChangeDatePicker(params.date);
-              }}
-            />
+            <View style={styles.datePickerContainer}>
+              <DatePicker
+                mode="single"
+                maxDate={dayjs().add(1, 'day')}
+                onChange={handleOnChangeDatePicker}
+              />
+            </View>
           )}
           {selectedRadioItem === 'date' && <PregnantTime time={finalValue} />}
         </View>
@@ -160,6 +161,13 @@ const styles = StyleSheet.create({
   sliderItem: {
     flex: 1,
     justifyContent: 'space-between',
+  },
+  datePickerContainer: {
+    backgroundColor: Colors.white,
+    zIndex: 1000,
+    position: 'absolute',
+    top: 0,
+    left: 0,
   },
   sliderItemHeader: {},
   sliderItemBody: {

@@ -42,7 +42,10 @@ const InitialFormQ4: FC<InitialFormQ4Props> = ({
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
         <Text size={20}>How far can you travel?</Text>
-        <Text size={20}>{finalValue}</Text>
+        <Text className="mt-3">
+          If you need funding and/or travel support, Euki can help you find
+          options.
+        </Text>
       </View>
       <View style={styles.sliderItemBody}>
         <View>
