@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/Button';
 import LoadingScreen from '@/components/ui/LoadingScreen';
 
 import { useGetSupports } from '@/adapters/supportAdapters';
+import { AppHeader } from '@/components/ui/Header';
 
 type ProfileScreenProps = {
   navigation: NavigationProp<any>;
@@ -26,13 +27,14 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
   }
 
   const handleOnPressSupport = (urlSlug: string): void => {
-    navigation.navigate('providerDetail', {
+    navigation.navigate('supportDetail', {
       urlSlug,
     });
   };
 
   return (
     <View style={styles.container}>
+      <AppHeader navLink="welcome" title="Find care" />
       <View>
         <View style={styles.containerButtons}>
           <Button
@@ -105,6 +107,8 @@ const styles = StyleSheet.create({
   },
   containerButtons: {
     flexDirection: 'row',
+    borderBottomColor: Colors.black,
+    borderBottomWidth: 1,
   },
   buttons: {
     width: '50%',

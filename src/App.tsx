@@ -17,6 +17,7 @@ import WelcomePage from '@/pages/WelcomePage';
 import ProvidersPage from '@/pages/ProvidersPage';
 import ProviderDetailPage from '@/pages/ProviderDetailPage';
 import SupportPage from '@/pages/SupportPage';
+import SupportDetailPage from '@/pages/SupportDetailPage';
 
 import Colors from '@/lib/constants/Colors';
 
@@ -41,22 +42,27 @@ const App: React.FC = (): React.JSX.Element => {
             <Stack.Screen
               name="welcome"
               component={WelcomePage}
-              options={pagesOption}
+              options={{ ...pagesOption, title: 'Find care' }}
             />
             <Stack.Screen
               name="providers"
               component={ProvidersPage}
-              options={{ headerShown: true }}
-            />
-            <Stack.Screen
-              name="support"
-              component={SupportPage}
-              options={{ headerShown: true }}
+              options={{ ...pagesOption, title: 'Providers' }}
             />
             <Stack.Screen
               name="providerDetail"
               component={ProviderDetailPage}
-              options={{ headerShown: true }}
+              options={{ ...pagesOption, title: 'Provider' }}
+            />
+            <Stack.Screen
+              name="support"
+              component={SupportPage}
+              options={{ ...pagesOption, title: 'Support' }}
+            />
+            <Stack.Screen
+              name="supportDetail"
+              component={SupportDetailPage}
+              options={{ ...pagesOption, title: 'Support Detail' }}
             />
           </Stack.Navigator>
         </NavigationContainer>

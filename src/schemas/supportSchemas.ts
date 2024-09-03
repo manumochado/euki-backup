@@ -55,7 +55,7 @@ export type SupportResponse = {
 
 export type SupportFormated = {
   id: string;
-  regions: string;
+  regions: string[];
   name: string;
   services: string[];
   urlSlug: string;

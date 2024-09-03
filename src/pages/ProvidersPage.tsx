@@ -2,11 +2,13 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { NavigationProp } from '@react-navigation/native';
 
 import Colors from '@/lib/constants/Colors';
+
 import BoxProviderItem from '@/components/complex/BoxProviderItem';
 import { AlertBox } from '@/components/ui/AlertBox';
 import { Text } from '@/components/ui/CustomText';
 import { Button } from '@/components/ui/Button';
 import LoadingScreen from '@/components/ui/LoadingScreen';
+import { AppHeader } from '@/components/ui/Header';
 
 import {
   useGetProviders,
@@ -44,6 +46,7 @@ const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
 
   return (
     <View style={styles.container}>
+      <AppHeader navLink="welcome" title="Find care" />
       <View>
         <View style={styles.containerButtons}>
           <Button
@@ -133,6 +136,8 @@ const styles = StyleSheet.create({
   },
   containerButtons: {
     flexDirection: 'row',
+    borderBottomColor: Colors.black,
+    borderBottomWidth: 1,
   },
   buttons: {
     width: '50%',

@@ -19,6 +19,7 @@ import { Text } from '@/components/ui/CustomText';
 import LoadingScreen from '@/components/ui/LoadingScreen';
 import Icon from '@/components/ui/Icon';
 import { Button } from '@/components/ui/Button';
+import { AppHeader } from '@/components/ui/Header';
 
 export type ProviderDetailPageSchema = {
   name: string;
@@ -38,12 +39,12 @@ export type ProviderDetailPageSchema = {
   dateupdated: string;
 };
 
-type ProfileScreenProps = {
+type ProviderDetailPageProps = {
   navigation: NavigationProp<any>;
   route: RouteProp<AppRootShema, 'providerDetail'>;
 };
 
-const ProfileScreen = ({ route }: ProfileScreenProps) => {
+const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
   const { params } = route;
   const { providerType, urlSlug } = params;
 
@@ -60,119 +61,122 @@ const ProfileScreen = ({ route }: ProfileScreenProps) => {
 
   return (
     <View style={styles.container}>
+      <AppHeader title="Providers" />
       <ScrollView>
-        <View style={[styles.header]}>
-          <View className="basis-11/12">
-            <Text size={20}>{data?.name}</Text>
-            <Text>{data?.location}</Text>
-          </View>
-          <View className="basis-1/12">
-            <Icon size={24} name="pin" color={Colors.light.primary} />
-          </View>
-        </View>
-
-        {data && data.services.length > 0 && (
-          <View style={[styles.boxBorderTop]}>
-            <Text className="text-center" size={20}>
-              Abortion services
-            </Text>
-            <View className="mt-3">
-              {data?.services.map(service => (
-                <View key={service} style={styles.justifyBetween}>
-                  <View style={[styles.inlineItems]}>
-                    <Icon
-                      size={24}
-                      name="medication-abortion"
-                      color={Colors.light.secondary}
-                    />
-                    <Text>{convertToSentence(service)}: </Text>
-                    <Icon
-                      size={24}
-                      name="pills-by-mail"
-                      color={Colors.light.secondary}
-                    />
-                  </View>
-                </View>
-              ))}
+        <View style={styles.content}>
+          <View style={[styles.header]}>
+            <View className="basis-11/12">
+              <Text size={20}>{data?.name}</Text>
+              <Text>{data?.location}</Text>
+            </View>
+            <View className="basis-1/12">
+              <Icon size={24} name="pin" color={Colors.light.primary} />
             </View>
           </View>
-        )}
 
-        {data?.paymentInfo.financialSupport && data?.paymentInfo.medicaid && (
-          <View style={[styles.boxBorderTop]}>
-            <Text className="text-center" size={20}>
-              Payment info
-            </Text>
-            <View className="mt-3">
-              {data?.paymentInfo.financialSupport && (
-                <View style={styles.justifyBetween}>
-                  <View style={[styles.inlineItems]}>
-                    <Icon
-                      size={24}
-                      name="medication-abortion"
-                      color={Colors.light.secondary}
-                    />
-                    <Text>{data?.paymentInfo.financialSupport}</Text>
-                  </View>
-                </View>
-              )}
-              {data?.paymentInfo.medicaid && (
-                <View style={styles.justifyBetween}>
-                  <View style={[styles.inlineItems]}>
-                    <Icon
-                      size={24}
-                      name="medication-abortion"
-                      color={Colors.light.secondary}
-                    />
-                    <Text>{data?.paymentInfo.medicaid}</Text>
-                  </View>
-                </View>
-              )}
-            </View>
-          </View>
-        )}
-
-        <View style={[styles.boxBorderTop]}>
-          <Text className="text-center" size={20}>
-            Provider info
-          </Text>
-          <View className="mt-3">
-            <View style={styles.buttons}>
-              {data?.providerInfo.website && (
-                <Button
-                  style={styles.button}
-                  linkingUrl={data?.providerInfo.website}
-                  color="primaryInverse">
-                  <Text color={Colors.light.primary}>Visit website</Text>
-                </Button>
-              )}
-
-              {data?.providerInfo.phone && (
-                <Button
-                  style={styles.button}
-                  linkingUrl={transformToPhoneNumber(data.providerInfo.phone)}
-                  color="primaryInverse">
-                  <Text color={Colors.light.primary}>Call Provider</Text>
-                </Button>
-              )}
-            </View>
-
-            {data?.about && (
+          {data && data.services.length > 0 && (
+            <View style={[styles.boxBorderTop]}>
+              <Text className="text-center" size={20}>
+                Abortion services
+              </Text>
               <View className="mt-3">
-                <Text size={14} color={Colors.Gray2}>
-                  About:
-                </Text>
-                <Text>{data?.about}</Text>
+                {data?.services.map(service => (
+                  <View key={service} style={styles.justifyBetween}>
+                    <View style={[styles.inlineItems]}>
+                      <Icon
+                        size={24}
+                        name="medication-abortion"
+                        color={Colors.light.secondary}
+                      />
+                      <Text>{convertToSentence(service)}: </Text>
+                      <Icon
+                        size={24}
+                        name="pills-by-mail"
+                        color={Colors.light.secondary}
+                      />
+                    </View>
+                  </View>
+                ))}
               </View>
-            )}
-          </View>
-        </View>
+            </View>
+          )}
 
-        <View className="mt-4">
-          <Text size={12}>
-            Provider information was last updated {data?.dateupdated}. Report
-            any inaccuracies here. This information comes from ineedana.com.
-          </Text>
+          {data?.paymentInfo.financialSupport && data?.paymentInfo.medicaid && (
+            <View style={[styles.boxBorderTop]}>
+              <Text className="text-center" size={20}>
+                Payment info
+              </Text>
+              <View className="mt-3">
+                {data?.paymentInfo.financialSupport && (
+                  <View style={styles.justifyBetween}>
+                    <View style={[styles.inlineItems]}>
+                      <Icon
+                        size={24}
+                        name="medication-abortion"
+                        color={Colors.light.secondary}
+                      />
+                      <Text>{data?.paymentInfo.financialSupport}</Text>
+                    </View>
+                  </View>
+                )}
+                {data?.paymentInfo.medicaid && (
+                  <View style={styles.justifyBetween}>
+                    <View style={[styles.inlineItems]}>
+                      <Icon
+                        size={24}
+                        name="medication-abortion"
+                        color={Colors.light.secondary}
+                      />
+                      <Text>{data?.paymentInfo.medicaid}</Text>
+                    </View>
+                  </View>
+                )}
+              </View>
+            </View>
+          )}
+
+          <View style={[styles.boxBorderTop]}>
+            <Text className="text-center" size={20}>
+              Provider info
+            </Text>
+            <View className="mt-3">
+              <View style={styles.buttons}>
+                {data?.providerInfo.website && (
+                  <Button
+                    style={styles.button}
+                    linkingUrl={data?.providerInfo.website}
+                    color="primaryInverse">
+                    <Text color={Colors.light.primary}>Visit website</Text>
+                  </Button>
+                )}
+
+                {data?.providerInfo.phone && (
+                  <Button
+                    style={styles.button}
+                    linkingUrl={transformToPhoneNumber(data.providerInfo.phone)}
+                    color="primaryInverse">
+                    <Text color={Colors.light.primary}>Call Provider</Text>
+                  </Button>
+                )}
+              </View>
+
+              {data?.about && (
+                <View className="mt-3">
+                  <Text size={14} color={Colors.Gray2}>
+                    About:
+                  </Text>
+                  <Text>{data?.about}</Text>
+                </View>
+              )}
+            </View>
+          </View>
+
+          <View className="mt-4">
+            <Text size={12}>
+              Provider information was last updated {data?.dateupdated}. Report
+              any inaccuracies here. This information comes from ineedana.com.
+            </Text>
+          </View>
         </View>
       </ScrollView>
     </View>
@@ -183,7 +187,9 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: Colors.white,
     flex: 1,
-    paddingHorizontal: 12,
+  },
+  content: {
+    paddingHorizontal: 26,
     paddingVertical: 20,
   },
   boxBorderTop: {
@@ -216,4 +222,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default ProfileScreen;
+export default ProviderDetailPage;

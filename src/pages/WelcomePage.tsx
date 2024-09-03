@@ -14,6 +14,7 @@ import InitialForm from '@/components/complex/initialForm/InitialForm';
 import { Text } from '@/components/ui/CustomText';
 import { Button } from '@/components/ui/Button';
 import { ExpandedText } from '@/components/ui/ExpandedText';
+import { AppHeader } from '@/components/ui/Header';
 
 const imageUrl: ImageSourcePropType = require('@/assets/images/find_abortion_care_now.png');
 
@@ -28,6 +29,7 @@ const WelcomePage = (props: WelcomePageProps) => {
   };
   return (
     <ScrollView>
+      <AppHeader navLink="welcome" title="Abortion" />
       <View style={stylesWelcome.container}>
         <Text size={20}>Find abortion care now</Text>
         <View style={stylesWelcome.containerCenter}>
@@ -185,6 +187,7 @@ const HomeScreen = (props: HomeScreenProps) => {
 
 const stylesHomeScreen = StyleSheet.create({
   container: {
+    backgroundColor: Colors.white,
     flex: 1,
   },
 });

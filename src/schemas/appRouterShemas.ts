@@ -7,5 +7,6 @@ export type AppRootShema = {
     urlSlug: string;
     providerType: ProvidersItemSchema['providerType'];
   };
+  supportDetail: {};
   welcome: undefined;
 };
