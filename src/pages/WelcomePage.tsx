@@ -49,7 +49,7 @@ const WelcomePage = (props: WelcomePageProps) => {
 
       <View style={stylesWelcome.container}>
         <Button onPress={handlePress}>
-          <Text color={Colors.white}>Find care now</Text>
+          <Text color={Colors.white}>FIND CARE NOW</Text>
         </Button>
       </View>
 
@@ -80,6 +80,10 @@ const WelcomePage = (props: WelcomePageProps) => {
             care and support options for you. This includes zip code and
             gestational age.
           </Text>
+          <Text style={stylesWelcome.paragraph}>
+            Euki does not store this information anywhere—it is only used to
+            filter your options for care and support.
+          </Text>
 
           <Text weight={500} style={stylesWelcome.paragraph}>
             External links
@@ -108,9 +112,10 @@ const WelcomePage = (props: WelcomePageProps) => {
           }}
           icon={{ size: 16 }}>
           <Text style={stylesWelcome.paragraph}>
-            Euki’s Care Navigator uses information from I Need an A, a nonprofit
-            that maintains an up-to-date database of abortion care providers and
-            support organizations.
+            Euki’s Care Navigator uses information from{' '}
+            <Text style={stylesWelcome.underline}>I Need an A</Text>, a
+            nonprofit that maintains an up-to-date database of abortion care
+            providers and support organizations.
           </Text>
           <Text style={stylesWelcome.paragraph}>
             Euki continuously updates the information from I Need an A in the
@@ -135,26 +140,27 @@ const WelcomePage = (props: WelcomePageProps) => {
             People in states where abortion is banned or restricted still have
             options for care.
           </Text>
-          <Text style={stylesWelcome.paragraph}>
-            Travel out of stateOne option is traveling to a state where abortion
-            is legal. Travel can be expensive, but there are ways to get
-            financial and logistical support (like transportation, child care,
-            etc.) through practical support organizations (PSOs). The Care
-            Navigator lists several PSOs that offer a wide range of support
-            options.
+          <Text>Travel out of state</Text>
+          <Text>
+            One option is traveling to a state where abortion is legal. Travel
+            can be expensive, but there are ways to get financial and logistical
+            support (like transportation, child care, etc.) through practical
+            support organizations (PSOs). The Care Navigator lists several PSOs
+            that offer a wide range of support options.
           </Text>
-          <Text style={stylesWelcome.paragraph}>
-            Medication abortionIf someone is less than 10 weeks pregnant, they
-            can order abortion pills online. Abortion pills are medically safe
-            and effective, but receiving them in the mail may come with legal
-            risk depending on the state.
+          <Text className="mt-3">Medication abortion</Text>
+          <Text>
+            If someone is less than 10 weeks pregnant, they can order abortion
+            pills online. Abortion pills are medically safe and effective, but
+            receiving them in the mail may come with legal risk depending on the
+            state.
           </Text>
         </ExpandedText>
       </View>
 
       <View style={stylesWelcome.container}>
         <Button onPress={handlePress}>
-          <Text color={Colors.white}>Find care now</Text>
+          <Text color={Colors.white}>FIND CARE NOW</Text>
         </Button>
       </View>
     </ScrollView>
@@ -211,6 +217,9 @@ const stylesWelcome = StyleSheet.create({
   containerCenter: {
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  underline: {
+    textDecorationLine: 'underline',
   },
 });
 

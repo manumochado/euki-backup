@@ -13,8 +13,8 @@ type defaultIconsTypes = {
 };
 
 const defaultIcons: defaultIconsTypes = {
-  icon: 'carrot-up',
-  iconExpanded: 'carrot-down',
+  icon: 'carrot-down',
+  iconExpanded: 'carrot-up',
   color: Colors.light.primary,
   size: 36,
 };
