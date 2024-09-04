@@ -180,7 +180,7 @@ const HomeScreen: FC<HomeScreenProps> = ({ navigation }) => {
   return (
     <View style={stylesHomeScreen.container}>
       {showInitalForm ? (
-        <InitialForm latestBleedingTracking={123465} onCancel={onCancel} />
+        <InitialForm onCancel={onCancel} />
       ) : (
         <WelcomePage onActionClick={onActionClick} />
       )}
