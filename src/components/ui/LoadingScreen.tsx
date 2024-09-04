@@ -1,9 +1,12 @@
+import { FC } from 'react';
 import Colors from '@/lib/constants/Colors';
-import { View, ActivityIndicator, StyleSheet } from 'react-native';
+import { View, ViewProps, ActivityIndicator, StyleSheet } from 'react-native';
 
-const LoadingScreen: React.FC = () => {
+type LoadingScreenProps = ViewProps;
+
+const LoadingScreen: FC<LoadingScreenProps> = ({ style, ...rest }) => {
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, style]} {...rest}>
       <ActivityIndicator size="large" color={Colors.light.primary} />
     </View>
   );
@@ -14,6 +17,11 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: Colors.white,
+    position: 'absolute',
+    width: '100%',
+    height: '100%',
+    zIndex: 500,
   },
 });
 

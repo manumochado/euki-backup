@@ -8,6 +8,8 @@ import Icon from '@/components/ui/Icon';
 import { Text } from '@/components/ui/CustomText';
 import { RankingIcons } from '@/components/ui/RankingIcons';
 
+import { USA_STATES } from '@/lib/constants/usaStates';
+
 // const icons = new Map<string, string>([
 //   ['test1', 'RankingIcons.AmbulatoryCare'],
 //   ['test', 'RankingIcons.ambulatoryCare'],
@@ -20,6 +22,7 @@ export type ProvidersItemSchema = {
   services: string[];
   urlSlug: string;
   providerType: 'provider' | 'teleProvider';
+  state: keyof typeof USA_STATES;
 };
 
 interface BoxProviderItemProps {

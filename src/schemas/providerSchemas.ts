@@ -66,8 +66,11 @@ export type ProvidersSchemaResponse = {
 };
 
 export type ProvidersFormatedList = {
-  state: string;
-  stateName: string;
-  next: string | null;
   clinics: ProvidersItemSchema[];
+  next: string | null;
+};
+
+export type ClinicsGroupByState = {
+  state: keyof typeof USA_STATES;
+  data: ProvidersItemSchema[];
 };

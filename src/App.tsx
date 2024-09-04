@@ -47,14 +47,14 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
           <NavigationContainer>
             <Stack.Navigator>
               <Stack.Screen
-                name="welcome"
-                component={HomeScreen}
-                options={{ ...pagesOption, title: 'Find care' }}
-              />
-              <Stack.Screen
                 name="providers"
                 component={ProvidersPage}
                 options={{ ...pagesOption, title: 'Providers' }}
+              />
+              <Stack.Screen
+                name="welcome"
+                component={HomeScreen}
+                options={{ ...pagesOption, title: 'Find care' }}
               />
               <Stack.Screen
                 name="providerDetail"

@@ -1,15 +1,13 @@
 import { API_URL, HEADERS } from '@/lib/constants/envConstants';
-
 import { KeyValueType } from '@/schemas/commonShemas';
 
 import {
   ProvidersSchemaResponse,
-  ProvidersFormatedList,
   ClinicSchema,
 } from '@/schemas/providerSchemas';
 
 import {
-  formatProvidersByStates,
+  formatProviders,
   formatSingleProviderDetailPage,
   formatSingleTeleProviderDetailPage,
   formatTeleProviders,
@@ -17,105 +15,13 @@ import {
 
 import {
   TelehealthProviderSchema,
-  TelehealthProvidersSchema,
+  TelehealthSchemaResponse,
 } from '@/schemas/telehealthProvider';
 
 import { convertToQuery } from '@/lib/utils/stringUtils';
 import { QueryFunctionContext, useQuery } from '@tanstack/react-query';
 import { ProviderDetailPageSchema } from '@/pages/ProviderDetailPage';
-
-/**
- * Custom React hook that fetches and manages providers data.
- * It uses the `useQuery` hook from `@tanstack/react-query` to handle caching and fetching.
- *
- * @param state - The state for which to fetch providers.
- * @returns A `useQuery` result object containing the fetched data and various status properties.
- */
-export function useGetProviders(payload: KeyValueType) {
-  return useQuery({
-    queryKey: ['getProviders', payload],
-    queryFn: getProviders,
-  });
-}
-export async function getProviders(
-  context: QueryFunctionContext<['getProviders', KeyValueType]>,
-): Promise<ProvidersFormatedList[]> {
-  const [, queryParams] = context.queryKey;
-  const fetchProviders = async (
-    url: string,
-    accumulatedData: ProvidersSchemaResponse = { clinics: [], next: null },
-  ): Promise<ProvidersFormatedList[]> => {
-    const response = await fetch(url, {
-      method: 'GET',
-      headers: HEADERS,
-    });
-
-    const data = (await response.json()) as ProvidersSchemaResponse;
-
-    accumulatedData.clinics = accumulatedData.clinics.concat(data.clinics);
-
-    if (data.next) {
-      return fetchProviders(data.next, accumulatedData);
-    } else {
-      return formatProvidersByStates(accumulatedData);
-    }
-  };
-
-  const queryString = convertToQuery(queryParams);
-  const initialUrl = `${API_URL}/providers${queryString}`;
-  return fetchProviders(initialUrl);
-}
-
-/**
- * Custom React hook that fetches and manages telehealth providers data.
- * It uses the `useQuery` hook from `@tanstack/react-query` to handle caching and fetching.
- *
- * @param state - The state for which to fetch telehealth providers.
- * @returns A `useQuery` result object containing the fetched data and various status properties.
- */
-export function useGetTeleHealthProviders(payload: KeyValueType) {
-  return useQuery({
-    queryKey: ['getTeleHealthProviders', payload],
-    queryFn: GetTeleHealthProviders,
-  });
-}
-export async function GetTeleHealthProviders(
-  context: QueryFunctionContext<['getTeleHealthProviders', KeyValueType]>,
-): Promise<ProvidersFormatedList> {
-  const [, queryParams] = context.queryKey;
-
-  const fetchTeleHealthProviders = async (
-    url: string,
-    accumulatedData: TelehealthProvidersSchema = {
-      telehealthProviders: [],
-      next: null,
-    },
-  ): Promise<ProvidersFormatedList> => {
-    const response = await fetch(url, {
-      method: 'GET',
-      headers: HEADERS,
-    });
-
-    const data = (await response.json()) as TelehealthProvidersSchema;
-
-    accumulatedData.telehealthProviders =
-      accumulatedData.telehealthProviders.concat(data.telehealthProviders);
-
-    if (data.next) {
-      return fetchTeleHealthProviders(data.next, accumulatedData);
-    } else {
-      return formatTeleProviders(accumulatedData);
-    }
-  };
-
-  const queryString = convertToQuery(queryParams);
-  const initialUrl = `${API_URL}/telehealth-providers${queryString}`;
-  return fetchTeleHealthProviders(initialUrl);
-}
-
-//
-//
-//
+import { USA_STATES } from '@/lib/constants/usaStates';
 
 export function useGetProviderBySlug(slug: string, payload: KeyValueType) {
   return useQuery({
@@ -138,10 +44,6 @@ export async function GetProviderBySlug(
   const formatedResponse = formatSingleProviderDetailPage(jsonResponse);
   return formatedResponse;
 }
-
-//
-//
-//
 
 export function useGetTeleProviderBySlug(slug: string, payload: KeyValueType) {
   return useQuery({
@@ -167,4 +69,49 @@ export async function GetTeleProviderBySlug(
   };
   const formatedResponse = formatSingleTeleProviderDetailPage(jsonResponse);
   return formatedResponse;
+}
+
+export type PageParamsType = {
+  state: number;
+  nextPage: string | null;
+};
+
+export async function FetchAllProviders(pageParams: PageParamsType) {
+  let { state, nextPage } = pageParams;
+  const isTelehealth = state === 0;
+
+  if (nextPage === null) {
+    state += 1;
+    if (state === Object.keys(USA_STATES).length) {
+      console.log('No more');
+    }
+  }
+
+  const queryParams: KeyValueType = {
+    locale: 'en-US',
+    ...(!isTelehealth ? { state: Object.keys(USA_STATES)[state] } : {}),
+  };
+  const queryString = convertToQuery(queryParams);
+
+  const baseUrl = isTelehealth
+    ? `${API_URL}/telehealth-providers/`
+    : `${API_URL}/providers/`;
+
+  const url = nextPage ? nextPage : `${baseUrl}${queryString}`;
+
+  const response = await fetch(url, {
+    method: 'GET',
+    headers: HEADERS,
+  });
+
+  const data = await response.json();
+
+  const formatedData = isTelehealth
+    ? formatTeleProviders(data as TelehealthSchemaResponse)
+    : formatProviders(data as ProvidersSchemaResponse);
+
+  return {
+    data: formatedData,
+    state,
+  };
 }

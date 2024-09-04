@@ -34,7 +34,7 @@ export type TelehealthProviderSchema = {
   website: string;
 };
 
-export type TelehealthProvidersSchema = {
+export type TelehealthSchemaResponse = {
   telehealthProviders: TelehealthProviderSchema[];
   next: string | null;
 };

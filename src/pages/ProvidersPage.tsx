@@ -1,38 +1,49 @@
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { SectionList, StyleSheet, View } from 'react-native';
 import { NavigationProp } from '@react-navigation/native';
 
 import Colors from '@/lib/constants/Colors';
+import { useInfiniteQuery } from '@tanstack/react-query';
+
+import { USA_STATES } from '@/lib/constants/usaStates';
 
 import BoxProviderItem from '@/components/complex/BoxProviderItem';
-import { AlertBox } from '@/components/ui/AlertBox';
 import { Text } from '@/components/ui/CustomText';
 import { Button } from '@/components/ui/Button';
 import LoadingScreen from '@/components/ui/LoadingScreen';
 import { AppHeader } from '@/components/ui/Header';
+import { AlertBox } from '@/components/ui/AlertBox';
 
 import {
-  useGetProviders,
-  useGetTeleHealthProviders,
+  FetchAllProviders,
+  PageParamsType,
 } from '@/adapters/providersAdapters';
+import { groupClinicsByStates } from '@/lib/utils/providersUtils';
 
 type ProfileScreenProps = {
   navigation: NavigationProp<any>;
 };
 
 const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
-  const getProvidersPayload = {
-    state: 'CA',
-    locale: 'en-US',
+  const initialParams: PageParamsType = {
+    state: 0,
+    nextPage: null,
   };
-  const { data: providers, isLoading: isLoadingProviders } =
-    useGetProviders(getProvidersPayload);
 
-  const { data: teleHealthProviders, isLoading: isLoadingTeleProviders } =
-    useGetTeleHealthProviders(getProvidersPayload);
+  const { data, isFetching, isFetchingNextPage, fetchNextPage } =
+    useInfiniteQuery({
+      queryKey: ['projects'],
+      queryFn: ({ pageParam }) => FetchAllProviders(pageParam),
+      initialPageParam: initialParams,
+      getNextPageParam: lastPage => {
+        return {
+          state: lastPage?.state as number,
+          nextPage: lastPage?.data.next ? lastPage.data.next : null,
+        };
+      },
+    });
 
-  if (isLoadingProviders || isLoadingTeleProviders) {
-    return <LoadingScreen />;
-  }
+  const clinics = data?.pages.flatMap(page => page?.data.clinics) || [];
+  const groupedClinics = groupClinicsByStates(clinics);
 
   const handleOnPressProvider = (
     urlSlug: string,
@@ -46,6 +57,7 @@ const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
 
   return (
     <View style={styles.container}>
+      {(isFetching || isFetchingNextPage) && <LoadingScreen />}
       <AppHeader navLink="welcome" title="Find care" />
       <View>
         <View style={styles.containerButtons}>
@@ -90,42 +102,31 @@ const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
           </Button>
         </View>
       </View>
-      <ScrollView>
-        <View>
-          <AlertBox style={styles.alertBox} type="success" title="National">
-            <Text>
-              These providers serve all states, but accessing care may come with
-              some legal risk.
-            </Text>
-          </AlertBox>
-          {teleHealthProviders?.clinics.map(clinic => (
-            <View key={clinic.id}>
-              <BoxProviderItem
-                onPress={handleOnPressProvider}
-                provider={clinic}
-              />
-            </View>
-          ))}
-        </View>
 
-        {providers?.map(({ state, stateName, clinics }) => (
-          <View key={state}>
-            <AlertBox
-              style={styles.alertBox}
-              type="success"
-              title={stateName}
-            />
-            {clinics?.map(clinic => (
-              <View key={clinic.id}>
-                <BoxProviderItem
-                  onPress={handleOnPressProvider}
-                  provider={clinic}
-                />
-              </View>
-            ))}
-          </View>
-        ))}
-      </ScrollView>
+      <SectionList
+        sections={groupedClinics}
+        keyExtractor={(item, index) => `${item.id}-${index}`}
+        renderSectionHeader={({ section: { state } }) => (
+          <AlertBox
+            style={styles.alertBox}
+            type="success"
+            title={USA_STATES[state]}>
+            {state === 'NA' && (
+              <Text>
+                These providers serve all states, but accessing care may come
+                with some legal risk.
+              </Text>
+            )}
+          </AlertBox>
+        )}
+        renderItem={({ item }) => (
+          <BoxProviderItem onPress={handleOnPressProvider} provider={item} />
+        )}
+        onEndReached={() => {
+          fetchNextPage();
+        }}
+        scrollEventThrottle={16}
+      />
     </View>
   );
 };

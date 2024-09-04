@@ -1,4 +1,5 @@
 const USA_STATES = {
+  NA: 'National',
   AL: 'Alabama',
   AK: 'Alaska',
   AZ: 'Arizona',

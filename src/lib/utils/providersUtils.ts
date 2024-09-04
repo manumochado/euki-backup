@@ -3,15 +3,16 @@ import {
   ServicesSchema,
   ProvidersFormatedList,
   ClinicSchema,
+  ClinicsGroupByState,
 } from '@/schemas/providerSchemas';
 import {
   TelehealthProviderSchema,
-  TelehealthProvidersSchema,
+  TelehealthSchemaResponse,
   TelehealthServicesSchema,
 } from '@/schemas/telehealthProvider';
 import { ProvidersItemSchema } from '@/components/complex/BoxProviderItem';
-import { USA_STATES } from '@/lib/constants/usaStates';
 import { ProviderDetailPageSchema } from '@/pages/ProviderDetailPage';
+// import { SectionListData } from 'react-native';
 
 const createServices = (
   services: ServicesSchema | TelehealthServicesSchema,
@@ -21,40 +22,33 @@ const createServices = (
     .map(([key]) => key);
 };
 
-const formatProvidersByStates = (
+const formatProviders = (
   response: ProvidersSchemaResponse,
-): ProvidersFormatedList[] => {
+): ProvidersFormatedList => {
   const { clinics, next } = response;
-  return clinics.reduce((acc, currentClinic) => {
-    const state = currentClinic.state;
-
-    const providerItem: ProvidersItemSchema = {
-      id: currentClinic.id,
-      location: `${currentClinic.streetAddress}, ${currentClinic.city}, ${currentClinic.state} ${currentClinic.zipcode}`,
-      name: currentClinic.name,
-      services: createServices(currentClinic.services),
-      urlSlug: currentClinic.urlSlug,
+  const clinicList: ProvidersItemSchema[] = clinics.map(clinic => {
+    const [urlSlug] = clinic.url.split('/').slice(-1);
+    return {
+      id: clinic.id,
+      location: `${clinic.streetAddress}, ${clinic.city}, ${clinic.state} ${clinic.zipcode}`,
+      name: clinic.name,
+      services: createServices(clinic.services),
+      urlSlug: urlSlug,
       providerType: 'provider',
+      state: clinic.state,
     };
+  });
 
-    const stateProviders = acc.find(item => item.state === state);
-
-    if (stateProviders) {
-      stateProviders.clinics.push(providerItem);
-    } else {
-      acc.push({
-        state,
-        stateName: USA_STATES[state],
-        next,
-        clinics: [providerItem],
-      });
-    }
-    return acc;
-  }, [] as ProvidersFormatedList[]);
+  return {
+    // state: 'NA',
+    // stateName: 'National',
+    next,
+    clinics: clinicList,
+  };
 };
 
 const formatTeleProviders = (
-  response: TelehealthProvidersSchema,
+  response: TelehealthSchemaResponse,
 ): ProvidersFormatedList => {
   const { telehealthProviders, next } = response;
 
@@ -67,12 +61,13 @@ const formatTeleProviders = (
       services: createServices(clinic.services),
       urlSlug: urlSlug,
       providerType: 'teleProvider',
+      state: 'NA',
     };
   });
 
   return {
-    state: 'National',
-    stateName: 'National',
+    // state: 'NA',
+    // stateName: 'National',
     next,
     clinics: clinics,
   };
@@ -129,8 +124,29 @@ const formatSingleTeleProviderDetailPage = (response: {
   return result;
 };
 
+const groupClinicsByStates = (
+  clinics: ProvidersItemSchema[],
+): ClinicsGroupByState[] => {
+  return clinics.reduce<ClinicsGroupByState[]>((accumulator, currentClinic) => {
+    const { state } = currentClinic;
+    const existingStateGroup = accumulator.find(group => group.state === state);
+
+    if (existingStateGroup) {
+      existingStateGroup.data = [...existingStateGroup.data, currentClinic];
+    } else {
+      accumulator.push({
+        state,
+        data: [currentClinic],
+      });
+    }
+
+    return accumulator;
+  }, []);
+};
+
 export {
-  formatProvidersByStates,
+  groupClinicsByStates,
+  formatProviders,
   formatTeleProviders,
   formatSingleProviderDetailPage,
   formatSingleTeleProviderDetailPage,
