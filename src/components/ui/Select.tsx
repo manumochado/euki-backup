@@ -9,6 +9,7 @@ import {
   ViewStyle,
 } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
+import Icon from './Icon';
 
 export type OptionType = {
   label: string;
@@ -46,11 +47,17 @@ const Select: FC<SelectProps> = (props: SelectProps) => {
         <Text style={styles.selectText}>
           {selectedOption ? selectedOption.label : placeholder}
         </Text>
+        <Icon
+          color={Colors.light.primary}
+          size={16}
+          name={isDropdownVisible ? 'carrot-up' : 'carrot-down'}
+        />
       </TouchableOpacity>
 
       {isDropdownVisible && (
         <View style={styles.dropdown}>
           <FlatList
+            style={styles.dropdownList}
             data={options}
             keyExtractor={item => item.value}
             renderItem={({ item }: ListRenderItemInfo<OptionType>) => (
@@ -78,6 +85,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.light.primary,
     borderRadius: 2,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
   selectText: {
     fontSize: 16,
@@ -87,9 +97,14 @@ const styles = StyleSheet.create({
     marginTop: -1,
     borderWidth: 1,
     borderColor: Colors.light.primary,
-    maxHeight: 165,
-    overflow: 'scroll',
     backgroundColor: Colors.white,
+    position: 'absolute',
+    top: '100%',
+    left: 0,
+    width: '100%',
+  },
+  dropdownList: {
+    flex: 1,
   },
   option: {
     padding: 12,

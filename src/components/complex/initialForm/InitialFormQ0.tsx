@@ -17,7 +17,7 @@ const InitialFormQ0: FC<InitialFormQ0Props> = ({
   return (
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
-        <Text size={20}>
+        <Text lineHeight={28} size={20}>
           Do you want to customize your results by answering a few questions?{' '}
         </Text>
       </View>

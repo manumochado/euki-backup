@@ -1,3 +1,4 @@
+import { FC, ReactNode } from 'react';
 import {
   Pressable,
   View,
@@ -10,7 +11,7 @@ import { Text } from '@/components/ui/CustomText';
 
 type RadioButtonsItem = {
   key: string;
-  label: string;
+  label: string | ReactNode;
   value: string;
 };
 
@@ -23,14 +24,14 @@ type RadioButtonsProps = {
   textStyle?: TextStyle;
 };
 
-const RadioButtons = ({
+const RadioButtons: FC<RadioButtonsProps> = ({
   options,
   activeItem,
   onSelectItem,
   containerStyle,
   itemStyle,
   textStyle,
-}: RadioButtonsProps) => {
+}) => {
   return (
     <View style={[styles.container, containerStyle]}>
       {options.map(option => {
@@ -44,7 +45,11 @@ const RadioButtons = ({
             <View style={[styles.radioOuter]}>
               {isActive && <View style={styles.radioInner} />}
             </View>
-            <Text style={[textStyle]}>{option.label}</Text>
+            {typeof option.label === 'string' ? (
+              <Text style={[textStyle]}>{option.label}</Text>
+            ) : (
+              option.label
+            )}
           </Pressable>
         );
       })}

@@ -14,6 +14,7 @@ import DatePicker from '@/components/ui/DatePicker';
 import { RootContext } from '@/lib/context/rootContext';
 import { calculateGestationalAge } from '@/lib/utils/dateUtils';
 import Colors from '@/lib/constants/Colors';
+import Icon from '@/components/ui/Icon';
 
 const PregnantTime = ({ time }: { time: string }): JSX.Element => {
   const pregnantCalculated = calculateGestationalAge(time);
@@ -68,7 +69,7 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
         <ExpandedText
           icon={{ icon: 'info', iconExpanded: 'info-fill', size: 36 }}
           isAbsoluteContent
-          labelProps={{ size: 20 }}
+          labelProps={{ size: 20, lineHeight: 28 }}
           label="When was the first day of your last period?">
           <Text className="mt-3" size={16}>
             This helps determine how far along you are in your pregnancy.
@@ -107,7 +108,16 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
             options={[
               {
                 key: 'date',
-                label: 'Select date',
+                label: (
+                  <View className="items-center flex-row gap-2">
+                    <Text>Select date</Text>
+                    <Icon
+                      size={20}
+                      color={Colors.light.primary}
+                      name="calendar"
+                    />
+                  </View>
+                ),
                 value: 'date',
               },
             ]}
@@ -175,7 +185,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     zIndex: 1000,
     position: 'absolute',
-    top: 0,
+    top: 40,
     left: 0,
   },
   sliderItemHeader: {},
