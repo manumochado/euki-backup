@@ -1,6 +1,8 @@
-import { FC, useState } from 'react';
+import { FC, useContext, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { DateType } from 'react-native-ui-datepicker';
+
+import dayjs from 'dayjs';
 
 import { Text } from '@/components/ui/CustomText';
 import { ExpandedText } from '@/components/ui/ExpandedText';
@@ -9,7 +11,7 @@ import RadioButtons from '@/components/ui/RadioButtons';
 import Select from '@/components/ui/Select';
 import DatePicker from '@/components/ui/DatePicker';
 
-import dayjs from 'dayjs';
+import { RootContext } from '@/lib/context/rootContext';
 import { calculateGestationalAge } from '@/lib/utils/dateUtils';
 import Colors from '@/lib/constants/Colors';
 
@@ -34,6 +36,8 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
   const [showDataPicker, setShowDataPicker] = useState<boolean>(false);
   const [selectedRadioItem, setSelectedRadioItem] = useState<string>('');
   const [finalValue, setFinalValue] = useState<string>('');
+  const { latestBleedingTracking } = useContext(RootContext);
+  const lastTrakedDate = dayjs(latestBleedingTracking);
 
   const optionsSelect = [
     { label: 'Less than 6 weeks ago', value: '6' },
@@ -72,25 +76,30 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
         </ExpandedText>
       </View>
       <View style={styles.sliderItemBody}>
-        <View>
-          <RadioButtons
-            activeItem={selectedRadioItem}
-            onSelectItem={value => {
-              handleOnSelectRadio(value);
-              setFinalValue(value);
-            }}
-            options={[
-              {
-                key: 'lastTracked',
-                label: 'Last tracked: Jan 24 2023 ',
-                value: '2024-08-01',
-              },
-            ]}
-          />
-          {selectedRadioItem === '2024-08-01' && (
-            <PregnantTime time="2024-07-01" />
-          )}
-        </View>
+        {latestBleedingTracking !== 0 && (
+          <View>
+            <RadioButtons
+              activeItem={selectedRadioItem}
+              onSelectItem={value => {
+                handleOnSelectRadio(value);
+                setFinalValue(value);
+              }}
+              options={[
+                {
+                  key: 'lastTracked',
+                  label: `Last tracked: ${lastTrakedDate.format(
+                    'MMM DD YYYY',
+                  )} `,
+                  value: lastTrakedDate.format('YYYY-MM-DD'),
+                },
+              ]}
+            />
+            {selectedRadioItem === lastTrakedDate.format('YYYY-MM-DD') && (
+              <PregnantTime time={lastTrakedDate.format('YYYY-MM-DD')} />
+            )}
+          </View>
+        )}
+
         <View>
           <RadioButtons
             activeItem={selectedRadioItem}

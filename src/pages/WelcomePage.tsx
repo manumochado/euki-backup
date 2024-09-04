@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { FC, useState } from 'react';
 import {
   Image,
   ImageSourcePropType,
@@ -19,13 +19,13 @@ import { AppHeader } from '@/components/ui/Header';
 const imageUrl: ImageSourcePropType = require('@/assets/images/find_abortion_care_now.png');
 
 type WelcomePageProps = {
-  onActionCLick(): void;
+  onActionClick(): void;
 };
 
 const WelcomePage = (props: WelcomePageProps) => {
-  const { onActionCLick } = props;
+  const { onActionClick } = props;
   const handlePress = (): void => {
-    onActionCLick();
+    onActionClick();
   };
   return (
     <ScrollView>
@@ -165,21 +165,24 @@ type HomeScreenProps = {
   navigation: NavigationProp<ParamListBase>;
 };
 
-const HomeScreen = (props: HomeScreenProps) => {
-  const { navigation } = props;
+const HomeScreen: FC<HomeScreenProps> = ({ navigation }) => {
+  // const { latestBleedingTracking } = route.params;
   const [showInitalForm, setShowInitalForm] = useState(false);
+
   const onCancel = (): void => {
     navigation.navigate('providers');
   };
-  const onActionCLick = (): void => {
+
+  const onActionClick = (): void => {
     setShowInitalForm(true);
   };
+
   return (
     <View style={stylesHomeScreen.container}>
       {showInitalForm ? (
-        <InitialForm onCancel={onCancel} />
+        <InitialForm latestBleedingTracking={123465} onCancel={onCancel} />
       ) : (
-        <WelcomePage onActionCLick={onActionCLick} />
+        <WelcomePage onActionClick={onActionClick} />
       )}
     </View>
   );
