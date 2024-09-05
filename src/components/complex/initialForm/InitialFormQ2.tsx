@@ -64,7 +64,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
               </View>
               <View style={styles.warningItem}>
                 <Text className="ml-5" size={12}>
-                  AboParental consent required
+                  updated as of [date]
                 </Text>
               </View>
             </AlertBox>
@@ -94,6 +94,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   warningItem: {
+    marginVertical: 3,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,

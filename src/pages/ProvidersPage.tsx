@@ -8,7 +8,6 @@ import { USA_STATES } from '@/lib/constants/usaStates';
 
 import BoxProviderItem from '@/components/complex/BoxProviderItem';
 import { Text } from '@/components/ui/CustomText';
-import { Button } from '@/components/ui/Button';
 import LoadingScreen from '@/components/ui/LoadingScreen';
 import { AppHeader } from '@/components/ui/Header';
 import { AlertBox } from '@/components/ui/AlertBox';
@@ -18,6 +17,7 @@ import {
   PageParamsType,
 } from '@/adapters/providersAdapters';
 import { groupClinicsByStates } from '@/lib/utils/providersUtils';
+import { HeaderProviders } from '@/components/complex/HeaderProviders';
 
 type ProfileScreenProps = {
   navigation: NavigationProp<any>;
@@ -59,49 +59,7 @@ const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
     <View style={styles.container}>
       {(isFetching || isFetchingNextPage) && <LoadingScreen />}
       <AppHeader navLink="welcome" title="Find care" />
-      <View>
-        <View style={styles.containerButtons}>
-          <Button
-            onPress={() => {
-              navigation.navigate('providers');
-            }}
-            style={styles.buttons}
-            shape="square"
-            color="white">
-            <Text color={Colors.black}>PROVIDERS</Text>
-          </Button>
-          <Button
-            onPress={() => {
-              navigation.navigate('support');
-            }}
-            style={styles.buttons}
-            shape="square"
-            color="white">
-            <Text color={Colors.black}>SUPPORT</Text>
-          </Button>
-        </View>
-        <View style={styles.containerButtons}>
-          <Button
-            onPress={() => navigation.navigate('welcome')}
-            style={[styles.buttons, styles.buttons_simple, styles.buttons_left]}
-            shape="square"
-            color="white"
-            className="items-end">
-            <Text color={Colors.black}>EDIT ANSWERS</Text>
-          </Button>
-          <Button
-            style={[
-              styles.buttons,
-              styles.buttons_simple,
-              styles.buttons_right,
-            ]}
-            shape="square"
-            color="white"
-            className="items-end">
-            <Text color={Colors.black}>FILTER</Text>
-          </Button>
-        </View>
-      </View>
+      <HeaderProviders />
 
       <SectionList
         sections={groupedClinics}
@@ -134,23 +92,6 @@ const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-  },
-  containerButtons: {
-    flexDirection: 'row',
-    borderBottomColor: Colors.black,
-    borderBottomWidth: 1,
-  },
-  buttons: {
-    width: '50%',
-  },
-  buttons_simple: {
-    borderWidth: 0,
-  },
-  buttons_left: {
-    alignItems: 'flex-start',
-  },
-  buttons_right: {
-    alignItems: 'flex-end',
   },
   alertBox: {
     borderTopColor: Colors.black,

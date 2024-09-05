@@ -17,12 +17,12 @@ const InitialFormQ0: FC<InitialFormQ0Props> = ({
   return (
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
-        <Text lineHeight={28} size={20}>
-          Do you want to customize your results by answering a few questions?{' '}
+        <Text lineHeight={30} size={20}>
+          Do you want to customize your results by answering a few questions?
         </Text>
       </View>
       <View style={styles.sliderItemBody}>
-        <Text>
+        <Text lineHeight={30}>
           Your answers won’t be stored anywhere—they will just help filter your
           results.
         </Text>
@@ -44,7 +44,9 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'space-between',
   },
-  sliderItemHeader: {},
+  sliderItemHeader: {
+    // paddingRight: 50,
+  },
   sliderItemBody: {
     marginTop: '70%',
     flex: 1,

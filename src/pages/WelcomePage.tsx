@@ -5,16 +5,18 @@ import {
   View,
   StyleSheet,
   ScrollView,
+  Pressable,
 } from 'react-native';
 import { NavigationProp, ParamListBase } from '@react-navigation/native';
 
 import Colors from '@/lib/constants/Colors';
 
-import InitialForm from '@/components/complex/initialForm/InitialForm';
-import { Text } from '@/components/ui/CustomText';
+import { AppHeader } from '@/components/ui/Header';
 import { Button } from '@/components/ui/Button';
 import { ExpandedText } from '@/components/ui/ExpandedText';
-import { AppHeader } from '@/components/ui/Header';
+import { Text } from '@/components/ui/CustomText';
+import Icon from '@/components/ui/Icon';
+import InitialForm from '@/components/complex/initialForm/InitialForm';
 
 const imageUrl: ImageSourcePropType = require('@/assets/images/find_abortion_care_now.png');
 
@@ -29,9 +31,14 @@ const WelcomePage = (props: WelcomePageProps) => {
   };
   return (
     <ScrollView>
-      <AppHeader navLink="welcome" title="Abortion" />
+      <AppHeader navLink="welcome" title="Abortion" showBookMark={false} />
       <View style={stylesWelcome.container}>
-        <Text size={20}>Find abortion care now</Text>
+        <View className="flex-row justify-between">
+          <Text size={20}>Find abortion care now</Text>
+          <Pressable>
+            <Icon color={Colors.light.primary} size={25} name="book-mark" />
+          </Pressable>
+        </View>
         <View style={stylesWelcome.containerCenter}>
           <Image style={{ width: 216, height: 200 }} source={imageUrl} />
         </View>
@@ -68,11 +75,11 @@ const WelcomePage = (props: WelcomePageProps) => {
           style={stylesWelcome.expandedText}
           label="How does Euki protect my privacy as I search for care?"
           labelProps={{
-            weight: 500,
+            weight: 700,
             color: Colors.light.primary,
           }}
           icon={{ size: 16 }}>
-          <Text weight={500} style={stylesWelcome.paragraph}>
+          <Text weight={700} style={stylesWelcome.paragraph}>
             Personal information
           </Text>
           <Text style={stylesWelcome.paragraph}>
@@ -85,7 +92,7 @@ const WelcomePage = (props: WelcomePageProps) => {
             filter your options for care and support.
           </Text>
 
-          <Text weight={500} style={stylesWelcome.paragraph}>
+          <Text weight={700} style={stylesWelcome.paragraph}>
             External links
           </Text>
           <Text style={stylesWelcome.paragraph}>
@@ -94,7 +101,7 @@ const WelcomePage = (props: WelcomePageProps) => {
             usually use, they will leave no search history on your device.
           </Text>
 
-          <Text weight={500} style={stylesWelcome.paragraph}>
+          <Text weight={700} style={stylesWelcome.paragraph}>
             Privacy policy
           </Text>
           <Text style={stylesWelcome.paragraph}>
@@ -107,7 +114,7 @@ const WelcomePage = (props: WelcomePageProps) => {
           style={stylesWelcome.expandedText}
           label="Where does Euki get information about care options?"
           labelProps={{
-            weight: 500,
+            weight: 700,
             color: Colors.light.primary,
           }}
           icon={{ size: 16 }}>
@@ -132,7 +139,7 @@ const WelcomePage = (props: WelcomePageProps) => {
           style={stylesWelcome.expandedText}
           label="What care options are available to people in restrictive states?"
           labelProps={{
-            weight: 500,
+            weight: 700,
             color: Colors.light.primary,
           }}
           icon={{ size: 16 }}>

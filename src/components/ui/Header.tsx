@@ -1,4 +1,11 @@
-import { Pressable, StyleSheet, View, ViewProps } from 'react-native';
+import { FC } from 'react';
+import {
+  GestureResponderEvent,
+  Pressable,
+  StyleSheet,
+  View,
+  ViewProps,
+} from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 import { Text } from '@/components/ui/CustomText';
@@ -8,37 +15,54 @@ import Icon from '@/components/ui/Icon';
 type AppHeaderProps = ViewProps & {
   title: string;
   navLink?: string;
+  showBookMark?: boolean;
   icon?: string;
 };
 
-const AppHeader = (props: AppHeaderProps) => {
-  const { title, navLink, icon = 'arrow-left', ...rest } = props;
+const AppHeader: FC<AppHeaderProps> = ({
+  title,
+  navLink,
+  icon = 'arrow-left',
+  showBookMark = true,
+  ...rest
+}) => {
   const navigation = useNavigation<any>();
 
-  const handleOnClick = () => {
+  const handleOnClick = (event: GestureResponderEvent) => {
+    console.log(event);
+  };
+
+  const goBack = () => {
     if (navLink) {
       navigation.navigate(navLink);
     } else {
       navigation.goBack();
     }
   };
+
   return (
     <View style={styles.container} {...rest}>
-      <Pressable
-        className="flex-row items-center gap-2"
-        onPress={handleOnClick}>
+      <Pressable className="flex-row items-center gap-2" onPress={goBack}>
         {icon && <Icon size={18} color={Colors.light.primary} name={icon} />}
         <Text weight={500} color={Colors.light.primary}>
           {title}
         </Text>
       </Pressable>
       <View className="flex-row items-center gap-2">
-        <Pressable onPress={handleOnClick}>
+        <Pressable
+          onPress={e => {
+            handleOnClick(e);
+          }}>
           <Icon color={Colors.light.primary} size={25} name="search" />
         </Pressable>
-        <Pressable onPress={handleOnClick}>
-          <Icon color={Colors.light.primary} size={25} name="book-mark" />
-        </Pressable>
+        {showBookMark && (
+          <Pressable
+            onPress={e => {
+              handleOnClick(e);
+            }}>
+            <Icon color={Colors.light.primary} size={25} name="book-mark" />
+          </Pressable>
+        )}
       </View>
     </View>
   );

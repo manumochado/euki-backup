@@ -48,6 +48,7 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
   ];
 
   const handleOnSelectRadio = (itemValue: string) => {
+    setFinalValue('');
     setShowDataPicker(true);
     setSelectedRadioItem(itemValue);
   };
@@ -153,7 +154,7 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
               options={optionsSelect}
             />
           )}
-          {selectedRadioItem === 'estimate' && (
+          {selectedRadioItem === 'estimate' && finalValue && (
             <View className="mt-4" style={styles.paragraph}>
               <Text size={14}>
                 An ultrasound can tell you how far along your pregnancy is,

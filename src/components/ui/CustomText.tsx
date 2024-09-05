@@ -10,18 +10,30 @@ export type CustomTextProps = TextProps & {
   color?: ColorValue;
   size?: number;
   weight?: TextStyle['fontWeight'];
+  fontVariant?: 'regular' | 'medium';
   lineHeight?: number;
 };
+
+const fontSFProText = 'SF-Pro-Text';
+const fontSFProTextMedium = 'SF-Pro-Text-Medium';
+
+const fontVariants = new Map<CustomTextProps['fontVariant'], string>([
+  ['regular', fontSFProText],
+  ['medium', fontSFProTextMedium],
+]);
 
 export const Text = (props: CustomTextProps) => {
   const {
     style,
     color = Colors.black,
     weight = 'normal',
+    fontVariant = 'regular',
     lineHeight,
     size = 16,
     ...rest
   } = props;
+
+  const fontFamily = fontVariants.get(fontVariant);
 
   return (
     <DefaultText
@@ -30,6 +42,7 @@ export const Text = (props: CustomTextProps) => {
           color: color,
           fontSize: size,
           fontWeight: weight,
+          fontFamily: fontFamily,
           lineHeight: lineHeight ? lineHeight : size + 4,
         },
         style,

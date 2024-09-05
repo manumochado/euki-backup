@@ -21,6 +21,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     marginBottom: 16,
     paddingHorizontal: 16,
+    paddingVertical: 10,
   },
 });
 

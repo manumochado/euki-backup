@@ -1,3 +1,4 @@
+import { FC } from 'react';
 import Colors from '@/lib/constants/Colors';
 import { StyleSheet, View, ViewStyle } from 'react-native';
 
@@ -7,11 +8,11 @@ type ProgressBarProps = {
   barStyle?: ViewStyle;
 };
 
-export const ProgressBar = ({
+export const ProgressBar: FC<ProgressBarProps> = ({
   progress,
   containerStyle,
   barStyle,
-}: ProgressBarProps) => {
+}) => {
   const getWidth = () => {
     if (progress > 100) {
       return 100;

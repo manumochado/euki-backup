@@ -188,8 +188,8 @@ const styles = StyleSheet.create({
   boxBorderTop: {
     borderTopColor: Colors.light.primary,
     borderTopWidth: 1,
-    marginTop: 16,
-    paddingTop: 16,
+    marginTop: 32,
+    paddingTop: 25,
   },
   header: {
     flexDirection: 'row',
@@ -204,6 +204,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 16,
     justifyContent: 'center',
+    marginVertical: 15,
   },
   button: {
     flex: 1,
