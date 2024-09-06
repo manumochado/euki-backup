@@ -5,14 +5,14 @@ import { Button } from '@/components/ui/Button';
 import RadioButtons from '@/components/ui/RadioButtons';
 import Select, { OptionType } from '@/components/ui/Select';
 
+import { KeyValueType } from '@/schemas/commonShemas';
+
 type InitialFormQ4Props = {
-  handleNext?: () => void;
-  onChange?: (value?: string) => void;
+  onNextPage?: (stepValue?: KeyValueType) => void;
 };
 
 const InitialFormQ4: FC<InitialFormQ4Props> = ({
-  handleNext,
-  onChange,
+  onNextPage,
 }: InitialFormQ4Props) => {
   const [selectedRadioItem, setSelectedRadioItem] = useState<string>();
   const [finalValue, setFinalValue] = useState<string>();
@@ -27,15 +27,14 @@ const InitialFormQ4: FC<InitialFormQ4Props> = ({
   };
 
   const handleNextClick = () => {
-    handleNext && handleNext();
-    onChange && onChange(finalValue);
+    onNextPage && onNextPage({ howFarCanTravel: finalValue as string });
   };
 
   const optionsSelect = [
-    { label: 'Within 25 miles ', value: '1' },
-    { label: 'Within 50 miles ', value: '2' },
-    { label: 'Within 100 miles ', value: '3' },
-    { label: 'Within 500 miles ', value: '4' },
+    { label: 'Within 25 miles ', value: '25' },
+    { label: 'Within 50 miles ', value: '50' },
+    { label: 'Within 100 miles ', value: '100' },
+    { label: 'Within 500 miles ', value: '500' },
   ];
 
   return (

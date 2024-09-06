@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { FC, useCallback } from 'react';
 import {
   Image,
   ImageSourcePropType,
@@ -7,8 +7,11 @@ import {
   ScrollView,
   Pressable,
 } from 'react-native';
-import { NavigationProp, ParamListBase } from '@react-navigation/native';
-
+import {
+  NavigationProp,
+  ParamListBase,
+  useFocusEffect,
+} from '@react-navigation/native';
 import Colors from '@/lib/constants/Colors';
 
 import { AppHeader } from '@/components/ui/Header';
@@ -16,55 +19,69 @@ import { Button } from '@/components/ui/Button';
 import { ExpandedText } from '@/components/ui/ExpandedText';
 import { Text } from '@/components/ui/CustomText';
 import Icon from '@/components/ui/Icon';
-import InitialForm from '@/components/complex/initialForm/InitialForm';
+
+import useLocalStorage from '@/lib/hooks/useLocalStorage';
 
 const imageUrl: ImageSourcePropType = require('@/assets/images/find_abortion_care_now.png');
 
 type WelcomePageProps = {
-  onActionClick(): void;
+  navigation: NavigationProp<ParamListBase>;
 };
 
-const WelcomePage = (props: WelcomePageProps) => {
-  const { onActionClick } = props;
+const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
+  const { dataStorage, getStoredData } = useLocalStorage();
   const handlePress = (): void => {
-    onActionClick();
+    const isUserDataRecolected = !!dataStorage;
+    if (isUserDataRecolected) {
+      navigation.navigate('providers');
+    } else {
+      navigation.navigate('welcomeForm');
+    }
   };
+
+  useFocusEffect(
+    useCallback(() => {
+      getStoredData();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []),
+  );
+
   return (
     <ScrollView>
       <AppHeader navLink="welcome" title="Abortion" showBookMark={false} />
-      <View style={stylesWelcome.container}>
+      <View style={styles.container}>
         <View className="flex-row justify-between">
           <Text size={20}>Find abortion care now</Text>
           <Pressable>
             <Icon color={Colors.light.primary} size={25} name="book-mark" />
           </Pressable>
         </View>
-        <View style={stylesWelcome.containerCenter}>
+        <View style={styles.containerCenter}>
           <Image style={{ width: 216, height: 200 }} source={imageUrl} />
         </View>
         <View>
-          <Text style={stylesWelcome.paragraph}>
+          <Text style={styles.paragraph}>
             Abortion is legally restricted in several US states, which makes it
             difficult for people to safely access care.
           </Text>
-          <Text style={stylesWelcome.paragraph}>
+          <Text style={styles.paragraph}>
             Euki is here to help you securely find the abortion care you want
             and need—no matter where you live.
           </Text>
         </View>
       </View>
 
-      <View style={stylesWelcome.container}>
+      <View style={styles.container}>
         <Button onPress={handlePress}>
           <Text color={Colors.white}>FIND CARE NOW</Text>
         </Button>
       </View>
 
-      <View style={stylesWelcome.container}>
-        <Text size={20} style={stylesWelcome.paragraph}>
+      <View style={styles.container}>
+        <Text size={20} style={styles.paragraph}>
           How Euki helps you find care
         </Text>
-        <Text style={stylesWelcome.paragraph}>
+        <Text style={styles.paragraph}>
           You may be wondering how Euki finds the best care options for you.
           Here are answers to the most common questions:
         </Text>
@@ -72,78 +89,78 @@ const WelcomePage = (props: WelcomePageProps) => {
 
       <View>
         <ExpandedText
-          style={stylesWelcome.expandedText}
+          style={styles.expandedText}
           label="How does Euki protect my privacy as I search for care?"
           labelProps={{
             weight: 700,
             color: Colors.light.primary,
           }}
           icon={{ size: 16 }}>
-          <Text weight={700} style={stylesWelcome.paragraph}>
+          <Text weight={700} style={styles.paragraph}>
             Personal information
           </Text>
-          <Text style={stylesWelcome.paragraph}>
+          <Text style={styles.paragraph}>
             Euki needs to know some personal information to present relevant
             care and support options for you. This includes zip code and
             gestational age.
           </Text>
-          <Text style={stylesWelcome.paragraph}>
+          <Text style={styles.paragraph}>
             Euki does not store this information anywhere—it is only used to
             filter your options for care and support.
           </Text>
 
-          <Text weight={700} style={stylesWelcome.paragraph}>
+          <Text weight={700} style={styles.paragraph}>
             External links
           </Text>
-          <Text style={stylesWelcome.paragraph}>
+          <Text style={styles.paragraph}>
             When you click a link in Euki’s Care Navigator, it will open in a
             secure, in-app browser. Because links don’t open in the browser you
             usually use, they will leave no search history on your device.
           </Text>
 
-          <Text weight={700} style={stylesWelcome.paragraph}>
+          <Text weight={700} style={styles.paragraph}>
             Privacy policy
           </Text>
-          <Text style={stylesWelcome.paragraph}>
+          <Text style={styles.paragraph}>
             Read more about how Euki protects your privacy when using other
             parts of the app.
           </Text>
         </ExpandedText>
 
         <ExpandedText
-          style={stylesWelcome.expandedText}
+          style={styles.expandedText}
           label="Where does Euki get information about care options?"
           labelProps={{
             weight: 700,
             color: Colors.light.primary,
           }}
           icon={{ size: 16 }}>
-          <Text style={stylesWelcome.paragraph}>
+          <Text style={styles.paragraph}>
             Euki’s Care Navigator uses information from{' '}
-            <Text style={stylesWelcome.underline}>I Need an A</Text>, a
-            nonprofit that maintains an up-to-date database of abortion care
-            providers and support organizations.
+            <Text style={styles.underline}>I Need an A</Text>, a nonprofit that
+            maintains an up-to-date database of abortion care providers and
+            support organizations.
           </Text>
-          <Text style={stylesWelcome.paragraph}>
+          <Text style={styles.paragraph}>
             Euki continuously updates the information from I Need an A in the
             app, and these updates will automatically be reflected in your Care
             Navigator search results.
           </Text>
-          <Text style={stylesWelcome.paragraph}>
+          <Text style={styles.paragraph}>
             Searches in the Care Navigator cannot be traced, and all search
             results or data entered are stored locally in Euki.
           </Text>
         </ExpandedText>
 
         <ExpandedText
-          style={stylesWelcome.expandedText}
+          style={styles.expandedText}
           label="What care options are available to people in restrictive states?"
           labelProps={{
             weight: 700,
             color: Colors.light.primary,
           }}
           icon={{ size: 16 }}>
-          <Text style={stylesWelcome.paragraph}>
+          <Text style={styles.paragraph}>
             People in states where abortion is banned or restricted still have
             options for care.
           </Text>
@@ -165,7 +182,7 @@ const WelcomePage = (props: WelcomePageProps) => {
         </ExpandedText>
       </View>
 
-      <View style={stylesWelcome.container}>
+      <View style={styles.container}>
         <Button onPress={handlePress}>
           <Text color={Colors.white}>FIND CARE NOW</Text>
         </Button>
@@ -174,41 +191,7 @@ const WelcomePage = (props: WelcomePageProps) => {
   );
 };
 
-type HomeScreenProps = {
-  navigation: NavigationProp<ParamListBase>;
-};
-
-const HomeScreen: FC<HomeScreenProps> = ({ navigation }) => {
-  // const { latestBleedingTracking } = route.params;
-  const [showInitalForm, setShowInitalForm] = useState(false);
-
-  const onCancel = (): void => {
-    navigation.navigate('providers');
-  };
-
-  const onActionClick = (): void => {
-    setShowInitalForm(true);
-  };
-
-  return (
-    <View style={stylesHomeScreen.container}>
-      {showInitalForm ? (
-        <InitialForm onCancel={onCancel} />
-      ) : (
-        <WelcomePage onActionClick={onActionClick} />
-      )}
-    </View>
-  );
-};
-
-const stylesHomeScreen = StyleSheet.create({
-  container: {
-    backgroundColor: Colors.white,
-    flex: 1,
-  },
-});
-
-const stylesWelcome = StyleSheet.create({
+const styles = StyleSheet.create({
   container: {
     padding: 24,
   },
@@ -230,4 +213,4 @@ const stylesWelcome = StyleSheet.create({
   },
 });
 
-export default HomeScreen;
+export default WelcomePage;

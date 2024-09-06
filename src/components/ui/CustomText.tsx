@@ -14,8 +14,8 @@ export type CustomTextProps = TextProps & {
   lineHeight?: number;
 };
 
-const fontSFProText = 'SF-Pro-Text';
-const fontSFProTextMedium = 'SF-Pro-Text-Medium';
+const fontSFProText = 'SFProText-Regular';
+const fontSFProTextMedium = 'SFProText-Medium';
 
 const fontVariants = new Map<CustomTextProps['fontVariant'], string>([
   ['regular', fontSFProText],

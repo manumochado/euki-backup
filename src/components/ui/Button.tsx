@@ -14,7 +14,7 @@ type ButtonProps = PressableProps & {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
   onPress?: () => void;
-  color?: 'primary' | 'primaryInverse' | 'white';
+  color?: 'primary' | 'primaryInverse' | 'white' | 'transparent';
   shape?: 'default' | 'square';
   linkingUrl?: string;
 };
@@ -82,7 +82,10 @@ const styles = StyleSheet.create({
   },
   white: {
     backgroundColor: Colors.white,
-    borderColor: Colors.black,
+    borderWidth: 1,
+  },
+  transparent: {
+    backgroundColor: 'trasparent',
     borderWidth: 1,
   },
 });

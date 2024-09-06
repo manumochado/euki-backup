@@ -16,6 +16,9 @@ import { calculateGestationalAge } from '@/lib/utils/dateUtils';
 import Colors from '@/lib/constants/Colors';
 import Icon from '@/components/ui/Icon';
 
+import { KeyValueType } from '@/schemas/commonShemas';
+import { YYYYMMDD } from '@/lib/constants/dateConstants';
+
 const PregnantTime = ({ time }: { time: string }): JSX.Element => {
   const pregnantCalculated = calculateGestationalAge(time);
   return (
@@ -26,13 +29,11 @@ const PregnantTime = ({ time }: { time: string }): JSX.Element => {
 };
 
 type InitialFormQ1Props = {
-  handleNext?: () => void;
-  onChange?: (value: string) => void;
+  onNextPage?: (stepValue?: KeyValueType) => void;
 };
 
 const InitialFormQ1: FC<InitialFormQ1Props> = ({
-  handleNext,
-  onChange,
+  onNextPage,
 }: InitialFormQ1Props) => {
   const [showDataPicker, setShowDataPicker] = useState<boolean>(false);
   const [selectedRadioItem, setSelectedRadioItem] = useState<string>('');
@@ -56,12 +57,11 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
   const handleOnChangeDatePicker = (dataPickerValue: any) => {
     const date = dataPickerValue.date as DateType;
     setShowDataPicker(false);
-    setFinalValue(dayjs(date).format('YYYY-MM-DD'));
+    setFinalValue(dayjs(date).format(YYYYMMDD));
   };
 
   const handleNextClick = () => {
-    handleNext && handleNext();
-    onChange && onChange(finalValue);
+    onNextPage && onNextPage({ lastPrediod: finalValue });
   };
 
   return (
@@ -92,12 +92,12 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
                   label: `Last tracked: ${lastTrakedDate.format(
                     'MMM DD YYYY',
                   )} `,
-                  value: lastTrakedDate.format('YYYY-MM-DD'),
+                  value: lastTrakedDate.format(YYYYMMDD),
                 },
               ]}
             />
-            {selectedRadioItem === lastTrakedDate.format('YYYY-MM-DD') && (
-              <PregnantTime time={lastTrakedDate.format('YYYY-MM-DD')} />
+            {selectedRadioItem === lastTrakedDate.format(YYYYMMDD) && (
+              <PregnantTime time={lastTrakedDate.format(YYYYMMDD)} />
             )}
           </View>
         )}

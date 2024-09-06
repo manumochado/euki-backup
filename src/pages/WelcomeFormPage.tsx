@@ -1,0 +1,30 @@
+import { FC } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { NavigationProp, ParamListBase } from '@react-navigation/native';
+
+import InitialForm from '@/components/complex/initialForm/InitialForm';
+import Colors from '@/lib/constants/Colors';
+
+type WelcomeFormPageProps = {
+  navigation: NavigationProp<ParamListBase>;
+};
+
+const WelcomeFormPage: FC<WelcomeFormPageProps> = ({ navigation }) => {
+  const onCancel = (): void => {
+    navigation.navigate('providers');
+  };
+  return (
+    <View style={stylesWelcomeFormPage.container}>
+      <InitialForm onCancel={onCancel} />
+    </View>
+  );
+};
+
+const stylesWelcomeFormPage = StyleSheet.create({
+  container: {
+    backgroundColor: Colors.white,
+    flex: 1,
+  },
+});
+
+export default WelcomeFormPage;

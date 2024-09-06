@@ -1,15 +1,24 @@
 import { FC, ReactElement, useRef, useState } from 'react';
+
 import { StyleSheet, Dimensions, View, Pressable } from 'react-native';
 import { SwiperFlatList } from 'react-native-swiper-flatlist';
-import { ProgressBar } from '@/components/ui/ProgressBar';
-import { Text } from '@/components/ui/CustomText';
+
+import { useNavigation } from '@react-navigation/native';
+
 import Colors from '@/lib/constants/Colors';
+import { KeyValueType } from '@/schemas/commonShemas';
+
 import InitialFormQ0 from '@/components/complex/initialForm/InitialFormQ0';
 import InitialFormQ1 from '@/components/complex/initialForm/InitialFormQ1';
 import InitialFormQ2 from '@/components/complex/initialForm/InitialFormQ2';
 import InitialFormQ3 from '@/components/complex/initialForm/InitialFormQ3';
 import InitialFormQ4 from '@/components/complex/initialForm/InitialFormQ4';
 import InitialFormQ5 from '@/components/complex/initialForm/InitialFormQ5';
+
+import { ProgressBar } from '@/components/ui/ProgressBar';
+import { Text } from '@/components/ui/CustomText';
+
+import useLocalStorage, { StorageSchema } from '@/lib/hooks/useLocalStorage';
 
 const { width } = Dimensions.get('window');
 
@@ -20,6 +29,12 @@ type InitialFormProps = {
 const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
   const [currentPosition, setCurrentPosition] = useState(0);
   const scrollRef = useRef<SwiperFlatList>(null);
+  const navigation = useNavigation<any>();
+  const { saveStorageData } = useLocalStorage();
+
+  const [formResponses, setFormResponses] = useState<
+    StorageSchema['userResponse']
+  >({});
 
   const goToPrev = (): void => {
     const currentIndex: number = scrollRef.current?.getCurrentIndex() as number;
@@ -31,13 +46,25 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
     }
   };
 
-  const goToNext = (): void => {
+  const goToNext = (stepValue: any): void => {
     const currentIndex: number = scrollRef.current?.getCurrentIndex() as number;
     const nextIndex: number = currentIndex + 1;
     if (sliders.length !== nextIndex) {
       scrollRef.current?.scrollToIndex({
         index: nextIndex,
       });
+    }
+    stepValue && addToForm(stepValue);
+  };
+
+  const addToForm = (stepValue: KeyValueType): void => {
+    const newFormData = { ...formResponses, ...stepValue };
+    setFormResponses(newFormData);
+    if (isLastSlider) {
+      saveStorageData({
+        userResponse: newFormData,
+      });
+      navigation.navigate('providers');
     }
   };
 
@@ -48,13 +75,14 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
   };
 
   const sliders: ReactElement[] = [
-    <InitialFormQ0 handleCancel={handleCancel} handleNext={goToNext} />,
-    <InitialFormQ1 handleNext={goToNext} />,
-    <InitialFormQ2 handleNext={goToNext} />,
-    <InitialFormQ3 handleNext={goToNext} />,
-    <InitialFormQ4 handleNext={goToNext} />,
-    <InitialFormQ5 />,
+    <InitialFormQ0 onNextPage={goToNext} handleCancel={handleCancel} />,
+    <InitialFormQ1 onNextPage={goToNext} />,
+    <InitialFormQ2 onNextPage={goToNext} />,
+    <InitialFormQ3 onNextPage={goToNext} />,
+    <InitialFormQ4 onNextPage={goToNext} />,
+    <InitialFormQ5 onNextPage={goToNext} />,
   ];
+  const isLastSlider = currentPosition === sliders.length - 1;
 
   const [progress, setProgress] = useState(0);
 

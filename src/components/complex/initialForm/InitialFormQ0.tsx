@@ -4,16 +4,20 @@ import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
 import { Button } from '@/components/ui/Button';
 import Colors from '@/lib/constants/Colors';
+import { KeyValueType } from '@/schemas/commonShemas';
 
 type InitialFormQ0Props = {
-  handleNext?: () => void;
+  onNextPage?: (stepValue?: KeyValueType) => void;
   handleCancel?: () => void;
 };
 
 const InitialFormQ0: FC<InitialFormQ0Props> = ({
-  handleNext,
   handleCancel,
+  onNextPage,
 }: InitialFormQ0Props) => {
+  const handleNextClick = () => {
+    onNextPage && onNextPage();
+  };
   return (
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
@@ -22,13 +26,13 @@ const InitialFormQ0: FC<InitialFormQ0Props> = ({
         </Text>
       </View>
       <View style={styles.sliderItemBody}>
-        <Text lineHeight={30}>
+        <Text>
           Your answers won’t be stored anywhere—they will just help filter your
           results.
         </Text>
       </View>
       <View style={styles.sliderItemFooter}>
-        <Button onPress={handleNext}>
+        <Button onPress={handleNextClick}>
           <Text color={'white'}>YES, LET’S START</Text>
         </Button>
         <Button color="primaryInverse" onPress={handleCancel}>

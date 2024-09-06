@@ -1,6 +1,5 @@
 import { FC, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
 
 import { Text } from '@/components/ui/CustomText';
 import { Button } from '@/components/ui/Button';
@@ -8,26 +7,27 @@ import { SliderButton } from '@/components/ui/SliderButton';
 
 import dayjs from 'dayjs';
 import Colors from '@/lib/constants/Colors';
+import { KeyValueType } from '@/schemas/commonShemas';
+import { YYYYMMDD } from '@/lib/constants/dateConstants';
 
 type InitialFormQ5Props = {
-  onChange?: (value: number) => void;
+  onNextPage?: (stepValue?: KeyValueType) => void;
 };
 
 const InitialFormQ5: FC<InitialFormQ5Props> = ({
-  onChange,
+  onNextPage,
 }: InitialFormQ5Props) => {
-  const navigation = useNavigation<any>();
   const [finalValue, setFinalValue] = useState<number>(14);
+  const todayDate = dayjs();
 
   const onValueChange = (value: Array<number>) => {
     const [slideValue] = value;
     setFinalValue(slideValue);
-    onChange && onChange(finalValue);
   };
 
   const handleFinishButton = (): void => {
-    console.log(navigation.navigate('providers'));
-    navigation.navigate('providers');
+    const finalValueFormat = todayDate.add(finalValue, 'd').format(YYYYMMDD);
+    onNextPage && onNextPage({ deleteDataOn: finalValueFormat });
   };
 
   const weeksLabel = finalValue < 7 ? finalValue : Math.floor(finalValue / 7);
@@ -61,7 +61,7 @@ const InitialFormQ5: FC<InitialFormQ5Props> = ({
             maximumValue={42}
           />
           <Text size={12} style={styles.weeks}>
-            {dayjs().add(finalValue, 'd').format('MMM DD YYYY')}
+            {todayDate.add(finalValue, 'd').format('MMM DD YYYY')}
           </Text>
         </View>
       </View>

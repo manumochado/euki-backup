@@ -19,11 +19,11 @@ import {
 import { groupClinicsByStates } from '@/lib/utils/providersUtils';
 import { HeaderProviders } from '@/components/complex/HeaderProviders';
 
-type ProfileScreenProps = {
+type ProvidersPageProps = {
   navigation: NavigationProp<any>;
 };
 
-const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
+const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
   const initialParams: PageParamsType = {
     state: 0,
     nextPage: null,
@@ -99,4 +99,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default ProfileScreen;
+export default ProvidersPage;

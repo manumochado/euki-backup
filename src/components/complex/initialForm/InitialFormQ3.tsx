@@ -5,26 +5,23 @@ import { ExpandedText } from '@/components/ui/ExpandedText';
 import { Button } from '@/components/ui/Button';
 import RadioButtons from '@/components/ui/RadioButtons';
 
+import { KeyValueType } from '@/schemas/commonShemas';
+
 type InitialFormQ3Props = {
-  handleNext?: () => void;
-  onChange?: (value?: string) => void;
+  onNextPage?: (stepValue?: KeyValueType) => void;
 };
 
 const InitialFormQ3: FC<InitialFormQ3Props> = ({
-  handleNext,
-  onChange,
+  onNextPage,
 }: InitialFormQ3Props) => {
-  const [selectedRadioItem, setSelectedRadioItem] = useState<string>();
   const [finalValue, setFinalValue] = useState<string | undefined>();
 
   const handleOnSelectRadio = (itemValue: string) => {
-    setSelectedRadioItem(itemValue);
     setFinalValue(itemValue);
   };
 
   const handleNextClick = () => {
-    handleNext && handleNext();
-    onChange && onChange(finalValue);
+    onNextPage && onNextPage({ areMinor: finalValue as string });
   };
 
   return (
@@ -45,7 +42,7 @@ const InitialFormQ3: FC<InitialFormQ3Props> = ({
       <View style={styles.sliderItemBody}>
         <View>
           <RadioButtons
-            activeItem={selectedRadioItem}
+            activeItem={finalValue}
             onSelectItem={handleOnSelectRadio}
             options={[
               {

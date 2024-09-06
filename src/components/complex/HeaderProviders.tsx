@@ -1,47 +1,72 @@
 import { FC } from 'react';
 import Colors from '@/lib/constants/Colors';
-import { StyleSheet, View } from 'react-native';
+import {
+  ImageBackground,
+  ImageSourcePropType,
+  StyleSheet,
+  View,
+} from 'react-native';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/CustomText';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 
-// type HeaderProvidersProps = {
-//   progress: number;
-//   containerStyle?: ViewStyle;
-//   barStyle?: ViewStyle;
-// };
+const activeBrlurImage: ImageSourcePropType = require('@/assets/images/blur_active.png');
 
 export const HeaderProviders: FC = () => {
   const navigation = useNavigation<any>();
+  const currentRoute = useRoute();
+  const routeName = currentRoute.name;
+
   return (
     <View>
-      <View style={styles.containerButtons}>
+      <View className="flex-row">
         <Button
           onPress={() => {
             navigation.navigate('providers');
           }}
-          style={styles.buttons}
+          style={[
+            styles.buttons,
+            styles.routerButtons,
+            routeName === 'providers' && styles.btnActive,
+          ]}
           shape="square"
-          color="white">
-          <Text fontVariant="medium" color={Colors.black}>
-            PROVIDERS
-          </Text>
+          color="transparent">
+          <ImageBackground
+            imageStyle={routeName !== 'providers' && styles.hidden}
+            style={styles.bgImage}
+            source={activeBrlurImage}
+            resizeMode="cover">
+            <Text fontVariant="medium" color={Colors.black}>
+              PROVIDERS
+            </Text>
+          </ImageBackground>
         </Button>
+
         <Button
           onPress={() => {
             navigation.navigate('support');
           }}
-          style={styles.buttons}
+          style={[
+            styles.buttons,
+            styles.routerButtons,
+            routeName === 'support' && styles.btnActive,
+          ]}
           shape="square"
-          color="white">
-          <Text fontVariant="medium" color={Colors.black}>
-            SUPPORT
-          </Text>
+          color="transparent">
+          <ImageBackground
+            imageStyle={routeName !== 'support' && styles.hidden}
+            style={styles.bgImage}
+            source={activeBrlurImage}
+            resizeMode="cover">
+            <Text fontVariant="medium" color={Colors.black}>
+              SUPPORT
+            </Text>
+          </ImageBackground>
         </Button>
       </View>
-      <View style={styles.containerButtons}>
+      <View className="flex-row" style={styles.containerButtons}>
         <Button
-          onPress={() => navigation.navigate('welcome')}
+          onPress={() => navigation.navigate('welcomeForm')}
           style={[styles.buttons, styles.buttons_simple, styles.buttons_left]}
           shape="square"
           color="white"
@@ -66,12 +91,13 @@ export const HeaderProviders: FC = () => {
 
 const styles = StyleSheet.create({
   containerButtons: {
-    flexDirection: 'row',
     borderBottomColor: Colors.black,
     borderBottomWidth: 1,
   },
   buttons: {
-    width: '50%',
+    position: 'relative',
+    flex: 1,
+    height: 48,
   },
   buttons_simple: {
     borderWidth: 0,
@@ -81,5 +107,21 @@ const styles = StyleSheet.create({
   },
   buttons_right: {
     alignItems: 'flex-end',
+  },
+  routerButtons: {
+    padding: 0,
+    borderBottomWidth: 3,
+  },
+  btnActive: {
+    borderBottomColor: Colors.light.primary,
+  },
+  bgImage: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: '100%',
+    width: '100%',
+  },
+  hidden: {
+    display: 'none',
   },
 });

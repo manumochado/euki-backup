@@ -9,4 +9,5 @@ export type AppRootShema = {
   };
   supportDetail: {};
   welcome: undefined;
+  welcomeForm: undefined;
 };

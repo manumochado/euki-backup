@@ -7,14 +7,14 @@ import { AlertBox } from '@/components/ui/AlertBox';
 import Icon from '@/components/ui/Icon';
 import Colors from '@/lib/constants/Colors';
 
+import { KeyValueType } from '@/schemas/commonShemas';
+
 type InitialFormQ2Props = {
-  handleNext?: () => void;
-  onChange?: (value: string) => void;
+  onNextPage?: (stepValue?: KeyValueType) => void;
 };
 
 const InitialFormQ2: FC<InitialFormQ2Props> = ({
-  handleNext,
-  onChange,
+  onNextPage,
 }: InitialFormQ2Props) => {
   const [zipCode, setZipCode] = useState('');
   const handleOnChange = (value: string) => {
@@ -22,8 +22,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
   };
 
   const handleNextClick = () => {
-    handleNext && handleNext();
-    onChange && onChange(zipCode);
+    onNextPage && onNextPage({ zipCode });
   };
 
   const isValidZipCode: boolean = zipCode.length >= 5;
