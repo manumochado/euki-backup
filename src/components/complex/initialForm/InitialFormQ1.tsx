@@ -185,6 +185,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   datePickerContainer: {
+    backgroundColor: Colors.white,
     position: 'absolute',
     top: 0,
     zIndex: 10,
