@@ -124,12 +124,14 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
             ]}
           />
           {selectedRadioItem === 'date' && showDataPicker && (
-            <View style={styles.datePickerContainer}>
-              <DatePicker
-                mode="single"
-                maxDate={dayjs().add(1, 'day')}
-                onChange={handleOnChangeDatePicker}
-              />
+            <View className="relative z-10">
+              <View style={styles.datePickerContainer}>
+                <DatePicker
+                  mode="single"
+                  maxDate={dayjs().add(1, 'day')}
+                  onChange={handleOnChangeDatePicker}
+                />
+              </View>
             </View>
           )}
           {selectedRadioItem === 'date' && <PregnantTime time={finalValue} />}
@@ -183,11 +185,9 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   datePickerContainer: {
-    backgroundColor: Colors.white,
-    zIndex: 1000,
     position: 'absolute',
-    top: 40,
-    left: 0,
+    top: 0,
+    zIndex: 10,
   },
   sliderItemHeader: {},
   sliderItemBody: {
