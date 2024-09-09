@@ -5,6 +5,7 @@ import {
   StyleSheet,
   View,
   ViewProps,
+  NativeModules,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
@@ -14,7 +15,7 @@ import Icon from '@/components/ui/Icon';
 
 type AppHeaderProps = ViewProps & {
   title: string;
-  navLink?: string;
+  navLink?: string | 'backToNative';
   showBookMark?: boolean;
   icon?: string;
 };
@@ -34,7 +35,11 @@ const AppHeader: FC<AppHeaderProps> = ({
 
   const goBack = () => {
     if (navLink) {
-      navigation.navigate(navLink);
+      if (navLink === 'backToNative') {
+        NativeModules.EukiNavigation.dismiss();
+      } else {
+        navigation.navigate(navLink);
+      }
     } else {
       navigation.goBack();
     }

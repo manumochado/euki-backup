@@ -48,7 +48,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
 
   return (
     <ScrollView>
-      <AppHeader navLink="welcome" title="Abortion" showBookMark={false} />
+      <AppHeader navLink="backToNative" title="Abortion" showBookMark={false} />
       <View style={styles.container}>
         <View className="flex-row justify-between">
           <Text size={20}>Find abortion care now</Text>
