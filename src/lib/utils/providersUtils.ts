@@ -12,6 +12,8 @@ import {
 } from '@/schemas/telehealthProvider';
 import { ProvidersItemSchema } from '@/components/complex/BoxProviderItem';
 import { ProviderDetailPageSchema } from '@/pages/ProviderDetailPage';
+import { getStoredData } from '@/lib/utils/localStorageUtils';
+import { StorageNotesSchema } from '../hooks/useNotesLocalStorage';
 // import { SectionListData } from 'react-native';
 
 const createServices = (
@@ -22,12 +24,16 @@ const createServices = (
     .map(([key]) => key);
 };
 
-const formatProviders = (
+const formatProviders = async (
   response: ProvidersSchemaResponse,
-): ProvidersFormatedList => {
+): Promise<ProvidersFormatedList> => {
   const { clinics, next } = response;
+  const storageNotes = (await getStoredData(
+    'euky-notes-storage',
+  )) as StorageNotesSchema;
   const clinicList: ProvidersItemSchema[] = clinics.map(clinic => {
     const [urlSlug] = clinic.url.split('/').slice(-1);
+    const note = storageNotes[clinic.id] as string;
     return {
       id: clinic.id,
       location: `${clinic.streetAddress}, ${clinic.city}, ${clinic.state} ${clinic.zipcode}`,
@@ -36,24 +42,27 @@ const formatProviders = (
       urlSlug: urlSlug,
       providerType: 'provider',
       state: clinic.state,
+      notes: note,
     };
   });
 
   return {
-    // state: 'NA',
-    // stateName: 'National',
     next,
     clinics: clinicList,
   };
 };
 
-const formatTeleProviders = (
+const formatTeleProviders = async (
   response: TelehealthSchemaResponse,
-): ProvidersFormatedList => {
+): Promise<ProvidersFormatedList> => {
   const { telehealthProviders, next } = response;
+  const storageNotes = (await getStoredData(
+    'euky-notes-storage',
+  )) as StorageNotesSchema;
 
   const clinics: ProvidersItemSchema[] = telehealthProviders.map(clinic => {
     const [urlSlug] = clinic.url.split('/').slice(-1);
+    const note = storageNotes[clinic.id] as string;
     return {
       id: clinic.id,
       location: 'Online provider, no travel required',
@@ -62,6 +71,7 @@ const formatTeleProviders = (
       urlSlug: urlSlug,
       providerType: 'teleProvider',
       state: 'NA',
+      notes: note,
     };
   });
 
@@ -79,6 +89,7 @@ const formatSingleProviderDetailPage = (response: {
   const { clinic } = response;
   const result = {
     name: clinic.name,
+    id: clinic.id,
     location: clinic.formattedCityState,
     services: createServices(clinic.services),
     paymentInfo: {
@@ -107,6 +118,7 @@ const formatSingleTeleProviderDetailPage = (response: {
   const { telehealthProvider } = response;
   const result = {
     name: telehealthProvider.name,
+    id: telehealthProvider.id,
     location: 'Online provider, no travel required',
     services: createServices(telehealthProvider.services),
     paymentInfo: {

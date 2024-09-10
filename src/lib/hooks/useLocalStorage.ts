@@ -1,4 +1,5 @@
 import { useState } from 'react';
+
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 type StorageKeys = 'euky-storage';
@@ -14,7 +15,7 @@ export type StorageSchema = {
 };
 
 const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
-  const [dataStorage, setDataStorage] = useState<StorageSchema | undefined>();
+  const [dataStorage, setDataStorage] = useState<StorageSchema>();
 
   const saveStorageData = async (value: StorageSchema) => {
     const stringData = JSON.stringify(value);
@@ -25,16 +26,6 @@ const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
       console.error('Error saving data', e);
     }
   };
-
-  // const updateData = async (updateValue: StorageSchema) => {
-  //   const stringData = JSON.stringify(updateValue);
-  //   console.log(stringData);
-  //   try {
-  //     await AsyncStorage.mergeItem(key, JSON.stringify(stringData));
-  //   } catch (e) {
-  //     console.error('Error saving data', e);
-  //   }
-  // };
 
   const removeStorage = async () => {
     try {

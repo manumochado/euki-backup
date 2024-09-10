@@ -1,0 +1,117 @@
+import { FC, useEffect, useState } from 'react';
+import { View, ViewProps, StyleSheet, Pressable } from 'react-native';
+import Colors from '@/lib/constants/Colors';
+
+import useNotesLocalStorage from '@/lib/hooks/useNotesLocalStorage';
+
+import Overlay from '@/components/ui/Overlay';
+import { Text } from '@/components/ui/CustomText';
+import { Input } from '@/components/ui/Input';
+
+const maxLength: number = 500;
+export type CreateNotesProps = ViewProps & {
+  noteId: string;
+  onOverlayClose: () => void;
+};
+
+const CreateNotes: FC<CreateNotesProps> = ({
+  noteId,
+  onOverlayClose,
+  style,
+  ...rest
+}) => {
+  const { dataNotesStorage, getNotesStoredData, saveNotesStorageData } =
+    useNotesLocalStorage();
+
+  useEffect(() => {
+    getNotesStoredData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [noteId]);
+
+  const [inputNoteValue, setInputNoteValue] = useState<string>('');
+
+  const handleOnChangeText = (text: string) => {
+    setInputNoteValue(text);
+  };
+
+  const handleOnOverlayClose = () => {
+    onOverlayClose();
+  };
+
+  const handleAddNote = async () => {
+    await saveNotesStorageData({
+      ...dataNotesStorage,
+      [noteId]: inputNoteValue,
+    });
+    onOverlayClose();
+  };
+
+  return (
+    <Overlay onOverlayClose={handleOnOverlayClose} style={styles.overlayStyle}>
+      <View style={[style, styles.container]} {...rest}>
+        <View style={styles.headerContainer}>
+          <Pressable onPress={handleOnOverlayClose}>
+            <Text
+              color={Colors.Gray2}
+              style={styles.headerContainerActionsButtonLabel}>
+              CANCEL
+            </Text>
+          </Pressable>
+          <Pressable onPress={handleAddNote}>
+            <Text
+              color={Colors.light.primary}
+              style={styles.headerContainerActionsButtonLabel}>
+              ADD NOTE
+            </Text>
+          </Pressable>
+        </View>
+        <View>
+          <Input
+            defaultValue={
+              dataNotesStorage[noteId]
+                ? (dataNotesStorage[noteId] as string)
+                : ''
+            }
+            onChangeText={handleOnChangeText}
+            maxLength={maxLength}
+            icon="edit"
+            variant="underline"
+          />
+          <Text
+            size={12}
+            color={Colors.light.primary}
+            style={styles.maxLengthLabel}>
+            {inputNoteValue.length}/{maxLength}
+          </Text>
+        </View>
+      </View>
+    </Overlay>
+  );
+};
+
+const styles = StyleSheet.create({
+  overlayStyle: {
+    justifyContent: 'flex-end',
+  },
+  container: {
+    backgroundColor: Colors.white,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+    padding: 12,
+    width: '100%',
+  },
+  headerContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  headerContainerActionsButtonLabel: {
+    fontSize: 12,
+    fontWeight: 'bold',
+  },
+  maxLengthLabel: {
+    marginTop: 10,
+    textAlign: 'right',
+  },
+});
+
+export default CreateNotes;

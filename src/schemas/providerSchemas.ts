@@ -65,6 +65,9 @@ export type ProvidersSchemaResponse = {
   next: string | null;
 };
 
+// FORMATED SCHEMAS //
+// FORMATED SCHEMAS //
+
 export type ProvidersFormatedList = {
   clinics: ProvidersItemSchema[];
   next: string | null;

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { RouteProp, NavigationProp } from '@react-navigation/native';
 import Colors from '@/lib/constants/Colors';
@@ -20,9 +21,11 @@ import LoadingScreen from '@/components/ui/LoadingScreen';
 import Icon from '@/components/ui/Icon';
 import { Button } from '@/components/ui/Button';
 import { AppHeader } from '@/components/ui/Header';
+import CreateNotes from '@/components/complex/CreateNotes';
 
 export type ProviderDetailPageSchema = {
   name: string;
+  id: string;
   location: string;
   services: any[];
   paymentInfo: {
@@ -54,6 +57,11 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
       : useGetTeleProviderBySlug;
 
   const { data, isLoading } = getProviderData(urlSlug, { locale: 'en-US' });
+  const [showNotes, setShowNotes] = useState<boolean>(false);
+
+  const handleOnOverlayClose = () => {
+    setShowNotes(!showNotes);
+  };
 
   if (isLoading) {
     return <LoadingScreen />;
@@ -61,6 +69,12 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
 
   return (
     <View style={styles.container}>
+      {showNotes && (
+        <CreateNotes
+          noteId={data?.id as string}
+          onOverlayClose={handleOnOverlayClose}
+        />
+      )}
       <AppHeader title="Providers" />
       <ScrollView>
         <View style={styles.content}>
@@ -179,6 +193,17 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
           </View>
         </View>
       </ScrollView>
+      <View style={styles.notesButtonContainer}>
+        <Button
+          onPress={handleOnOverlayClose}
+          style={styles.notesButton}
+          color="lightPrimary">
+          <Icon color={Colors.light.primary} size={25} name="edit" />
+          <Text size={16} fontVariant="medium" color={Colors.black}>
+            NOTE
+          </Text>
+        </Button>
+      </View>
     </View>
   );
 };
@@ -220,6 +245,24 @@ const styles = StyleSheet.create({
   inlineItems: {
     alignItems: 'center',
     flexDirection: 'row',
+  },
+  overlay: {
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    height: '100%',
+    left: 0,
+    position: 'absolute',
+    top: 0,
+    width: '100%',
+    zIndex: 1000,
+  },
+  notesButtonContainer: {
+    alignItems: 'flex-end',
+    padding: 16,
+  },
+  notesButton: {
+    flexDirection: 'row',
+    gap: 4,
+    justifyContent: 'center',
   },
 });
 

@@ -107,8 +107,8 @@ export async function FetchAllProviders(pageParams: PageParamsType) {
   const data = await response.json();
 
   const formatedData = isTelehealth
-    ? formatTeleProviders(data as TelehealthSchemaResponse)
-    : formatProviders(data as ProvidersSchemaResponse);
+    ? await formatTeleProviders(data as TelehealthSchemaResponse)
+    : await formatProviders(data as ProvidersSchemaResponse);
 
   return {
     data: formatedData,

@@ -23,6 +23,7 @@ export type ProvidersItemSchema = {
   urlSlug: string;
   providerType: 'provider' | 'teleProvider';
   state: keyof typeof USA_STATES;
+  notes?: string;
 };
 
 interface BoxProviderItemProps {
@@ -72,13 +73,14 @@ const BoxProviderItem: FC<BoxProviderItemProps> = (
           </View>
         ))}
       </View>
-      {/* <View style={[styles.inlineItems, styles.footer]}>
-        <Icon size={24} name="pin" color={Colors.light.primary} />
-        <Text style={styles.comments} color={Colors.Gray2}>
-          I like that they do ultrasound and visit on the same day. I like that
-          they do ultrasound and visit on the same day.
-        </Text>
-      </View> */}
+      {provider.notes && (
+        <View style={[styles.inlineItems, styles.footer]}>
+          <Icon size={24} name="pin" color={Colors.light.primary} />
+          <Text style={styles.comments} color={Colors.Gray2}>
+            {provider.notes}
+          </Text>
+        </View>
+      )}
     </Pressable>
   );
 };
@@ -101,6 +103,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   comments: {
+    paddingRight: 16,
     fontStyle: 'italic',
     overflow: 'hidden',
     flex: 1,
