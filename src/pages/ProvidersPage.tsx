@@ -1,5 +1,5 @@
 import { SectionList, StyleSheet, View } from 'react-native';
-import { NavigationProp } from '@react-navigation/native';
+import { NavigationProp, useFocusEffect } from '@react-navigation/native';
 
 import Colors from '@/lib/constants/Colors';
 import { useInfiniteQuery } from '@tanstack/react-query';
@@ -11,6 +11,9 @@ import { Text } from '@/components/ui/CustomText';
 import LoadingScreen from '@/components/ui/LoadingScreen';
 import { AppHeader } from '@/components/ui/Header';
 import { AlertBox } from '@/components/ui/AlertBox';
+import OverlayOnboarding from '@/components/ui/svg/OverlayOnboarding';
+
+import useLocalStorage from '@/lib/hooks/useLocalStorage';
 
 import {
   FetchAllProviders,
@@ -18,17 +21,18 @@ import {
 } from '@/adapters/providersAdapters';
 import { groupClinicsByStates } from '@/lib/utils/providersUtils';
 import { HeaderProviders } from '@/components/complex/HeaderProviders';
+import { useCallback } from 'react';
 
 type ProvidersPageProps = {
   navigation: NavigationProp<any>;
 };
 
 const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
+  const { dataStorage, saveStorageData, getStoredData } = useLocalStorage();
   const initialParams: PageParamsType = {
     state: 0,
     nextPage: null,
   };
-
   const { data, isFetching, isFetchingNextPage, fetchNextPage } =
     useInfiniteQuery({
       queryKey: ['projects'],
@@ -54,10 +58,31 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
       providerType,
     });
   };
+  const handleFinishOnboarding = (): void => {
+    const newLocalState = {
+      ...dataStorage,
+      userActions: {
+        onBoardingEnd: true,
+      },
+    };
+    saveStorageData(newLocalState);
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      getStoredData();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []),
+  );
 
   return (
     <View style={styles.container}>
       {(isFetching || isFetchingNextPage) && <LoadingScreen />}
+
+      {!isFetching && !dataStorage?.userActions?.onBoardingEnd && (
+        <OverlayOnboarding onFinished={handleFinishOnboarding} />
+      )}
+
       <AppHeader navLink="welcome" title="Find care" />
       <HeaderProviders />
 

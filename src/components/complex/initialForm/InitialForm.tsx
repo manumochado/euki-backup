@@ -30,7 +30,7 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
   const [currentPosition, setCurrentPosition] = useState(0);
   const scrollRef = useRef<SwiperFlatList>(null);
   const navigation = useNavigation<any>();
-  const { saveStorageData } = useLocalStorage();
+  const { saveStorageData, dataStorage } = useLocalStorage();
 
   const [formResponses, setFormResponses] = useState<
     StorageSchema['userResponse']
@@ -62,6 +62,7 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
     setFormResponses(newFormData);
     if (isLastSlider) {
       saveStorageData({
+        ...dataStorage,
         userResponse: newFormData,
       });
       navigation.navigate('providers');

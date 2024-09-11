@@ -12,6 +12,9 @@ export type StorageSchema = {
     howFarCanTravel?: string;
     deleteDataOn?: string;
   };
+  userActions?: {
+    onBoardingEnd?: boolean;
+  };
 };
 
 const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
