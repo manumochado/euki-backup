@@ -1,4 +1,4 @@
-const USA_STATES = {
+const USA_STATES: { [key: string]: string } = {
   NA: 'National',
   AL: 'Alabama',
   AK: 'Alaska',

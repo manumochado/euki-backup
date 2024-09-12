@@ -8,7 +8,7 @@ export type AlertBoxProps = ViewProps & {
   type?: 'warning' | 'success';
 };
 
-const AlertBox: FC<AlertBoxProps> = (props: AlertBoxProps) => {
+const AlertBox: FC<AlertBoxProps> = props => {
   const { style, title, type = 'warning', children, ...rest } = props;
 
   return (

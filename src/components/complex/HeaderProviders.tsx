@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, useState } from 'react';
 import Colors from '@/lib/constants/Colors';
 import {
   ImageBackground,
@@ -9,6 +9,7 @@ import {
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/CustomText';
 import { useNavigation, useRoute } from '@react-navigation/native';
+import Filters from '@/components/complex/Filters';
 
 const activeBrlurImage: ImageSourcePropType = require('@/assets/images/blur_active.png');
 
@@ -16,6 +17,15 @@ export const HeaderProviders: FC = () => {
   const navigation = useNavigation<any>();
   const currentRoute = useRoute();
   const routeName = currentRoute.name;
+  const [openFilters, setOpenFilters] = useState<boolean>(false);
+
+  const handleFilter = (): void => {
+    setOpenFilters(!openFilters);
+  };
+
+  if (openFilters) {
+    return <Filters onCancel={handleFilter} />;
+  }
 
   return (
     <View>
@@ -76,6 +86,7 @@ export const HeaderProviders: FC = () => {
           </Text>
         </Button>
         <Button
+          onPress={handleFilter}
           style={[styles.buttons, styles.buttons_simple, styles.buttons_right]}
           shape="square"
           color="white"
