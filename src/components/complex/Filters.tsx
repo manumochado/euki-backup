@@ -2,7 +2,6 @@ import { FC, useState } from 'react';
 import { View, StyleSheet, Pressable, ScrollView } from 'react-native';
 
 import Colors from '@/lib/constants/Colors';
-import { USA_STATES } from '@/lib/constants/usaStates';
 
 import { Text } from '@/components/ui/CustomText';
 import { ExpandedText } from '@/components/ui/ExpandedText';
@@ -156,7 +155,7 @@ const Filters: FC<FiltersProps> = props => {
 
       <View style={styles.footer}>
         <View>
-          <Button>
+          <Button onPress={handleOnFilter}>
             <Text color={Colors.white}>SHOW RESULTS</Text>
           </Button>
         </View>
