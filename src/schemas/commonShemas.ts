@@ -1,3 +1,3 @@
 export type KeyValueType = {
-  [key: string]: string | number;
+  [key: string]: any;
 };

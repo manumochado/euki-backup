@@ -30,8 +30,8 @@ type WelcomePageProps = {
 
 const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
   const { dataStorage, getStoredData } = useLocalStorage();
+  const isUserDataRecolected = !!dataStorage;
   const handlePress = (): void => {
-    const isUserDataRecolected = !!dataStorage;
     if (isUserDataRecolected) {
       navigation.navigate('providers');
     } else {
@@ -73,7 +73,9 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
 
       <View style={styles.container}>
         <Button onPress={handlePress}>
-          <Text color={Colors.white}>FIND CARE NOW</Text>
+          <Text color={Colors.white}>
+            {isUserDataRecolected ? 'SEE CARE RESULTS' : 'FIND CARE NOW'}
+          </Text>
         </Button>
       </View>
 
@@ -184,7 +186,9 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
 
       <View style={styles.container}>
         <Button onPress={handlePress}>
-          <Text color={Colors.white}>FIND CARE NOW</Text>
+          <Text color={Colors.white}>
+            {isUserDataRecolected ? 'SEE CARE RESULTS' : 'FIND CARE NOW'}
+          </Text>
         </Button>
       </View>
     </ScrollView>

@@ -1,6 +1,7 @@
 import { KeyValueType } from '@/schemas/commonShemas';
+import { USA_STATES } from '@/lib/constants/usaStates';
 
-const convertToSentence = (string: string): string => {
+export const convertToSentence = (string: string): string => {
   const pascalCamelRegex = /([a-z])([A-Z])/g;
 
   const camelCaseString = string.replace(/_/g, ' ');
@@ -13,7 +14,7 @@ const convertToSentence = (string: string): string => {
   return capitalizedString;
 };
 
-const convertToQuery = (params: KeyValueType): string => {
+export const convertToQuery = (params: KeyValueType): string => {
   if (!params) {
     return '';
   }
@@ -28,9 +29,18 @@ const convertToQuery = (params: KeyValueType): string => {
   return `?${queryString}`;
 };
 
-const transformToPhoneNumber = (number: string): string => {
+export const transformToPhoneNumber = (number: string): string => {
   const digitsOnly = number.replace(/\D/g, '');
   return `tel:+${digitsOnly}`;
 };
 
-export { convertToSentence, convertToQuery, transformToPhoneNumber };
+export const getRegionName = (value: string): string | undefined => {
+  return Object.keys(USA_STATES).find(key => USA_STATES[key] === value);
+};
+
+export const formatRegionsListAsShortName = (regions?: string[]): string => {
+  if (regions) {
+    return regions.map(key => getRegionName(key)).join(', ');
+  }
+  return '';
+};

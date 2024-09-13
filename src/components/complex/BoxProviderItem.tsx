@@ -2,24 +2,19 @@ import { FC } from 'react';
 import { View, StyleSheet, Pressable } from 'react-native';
 
 import Colors from '@/lib/constants/Colors';
-import { convertToSentence } from '@/lib/utils/stringUtils';
 
 import Icon from '@/components/ui/Icon';
 import { Text } from '@/components/ui/CustomText';
-import { RankingIcons } from '@/components/ui/RankingIcons';
+// import { RankingIcons } from '@/components/ui/RankingIcons';
 
 import { USA_STATES } from '@/lib/constants/usaStates';
-
-// const icons = new Map<string, string>([
-//   ['test1', 'RankingIcons.AmbulatoryCare'],
-//   ['test', 'RankingIcons.ambulatoryCare'],
-// ]);
+import { KeyValueType } from '@/schemas/commonShemas';
 
 export type ProvidersItemSchema = {
   id: string;
   location: string;
   name: string;
-  services: string[];
+  services: KeyValueType;
   urlSlug: string;
   providerType: 'provider' | 'teleProvider';
   state: keyof typeof USA_STATES;
@@ -52,26 +47,10 @@ const BoxProviderItem: FC<BoxProviderItemProps> = (
         </View>
       </View>
       <View style={styles.body}>
-        {provider.services.map(service => (
-          <View key={service} style={styles.justifyBetween}>
-            <View style={[styles.inlineItems]}>
-              <Icon
-                size={24}
-                name="medication-abortion"
-                color={Colors.light.secondary}
-              />
-              <Text>{convertToSentence(service)}: </Text>
-              <Icon
-                size={24}
-                name="pills-by-mail"
-                color={Colors.light.secondary}
-              />
-            </View>
-            <View style={[styles.inlineItems]}>
-              <RankingIcons value={2} />
-            </View>
-          </View>
-        ))}
+        <CreateServices
+          services={provider.services}
+          providerType={provider.providerType}
+        />
       </View>
       {provider.notes && (
         <View style={[styles.inlineItems, styles.footer]}>
@@ -82,6 +61,63 @@ const BoxProviderItem: FC<BoxProviderItemProps> = (
         </View>
       )}
     </Pressable>
+  );
+};
+
+const CreateServices = (props: {
+  services: KeyValueType;
+  providerType: string;
+}) => {
+  const { services, providerType } = props;
+  const { medicaid, surgical, medicalByMail } = services;
+
+  return (
+    <View>
+      {providerType === 'teleProvider' && (
+        <View style={[styles.inlineItems, styles.service]}>
+          <Icon
+            size={24}
+            name="medication-abortion"
+            color={Colors.light.secondary}
+          />
+          <Text>Medication: </Text>
+          <Icon size={24} name="pills-by-mail" color={Colors.light.secondary} />
+        </View>
+      )}
+
+      {medicaid === true && providerType === 'provider' && (
+        <View style={[styles.inlineItems, styles.service]}>
+          <Icon
+            size={24}
+            name="medication-abortion"
+            color={Colors.light.secondary}
+          />
+          <Text>Medication: </Text>
+          {surgical === true && (
+            <Icon size={24} name="in-clinic" color={Colors.light.secondary} />
+          )}
+          {medicalByMail === true && (
+            <Icon
+              size={24}
+              name="pills-by-mail"
+              color={Colors.light.secondary}
+            />
+          )}
+        </View>
+      )}
+
+      {medicaid === surgical && providerType === 'provider' && (
+        <View style={[styles.inlineItems, styles.service]}>
+          <Icon
+            size={24}
+            name="procedural-abortion"
+            color={Colors.light.secondary}
+          />
+          <Text>Procedural: </Text>
+          <Icon size={24} name="in-clinic" color={Colors.light.secondary} />
+        </View>
+      )}
+    </View>
   );
 };
 
@@ -107,6 +143,11 @@ const styles = StyleSheet.create({
     fontStyle: 'italic',
     overflow: 'hidden',
     flex: 1,
+  },
+  service: {
+    gap: 5,
+    marginBottom: 2,
+    marginTop: 2,
   },
   header: {
     flexDirection: 'row',

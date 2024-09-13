@@ -21,7 +21,8 @@ import {
 } from '@/adapters/providersAdapters';
 import { groupClinicsByStates } from '@/lib/utils/providersUtils';
 import { HeaderProviders } from '@/components/complex/HeaderProviders';
-import { useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { ClinicsGroupByState } from '@/schemas/providerSchemas';
 
 type ProvidersPageProps = {
   navigation: NavigationProp<any>;
@@ -46,8 +47,20 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
       },
     });
 
-  const clinics = data?.pages.flatMap(page => page?.data.clinics) || [];
-  const groupedClinics = groupClinicsByStates(clinics);
+  // DATA FORMAT
+  const [groupedClinics, setGroupedClinics] = useState<ClinicsGroupByState[]>(
+    [],
+  );
+  useEffect(() => {
+    if (!isFetching && !isFetchingNextPage && data) {
+      const clinics = data.pages.flatMap(page => page?.data.clinics) || [];
+      const areClinicsUndefined = clinics[0] === undefined;
+      if (!areClinicsUndefined) {
+        setGroupedClinics(groupClinicsByStates(clinics));
+      }
+    }
+  }, [data, isFetching, isFetchingNextPage]);
+  // END DATA FORMAT
 
   const handleOnPressProvider = (
     urlSlug: string,

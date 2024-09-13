@@ -1,29 +1,66 @@
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { SectionList, StyleSheet, View } from 'react-native';
 import { NavigationProp } from '@react-navigation/native';
+import { useInfiniteQuery } from '@tanstack/react-query';
 
-import Colors from '@/lib/constants/Colors';
+import { FetchAllSupports, PageParamsType } from '@/adapters/supportAdapters';
+
+import { AppHeader } from '@/components/ui/Header';
+import { HeaderProviders } from '@/components/complex/HeaderProviders';
 import BoxSuppportItem from '@/components/complex/BoxSupportItem';
 import { AlertBox } from '@/components/ui/AlertBox';
 import LoadingScreen from '@/components/ui/LoadingScreen';
 
-import { useGetSupports } from '@/adapters/supportAdapters';
-import { AppHeader } from '@/components/ui/Header';
-import { HeaderProviders } from '@/components/complex/HeaderProviders';
+import Colors from '@/lib/constants/Colors';
+import { groupSupportsByStates } from '@/lib/utils/supportsUtils';
+import { SupportsGroupByState } from '@/schemas/supportSchemas';
+import { Text } from '@/components/ui/CustomText';
+import { USA_STATES } from '@/lib/constants/usaStates';
 
 type ProfileScreenProps = {
   navigation: NavigationProp<any>;
 };
 
 const SupportPage = ({ navigation }: ProfileScreenProps) => {
-  const getProvidersPayload = {
-    state: 'CA',
-    locale: 'en-US',
+  const initialParams: PageParamsType = {
+    state: 0,
+    nextPage: null,
   };
-  const { data, isLoading } = useGetSupports(getProvidersPayload);
 
-  if (isLoading) {
-    return <LoadingScreen />;
-  }
+  const { data, isFetching, isFetchingNextPage, fetchNextPage } =
+    useInfiniteQuery({
+      queryKey: ['projects'],
+      queryFn: ({ pageParam }) => FetchAllSupports(pageParam),
+      initialPageParam: initialParams,
+      getNextPageParam: lastPage => {
+        return {
+          state: lastPage?.state as number,
+          nextPage: lastPage?.data.next ? lastPage.data.next : null,
+        };
+      },
+    });
+
+  // DATA FORMAT
+  const [groupedSupports, setGroupedSupports] = useState<
+    SupportsGroupByState[]
+  >([]);
+  useEffect(() => {
+    if (!isFetching && !isFetchingNextPage && data?.pages) {
+      const supportOrgs =
+        data?.pages.flatMap(page => page?.data.supportOrgs) || [];
+
+      const aresupportOrgsUndefined = supportOrgs[0] === undefined;
+      if (!aresupportOrgsUndefined) {
+        setGroupedSupports(groupSupportsByStates(supportOrgs));
+        if (supportOrgs.length < 10) {
+          fetchNextPage();
+        }
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, isFetching, isFetchingNextPage]);
+
+  // END DATA FORMAT
 
   const handleOnPressSupport = (urlSlug: string): void => {
     navigation.navigate('supportDetail', {
@@ -33,27 +70,33 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
 
   return (
     <View style={styles.container}>
+      {(isFetching || isFetchingNextPage) && <LoadingScreen />}
       <AppHeader navLink="welcome" title="Find care" />
       <HeaderProviders />
-      <ScrollView>
-        {data?.map(({ state, stateName, supports }) => (
-          <View key={state}>
-            <AlertBox
-              style={styles.alertBox}
-              type="success"
-              title={stateName}
-            />
-            {supports?.map(support => (
-              <View key={support.id}>
-                <BoxSuppportItem
-                  onPress={handleOnPressSupport}
-                  support={support}
-                />
-              </View>
-            ))}
-          </View>
-        ))}
-      </ScrollView>
+      <SectionList
+        sections={groupedSupports}
+        keyExtractor={(item, index) => `${item.id}-${index}`}
+        renderSectionHeader={({ section: { state } }) => (
+          <AlertBox
+            style={styles.alertBox}
+            type="success"
+            title={USA_STATES[state]}>
+            {state === 'NA' && (
+              <Text>
+                These providers serve all states, but accessing care may come
+                with some legal risk.
+              </Text>
+            )}
+          </AlertBox>
+        )}
+        renderItem={({ item }) => (
+          <BoxSuppportItem onPress={handleOnPressSupport} support={item} />
+        )}
+        onEndReached={() => {
+          fetchNextPage();
+        }}
+        scrollEventThrottle={16}
+      />
     </View>
   );
 };

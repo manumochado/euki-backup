@@ -1,27 +1,8 @@
-type SupportSubserviceSchema = {
-  modelName: string;
-  id: string;
-  key: string;
-  label: string;
-  category: string[];
-  optionType: string;
-  active: boolean;
-  hideOnCard: boolean;
-  hideOnForm: boolean;
-  listingOrder: number;
-};
+import { SupportItemSchema } from '@/components/complex/BoxSupportItem';
+import { USA_STATES } from '@/lib/constants/usaStates';
+import { KeyValueType } from './commonShemas';
 
-type SupportServiceSchema = {
-  id: string;
-  key: string;
-  label: string;
-  category: string;
-  icon: string;
-  subservices: SupportSubserviceSchema[];
-  hideOnCard: boolean;
-  isOrgType: boolean;
-  listingOrder: number;
-};
+type SupportServiceSchema = KeyValueType;
 
 type SupportStatusSchema = {
   closure: string;
@@ -29,7 +10,7 @@ type SupportStatusSchema = {
   preview: string;
 };
 
-type SupportOrgSchema = {
+export type SupportOrgSchema = {
   id: string;
   aka: string;
   name: string;
@@ -53,19 +34,12 @@ export type SupportResponse = {
 // FORMATED SCHEMAS //
 // FORMATED SCHEMAS //
 
-export type SupportFormated = {
-  id: string;
-  regions: string[];
-  name: string;
-  services: string[];
-  urlSlug: string;
-};
-
-export type SupportsFormatedState = {
-  state: string;
-  stateName: string;
+export type SupportsFormatedList = {
+  supportOrgs: SupportItemSchema[];
   next: string | null;
-  supports: SupportFormated[];
 };
 
-export type SupportsFormatedList = SupportsFormatedState[];
+export type SupportsGroupByState = {
+  state: keyof typeof USA_STATES;
+  data: SupportItemSchema[];
+};

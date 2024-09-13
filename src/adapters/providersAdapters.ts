@@ -16,7 +16,7 @@ import {
 import {
   TelehealthProviderSchema,
   TelehealthSchemaResponse,
-} from '@/schemas/telehealthProvider';
+} from '@/schemas/telehealthProviderSchemas';
 
 import { convertToQuery } from '@/lib/utils/stringUtils';
 import { QueryFunctionContext, useQuery } from '@tanstack/react-query';

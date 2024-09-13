@@ -1,28 +1,30 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { RouteProp, NavigationProp } from '@react-navigation/native';
+
 import Colors from '@/lib/constants/Colors';
 
-// import {
-//   useGetTeleProviderBySlug,
-//   useGetProviderBySlug,
-// } from '@/adapters/providersAdapters';
-
-// import {
-//   transformToPhoneNumber,
-//   convertToSentence,
-// } from '@/lib/utils/stringUtils';
+import { useGetSupportBySlug } from '@/adapters/supportAdapters';
 
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import { HoursSchema } from '@/schemas/providerSchemas';
 
+import {
+  convertToSentence,
+  formatRegionsListAsShortName,
+  transformToPhoneNumber,
+} from '@/lib/utils/stringUtils';
+
 import { Text } from '@/components/ui/CustomText';
-// import LoadingScreen from '@/components/ui/LoadingScreen';
 import Icon from '@/components/ui/Icon';
 import { Button } from '@/components/ui/Button';
 import { AppHeader } from '@/components/ui/Header';
+import LoadingScreen from '@/components/ui/LoadingScreen';
+import { useState } from 'react';
+import CreateNotes from '@/components/complex/CreateNotes';
 
 export type SupportDetailPageSchema = {
   name: string;
+  id: string;
   location: string;
   services: any[];
   paymentInfo: {
@@ -45,30 +47,36 @@ type SupportDetailPageProps = {
 };
 
 const SupportDetailPage = ({ route }: SupportDetailPageProps) => {
-  console.log(route.params);
-  // const { params } = route;
-  // const { providerType, urlSlug } = params;
+  const { params } = route;
+  const { urlSlug } = params;
 
-  // const getProviderData =
-  //   providerType === 'provider'
-  //     ? useGetProviderBySlug
-  //     : useGetTeleProviderBySlug;
+  const { data, isLoading } = useGetSupportBySlug(urlSlug, { locale: 'en-US' });
+  const regions: string = formatRegionsListAsShortName(data?.regions);
 
-  // const { data, isLoading } = getProviderData(urlSlug, { locale: 'en-US' });
+  const [showNotes, setShowNotes] = useState<boolean>(false);
+  const handleOnOverlayClose = () => {
+    setShowNotes(!showNotes);
+  };
 
-  // if (isLoading) {
-  //   return <LoadingScreen />;
-  // }
+  if (isLoading) {
+    return <LoadingScreen />;
+  }
 
   return (
     <View style={styles.container}>
+      {showNotes && (
+        <CreateNotes
+          noteId={data?.id as string}
+          onOverlayClose={handleOnOverlayClose}
+        />
+      )}
       <AppHeader title="Support" />
       <ScrollView>
         <View style={styles.content}>
           <View style={[styles.header]}>
             <View className="basis-11/12">
-              <Text size={20}>Access Reproductive Care - Southeast</Text>
-              <Text>AL, FL, GA, MS, SC, TN</Text>
+              <Text size={20}>{data?.name}</Text>
+              <Text className="mt-2">{regions}</Text>
             </View>
             <View className="basis-1/12">
               <Icon size={24} name="pin" color={Colors.light.primary} />
@@ -81,14 +89,24 @@ const SupportDetailPage = ({ route }: SupportDetailPageProps) => {
             </Text>
             <View className="mt-3">
               <View style={styles.justifyBetween}>
-                <View style={[styles.inlineItems]}>
+                <View className="gap-2" style={[styles.inlineItems]}>
                   <Icon
                     size={24}
                     name="financial-support"
                     color={Colors.light.secondary}
                   />
-                  <Text className="ml-5">Financial </Text>
+                  <Text>Financial </Text>
                 </View>
+              </View>
+              <View className="pl-5">
+                {data?.services.map(service => (
+                  <View className="mb-2 mt-2">
+                    <Text>
+                      <Text color={Colors.light.secondary}> • </Text>
+                      {convertToSentence(service.key)}
+                    </Text>
+                  </View>
+                ))}
               </View>
             </View>
           </View>
@@ -98,31 +116,7 @@ const SupportDetailPage = ({ route }: SupportDetailPageProps) => {
               Eligibility
             </Text>
             <View className="mt-3">
-              <Text>
-                ARC - Southeast is for Southerners living in Alabama, Florida,
-                Georgia, Mississippi, South Carolina, and Tennessee and seeking
-                abortion in or out of state. This fund considers themselves a
-                secondary source of funding. They ask that you reach out to them
-                after the following options have been exhausted (or if you are
-                ineligible for the following): ARC - Southeast is for
-                Southerners living in Alabama, Florida, Georgia, Mississippi,
-                South Carolina, and Tennessee and seeking abortion in or out of
-                state. This fund considers themselves a secondary source of
-                funding. They ask that you reach out to them after the following
-                options have been exhausted (or if you are ineligible for the
-                following): ARC - Southeast is for Southerners living in
-                Alabama, Florida, Georgia, Mississippi, South Carolina, and
-                Tennessee and seeking abortion in or out of state. This fund
-                considers themselves a secondary source of funding. They ask
-                that you reach out to them after the following options have been
-                exhausted (or if you are ineligible for the following): ARC -
-                Southeast is for Southerners living in Alabama, Florida,
-                Georgia, Mississippi, South Carolina, and Tennessee and seeking
-                abortion in or out of state. This fund considers themselves a
-                secondary source of funding. They ask that you reach out to them
-                after the following options have been exhausted (or if you are
-                ineligible for the following):
-              </Text>
+              <Text>{data?.eligibility}</Text>
             </View>
           </View>
 
@@ -132,35 +126,42 @@ const SupportDetailPage = ({ route }: SupportDetailPageProps) => {
             </Text>
             <View className="mt-3">
               <View style={styles.buttons}>
-                <Button
-                  style={styles.button}
-                  linkingUrl="www.google.com"
-                  color="primaryInverse">
-                  <Text color={Colors.light.primary}>Visit website</Text>
-                </Button>
+                {data?.website && (
+                  <Button
+                    style={styles.button}
+                    linkingUrl={data?.website}
+                    color="primaryInverse">
+                    <Text color={Colors.light.primary}>Visit website</Text>
+                  </Button>
+                )}
 
-                <Button
-                  style={styles.button}
-                  linkingUrl="www.google.com"
-                  color="primaryInverse">
-                  <Text color={Colors.light.primary}>Call support org</Text>
-                </Button>
+                {data?.helplinePhone && (
+                  <Button
+                    style={styles.button}
+                    linkingUrl={transformToPhoneNumber(data.helplinePhone)}
+                    color="primaryInverse">
+                    <Text color={Colors.light.primary}>Call Provider</Text>
+                  </Button>
+                )}
               </View>
 
-              <View className="mt-3">
-                <Text size={14} color={Colors.Gray2}>
-                  Website:
-                </Text>
-                <Text color={Colors.light.primary}>
-                  https://arc-southeast.org/assistance-form/
-                </Text>
-              </View>
-              <View className="mt-3">
-                <Text size={14} color={Colors.Gray2}>
-                  Phone number:
-                </Text>
-                <Text color={Colors.light.primary}>(855) 227-2475</Text>
-              </View>
+              {data?.website && (
+                <View className="mt-3">
+                  <Text size={14} color={Colors.Gray2}>
+                    Website:
+                  </Text>
+                  <Text color={Colors.light.primary}>{data?.website}</Text>
+                </View>
+              )}
+
+              {data?.helplinePhone && (
+                <View className="mt-3">
+                  <Text size={14} color={Colors.Gray2}>
+                    Phone number:
+                  </Text>
+                  <Text color={Colors.light.primary}>{data.helplinePhone}</Text>
+                </View>
+              )}
             </View>
           </View>
 
@@ -172,6 +173,17 @@ const SupportDetailPage = ({ route }: SupportDetailPageProps) => {
           </View>
         </View>
       </ScrollView>
+      <View style={styles.notesButtonContainer}>
+        <Button
+          onPress={handleOnOverlayClose}
+          style={styles.notesButton}
+          color="lightPrimary">
+          <Icon color={Colors.light.primary} size={25} name="edit" />
+          <Text size={16} fontVariant="medium" color={Colors.black}>
+            NOTE
+          </Text>
+        </Button>
+      </View>
     </View>
   );
 };
@@ -213,6 +225,15 @@ const styles = StyleSheet.create({
   inlineItems: {
     alignItems: 'center',
     flexDirection: 'row',
+  },
+  notesButtonContainer: {
+    alignItems: 'flex-end',
+    padding: 16,
+  },
+  notesButton: {
+    flexDirection: 'row',
+    gap: 4,
+    justifyContent: 'center',
   },
 });
 

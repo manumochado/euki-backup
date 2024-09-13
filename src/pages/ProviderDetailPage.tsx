@@ -10,11 +10,12 @@ import {
 
 import {
   transformToPhoneNumber,
-  convertToSentence,
+  // convertToSentence,
 } from '@/lib/utils/stringUtils';
 
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import { HoursSchema } from '@/schemas/providerSchemas';
+import { KeyValueType } from '@/schemas/commonShemas';
 
 import { Text } from '@/components/ui/CustomText';
 import LoadingScreen from '@/components/ui/LoadingScreen';
@@ -27,7 +28,7 @@ export type ProviderDetailPageSchema = {
   name: string;
   id: string;
   location: string;
-  services: any[];
+  services: KeyValueType;
   paymentInfo: {
     financialSupport?: string;
     medicaid?: string;
@@ -88,34 +89,22 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
             </View>
           </View>
 
-          {data && data.services.length > 0 && (
+          {data && (
             <View style={[styles.boxBorderTop]}>
               <Text className="text-center" size={20}>
                 Abortion services
               </Text>
               <View className="mt-3">
-                {data?.services.map(service => (
-                  <View key={service} style={styles.justifyBetween}>
-                    <View style={[styles.inlineItems]}>
-                      <Icon
-                        size={24}
-                        name="medication-abortion"
-                        color={Colors.light.secondary}
-                      />
-                      <Text>{convertToSentence(service)}: </Text>
-                      <Icon
-                        size={24}
-                        name="pills-by-mail"
-                        color={Colors.light.secondary}
-                      />
-                    </View>
-                  </View>
-                ))}
+                <CreateServices
+                  services={data.services}
+                  providerType={providerType}
+                />
               </View>
             </View>
           )}
 
-          {data?.paymentInfo.financialSupport && data?.paymentInfo.medicaid && (
+          {(data?.paymentInfo.financialSupport ||
+            data?.paymentInfo.medicaid) && (
             <View style={[styles.boxBorderTop]}>
               <Text className="text-center" size={20}>
                 Payment info
@@ -204,6 +193,68 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
           </Text>
         </Button>
       </View>
+    </View>
+  );
+};
+
+const CreateServices = (props: {
+  services: KeyValueType;
+  providerType: string;
+}) => {
+  const { services, providerType } = props;
+
+  const { medical, medLmp, surgical, surgicalLmp, medicalByMail, legalstatus } =
+    services;
+
+  return (
+    <View>
+      {(medical === true || providerType === 'teleProvider') && (
+        <View>
+          <View style={[styles.inlineItems]}>
+            <Icon
+              size={24}
+              name="medication-abortion"
+              color={Colors.light.secondary}
+            />
+            <Text color={Colors.light.primary}> Medication abortion </Text>
+            {medLmp && <Text>up to {services.medLmp} weeks</Text>}
+          </View>
+          {medical === true && (
+            <View className="ml-5" style={[styles.inlineItems]}>
+              <Icon size={24} name="in-clinic" color={Colors.light.secondary} />
+              <Text color={Colors.light.primary}> In clinic visit </Text>
+            </View>
+          )}
+          {(medicalByMail === true || legalstatus === 'legal') && (
+            <View className="ml-5" style={[styles.inlineItems]}>
+              <Icon
+                size={24}
+                name="virtual-visit"
+                color={Colors.light.secondary}
+              />
+              <Text color={Colors.light.primary}> Virtual visit </Text>
+            </View>
+          )}
+        </View>
+      )}
+
+      {surgical === true && (
+        <View>
+          <View className="mt-5" style={[styles.inlineItems]}>
+            <Icon
+              size={24}
+              name="procedural-abortion"
+              color={Colors.light.secondary}
+            />
+            <Text color={Colors.light.primary}> Procedural abortion </Text>
+            <Text>up to {surgicalLmp} weeks</Text>
+          </View>
+          <View className="ml-7" style={[styles.inlineItems]}>
+            <Icon size={24} name="in-clinic" color={Colors.light.secondary} />
+            <Text color={Colors.light.primary}> In clinic visit </Text>
+          </View>
+        </View>
+      )}
     </View>
   );
 };

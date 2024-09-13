@@ -1,11 +1,6 @@
-export type TelehealthServicesSchema = {
-  additionalInfo: string;
-  earliest: number;
-  medLmp: number;
-  translation: string;
-  counseling: boolean;
-  advancedProvision: boolean;
-};
+import { KeyValueType } from './commonShemas';
+
+export type TelehealthServicesSchema = KeyValueType;
 
 export type TelehealthProviderSchema = {
   acn: boolean;

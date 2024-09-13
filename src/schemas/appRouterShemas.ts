@@ -7,7 +7,9 @@ export type AppRootShema = {
     urlSlug: string;
     providerType: ProvidersItemSchema['providerType'];
   };
-  supportDetail: {};
+  supportDetail: {
+    urlSlug: string;
+  };
   welcome: undefined;
   welcomeForm: undefined;
 };

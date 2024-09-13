@@ -5,10 +5,22 @@ import Colors from '@/lib/constants/Colors';
 
 import Icon from '@/components/ui/Icon';
 import { Text } from '@/components/ui/CustomText';
-import { SupportFormated } from '@/schemas/supportSchemas';
+import { KeyValueType } from '@/schemas/commonShemas';
+import { USA_STATES } from '@/lib/constants/usaStates';
+import { formatRegionsListAsShortName } from '@/lib/utils/stringUtils';
+
+export type SupportItemSchema = {
+  id: string;
+  regions: string[];
+  name: string;
+  services: KeyValueType;
+  urlSlug: string;
+  notes?: string;
+  state: keyof typeof USA_STATES;
+};
 
 interface BoxSuppportItemProps {
-  support: SupportFormated;
+  support: SupportItemSchema;
   onPress?: Function;
 }
 
@@ -26,7 +38,7 @@ const BoxSuppportItem: FC<BoxSuppportItemProps> = (
       <View style={[styles.header]}>
         <View className="basis-11/12">
           <Text color={Colors.light.primary}>{support.name}</Text>
-          <Text size={14}>{support.regions}</Text>
+          <Text size={14}>{formatRegionsListAsShortName(support.regions)}</Text>
         </View>
         <View className="basis-1/12">
           <Icon size={24} name="pin" color={Colors.light.primary} />
@@ -34,14 +46,14 @@ const BoxSuppportItem: FC<BoxSuppportItemProps> = (
       </View>
       <View style={styles.body}>
         <View style={styles.containerIcons}>
-          {support.services.map(service => (
+          {/* {support.services.map(service => (
             <Icon
               key={service}
               size={24}
               name="pills-by-mail"
               color={Colors.light.secondary}
             />
-          ))}
+          ))} */}
         </View>
       </View>
     </Pressable>

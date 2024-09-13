@@ -1,6 +1,5 @@
 import {
   ProvidersSchemaResponse,
-  ServicesSchema,
   ProvidersFormatedList,
   ClinicSchema,
   ClinicsGroupByState,
@@ -8,21 +7,11 @@ import {
 import {
   TelehealthProviderSchema,
   TelehealthSchemaResponse,
-  TelehealthServicesSchema,
-} from '@/schemas/telehealthProvider';
+} from '@/schemas/telehealthProviderSchemas';
 import { ProvidersItemSchema } from '@/components/complex/BoxProviderItem';
 import { ProviderDetailPageSchema } from '@/pages/ProviderDetailPage';
 import { getStoredData } from '@/lib/utils/localStorageUtils';
 import { StorageNotesSchema } from '../hooks/useNotesLocalStorage';
-// import { SectionListData } from 'react-native';
-
-const createServices = (
-  services: ServicesSchema | TelehealthServicesSchema,
-) => {
-  return Object.entries(services)
-    .filter(([, value]) => value === true)
-    .map(([key]) => key);
-};
 
 const formatProviders = async (
   response: ProvidersSchemaResponse,
@@ -38,7 +27,7 @@ const formatProviders = async (
       id: clinic.id,
       location: `${clinic.streetAddress}, ${clinic.city}, ${clinic.state} ${clinic.zipcode}`,
       name: clinic.name,
-      services: createServices(clinic.services),
+      services: clinic.services,
       urlSlug: urlSlug,
       providerType: 'provider',
       state: clinic.state,
@@ -67,7 +56,7 @@ const formatTeleProviders = async (
       id: clinic.id,
       location: 'Online provider, no travel required',
       name: clinic.name,
-      services: createServices(clinic.services),
+      services: clinic.services,
       urlSlug: urlSlug,
       providerType: 'teleProvider',
       state: 'NA',
@@ -76,8 +65,6 @@ const formatTeleProviders = async (
   });
 
   return {
-    // state: 'NA',
-    // stateName: 'National',
     next,
     clinics: clinics,
   };
@@ -91,7 +78,7 @@ const formatSingleProviderDetailPage = (response: {
     name: clinic.name,
     id: clinic.id,
     location: clinic.formattedCityState,
-    services: createServices(clinic.services),
+    services: clinic.services,
     paymentInfo: {
       financialSupport: clinic.pricelist
         ? 'Offers financial support'
@@ -120,7 +107,7 @@ const formatSingleTeleProviderDetailPage = (response: {
     name: telehealthProvider.name,
     id: telehealthProvider.id,
     location: 'Online provider, no travel required',
-    services: createServices(telehealthProvider.services),
+    services: telehealthProvider.services,
     paymentInfo: {
       financialSupport: telehealthProvider.priceList
         ? 'Offers financial support'

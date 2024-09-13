@@ -1,5 +1,6 @@
 import { ProvidersItemSchema } from '@/components/complex/BoxProviderItem';
 import { USA_STATES } from '@/lib/constants/usaStates';
+import { KeyValueType } from './commonShemas';
 
 export type HoursSchema = {
   source: string;
@@ -13,21 +14,7 @@ export type HoursSchema = {
   timeZone: string;
 };
 
-export type ServicesSchema = {
-  adaCompliant: boolean;
-  additionalinfo: string;
-  counseling: boolean;
-  earliest: number;
-  freepregnancytest: boolean;
-  highRisk: boolean;
-  medicaid: boolean;
-  medical: boolean;
-  medicalByMail: boolean;
-  overallLmp: number;
-  surgical: boolean;
-  surgicalLmp: number;
-  translation: string;
-};
+export type ServicesSchema = KeyValueType;
 
 export type ClinicSchema = {
   acn: boolean;
