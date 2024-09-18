@@ -1,15 +1,19 @@
 import { FC, useState } from 'react';
 import Colors from '@/lib/constants/Colors';
 import {
+  Alert,
   ImageBackground,
   ImageSourcePropType,
   StyleSheet,
   View,
 } from 'react-native';
+import { useNavigation, useRoute } from '@react-navigation/native';
+
+import Filters from '@/components/complex/Filters';
+import EditAnswersMenu from '@/components/complex/EditAnswersMenu';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/CustomText';
-import { useNavigation, useRoute } from '@react-navigation/native';
-import Filters from '@/components/complex/Filters';
+import useLocalStorage from '@/lib/hooks/useLocalStorage';
 
 const activeBrlurImage: ImageSourcePropType = require('@/assets/images/blur_active.png');
 
@@ -19,8 +23,35 @@ export const HeaderProviders: FC = () => {
   const routeName = currentRoute.name;
   const [openFilters, setOpenFilters] = useState<boolean>(false);
 
+  const { removeStorage } = useLocalStorage();
+
   const handleFilter = (): void => {
     setOpenFilters(!openFilters);
+  };
+
+  const handleOnselectEdit = async (selectedItem: any): Promise<void> => {
+    const { title } = selectedItem;
+    console.log(title);
+    if (title === 'UPDATE ANSWERS') {
+      navigation.navigate('welcomeForm');
+    } else if (title === 'DELETE ANSWERS') {
+      Alert.alert(
+        'Confirm',
+        'Are you sure you want to delete the entered data?',
+        [
+          {
+            text: 'Cancel',
+            style: 'cancel',
+          },
+          {
+            text: 'OK',
+            onPress: async () => {
+              await removeStorage();
+            },
+          },
+        ],
+      );
+    }
   };
 
   if (openFilters) {
@@ -75,7 +106,7 @@ export const HeaderProviders: FC = () => {
         </Button>
       </View>
       <View className="flex-row" style={styles.containerButtons}>
-        <Button
+        {/* <Button
           onPress={() => navigation.navigate('welcomeForm')}
           style={[styles.buttons, styles.buttons_simple, styles.buttons_left]}
           shape="square"
@@ -84,7 +115,8 @@ export const HeaderProviders: FC = () => {
           <Text fontVariant="medium" color={Colors.black}>
             EDIT ANSWERS
           </Text>
-        </Button>
+        </Button> */}
+        <EditAnswersMenu onSelect={handleOnselectEdit} />
         <Button
           onPress={handleFilter}
           style={[styles.buttons, styles.buttons_simple, styles.buttons_right]}
