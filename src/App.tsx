@@ -80,7 +80,11 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
               <Stack.Screen
                 name="providers"
                 component={ProvidersPage}
-                options={{ ...pagesOption, title: 'Providers' }}
+                options={{
+                  ...pagesOption,
+                  title: 'Providers',
+                  animation: 'fade',
+                }}
               />
               <Stack.Screen
                 name="providerDetail"
@@ -90,7 +94,11 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
               <Stack.Screen
                 name="support"
                 component={SupportPage}
-                options={{ ...pagesOption, title: 'Support' }}
+                options={{
+                  ...pagesOption,
+                  title: 'Support',
+                  animation: 'fade',
+                }}
               />
               <Stack.Screen
                 name="supportDetail"

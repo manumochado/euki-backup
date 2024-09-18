@@ -238,6 +238,19 @@ const CreateServices = (props: {
         </View>
       )}
 
+      {providerType === 'teleProvider' && (
+        <View>
+          <View className="ml-5" style={[styles.inlineItems]}>
+            <Icon
+              size={24}
+              name="pills-by-mail"
+              color={Colors.light.secondary}
+            />
+            <Text color={Colors.light.primary}> No visit required </Text>
+          </View>
+        </View>
+      )}
+
       {surgical === true && (
         <View>
           <View className="mt-5" style={[styles.inlineItems]}>
