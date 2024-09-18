@@ -11,11 +11,14 @@ type WelcomeFormPageProps = {
 
 const WelcomeFormPage: FC<WelcomeFormPageProps> = ({ navigation }) => {
   const onCancel = (): void => {
+    navigation.navigate('welcome');
+  };
+  const onNotNow = (): void => {
     navigation.navigate('providers');
   };
   return (
     <View style={stylesWelcomeFormPage.container}>
-      <InitialForm onCancel={onCancel} />
+      <InitialForm onNotNow={onNotNow} onCancel={onCancel} />
     </View>
   );
 };

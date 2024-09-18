@@ -24,9 +24,13 @@ const { width } = Dimensions.get('window');
 
 type InitialFormProps = {
   onCancel?: () => void;
+  onNotNow?: () => void;
 };
 
-const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
+const InitialForm: FC<InitialFormProps> = ({
+  onCancel,
+  onNotNow,
+}: InitialFormProps) => {
   const [currentPosition, setCurrentPosition] = useState(0);
   const scrollRef = useRef<SwiperFlatList>(null);
   const navigation = useNavigation<any>();
@@ -75,8 +79,14 @@ const InitialForm: FC<InitialFormProps> = ({ onCancel }: InitialFormProps) => {
     }
   };
 
+  const handleNotNow = (): void => {
+    if (onNotNow) {
+      onNotNow();
+    }
+  };
+
   const sliders: ReactElement[] = [
-    <InitialFormQ0 onNextPage={goToNext} handleCancel={handleCancel} />,
+    <InitialFormQ0 onNextPage={goToNext} handleNotNow={handleNotNow} />,
     <InitialFormQ1 onNextPage={goToNext} />,
     <InitialFormQ2 onNextPage={goToNext} />,
     <InitialFormQ3 onNextPage={goToNext} />,

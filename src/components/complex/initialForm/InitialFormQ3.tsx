@@ -28,9 +28,10 @@ const InitialFormQ3: FC<InitialFormQ3Props> = ({
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
         <ExpandedText
-          icon={{ icon: 'info', iconExpanded: 'info-fill', size: 36 }}
+          isInlineIcon
+          icon={{ icon: 'info', iconExpanded: 'info-fill', size: 30 }}
           isAbsoluteContent
-          labelProps={{ size: 20 }}
+          labelProps={{ size: 20, lineHeight: 30 }}
           label="Are you a minor?">
           <Text className="mt-3" size={16}>
             In most states this means you’re under 18 years old. In Alabama &

@@ -9,7 +9,7 @@ export const getStoredData = async (key: StorageKeys) => {
     key === 'euky-storage' ? getEukyStorageData : getEukyNotesStorageData;
   try {
     const currentValue = await getstorageFn(key);
-    return currentValue;
+    return currentValue ?? [];
   } catch (e) {
     console.error('Error retrieving data', e);
   }

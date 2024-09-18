@@ -68,9 +68,10 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
         <ExpandedText
-          icon={{ icon: 'info', iconExpanded: 'info-fill', size: 36 }}
+          isInlineIcon
+          icon={{ icon: 'info', iconExpanded: 'info-fill', size: 30 }}
           isAbsoluteContent
-          labelProps={{ size: 20, lineHeight: 28 }}
+          labelProps={{ size: 20, lineHeight: 30 }}
           label="When was the first day of your last period?">
           <Text className="mt-3" size={16}>
             This helps determine how far along you are in your pregnancy.
@@ -192,7 +193,7 @@ const styles = StyleSheet.create({
   },
   sliderItemHeader: {},
   sliderItemBody: {
-    marginTop: '50%',
+    marginTop: '25%',
     flex: 1,
   },
   sliderItemFooter: {

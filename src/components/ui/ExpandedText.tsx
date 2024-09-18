@@ -1,7 +1,6 @@
 import { FC, useState } from 'react';
 import { Text, CustomTextProps } from './CustomText';
 import { Pressable, View, StyleSheet, ViewProps } from 'react-native';
-// import { IconProps } from 'react-native-vector-icons/Icon';
 import Icon from '@/components/ui/Icon';
 import Colors from '@/lib/constants/Colors';
 
@@ -24,9 +23,10 @@ export type ExpandedTextProps = ViewProps & {
   labelProps?: CustomTextProps;
   isAbsoluteContent?: boolean;
   icon?: defaultIconsTypes;
+  isInlineIcon?: boolean;
 };
 
-const ExpandedText: FC<ExpandedTextProps> = (props: ExpandedTextProps) => {
+const ExpandedText: FC<ExpandedTextProps> = props => {
   const {
     label,
     labelProps = {},
@@ -34,6 +34,7 @@ const ExpandedText: FC<ExpandedTextProps> = (props: ExpandedTextProps) => {
     children,
     style,
     icon,
+    isInlineIcon = false,
     ...rest
   } = props;
 
@@ -48,16 +49,23 @@ const ExpandedText: FC<ExpandedTextProps> = (props: ExpandedTextProps) => {
     setIsExpanded(!isExpanded);
   };
 
+  const printIcon = (): JSX.Element => {
+    return (
+      <Icon
+        name={isExpanded ? `${iconExpanded}` : `${iconName}`}
+        {...restIconProps}
+      />
+    );
+  };
+
   return (
     <View style={[styles.container, style]} {...rest}>
       <Pressable style={[styles.pressable]} onPress={handleClick}>
         <Text style={[styles.title, labelStyle]} {...restLabelProps}>
           {label}
+          {isInlineIcon && printIcon()}
         </Text>
-        <Icon
-          name={isExpanded ? `${iconExpanded}` : `${iconName}`}
-          {...restIconProps}
-        />
+        {!isInlineIcon && printIcon()}
       </Pressable>
       {isExpanded && (
         <View style={[isAbsoluteContent && styles.isAbsoluteContent]}>
@@ -79,6 +87,7 @@ const styles = StyleSheet.create({
   },
   title: {
     flex: 1,
+    textAlignVertical: 'center',
   },
   isAbsoluteContent: {
     position: 'absolute',

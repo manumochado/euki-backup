@@ -94,8 +94,8 @@ export async function FetchAllProviders(pageParams: PageParamsType) {
   const queryString = convertToQuery(queryParams);
 
   const baseUrl = isTelehealth
-    ? `${API_URL}/telehealth-providers/`
-    : `${API_URL}/providers/`;
+    ? `${API_URL}/telehealth-providers`
+    : `${API_URL}/providers`;
 
   const url = nextPage ? nextPage : `${baseUrl}${queryString}`;
 

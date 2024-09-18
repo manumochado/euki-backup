@@ -9,10 +9,11 @@ import { KeyValueType } from '@/schemas/commonShemas';
 type InitialFormQ0Props = {
   onNextPage?: (stepValue?: KeyValueType) => void;
   handleCancel?: () => void;
+  handleNotNow?: () => void;
 };
 
 const InitialFormQ0: FC<InitialFormQ0Props> = ({
-  handleCancel,
+  handleNotNow,
   onNextPage,
 }: InitialFormQ0Props) => {
   const handleNextClick = () => {
@@ -35,7 +36,7 @@ const InitialFormQ0: FC<InitialFormQ0Props> = ({
         <Button onPress={handleNextClick}>
           <Text color={'white'}>YES, LET’S START</Text>
         </Button>
-        <Button color="primaryInverse" onPress={handleCancel}>
+        <Button color="primaryInverse" onPress={handleNotNow}>
           <Text color={Colors.light.primary}>NOT NOW</Text>
         </Button>
       </View>
