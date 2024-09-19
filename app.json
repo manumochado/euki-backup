@@ -1,11 +1,4 @@
 {
   "name": "Euki",
-  "displayName": "Euki",
-  "expo": {
-    "extra": {
-      "eas": {
-        "projectId": "70dfa816-a288-4ca2-97b8-a65f96d11079"
-      }
-    }
-  }
+  "displayName": "Euki"
 }
