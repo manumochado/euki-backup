@@ -31,7 +31,6 @@ export const HeaderProviders: FC = () => {
 
   const handleOnselectEdit = async (selectedItem: any): Promise<void> => {
     const { title } = selectedItem;
-    console.log(title);
     if (title === 'UPDATE ANSWERS') {
       navigation.navigate('welcomeForm');
     } else if (title === 'DELETE ANSWERS') {
@@ -47,6 +46,7 @@ export const HeaderProviders: FC = () => {
             text: 'OK',
             onPress: async () => {
               await removeStorage();
+              navigation.navigate('welcome');
             },
           },
         ],
@@ -106,16 +106,6 @@ export const HeaderProviders: FC = () => {
         </Button>
       </View>
       <View className="flex-row" style={styles.containerButtons}>
-        {/* <Button
-          onPress={() => navigation.navigate('welcomeForm')}
-          style={[styles.buttons, styles.buttons_simple, styles.buttons_left]}
-          shape="square"
-          color="white"
-          className="items-end">
-          <Text fontVariant="medium" color={Colors.black}>
-            EDIT ANSWERS
-          </Text>
-        </Button> */}
         <EditAnswersMenu onSelect={handleOnselectEdit} />
         <Button
           onPress={handleFilter}

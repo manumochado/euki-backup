@@ -127,7 +127,11 @@ const groupClinicsByStates = (
   clinics: ProvidersItemSchema[],
 ): ClinicsGroupByState[] => {
   return clinics.reduce<ClinicsGroupByState[]>((accumulator, currentClinic) => {
-    const { state } = currentClinic;
+    if (!currentClinic) {
+      return accumulator;
+    }
+
+    const { state = '' } = currentClinic;
     const existingStateGroup = accumulator.find(group => group.state === state);
 
     if (existingStateGroup) {

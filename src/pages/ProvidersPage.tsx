@@ -55,8 +55,10 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     if (!isFetching && !isFetchingNextPage && data) {
       const clinics = data.pages.flatMap(page => page?.data.clinics) || [];
       const areClinicsUndefined = clinics[0] === undefined;
+
       if (!areClinicsUndefined) {
-        setGroupedClinics(groupClinicsByStates(clinics));
+        const groupedClinicsByStates = groupClinicsByStates(clinics);
+        setGroupedClinics(groupedClinicsByStates);
       }
     }
   }, [data, isFetching, isFetchingNextPage]);
@@ -88,10 +90,15 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     }, []),
   );
 
+  const renderLoader = () => {
+    if (isFetching || isFetchingNextPage) {
+      return <LoadingScreen style={styles.loading} />;
+    }
+    return null;
+  };
+
   return (
     <View style={styles.container}>
-      {(isFetching || isFetchingNextPage) && <LoadingScreen />}
-
       {!isFetching && !dataStorage?.userActions?.onBoardingEnd && (
         <OverlayOnboarding onFinished={handleFinishOnboarding} />
       )}
@@ -118,6 +125,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
         renderItem={({ item }) => (
           <BoxProviderItem onPress={handleOnPressProvider} provider={item} />
         )}
+        ListFooterComponent={renderLoader}
         onEndReached={() => {
           fetchNextPage();
         }}
@@ -134,6 +142,10 @@ const styles = StyleSheet.create({
   alertBox: {
     borderTopColor: Colors.black,
     borderTopWidth: 1,
+  },
+  loading: {
+    position: 'static',
+    padding: 20,
   },
 });
 

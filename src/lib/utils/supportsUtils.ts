@@ -42,24 +42,23 @@ export const formatSupports = async (
 export const groupSupportsByStates = (
   supportOrg: SupportItemSchema[],
 ): SupportsGroupByState[] => {
-  return supportOrg.reduce<SupportsGroupByState[]>(
-    (accumulator, supportOrg) => {
-      const { state } = supportOrg;
-      const existingStateGroup = accumulator.find(
-        group => group.state === state,
-      );
-
-      if (existingStateGroup) {
-        existingStateGroup.data = [...existingStateGroup.data, supportOrg];
-      } else {
-        accumulator.push({
-          state,
-          data: [supportOrg],
-        });
-      }
-
+  return supportOrg.reduce<SupportsGroupByState[]>((accumulator, supOrg) => {
+    if (!supOrg) {
       return accumulator;
-    },
-    [],
-  );
+    }
+
+    const { state } = supOrg;
+    const existingStateGroup = accumulator.find(group => group.state === state);
+
+    if (existingStateGroup) {
+      existingStateGroup.data = [...existingStateGroup.data, supOrg];
+    } else {
+      accumulator.push({
+        state,
+        data: [supOrg],
+      });
+    }
+
+    return accumulator;
+  }, []);
 };

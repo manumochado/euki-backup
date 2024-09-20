@@ -1,4 +1,4 @@
-import { FC, ReactElement, useRef, useState } from 'react';
+import { FC, ReactElement, useEffect, useRef, useState } from 'react';
 
 import { StyleSheet, Dimensions, View, Pressable } from 'react-native';
 import { SwiperFlatList } from 'react-native-swiper-flatlist';
@@ -34,7 +34,12 @@ const InitialForm: FC<InitialFormProps> = ({
   const [currentPosition, setCurrentPosition] = useState(0);
   const scrollRef = useRef<SwiperFlatList>(null);
   const navigation = useNavigation<any>();
-  const { saveStorageData, dataStorage } = useLocalStorage();
+  const { saveStorageData, dataStorage, getStoredData } = useLocalStorage();
+
+  useEffect(() => {
+    getStoredData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const [formResponses, setFormResponses] = useState<
     StorageSchema['userResponse']
@@ -58,14 +63,14 @@ const InitialForm: FC<InitialFormProps> = ({
         index: nextIndex,
       });
     }
-    stepValue && addToForm(stepValue);
+    stepValue && addDataToForm(stepValue);
   };
 
-  const addToForm = (stepValue: KeyValueType): void => {
+  const addDataToForm = async (stepValue: KeyValueType): Promise<void> => {
     const newFormData = { ...formResponses, ...stepValue };
     setFormResponses(newFormData);
     if (isLastSlider) {
-      saveStorageData({
+      await saveStorageData({
         ...dataStorage,
         userResponse: newFormData,
       });

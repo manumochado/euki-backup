@@ -44,20 +44,18 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
   const [groupedSupports, setGroupedSupports] = useState<
     SupportsGroupByState[]
   >([]);
+
   useEffect(() => {
-    if (!isFetching && !isFetchingNextPage && data?.pages) {
+    if (data?.pages) {
       const supportOrgs =
         data?.pages.flatMap(page => page?.data.supportOrgs) || [];
 
       const aresupportOrgsUndefined = supportOrgs[0] === undefined;
       if (!aresupportOrgsUndefined) {
-        setGroupedSupports(groupSupportsByStates(supportOrgs));
-        if (supportOrgs.length < 10) {
-          fetchNextPage();
-        }
+        const groupedSupportsByStates = groupSupportsByStates(supportOrgs);
+        setGroupedSupports(groupedSupportsByStates);
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, isFetching, isFetchingNextPage]);
 
   // END DATA FORMAT
@@ -68,9 +66,16 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
     });
   };
 
+  const renderLoader = () => {
+    if (isFetching || isFetchingNextPage) {
+      return <LoadingScreen style={styles.loading} />;
+    }
+    return null;
+  };
+
   return (
     <View style={styles.container}>
-      {(isFetching || isFetchingNextPage) && <LoadingScreen />}
+      {/* {(isFetching || isFetchingNextPage) && <LoadingScreen />} */}
       <AppHeader navLink="welcome" title="Find care" />
       <HeaderProviders />
       <SectionList
@@ -92,8 +97,11 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
         renderItem={({ item }) => (
           <BoxSuppportItem onPress={handleOnPressSupport} support={item} />
         )}
+        ListFooterComponent={renderLoader}
         onEndReached={() => {
-          fetchNextPage();
+          if (groupedSupports.length > 0) {
+            fetchNextPage();
+          }
         }}
         scrollEventThrottle={16}
       />
@@ -108,6 +116,10 @@ const styles = StyleSheet.create({
   alertBox: {
     borderTopColor: Colors.black,
     borderTopWidth: 1,
+  },
+  loading: {
+    position: 'static',
+    padding: 20,
   },
 });
 
