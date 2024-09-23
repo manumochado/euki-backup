@@ -103,7 +103,7 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
           </View>
         )}
 
-        <View>
+        <View className="relative z-20">
           <RadioButtons
             activeItem={selectedRadioItem}
             onSelectItem={handleOnSelectRadio}
@@ -125,14 +125,12 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
             ]}
           />
           {selectedRadioItem === 'date' && showDataPicker && (
-            <View className="relative z-10">
-              <View style={styles.datePickerContainer}>
-                <DatePicker
-                  mode="single"
-                  maxDate={dayjs().add(1, 'day')}
-                  onChange={handleOnChangeDatePicker}
-                />
-              </View>
+            <View style={styles.datePickerContainer}>
+              <DatePicker
+                mode="single"
+                maxDate={dayjs().add(1, 'day')}
+                onChange={handleOnChangeDatePicker}
+              />
             </View>
           )}
           {selectedRadioItem === 'date' && <PregnantTime time={finalValue} />}
@@ -189,7 +187,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     position: 'absolute',
     top: 0,
-    zIndex: 10,
+    zIndex: 100,
   },
   sliderItemHeader: {},
   sliderItemBody: {

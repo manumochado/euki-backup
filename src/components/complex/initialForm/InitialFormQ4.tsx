@@ -63,7 +63,7 @@ const InitialFormQ4: FC<InitialFormQ4Props> = ({
             ]}
           />
         </View>
-        <View>
+        <View className="relative z-20">
           <RadioButtons
             activeItem={selectedRadioItem}
             onSelectItem={handleOnSelectRadio}
