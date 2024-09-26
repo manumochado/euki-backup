@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { Text, CustomTextProps } from './CustomText';
 import { Pressable, View, StyleSheet, ViewProps } from 'react-native';
 import Icon from '@/components/ui/Icon';
@@ -24,6 +24,8 @@ export type ExpandedTextProps = ViewProps & {
   isAbsoluteContent?: boolean;
   icon?: defaultIconsTypes;
   isInlineIcon?: boolean;
+  isExpanded?: boolean;
+  onExpand?: () => void;
 };
 
 const ExpandedText: FC<ExpandedTextProps> = props => {
@@ -35,6 +37,8 @@ const ExpandedText: FC<ExpandedTextProps> = props => {
     style,
     icon,
     isInlineIcon = false,
+    isExpanded = false,
+    onExpand,
     ...rest
   } = props;
 
@@ -43,16 +47,24 @@ const ExpandedText: FC<ExpandedTextProps> = props => {
   const iconProps = { ...defaultIcons, ...icon };
   const { icon: iconName, iconExpanded, ...restIconProps } = iconProps;
 
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isExpandedState, setIsExpandedState] = useState(isExpanded);
+
+  useEffect(() => {
+    setIsExpandedState(isExpanded);
+  }, [isExpanded]);
 
   const handleClick = (): void => {
-    setIsExpanded(!isExpanded);
+    if (onExpand) {
+      onExpand();
+    } else {
+      setIsExpandedState(!isExpandedState);
+    }
   };
 
   const printIcon = (): JSX.Element => {
     return (
       <Icon
-        name={isExpanded ? `${iconExpanded}` : `${iconName}`}
+        name={isExpandedState ? `${iconExpanded}` : `${iconName}`}
         {...restIconProps}
       />
     );
@@ -67,7 +79,7 @@ const ExpandedText: FC<ExpandedTextProps> = props => {
         </Text>
         {!isInlineIcon && printIcon()}
       </Pressable>
-      {isExpanded && (
+      {isExpandedState && (
         <View style={[isAbsoluteContent && styles.isAbsoluteContent]}>
           {children}
         </View>

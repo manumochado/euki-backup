@@ -2,7 +2,7 @@ import { FC, useContext, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { DateType } from 'react-native-ui-datepicker';
 
-import dayjs from 'dayjs';
+import dayjs, { Dayjs } from 'dayjs';
 
 import { Text } from '@/components/ui/CustomText';
 import { ExpandedText } from '@/components/ui/ExpandedText';
@@ -38,6 +38,7 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
   const [showDataPicker, setShowDataPicker] = useState<boolean>(false);
   const [selectedRadioItem, setSelectedRadioItem] = useState<string>('');
   const [finalValue, setFinalValue] = useState<string>('');
+  const [selectedDate, setSelectedDate] = useState<Dayjs>(dayjs());
   const { latestBleedingTracking } = useContext(RootContext);
   const lastTrakedDate = dayjs(latestBleedingTracking);
 
@@ -54,9 +55,9 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
     setSelectedRadioItem(itemValue);
   };
 
-  const handleOnChangeDatePicker = (dataPickerValue: any) => {
-    const date = dataPickerValue.date as DateType;
+  const handleOnChangeDatePicker = (date: DateType) => {
     setShowDataPicker(false);
+    setSelectedDate(dayjs(date));
     setFinalValue(dayjs(date).format(YYYYMMDD));
   };
 
@@ -124,12 +125,14 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
               },
             ]}
           />
+
           {selectedRadioItem === 'date' && showDataPicker && (
             <View style={styles.datePickerContainer}>
               <DatePicker
+                date={selectedDate}
                 mode="single"
                 maxDate={dayjs().add(1, 'day')}
-                onChange={handleOnChangeDatePicker}
+                onChange={params => handleOnChangeDatePicker(params.date)}
               />
             </View>
           )}
@@ -186,7 +189,7 @@ const styles = StyleSheet.create({
   datePickerContainer: {
     backgroundColor: Colors.white,
     position: 'absolute',
-    top: 0,
+    top: 40,
     zIndex: 100,
   },
   sliderItemHeader: {},

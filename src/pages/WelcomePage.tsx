@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { FC, useCallback, useState } from 'react';
 import {
   Image,
   ImageSourcePropType,
@@ -31,12 +31,18 @@ type WelcomePageProps = {
 const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
   const { dataStorage, getStoredData } = useLocalStorage();
   const isUserDataRecolected = !!dataStorage;
+  const [expandedId, setExpandedId] = useState<number | null>(null);
+
   const handlePress = (): void => {
     if (isUserDataRecolected) {
       navigation.navigate('providers');
     } else {
       navigation.navigate('welcomeForm');
     }
+  };
+
+  const handleExpand = (id: number): void => {
+    setExpandedId(prevId => (prevId === id ? null : id));
   };
 
   useFocusEffect(
@@ -97,6 +103,8 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
             weight: 700,
             color: Colors.light.primary,
           }}
+          isExpanded={expandedId === 1}
+          onExpand={() => handleExpand(1)}
           icon={{ size: 16 }}>
           <Text weight={700} style={styles.paragraph}>
             Personal information
@@ -136,6 +144,8 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
             weight: 700,
             color: Colors.light.primary,
           }}
+          isExpanded={expandedId === 2}
+          onExpand={() => handleExpand(2)}
           icon={{ size: 16 }}>
           <Text style={styles.paragraph}>
             Euki’s Care Navigator uses information from{' '}
@@ -161,6 +171,8 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
             weight: 700,
             color: Colors.light.primary,
           }}
+          isExpanded={expandedId === 3}
+          onExpand={() => handleExpand(3)}
           icon={{ size: 16 }}>
           <Text style={styles.paragraph}>
             People in states where abortion is banned or restricted still have
