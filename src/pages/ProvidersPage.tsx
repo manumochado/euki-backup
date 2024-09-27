@@ -23,6 +23,7 @@ import { groupClinicsByStates } from '@/lib/utils/providersUtils';
 import { HeaderProviders } from '@/components/complex/HeaderProviders';
 import { useCallback, useEffect, useState } from 'react';
 import { ClinicsGroupByState } from '@/schemas/providerSchemas';
+import useNotesLocalStorage from '@/lib/hooks/useNotesLocalStorage';
 
 type ProvidersPageProps = {
   navigation: NavigationProp<any>;
@@ -30,30 +31,45 @@ type ProvidersPageProps = {
 
 const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
   const { dataStorage, saveStorageData, getStoredData } = useLocalStorage();
+  const { dataNotesStorage, getNotesStoredData } = useNotesLocalStorage();
+
+  useFocusEffect(
+    useCallback(() => {
+      getStoredData();
+      getNotesStoredData();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []),
+  );
+
   const initialParams: PageParamsType = {
     state: 0,
     nextPage: null,
   };
-  const { data, isFetching, isFetchingNextPage, fetchNextPage } =
-    useInfiniteQuery({
-      queryKey: ['projects'],
-      queryFn: ({ pageParam }) => FetchAllProviders(pageParam),
-      initialPageParam: initialParams,
-      getNextPageParam: lastPage => {
-        return {
-          state: lastPage?.state as number,
-          nextPage: lastPage?.data.next ? lastPage.data.next : null,
-        };
-      },
-    });
+  const {
+    data: dataProviders,
+    isFetching: isFetchingProviders,
+    isFetchingNextPage: isFetchingNextPageProviders,
+    fetchNextPage,
+  } = useInfiniteQuery({
+    queryKey: ['providers'],
+    queryFn: ({ pageParam }) => FetchAllProviders(pageParam),
+    initialPageParam: initialParams,
+    getNextPageParam: lastPage => {
+      return {
+        state: lastPage?.state as number,
+        nextPage: lastPage?.data.next ? lastPage.data.next : null,
+      };
+    },
+  });
 
   // DATA FORMAT
   const [groupedClinics, setGroupedClinics] = useState<ClinicsGroupByState[]>(
     [],
   );
   useEffect(() => {
-    if (!isFetching && !isFetchingNextPage && data) {
-      const clinics = data.pages.flatMap(page => page?.data.clinics) || [];
+    if (dataProviders?.pages) {
+      const clinics =
+        dataProviders.pages.flatMap(page => page?.data.clinics) || [];
       const areClinicsUndefined = clinics[0] === undefined;
 
       if (!areClinicsUndefined) {
@@ -61,7 +77,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
         setGroupedClinics(groupedClinicsByStates);
       }
     }
-  }, [data, isFetching, isFetchingNextPage]);
+  }, [dataProviders]);
   // END DATA FORMAT
 
   const handleOnPressProvider = (
@@ -83,15 +99,8 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     saveStorageData(newLocalState);
   };
 
-  useFocusEffect(
-    useCallback(() => {
-      getStoredData();
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []),
-  );
-
   const renderLoader = () => {
-    if (isFetching || isFetchingNextPage) {
+    if (isFetchingProviders || isFetchingNextPageProviders) {
       return <LoadingScreen style={styles.loading} />;
     }
     return null;
@@ -99,7 +108,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
 
   return (
     <View style={styles.container}>
-      {!isFetching && !dataStorage?.userActions?.onBoardingEnd && (
+      {!isFetchingProviders && !dataStorage?.userActions?.onBoardingEnd && (
         <OverlayOnboarding onFinished={handleFinishOnboarding} />
       )}
 
@@ -123,7 +132,11 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
           </AlertBox>
         )}
         renderItem={({ item }) => (
-          <BoxProviderItem onPress={handleOnPressProvider} provider={item} />
+          <BoxProviderItem
+            onPress={handleOnPressProvider}
+            note={dataNotesStorage[item.id]}
+            provider={item}
+          />
         )}
         ListFooterComponent={renderLoader}
         onEndReached={() => {

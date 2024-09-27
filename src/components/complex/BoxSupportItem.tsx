@@ -22,12 +22,13 @@ export type SupportItemSchema = {
 interface BoxSuppportItemProps {
   support: SupportItemSchema;
   onPress?: Function;
+  note: string;
 }
 
 const BoxSuppportItem: FC<BoxSuppportItemProps> = (
   props: BoxSuppportItemProps,
 ) => {
-  const { support, onPress } = props;
+  const { support, onPress, note } = props;
 
   const handleOnpress = (): void => {
     onPress && onPress(support.urlSlug);
@@ -56,6 +57,14 @@ const BoxSuppportItem: FC<BoxSuppportItemProps> = (
           ))} */}
         </View>
       </View>
+      {note && (
+        <View className="flex-row items-center" style={[styles.footer]}>
+          <Icon size={24} name="pin" color={Colors.light.primary} />
+          <Text style={styles.comments} color={Colors.Gray2}>
+            {note}
+          </Text>
+        </View>
+      )}
     </Pressable>
   );
 };
@@ -77,7 +86,20 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 12,
   },
+  comments: {
+    paddingRight: 16,
+    fontStyle: 'italic',
+    overflow: 'hidden',
+    flex: 1,
+  },
   body: {},
+  footer: {
+    position: 'relative',
+    paddingTop: 13,
+    borderColor: Colors.light.primary,
+    borderTopWidth: 1,
+    gap: 12,
+  },
 });
 
 export default BoxSuppportItem;

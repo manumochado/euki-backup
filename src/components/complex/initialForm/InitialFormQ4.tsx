@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
   },
   sliderItemHeader: {},
   sliderItemBody: {
-    marginTop: '50%',
+    marginTop: '30%',
     flex: 1,
   },
   sliderItemFooter: {

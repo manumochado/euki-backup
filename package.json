@@ -10,7 +10,8 @@
     "start": "react-native start",
     "test": "jest",
     "debug": "npx react-devtools",
-    "bundle:ios": "react-native bundle --entry-file index.js --platform ios --dev false --bundle-output ios/main.jsbundle --assets-dest ios"
+    "bundle:ios": "react-native bundle --entry-file index.js --platform ios --dev false --bundle-output ios/main.jsbundle --assets-dest ios",
+    "bundle:ios-eas-dev": "eas build --platform ios --profile development"
   },
   "dependencies": {
     "@miblanchard/react-native-slider": "^2.6.0",

@@ -24,12 +24,13 @@ export type ProvidersItemSchema = {
 interface BoxProviderItemProps {
   provider: ProvidersItemSchema;
   onPress?: Function;
+  note?: string;
 }
 
 const BoxProviderItem: FC<BoxProviderItemProps> = (
   props: BoxProviderItemProps,
 ) => {
-  const { provider, onPress } = props;
+  const { provider, onPress, note } = props;
 
   const handleOnpress = (): void => {
     onPress && onPress(provider.urlSlug, provider.providerType);
@@ -52,11 +53,11 @@ const BoxProviderItem: FC<BoxProviderItemProps> = (
           providerType={provider.providerType}
         />
       </View>
-      {provider.notes && (
+      {note && (
         <View style={[styles.inlineItems, styles.footer]}>
           <Icon size={24} name="pin" color={Colors.light.primary} />
           <Text style={styles.comments} color={Colors.Gray2}>
-            {provider.notes}
+            {note}
           </Text>
         </View>
       )}

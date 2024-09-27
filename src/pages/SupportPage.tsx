@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { SectionList, StyleSheet, View } from 'react-native';
-import { NavigationProp } from '@react-navigation/native';
+import { NavigationProp, useFocusEffect } from '@react-navigation/native';
 import { useInfiniteQuery } from '@tanstack/react-query';
 
 import { FetchAllSupports, PageParamsType } from '@/adapters/supportAdapters';
@@ -16,29 +16,43 @@ import { groupSupportsByStates } from '@/lib/utils/supportsUtils';
 import { SupportsGroupByState } from '@/schemas/supportSchemas';
 import { Text } from '@/components/ui/CustomText';
 import { USA_STATES } from '@/lib/constants/usaStates';
+import useNotesLocalStorage from '@/lib/hooks/useNotesLocalStorage';
 
 type ProfileScreenProps = {
   navigation: NavigationProp<any>;
 };
 
 const SupportPage = ({ navigation }: ProfileScreenProps) => {
+  const { dataNotesStorage, getNotesStoredData } = useNotesLocalStorage();
+
+  useFocusEffect(
+    useCallback(() => {
+      getNotesStoredData();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []),
+  );
+
   const initialParams: PageParamsType = {
     state: 0,
     nextPage: null,
   };
 
-  const { data, isFetching, isFetchingNextPage, fetchNextPage } =
-    useInfiniteQuery({
-      queryKey: ['projects'],
-      queryFn: ({ pageParam }) => FetchAllSupports(pageParam),
-      initialPageParam: initialParams,
-      getNextPageParam: lastPage => {
-        return {
-          state: lastPage?.state as number,
-          nextPage: lastPage?.data.next ? lastPage.data.next : null,
-        };
-      },
-    });
+  const {
+    data: dataSupport,
+    isFetching: isFetchingSupport,
+    isFetchingNextPage: isFetchingNextPageSupport,
+    fetchNextPage,
+  } = useInfiniteQuery({
+    queryKey: ['supports'],
+    queryFn: ({ pageParam }) => FetchAllSupports(pageParam),
+    initialPageParam: initialParams,
+    getNextPageParam: lastPage => {
+      return {
+        state: lastPage?.state as number,
+        nextPage: lastPage?.data.next ? lastPage.data.next : null,
+      };
+    },
+  });
 
   // DATA FORMAT
   const [groupedSupports, setGroupedSupports] = useState<
@@ -46,9 +60,9 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
   >([]);
 
   useEffect(() => {
-    if (data?.pages) {
+    if (dataSupport?.pages) {
       const supportOrgs =
-        data?.pages.flatMap(page => page?.data.supportOrgs) || [];
+        dataSupport?.pages.flatMap(page => page?.data.supportOrgs) || [];
 
       const aresupportOrgsUndefined = supportOrgs[0] === undefined;
       if (!aresupportOrgsUndefined) {
@@ -56,7 +70,14 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
         setGroupedSupports(groupedSupportsByStates);
       }
     }
-  }, [data, isFetching, isFetchingNextPage]);
+  }, [dataSupport]);
+
+  useEffect(() => {
+    if (isFetchingNextPageSupport === false && groupedSupports.length === 1) {
+      fetchNextPage();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [groupedSupports]);
 
   // END DATA FORMAT
 
@@ -67,7 +88,7 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
   };
 
   const renderLoader = () => {
-    if (isFetching || isFetchingNextPage) {
+    if (isFetchingSupport || isFetchingNextPageSupport) {
       return <LoadingScreen style={styles.loading} />;
     }
     return null;
@@ -75,7 +96,6 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
 
   return (
     <View style={styles.container}>
-      {/* {(isFetching || isFetchingNextPage) && <LoadingScreen />} */}
       <AppHeader navLink="welcome" title="Find care" />
       <HeaderProviders />
       <SectionList
@@ -95,7 +115,11 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
           </AlertBox>
         )}
         renderItem={({ item }) => (
-          <BoxSuppportItem onPress={handleOnPressSupport} support={item} />
+          <BoxSuppportItem
+            note={dataNotesStorage[item.id]}
+            onPress={handleOnPressSupport}
+            support={item}
+          />
         )}
         ListFooterComponent={renderLoader}
         onEndReached={() => {
