@@ -100,7 +100,7 @@ const CreateServices = (props: {
           {medicalByMail === true && (
             <Icon
               size={24}
-              name="pills-by-mail"
+              name="virtual-visit"
               color={Colors.light.secondary}
             />
           )}

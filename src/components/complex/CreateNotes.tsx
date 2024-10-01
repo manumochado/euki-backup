@@ -20,15 +20,24 @@ const CreateNotes: FC<CreateNotesProps> = ({
   style,
   ...rest
 }) => {
+  const [inputNoteValue, setInputNoteValue] = useState<string>('');
   const { dataNotesStorage, getNotesStoredData, saveNotesStorageData } =
     useNotesLocalStorage();
 
   useEffect(() => {
-    getNotesStoredData();
+    (async () => {
+      await getNotesStoredData();
+    })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [noteId]);
 
-  const [inputNoteValue, setInputNoteValue] = useState<string>('');
+  useEffect(() => {
+    const currentNote: string = dataNotesStorage[noteId]
+      ? (dataNotesStorage[noteId] as string)
+      : '';
+    setInputNoteValue(currentNote);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dataNotesStorage]);
 
   const handleOnChangeText = (text: string) => {
     setInputNoteValue(text);
@@ -67,11 +76,7 @@ const CreateNotes: FC<CreateNotesProps> = ({
         </View>
         <View>
           <Input
-            defaultValue={
-              dataNotesStorage[noteId]
-                ? (dataNotesStorage[noteId] as string)
-                : ''
-            }
+            defaultValue={inputNoteValue}
             onChangeText={handleOnChangeText}
             maxLength={maxLength}
             icon="edit"

@@ -21,9 +21,13 @@ import { YYYYMMDD } from '@/lib/constants/dateConstants';
 
 const PregnantTime = ({ time }: { time: string }): JSX.Element => {
   const pregnantCalculated = calculateGestationalAge(time);
+  const weekLabel = pregnantCalculated?.weeks === 1 ? 'week ' : 'weeks ';
+  const dayLabel = pregnantCalculated?.days === 1 ? 'day ' : 'days ';
   return (
     <Text style={styles.paragraph} size={14}>
-      {pregnantCalculated?.weeks} weeks {pregnantCalculated?.days} days pregnant
+      {pregnantCalculated?.weeks} {weekLabel}
+      {pregnantCalculated?.days} {dayLabel}
+      pregnant
     </Text>
   );
 };
@@ -70,7 +74,7 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
       <View style={styles.sliderItemHeader}>
         <ExpandedText
           isInlineIcon
-          icon={{ icon: 'info', iconExpanded: 'info-fill', size: 30 }}
+          icon={{ icon: 'info', iconExpanded: 'info-fill', size: 22 }}
           isAbsoluteContent
           labelProps={{ size: 20, lineHeight: 30 }}
           label="When was the first day of your last period?">
@@ -80,96 +84,107 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
         </ExpandedText>
       </View>
       <View style={styles.sliderItemBody}>
-        {latestBleedingTracking !== 0 && (
+        <View style={styles.sliderItemBodyContent}>
+          {latestBleedingTracking !== 0 && (
+            <View>
+              <RadioButtons
+                activeItem={selectedRadioItem}
+                onSelectItem={value => {
+                  handleOnSelectRadio(value);
+                  setFinalValue(value);
+                }}
+                options={[
+                  {
+                    key: 'lastTracked',
+                    label: `Last tracked: ${lastTrakedDate.format(
+                      'MMM DD YYYY',
+                    )} `,
+                    value: lastTrakedDate.format(YYYYMMDD),
+                  },
+                ]}
+              />
+              {selectedRadioItem === lastTrakedDate.format(YYYYMMDD) && (
+                <PregnantTime time={lastTrakedDate.format(YYYYMMDD)} />
+              )}
+            </View>
+          )}
+
           <View>
             <RadioButtons
               activeItem={selectedRadioItem}
-              onSelectItem={value => {
-                handleOnSelectRadio(value);
-                setFinalValue(value);
-              }}
+              onSelectItem={handleOnSelectRadio}
               options={[
                 {
-                  key: 'lastTracked',
-                  label: `Last tracked: ${lastTrakedDate.format(
-                    'MMM DD YYYY',
-                  )} `,
-                  value: lastTrakedDate.format(YYYYMMDD),
+                  key: 'date',
+                  label: (
+                    <View className="items-center flex-row gap-2">
+                      <Text>Select date</Text>
+                      <Icon
+                        size={20}
+                        color={Colors.light.primary}
+                        name="calendar"
+                      />
+                    </View>
+                  ),
+                  value: 'date',
                 },
               ]}
             />
-            {selectedRadioItem === lastTrakedDate.format(YYYYMMDD) && (
-              <PregnantTime time={lastTrakedDate.format(YYYYMMDD)} />
-            )}
+            {selectedRadioItem === 'date' && <PregnantTime time={finalValue} />}
           </View>
-        )}
 
-        <View className="relative z-20">
-          <RadioButtons
-            activeItem={selectedRadioItem}
-            onSelectItem={handleOnSelectRadio}
-            options={[
-              {
-                key: 'date',
-                label: (
-                  <View className="items-center flex-row gap-2">
-                    <Text>Select date</Text>
-                    <Icon
-                      size={20}
-                      color={Colors.light.primary}
-                      name="calendar"
-                    />
-                  </View>
-                ),
-                value: 'date',
-              },
-            ]}
-          />
-
-          {selectedRadioItem === 'date' && showDataPicker && (
-            <View style={styles.datePickerContainer}>
-              <DatePicker
-                date={selectedDate}
-                mode="single"
-                maxDate={dayjs().add(1, 'day')}
-                onChange={params => handleOnChangeDatePicker(params.date)}
-              />
-            </View>
-          )}
-          {selectedRadioItem === 'date' && <PregnantTime time={finalValue} />}
-        </View>
-        <View>
-          <RadioButtons
-            activeItem={selectedRadioItem}
-            onSelectItem={handleOnSelectRadio}
-            options={[
-              {
-                key: 'estimate',
-                label: 'Not sure? Make an estimate',
-                value: 'estimate',
-              },
-            ]}
-          />
-          {selectedRadioItem === 'estimate' && (
-            <Select
-              onChange={value => {
-                setFinalValue(value.value);
-              }}
-              options={optionsSelect}
+          <View>
+            <RadioButtons
+              activeItem={selectedRadioItem}
+              onSelectItem={handleOnSelectRadio}
+              options={[
+                {
+                  key: 'estimate',
+                  label: 'Not sure? Make an estimate',
+                  value: 'estimate',
+                },
+              ]}
             />
-          )}
-          {selectedRadioItem === 'estimate' && finalValue && (
-            <View className="mt-4" style={styles.paragraph}>
-              <Text size={14}>
-                An ultrasound can tell you how far along your pregnancy is,
-                which will also determine where you can receive care in your
-                state.
-              </Text>
-              <Text size={14}>
-                You can get an ultrasound at a nearby clinic or imaging center.
-              </Text>
+          </View>
+
+          <View>
+            <View style={styles.datePickerContainer}>
+              {selectedRadioItem === 'date' && showDataPicker && (
+                <View style={styles.datePickerContainer}>
+                  <DatePicker
+                    date={selectedDate}
+                    mode="single"
+                    maxDate={dayjs()}
+                    onChange={params => handleOnChangeDatePicker(params.date)}
+                  />
+                </View>
+              )}
             </View>
-          )}
+
+            <View>
+              {selectedRadioItem === 'estimate' && (
+                <Select
+                  onChange={value => {
+                    setFinalValue(value.value);
+                  }}
+                  options={optionsSelect}
+                />
+              )}
+              {selectedRadioItem === 'estimate' && finalValue && (
+                <View className="mt-4" style={styles.paragraph}>
+                  <Text size={14}>
+                    An ultrasound can tell you how far along your pregnancy is,
+                    which will also determine where you can receive care in your
+                    state.
+                  </Text>
+                  <Text size={14}>
+                    You can get an ultrasound at a nearby clinic or imaging
+                    center.
+                  </Text>
+                </View>
+              )}
+            </View>
+          </View>
         </View>
       </View>
       <View style={styles.sliderItemFooter}>
@@ -188,14 +203,14 @@ const styles = StyleSheet.create({
   },
   datePickerContainer: {
     backgroundColor: Colors.white,
-    position: 'absolute',
-    top: 40,
-    zIndex: 100,
   },
   sliderItemHeader: {},
   sliderItemBody: {
     marginTop: '25%',
     flex: 1,
+  },
+  sliderItemBodyContent: {
+    position: 'relative',
   },
   sliderItemFooter: {
     gap: 12,

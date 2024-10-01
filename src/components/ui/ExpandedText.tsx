@@ -62,6 +62,7 @@ const ExpandedText: FC<ExpandedTextProps> = props => {
   };
 
   const printIcon = (): JSX.Element => {
+    console.log(restIconProps);
     return (
       <Icon
         name={isExpandedState ? `${iconExpanded}` : `${iconName}`}
@@ -75,7 +76,7 @@ const ExpandedText: FC<ExpandedTextProps> = props => {
       <Pressable style={[styles.pressable]} onPress={handleClick}>
         <Text style={[styles.title, labelStyle]} {...restLabelProps}>
           {label}
-          {isInlineIcon && printIcon()}
+          {isInlineIcon && <Text {...restLabelProps}>{printIcon()}</Text>}
         </Text>
         {!isInlineIcon && printIcon()}
       </Pressable>

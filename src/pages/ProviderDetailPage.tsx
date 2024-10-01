@@ -112,13 +112,18 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
               <View className="mt-3">
                 {data?.paymentInfo.financialSupport && (
                   <View style={styles.justifyBetween}>
-                    <View style={[styles.inlineItems]}>
+                    <View className="flex-row gap-1">
                       <Icon
                         size={24}
-                        name="medication-abortion"
+                        name="abortion-fund"
                         color={Colors.light.secondary}
                       />
-                      <Text>{data?.paymentInfo.financialSupport}</Text>
+                      {/* <Text>{data?.paymentInfo.financialSupport}</Text> */}
+                      <Text>
+                        Find financial assistance from{' '}
+                        <Text color={Colors.light.primary}>Abortion Funds</Text>{' '}
+                        in the Support tab.
+                      </Text>
                     </View>
                   </View>
                 )}
@@ -127,7 +132,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                     <View style={[styles.inlineItems]}>
                       <Icon
                         size={24}
-                        name="medication-abortion"
+                        name="checkmark"
                         color={Colors.light.secondary}
                       />
                       <Text>{data?.paymentInfo.medicaid}</Text>

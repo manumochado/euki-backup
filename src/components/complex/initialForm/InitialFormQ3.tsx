@@ -29,7 +29,7 @@ const InitialFormQ3: FC<InitialFormQ3Props> = ({
       <View style={styles.sliderItemHeader}>
         <ExpandedText
           isInlineIcon
-          icon={{ icon: 'info', iconExpanded: 'info-fill', size: 30 }}
+          icon={{ icon: 'info', iconExpanded: 'info-fill', size: 20 }}
           isAbsoluteContent
           labelProps={{ size: 20, lineHeight: 30 }}
           label="Are you a minor?">
