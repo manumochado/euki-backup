@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { RouteProp, NavigationProp } from '@react-navigation/native';
 import Colors from '@/lib/constants/Colors';
+import { LANGUAGE_API } from '@/lib/constants/envConstants';
 
 import {
   useGetTeleProviderBySlug,
@@ -23,11 +24,15 @@ import Icon from '@/components/ui/Icon';
 import { Button } from '@/components/ui/Button';
 import { AppHeader } from '@/components/ui/Header';
 import CreateNotes from '@/components/complex/CreateNotes';
+import { LocalizationContext } from '@/components/ui/Translations';
+import HTMLView from 'react-native-htmlview';
+import { renderNodeSize16 } from '@/lib/utils/htmlRenderUtils';
 
 export type ProviderDetailPageSchema = {
   name: string;
   id: string;
   location: string;
+  isVirtual: boolean;
   services: KeyValueType;
   paymentInfo: {
     financialSupport?: string;
@@ -48,7 +53,24 @@ type ProviderDetailPageProps = {
   route: RouteProp<AppRootShema, 'providerDetail'>;
 };
 
+const renderUpdatedText = (
+  node: any,
+  index: number,
+  siblings: any,
+  parent: any,
+  defaultRenderer: any,
+) => {
+  if (node.name === 'p') {
+    return (
+      <Text size={12} key={index}>
+        {defaultRenderer(node.children, parent)}
+      </Text>
+    );
+  }
+};
+
 const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
+  const { translations } = useContext(LocalizationContext);
   const { params } = route;
   const { providerType, urlSlug } = params;
 
@@ -56,8 +78,10 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
     providerType === 'provider'
       ? useGetProviderBySlug
       : useGetTeleProviderBySlug;
-
-  const { data, isLoading } = getProviderData(urlSlug, { locale: 'en-US' });
+  const { data, isLoading } = getProviderData(urlSlug, {
+    locale:
+      LANGUAGE_API[translations.getLanguage() as keyof typeof LANGUAGE_API],
+  });
   const [showNotes, setShowNotes] = useState<boolean>(false);
 
   const handleOnOverlayClose = () => {
@@ -76,13 +100,17 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
           onOverlayClose={handleOnOverlayClose}
         />
       )}
-      <AppHeader title="Providers" />
+      <AppHeader title={translations.nav_bar_providers} />
       <ScrollView>
         <View style={styles.content}>
           <View style={[styles.header]}>
             <View className="basis-11/12">
               <Text size={20}>{data?.name}</Text>
-              <Text>{data?.location}</Text>
+              <Text>
+                {data?.isVirtual
+                  ? translations.online_provider
+                  : data?.location}
+              </Text>
             </View>
             <View className="basis-1/12">
               <Icon size={24} name="pin" color={Colors.light.primary} />
@@ -92,7 +120,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
           {data && (
             <View style={[styles.boxBorderTop]}>
               <Text className="text-center" size={20}>
-                Abortion services
+                {translations.abortion_services_header_provider_page}
               </Text>
               <View className="mt-3">
                 <CreateServices
@@ -107,7 +135,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
             data?.paymentInfo.medicaid) && (
             <View style={[styles.boxBorderTop]}>
               <Text className="text-center" size={20}>
-                Payment info
+                {translations.payment_info_header}
               </Text>
               <View className="mt-3">
                 {data?.paymentInfo.financialSupport && (
@@ -118,12 +146,10 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                         name="abortion-fund"
                         color={Colors.light.secondary}
                       />
-                      {/* <Text>{data?.paymentInfo.financialSupport}</Text> */}
-                      <Text>
-                        Find financial assistance from{' '}
-                        <Text color={Colors.light.primary}>Abortion Funds</Text>{' '}
-                        in the Support tab.
-                      </Text>
+                      <HTMLView
+                        renderNode={renderNodeSize16}
+                        value={`<p>${translations.payment_info_4}</p>`}
+                      />
                     </View>
                   </View>
                 )}
@@ -135,7 +161,10 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                         name="checkmark"
                         color={Colors.light.secondary}
                       />
-                      <Text>{data?.paymentInfo.medicaid}</Text>
+                      <HTMLView
+                        renderNode={renderNodeSize16}
+                        value={`<p>${translations.payment_info_3}</p>`}
+                      />
                     </View>
                   </View>
                 )}
@@ -145,7 +174,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
 
           <View style={[styles.boxBorderTop]}>
             <Text className="text-center" size={20}>
-              Provider info
+              {translations.provider_info_provider_page}
             </Text>
             <View className="mt-3">
               <View style={styles.buttons}>
@@ -154,7 +183,9 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                     style={styles.button}
                     linkingUrl={data?.providerInfo.website}
                     color="primaryInverse">
-                    <Text color={Colors.light.primary}>Visit website</Text>
+                    <Text color={Colors.light.primary}>
+                      {translations.visit_website_button}
+                    </Text>
                   </Button>
                 )}
 
@@ -163,7 +194,9 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                     style={styles.button}
                     linkingUrl={transformToPhoneNumber(data.providerInfo.phone)}
                     color="primaryInverse">
-                    <Text color={Colors.light.primary}>Call Provider</Text>
+                    <Text color={Colors.light.primary}>
+                      {translations.call_provider_button}
+                    </Text>
                   </Button>
                 )}
               </View>
@@ -171,7 +204,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
               {data?.about && (
                 <View className="mt-3">
                   <Text size={14} color={Colors.Gray2}>
-                    About:
+                    {translations.about_provider_header}
                   </Text>
                   <Text>{data?.about}</Text>
                 </View>
@@ -180,10 +213,14 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
           </View>
 
           <View className="mt-4">
-            <Text size={12}>
-              Provider information was last updated {data?.dateupdated}. Report
-              any inaccuracies here. This information comes from ineedana.com.
-            </Text>
+            <HTMLView
+              renderNode={renderUpdatedText}
+              value={`<p>${translations
+                .formatString(translations.provider_info_last_updated, {
+                  date: data?.dateupdated ?? '',
+                })
+                .toLocaleString()}</p>`}
+            />
           </View>
         </View>
       </ScrollView>
@@ -194,7 +231,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
           color="lightPrimary">
           <Icon color={Colors.light.primary} size={25} name="edit" />
           <Text size={16} fontVariant="medium" color={Colors.black}>
-            NOTE
+            {translations.note_button.toLocaleUpperCase()}
           </Text>
         </Button>
       </View>
@@ -206,6 +243,7 @@ const CreateServices = (props: {
   services: KeyValueType;
   providerType: string;
 }) => {
+  const { translations } = useContext(LocalizationContext);
   const { services, providerType } = props;
 
   const { medical, medLmp, surgical, surgicalLmp, medicalByMail, legalstatus } =
@@ -221,13 +259,20 @@ const CreateServices = (props: {
               name="medication-abortion"
               color={Colors.light.secondary}
             />
-            <Text color={Colors.light.primary}> Medication abortion </Text>
-            {medLmp && <Text>up to {services.medLmp} weeks</Text>}
+            <Text>
+              {translations.formatString(
+                translations['medication_abortion_GA_limit_[x] wk'],
+                { weeks: medLmp },
+              )}
+            </Text>
           </View>
           {medical === true && (
             <View className="ml-5" style={[styles.inlineItems]}>
               <Icon size={24} name="in-clinic" color={Colors.light.secondary} />
-              <Text color={Colors.light.primary}> In clinic visit </Text>
+              <HTMLView
+                renderNode={renderNodeSize16}
+                value={`<p>${translations.filter_model_in_clinic}</p>`}
+              />
             </View>
           )}
           {(medicalByMail === true || legalstatus === 'legal') && (
@@ -237,7 +282,10 @@ const CreateServices = (props: {
                 name="virtual-visit"
                 color={Colors.light.secondary}
               />
-              <Text color={Colors.light.primary}> Virtual visit </Text>
+              <HTMLView
+                renderNode={renderNodeSize16}
+                value={`<p>${translations.filter_model_virtual}</p>`}
+              />
             </View>
           )}
         </View>
@@ -251,7 +299,10 @@ const CreateServices = (props: {
               name="pills-by-mail"
               color={Colors.light.secondary}
             />
-            <Text color={Colors.light.primary}> No visit required </Text>
+            <Text color={Colors.light.primary}>
+              {' '}
+              {translations.no_visit_required}
+            </Text>
           </View>
         </View>
       )}
@@ -264,12 +315,21 @@ const CreateServices = (props: {
               name="procedural-abortion"
               color={Colors.light.secondary}
             />
-            <Text color={Colors.light.primary}> Procedural abortion </Text>
-            <Text>up to {surgicalLmp} weeks</Text>
+            <HTMLView
+              renderNode={renderNodeSize16}
+              value={`<p>${translations.formatString(
+                translations['procedural_abortion_GA_limit_[x] wk'],
+                {
+                  weeks: surgicalLmp,
+                },
+              )}</p>`}
+            />
           </View>
           <View className="ml-7" style={[styles.inlineItems]}>
             <Icon size={24} name="in-clinic" color={Colors.light.secondary} />
-            <Text color={Colors.light.primary}> In clinic visit </Text>
+            <Text color={Colors.light.primary}>
+              {translations.filter_model_in_clinic}
+            </Text>
           </View>
         </View>
       )}

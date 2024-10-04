@@ -1,4 +1,4 @@
-import { FC, useEffect, useRef, useState } from 'react';
+import { FC, useContext, useEffect, useRef, useState } from 'react';
 import {
   Animated,
   Dimensions,
@@ -12,6 +12,7 @@ import { Text } from '@/components/ui/CustomText';
 import Colors from '@/lib/constants/Colors';
 
 import { KeyValueType } from '@/schemas/commonShemas';
+import { LocalizationContext } from '@/components/ui/Translations';
 
 export type OverlayOnboardingProps = SvgProps & {
   onFinished: () => void;
@@ -21,29 +22,31 @@ const OverlayOnboarding: FC<OverlayOnboardingProps> = ({
   onFinished,
   ...rest
 }) => {
-  useEffect(() => {
-    startAnimation(steps[0].topPosition as number);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   const screenWidth = Dimensions.get('screen').width;
   const overlayDimentionsW = screenWidth;
   const overlayDimentionsH = screenWidth * 1.104;
 
   const [currentStep, setCurrentStep] = useState<number>(0);
 
+  const { translations, initializeAppLanguage } =
+    useContext(LocalizationContext);
+
+  useEffect(() => {
+    startAnimation(steps[0].topPosition as number);
+    initializeAppLanguage();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const steps: KeyValueType[] = [
     {
       topPosition: -50,
-      label: 'Find a provider & get support',
-      description:
-        'Connect with the care you need and find options for emotional, financial, legal, and logistical support.',
+      label: translations.onboarding_provider_header,
+      description: translations.onboarding_provider_support_text,
     },
     {
       topPosition: -5,
-      label: 'Customize your results',
-      description:
-        'Use the filter or answer a few questions to customize your results.',
+      label: translations.onboarding_customize_results_header,
+      description: translations.onboarding_customize_results_text,
     },
   ];
 

@@ -1,13 +1,17 @@
-import { FC, useState } from 'react';
+import { FC, useContext, useState } from 'react';
 import { StyleSheet, View, Platform } from 'react-native';
+
+import Colors from '@/lib/constants/Colors';
+
 import { Text } from '@/components/ui/CustomText';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { AlertBox } from '@/components/ui/AlertBox';
 import Icon from '@/components/ui/Icon';
-import Colors from '@/lib/constants/Colors';
 
 import { KeyValueType } from '@/schemas/commonShemas';
+
+import { LocalizationContext } from '@/components/ui/Translations';
 
 type InitialFormQ2Props = {
   onNextPage?: (stepValue?: KeyValueType) => void;
@@ -16,6 +20,8 @@ type InitialFormQ2Props = {
 const InitialFormQ2: FC<InitialFormQ2Props> = ({
   onNextPage,
 }: InitialFormQ2Props) => {
+  const { translations } = useContext(LocalizationContext);
+
   const [zipCode, setZipCode] = useState('');
   const handleOnChange = (value: string) => {
     setZipCode(value);
@@ -30,7 +36,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
   return (
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
-        <Text size={20}>What zip code are you looking for care in?</Text>
+        <Text size={20}>{translations.carenav_question_3}</Text>
       </View>
       <View style={styles.sliderItemBody}>
         <Input
@@ -38,16 +44,13 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
           onChangeText={newText => {
             handleOnChange(newText);
           }}
-          placeholder="Zip code"
+          placeholder={translations.zip_code}
           keyboardType={Platform.OS === 'android' ? 'numeric' : 'number-pad'}
         />
 
         {isValidZipCode && (
           <View>
-            <Text>
-              Some restrictions apply to this zip code—but you still have
-              options. Your answers to the next questions will help find them.
-            </Text>
+            <Text>{translations.carenav_question_2_restrictions}</Text>
             <AlertBox className="mt-5" title="Georgia state laws">
               <View style={styles.warningItem}>
                 <Icon name="warning" color={Colors.light.warningYellow} />
@@ -72,7 +75,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
       </View>
       <View style={styles.sliderItemFooter}>
         <Button disabled={!isValidZipCode} onPress={handleNextClick}>
-          <Text color={'white'}>NEXT</Text>
+          <Text color={'white'}>{translations.next.toLocaleUpperCase()}</Text>
         </Button>
       </View>
     </View>

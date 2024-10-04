@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, useContext } from 'react';
 import { View, StyleSheet, Pressable } from 'react-native';
 
 import Colors from '@/lib/constants/Colors';
@@ -9,6 +9,7 @@ import { Text } from '@/components/ui/CustomText';
 
 import { USA_STATES } from '@/lib/constants/usaStates';
 import { KeyValueType } from '@/schemas/commonShemas';
+import { LocalizationContext } from '@/components/ui/Translations';
 
 export type ProvidersItemSchema = {
   id: string;
@@ -30,6 +31,8 @@ interface BoxProviderItemProps {
 const BoxProviderItem: FC<BoxProviderItemProps> = (
   props: BoxProviderItemProps,
 ) => {
+  const { translations } = useContext(LocalizationContext);
+
   const { provider, onPress, note } = props;
 
   const handleOnpress = (): void => {
@@ -41,7 +44,11 @@ const BoxProviderItem: FC<BoxProviderItemProps> = (
       <View style={[styles.header]}>
         <View className="basis-11/12">
           <Text color={Colors.light.primary}>{provider.name}</Text>
-          <Text size={14}>{provider.location}</Text>
+          <Text size={14}>
+            {provider.providerType === 'teleProvider'
+              ? translations.online_provider
+              : provider.location}
+          </Text>
         </View>
         <View className="basis-1/12">
           <Icon size={24} name="pin" color={Colors.light.primary} />
@@ -69,6 +76,7 @@ const CreateServices = (props: {
   services: KeyValueType;
   providerType: string;
 }) => {
+  const { translations } = useContext(LocalizationContext);
   const { services, providerType } = props;
   const { medicaid, surgical, medicalByMail } = services;
 
@@ -81,7 +89,7 @@ const CreateServices = (props: {
             name="medication-abortion"
             color={Colors.light.secondary}
           />
-          <Text>Medication: </Text>
+          <Text>{translations.medication_abortion_preview} </Text>
           <Icon size={24} name="pills-by-mail" color={Colors.light.secondary} />
         </View>
       )}
@@ -93,7 +101,7 @@ const CreateServices = (props: {
             name="medication-abortion"
             color={Colors.light.secondary}
           />
-          <Text>Medication: </Text>
+          <Text>{translations.medication_abortion_preview} </Text>
           {surgical === true && (
             <Icon size={24} name="in-clinic" color={Colors.light.secondary} />
           )}
@@ -114,7 +122,7 @@ const CreateServices = (props: {
             name="procedural-abortion"
             color={Colors.light.secondary}
           />
-          <Text>Procedural: </Text>
+          <Text>{translations.procedural_abortion_preview} </Text>
           <Icon size={24} name="in-clinic" color={Colors.light.secondary} />
         </View>
       )}

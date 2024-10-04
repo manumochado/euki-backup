@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { FC, useContext, useState } from 'react';
 import { View, StyleSheet, Pressable, ScrollView } from 'react-native';
 
 import Colors from '@/lib/constants/Colors';
@@ -8,13 +8,14 @@ import { ExpandedText } from '@/components/ui/ExpandedText';
 import CheckBoxButtons from '@/components/ui/CheckBoxButtons';
 import { Button } from '@/components/ui/Button';
 import Select from '@/components/ui/Select';
+import { LocalizationContext } from '@/components/ui/Translations';
 
 import {
-  careOptions,
-  costOptions,
-  supportOptions,
-  notesOptions,
-  statesOptions,
+  GetCareOptions,
+  GetCostOptions,
+  GetSupportOptions,
+  GetNotesOptions,
+  GetstatesOptions,
 } from '@/lib/utils/FilterOptions';
 
 export type FiltersProps = {
@@ -24,6 +25,7 @@ export type FiltersProps = {
 
 const Filters: FC<FiltersProps> = props => {
   const { onCancel, onFilter } = props;
+  const { translations } = useContext(LocalizationContext);
 
   const handleOnCancel = (): void => {
     onCancel && onCancel();
@@ -66,7 +68,7 @@ const Filters: FC<FiltersProps> = props => {
       <View style={styles.header}>
         <Pressable onPress={handleOnCancel}>
           <Text className="" fontVariant="medium" size={12}>
-            CANCEL
+            {translations.cancel}
           </Text>
         </Pressable>
       </View>
@@ -74,17 +76,17 @@ const Filters: FC<FiltersProps> = props => {
         <View style={styles.body}>
           <View>
             <Text weight={'bold'} size={20}>
-              Providers
+              {translations.nav_bar_providers}
             </Text>
             <View className="pl-5">
               <View className="mt-4">
                 <ExpandedText
                   labelProps={{ style: styles.labelExpanded }}
                   icon={{ size: 20 }}
-                  label="Cost">
+                  label={translations.filter_page_cost_header}>
                   <CheckBoxButtons
                     onChange={handleOnSelectCost}
-                    options={costOptions}
+                    options={GetCostOptions()}
                   />
                 </ExpandedText>
               </View>
@@ -92,10 +94,10 @@ const Filters: FC<FiltersProps> = props => {
                 <ExpandedText
                   labelProps={{ style: styles.labelExpanded }}
                   icon={{ size: 20 }}
-                  label="Model of care">
+                  label={translations['filter_header_model of care']}>
                   <CheckBoxButtons
                     onChange={handleOnSelectCare}
-                    options={careOptions}
+                    options={GetCareOptions(translations)}
                   />
                 </ExpandedText>
               </View>
@@ -104,17 +106,17 @@ const Filters: FC<FiltersProps> = props => {
 
           <View className="mt-8">
             <Text weight={'bold'} size={20}>
-              Support
+              {translations.nav_bar_support}
             </Text>
             <View className="pl-5">
               <View className="mt-4">
                 <ExpandedText
                   labelProps={{ style: styles.labelExpanded }}
                   icon={{ size: 20 }}
-                  label="Support options">
+                  label={translations.filter_header_support_options}>
                   <CheckBoxButtons
                     onChange={handleOnSelectSupportOptions}
-                    options={supportOptions}
+                    options={GetSupportOptions(translations)}
                   />
                 </ExpandedText>
               </View>
@@ -123,28 +125,28 @@ const Filters: FC<FiltersProps> = props => {
 
           <View className="mt-8">
             <Text weight={'bold'} size={20}>
-              State
+              {translations.filter_header_state}
             </Text>
             <View className="pl-5">
               <View className="mt-4">
-                <Select options={statesOptions} />
+                <Select options={GetstatesOptions()} />
               </View>
             </View>
           </View>
 
           <View className="mt-8">
             <Text weight={'bold'} size={20}>
-              Notes
+              {translations.filter_header_notes}
             </Text>
             <View className="pl-5">
               <View className="mt-4">
                 <ExpandedText
                   labelProps={{ style: styles.labelExpanded }}
                   icon={{ size: 20 }}
-                  label="My notes">
+                  label={translations.filter_header_my_notes}>
                   <CheckBoxButtons
                     onChange={handleOnSelectNotes}
-                    options={notesOptions}
+                    options={GetNotesOptions(translations)}
                   />
                 </ExpandedText>
               </View>

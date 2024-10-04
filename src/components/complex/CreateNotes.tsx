@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { FC, useContext, useEffect, useState } from 'react';
 import { View, ViewProps, StyleSheet, Pressable } from 'react-native';
 import Colors from '@/lib/constants/Colors';
 
@@ -7,6 +7,7 @@ import useNotesLocalStorage from '@/lib/hooks/useNotesLocalStorage';
 import Overlay from '@/components/ui/Overlay';
 import { Text } from '@/components/ui/CustomText';
 import { Input } from '@/components/ui/Input';
+import { LocalizationContext } from '@/components/ui/Translations';
 
 const maxLength: number = 500;
 export type CreateNotesProps = ViewProps & {
@@ -20,6 +21,7 @@ const CreateNotes: FC<CreateNotesProps> = ({
   style,
   ...rest
 }) => {
+  const { translations } = useContext(LocalizationContext);
   const [inputNoteValue, setInputNoteValue] = useState<string>('');
   const { dataNotesStorage, getNotesStoredData, saveNotesStorageData } =
     useNotesLocalStorage();
@@ -63,14 +65,14 @@ const CreateNotes: FC<CreateNotesProps> = ({
             <Text
               color={Colors.Gray2}
               style={styles.headerContainerActionsButtonLabel}>
-              CANCEL
+              {translations.cancel}
             </Text>
           </Pressable>
           <Pressable onPress={handleAddNote}>
             <Text
               color={Colors.light.primary}
               style={styles.headerContainerActionsButtonLabel}>
-              ADD NOTE
+              {translations.notes_add_note}
             </Text>
           </Pressable>
         </View>

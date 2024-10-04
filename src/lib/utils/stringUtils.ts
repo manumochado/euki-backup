@@ -9,7 +9,8 @@ export const convertToSentence = (string: string): string => {
   const spacedString = camelCaseString.replace(pascalCamelRegex, '$1 $2');
 
   const capitalizedString =
-    spacedString.charAt(0).toUpperCase() + spacedString.slice(1).toLowerCase();
+    spacedString.charAt(0).toLocaleUpperCase() +
+    spacedString.slice(1).toLowerCase();
 
   return capitalizedString;
 };

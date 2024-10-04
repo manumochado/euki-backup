@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { FC, useContext, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Text } from '@/components/ui/CustomText';
@@ -9,6 +9,7 @@ import dayjs from 'dayjs';
 import Colors from '@/lib/constants/Colors';
 import { KeyValueType } from '@/schemas/commonShemas';
 import { YYYYMMDD } from '@/lib/constants/dateConstants';
+import { LocalizationContext } from '@/components/ui/Translations';
 
 type InitialFormQ5Props = {
   onNextPage?: (stepValue?: KeyValueType) => void;
@@ -17,6 +18,8 @@ type InitialFormQ5Props = {
 const InitialFormQ5: FC<InitialFormQ5Props> = ({
   onNextPage,
 }: InitialFormQ5Props) => {
+  const { translations } = useContext(LocalizationContext);
+
   const [finalValue, setFinalValue] = useState<number>(14);
   const todayDate = dayjs();
 
@@ -30,27 +33,21 @@ const InitialFormQ5: FC<InitialFormQ5Props> = ({
     onNextPage && onNextPage({ deleteDataOn: finalValueFormat });
   };
 
-  const weeksLabel = finalValue < 7 ? finalValue : Math.floor(finalValue / 7);
-  const pluralLabel = weeksLabel === 1 ? '' : 's';
+  const amountLabel = finalValue < 7 ? finalValue : Math.floor(finalValue / 7);
+  const pluralLabel = amountLabel === 1 ? '' : 's';
 
   return (
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
-        <Text size={20}>Delete your Care Navigator results</Text>
+        <Text size={20}>{translations.carenav_delete_results_header}</Text>
         <Text style={styles.paragraph}>
-          It can take time to find the right abortion care option. To protect
-          your privacy, Euki automatically deletes your Care Navigator results
-          after two weeks.
-        </Text>
-        <Text style={styles.paragraph}>
-          This is our default setting, but you can change it anytime you like.
-          You have control over your information—not Euki.{' '}
+          {translations.carenav_delete_results_copy}
         </Text>
       </View>
       <View style={styles.sliderItemBody}>
         <View>
           <Text style={[styles.bold, styles.weeks]}>
-            {weeksLabel}{' '}
+            {amountLabel}{' '}
             {finalValue < 7 ? `Day${pluralLabel}` : `Week${pluralLabel}`}
           </Text>
           <SliderButton
@@ -67,7 +64,9 @@ const InitialFormQ5: FC<InitialFormQ5Props> = ({
       </View>
       <View style={styles.sliderItemFooter}>
         <Button onPress={handleFinishButton}>
-          <Text color={Colors.white}>SHOW RESULTS</Text>
+          <Text color={Colors.white}>
+            {translations.filter_show_results_button.toLocaleUpperCase()}
+          </Text>
         </Button>
       </View>
     </View>

@@ -1,4 +1,4 @@
-import { FC, useCallback, useState } from 'react';
+import { FC, useCallback, useContext, useState } from 'react';
 import {
   Image,
   ImageSourcePropType,
@@ -19,8 +19,11 @@ import { Button } from '@/components/ui/Button';
 import { ExpandedText } from '@/components/ui/ExpandedText';
 import { Text } from '@/components/ui/CustomText';
 import Icon from '@/components/ui/Icon';
+import { LocalizationContext } from '@/components/ui/Translations';
+import HTMLView from 'react-native-htmlview';
 
 import useLocalStorage from '@/lib/hooks/useLocalStorage';
+import { renderNodeSize16 } from '@/lib/utils/htmlRenderUtils';
 
 const imageUrl: ImageSourcePropType = require('@/assets/images/find_abortion_care_now.png');
 
@@ -32,6 +35,9 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
   const { dataStorage, getStoredData } = useLocalStorage();
   const isUserDataRecolected = !!dataStorage;
   const [expandedId, setExpandedId] = useState<number | null>(null);
+
+  const { translations, initializeAppLanguage } =
+    useContext(LocalizationContext);
 
   const handlePress = (): void => {
     if (isUserDataRecolected) {
@@ -48,16 +54,21 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
   useFocusEffect(
     useCallback(() => {
       getStoredData();
+      initializeAppLanguage();
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []),
   );
 
   return (
     <ScrollView>
-      <AppHeader navLink="backToNative" title="Abortion" showBookMark={false} />
+      <AppHeader
+        navLink="backToNative"
+        title={translations.abortion}
+        showBookMark={false}
+      />
       <View style={styles.container}>
         <View className="flex-row justify-between">
-          <Text size={20}>Find abortion care now</Text>
+          <Text size={20}>{translations.carenav_intro_header}</Text>
           <Pressable>
             <Icon color={Colors.light.primary} size={25} name="book-mark" />
           </Pressable>
@@ -67,12 +78,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
         </View>
         <View>
           <Text style={styles.paragraph}>
-            Abortion is legally restricted in several US states, which makes it
-            difficult for people to safely access care.
-          </Text>
-          <Text style={styles.paragraph}>
-            Euki is here to help you securely find the abortion care you want
-            and need—no matter where you live.
+            {translations.carenav_intro_body_1}
           </Text>
         </View>
       </View>
@@ -80,25 +86,26 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
       <View style={styles.container}>
         <Button onPress={handlePress}>
           <Text color={Colors.white}>
-            {isUserDataRecolected ? 'SEE CARE RESULTS' : 'FIND CARE NOW'}
+            {isUserDataRecolected
+              ? translations.see_results_button
+              : translations.carenav_intro_button}
           </Text>
         </Button>
       </View>
 
       <View style={styles.container}>
         <Text size={20} style={styles.paragraph}>
-          How Euki helps you find care
+          {translations.carenav_intro_body_2}
         </Text>
         <Text style={styles.paragraph}>
-          You may be wondering how Euki finds the best care options for you.
-          Here are answers to the most common questions:
+          {translations.carenav_intro_body_3}
         </Text>
       </View>
 
       <View>
         <ExpandedText
           style={styles.expandedText}
-          label="How does Euki protect my privacy as I search for care?"
+          label={translations.carenav_intro_lower_level_header_1}
           labelProps={{
             weight: 700,
             color: Colors.light.primary,
@@ -106,40 +113,16 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
           isExpanded={expandedId === 1}
           onExpand={() => handleExpand(1)}
           icon={{ size: 16 }}>
-          <Text weight={700} style={styles.paragraph}>
-            Personal information
-          </Text>
-          <Text style={styles.paragraph}>
-            Euki needs to know some personal information to present relevant
-            care and support options for you. This includes zip code and
-            gestational age.
-          </Text>
-          <Text style={styles.paragraph}>
-            Euki does not store this information anywhere—it is only used to
-            filter your options for care and support.
-          </Text>
-
-          <Text weight={700} style={styles.paragraph}>
-            External links
-          </Text>
-          <Text style={styles.paragraph}>
-            When you click a link in Euki’s Care Navigator, it will open in a
-            secure, in-app browser. Because links don’t open in the browser you
-            usually use, they will leave no search history on your device.
-          </Text>
-
-          <Text weight={700} style={styles.paragraph}>
-            Privacy policy
-          </Text>
-          <Text style={styles.paragraph}>
-            Read more about how Euki protects your privacy when using other
-            parts of the app.
-          </Text>
+          <HTMLView
+            style={styles.HTMLView}
+            renderNode={renderNodeSize16}
+            value={`<p>${translations.carenav_intro_lower_level_body_1}</p>`}
+          />
         </ExpandedText>
 
         <ExpandedText
           style={styles.expandedText}
-          label="Where does Euki get information about care options?"
+          label={translations.carenav_intro_lower_level_header_2}
           labelProps={{
             weight: 700,
             color: Colors.light.primary,
@@ -147,26 +130,16 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
           isExpanded={expandedId === 2}
           onExpand={() => handleExpand(2)}
           icon={{ size: 16 }}>
-          <Text style={styles.paragraph}>
-            Euki’s Care Navigator uses information from{' '}
-            <Text style={styles.underline}>I Need an A</Text>, a nonprofit that
-            maintains an up-to-date database of abortion care providers and
-            support organizations.
-          </Text>
-          <Text style={styles.paragraph}>
-            Euki continuously updates the information from I Need an A in the
-            app, and these updates will automatically be reflected in your Care
-            Navigator search results.
-          </Text>
-          <Text style={styles.paragraph}>
-            Searches in the Care Navigator cannot be traced, and all search
-            results or data entered are stored locally in Euki.
-          </Text>
+          <HTMLView
+            style={styles.HTMLView}
+            renderNode={renderNodeSize16}
+            value={`<p>${translations.carenav_intro_lower_level_body_2}</p>`}
+          />
         </ExpandedText>
 
         <ExpandedText
           style={styles.expandedText}
-          label="What care options are available to people in restrictive states?"
+          label={translations.carenav_intro_lower_level_header_3}
           labelProps={{
             weight: 700,
             color: Colors.light.primary,
@@ -174,32 +147,20 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
           isExpanded={expandedId === 3}
           onExpand={() => handleExpand(3)}
           icon={{ size: 16 }}>
-          <Text style={styles.paragraph}>
-            People in states where abortion is banned or restricted still have
-            options for care.
-          </Text>
-          <Text>Travel out of state</Text>
-          <Text>
-            One option is traveling to a state where abortion is legal. Travel
-            can be expensive, but there are ways to get financial and logistical
-            support (like transportation, child care, etc.) through practical
-            support organizations (PSOs). The Care Navigator lists several PSOs
-            that offer a wide range of support options.
-          </Text>
-          <Text className="mt-3">Medication abortion</Text>
-          <Text>
-            If someone is less than 10 weeks pregnant, they can order abortion
-            pills online. Abortion pills are medically safe and effective, but
-            receiving them in the mail may come with legal risk depending on the
-            state.
-          </Text>
+          <HTMLView
+            style={styles.HTMLView}
+            renderNode={renderNodeSize16}
+            value={`<p>${translations.carenav_intro_lower_level_body_3}</p>`}
+          />
         </ExpandedText>
       </View>
 
       <View style={styles.container}>
         <Button onPress={handlePress}>
           <Text color={Colors.white}>
-            {isUserDataRecolected ? 'SEE CARE RESULTS' : 'FIND CARE NOW'}
+            {isUserDataRecolected
+              ? translations.see_results_button
+              : translations.carenav_intro_button}
           </Text>
         </Button>
       </View>
@@ -216,6 +177,9 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     borderColor: Colors.black,
     borderWidth: 1,
+  },
+  HTMLView: {
+    marginTop: 10,
   },
   paragraph: {
     marginVertical: 6,

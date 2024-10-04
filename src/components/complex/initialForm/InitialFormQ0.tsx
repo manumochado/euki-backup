@@ -1,10 +1,11 @@
-import { FC } from 'react';
+import { FC, useContext } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Text } from '@/components/ui/CustomText';
 import { Button } from '@/components/ui/Button';
 import Colors from '@/lib/constants/Colors';
 import { KeyValueType } from '@/schemas/commonShemas';
+import { LocalizationContext } from '@/components/ui/Translations';
 
 type InitialFormQ0Props = {
   onNextPage?: (stepValue?: KeyValueType) => void;
@@ -16,6 +17,8 @@ const InitialFormQ0: FC<InitialFormQ0Props> = ({
   handleNotNow,
   onNextPage,
 }: InitialFormQ0Props) => {
+  const { translations } = useContext(LocalizationContext);
+
   const handleNextClick = () => {
     onNextPage && onNextPage();
   };
@@ -23,21 +26,22 @@ const InitialFormQ0: FC<InitialFormQ0Props> = ({
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
         <Text lineHeight={30} size={20}>
-          Do you want to customize your results by answering a few questions?
+          {translations.carenav_question_1}
         </Text>
       </View>
       <View style={styles.sliderItemBody}>
-        <Text>
-          Your answers won’t be stored anywhere—they will just help filter your
-          results.
-        </Text>
+        <Text>{translations.carenav_question_1_explanation}</Text>
       </View>
       <View style={styles.sliderItemFooter}>
         <Button onPress={handleNextClick}>
-          <Text color={'white'}>YES, LET’S START</Text>
+          <Text color={'white'}>
+            {translations.lets_start_button.toLocaleUpperCase()}
+          </Text>
         </Button>
         <Button color="primaryInverse" onPress={handleNotNow}>
-          <Text color={Colors.light.primary}>NOT NOW</Text>
+          <Text color={Colors.light.primary}>
+            {translations.triage_no_button.toLocaleUpperCase()}
+          </Text>
         </Button>
       </View>
     </View>

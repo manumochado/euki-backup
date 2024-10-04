@@ -62,7 +62,6 @@ const ExpandedText: FC<ExpandedTextProps> = props => {
   };
 
   const printIcon = (): JSX.Element => {
-    console.log(restIconProps);
     return (
       <Icon
         name={isExpandedState ? `${iconExpanded}` : `${iconName}`}

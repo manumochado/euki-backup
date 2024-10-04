@@ -78,6 +78,7 @@ const formatSingleProviderDetailPage = (response: {
     name: clinic.name,
     id: clinic.id,
     location: clinic.formattedCityState,
+    isVirtual: false,
     services: clinic.services,
     paymentInfo: {
       financialSupport: clinic.pricelist
@@ -107,6 +108,7 @@ const formatSingleTeleProviderDetailPage = (response: {
     name: telehealthProvider.name,
     id: telehealthProvider.id,
     location: 'Online provider, no travel required',
+    isVirtual: true,
     services: telehealthProvider.services,
     paymentInfo: {
       financialSupport: telehealthProvider.priceList

@@ -1,6 +1,7 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { LocalizationProvider } from '@/components/ui/Translations';
 const queryClient = new QueryClient();
 
 import {
@@ -60,54 +61,56 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
     <QueryClientProvider client={queryClient}>
       <RootContext.Provider
         value={{ latestBleedingTracking: latestBleedingTracking }}>
-        <SafeAreaView style={styles.container}>
-          <StatusBar
-            barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-            backgroundColor={Colors.white}
-          />
-          <NavigationContainer>
-            <Stack.Navigator>
-              <Stack.Screen
-                name="welcome"
-                component={HomeScreen}
-                options={{ ...pagesOption, title: 'Find care' }}
-              />
-              <Stack.Screen
-                name="welcomeForm"
-                component={WelcomeFormPage}
-                options={{ ...pagesOption, title: 'Form' }}
-              />
-              <Stack.Screen
-                name="providers"
-                component={ProvidersPage}
-                options={{
-                  ...pagesOption,
-                  title: 'Providers',
-                  animation: 'fade',
-                }}
-              />
-              <Stack.Screen
-                name="providerDetail"
-                component={ProviderDetailPage}
-                options={{ ...pagesOption, title: 'Provider' }}
-              />
-              <Stack.Screen
-                name="support"
-                component={SupportPage}
-                options={{
-                  ...pagesOption,
-                  title: 'Support',
-                  animation: 'fade',
-                }}
-              />
-              <Stack.Screen
-                name="supportDetail"
-                component={SupportDetailPage}
-                options={{ ...pagesOption, title: 'Support Detail' }}
-              />
-            </Stack.Navigator>
-          </NavigationContainer>
-        </SafeAreaView>
+        <LocalizationProvider>
+          <SafeAreaView style={styles.container}>
+            <StatusBar
+              barStyle={isDarkMode ? 'light-content' : 'dark-content'}
+              backgroundColor={Colors.white}
+            />
+            <NavigationContainer>
+              <Stack.Navigator>
+                <Stack.Screen
+                  name="welcome"
+                  component={HomeScreen}
+                  options={{ ...pagesOption, title: 'Find care' }}
+                />
+                <Stack.Screen
+                  name="welcomeForm"
+                  component={WelcomeFormPage}
+                  options={{ ...pagesOption, title: 'Form' }}
+                />
+                <Stack.Screen
+                  name="providers"
+                  component={ProvidersPage}
+                  options={{
+                    ...pagesOption,
+                    title: 'Providers',
+                    animation: 'fade',
+                  }}
+                />
+                <Stack.Screen
+                  name="providerDetail"
+                  component={ProviderDetailPage}
+                  options={{ ...pagesOption, title: 'Provider' }}
+                />
+                <Stack.Screen
+                  name="support"
+                  component={SupportPage}
+                  options={{
+                    ...pagesOption,
+                    title: 'Support',
+                    animation: 'fade',
+                  }}
+                />
+                <Stack.Screen
+                  name="supportDetail"
+                  component={SupportDetailPage}
+                  options={{ ...pagesOption, title: 'Support Detail' }}
+                />
+              </Stack.Navigator>
+            </NavigationContainer>
+          </SafeAreaView>
+        </LocalizationProvider>
       </RootContext.Provider>
     </QueryClientProvider>
   );

@@ -50,23 +50,28 @@ export async function FetchAllSupports(pageParams: PageParamsType) {
   const stateId = Object.keys(USA_STATES)[state];
 
   const queryParams: KeyValueType = {
-    locale: 'en-US',
+    locale: 'es',
     state: stateId,
   };
   const queryString = convertToQuery(queryParams);
   const baseUrl = `${API_URL}/support-orgs/`;
   const url = nextPage ? nextPage : `${baseUrl}${queryString}`;
 
-  const response = await fetch(url, {
-    method: 'GET',
-    headers: HEADERS,
-  });
+  try {
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: HEADERS,
+    });
 
-  const data = await response.json();
-  const formatedData = await formatSupports(data as SupportResponse, stateId);
-
-  return {
-    data: formatedData,
-    state,
-  };
+    const data: SupportResponse = await response.json();
+    if (data.supportOrgs.length) {
+      const formatedData = await formatSupports(data, stateId);
+      return {
+        data: formatedData,
+        state,
+      };
+    }
+  } catch (error) {
+    console.error(error);
+  }
 }

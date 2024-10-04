@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { FC, useContext, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
 import { ExpandedText } from '@/components/ui/ExpandedText';
@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button';
 import RadioButtons from '@/components/ui/RadioButtons';
 
 import { KeyValueType } from '@/schemas/commonShemas';
+import { LocalizationContext } from '@/components/ui/Translations';
 
 type InitialFormQ3Props = {
   onNextPage?: (stepValue?: KeyValueType) => void;
@@ -14,6 +15,7 @@ type InitialFormQ3Props = {
 const InitialFormQ3: FC<InitialFormQ3Props> = ({
   onNextPage,
 }: InitialFormQ3Props) => {
+  const { translations } = useContext(LocalizationContext);
   const [finalValue, setFinalValue] = useState<string | undefined>();
 
   const handleOnSelectRadio = (itemValue: string) => {
@@ -32,11 +34,9 @@ const InitialFormQ3: FC<InitialFormQ3Props> = ({
           icon={{ icon: 'info', iconExpanded: 'info-fill', size: 20 }}
           isAbsoluteContent
           labelProps={{ size: 20, lineHeight: 30 }}
-          label="Are you a minor?">
+          label={translations.carenav_question_4}>
           <Text className="mt-3" size={16}>
-            In most states this means you’re under 18 years old. In Alabama &
-            Nebraska, it means you’re under 19. In Kansas, it means you’re under
-            18 (unless you’re 16 and married).
+            {translations.carenav_question_4_tool_tip}
           </Text>
         </ExpandedText>
       </View>
@@ -48,12 +48,12 @@ const InitialFormQ3: FC<InitialFormQ3Props> = ({
             options={[
               {
                 key: 'yes',
-                label: 'Yes I am.',
+                label: translations.carenav_question_4_answer_1,
                 value: 'yes',
               },
               {
                 key: 'no',
-                label: 'No I am not.',
+                label: translations.carenav_question_4_answer_2,
                 value: 'no',
               },
             ]}
@@ -62,7 +62,7 @@ const InitialFormQ3: FC<InitialFormQ3Props> = ({
       </View>
       <View style={styles.sliderItemFooter}>
         <Button disabled={!finalValue} onPress={handleNextClick}>
-          <Text color={'white'}>NEXT</Text>
+          <Text color={'white'}>{translations.next.toLocaleUpperCase()}</Text>
         </Button>
       </View>
     </View>

@@ -1,3 +1,4 @@
+import { useCallback, useContext, useEffect, useState } from 'react';
 import { SectionList, StyleSheet, View } from 'react-native';
 import { NavigationProp, useFocusEffect } from '@react-navigation/native';
 
@@ -12,30 +13,33 @@ import LoadingScreen from '@/components/ui/LoadingScreen';
 import { AppHeader } from '@/components/ui/Header';
 import { AlertBox } from '@/components/ui/AlertBox';
 import OverlayOnboarding from '@/components/ui/svg/OverlayOnboarding';
-
-import useLocalStorage from '@/lib/hooks/useLocalStorage';
+import { HeaderProviders } from '@/components/complex/HeaderProviders';
 
 import {
   FetchAllProviders,
   PageParamsType,
 } from '@/adapters/providersAdapters';
 import { groupClinicsByStates } from '@/lib/utils/providersUtils';
-import { HeaderProviders } from '@/components/complex/HeaderProviders';
-import { useCallback, useEffect, useState } from 'react';
 import { ClinicsGroupByState } from '@/schemas/providerSchemas';
+
 import useNotesLocalStorage from '@/lib/hooks/useNotesLocalStorage';
+import useUserDataLocalStorage from '@/lib/hooks/useUserDataLocalStorage';
+import { LocalizationContext } from '@/components/ui/Translations';
 
 type ProvidersPageProps = {
   navigation: NavigationProp<any>;
 };
 
 const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
-  const { dataStorage, saveStorageData, getStoredData } = useLocalStorage();
+  const { translations } = useContext(LocalizationContext);
+
+  const { dataUserDataStorage, saveUserDataStorage, getUserDataStoredData } =
+    useUserDataLocalStorage();
   const { dataNotesStorage, getNotesStoredData } = useNotesLocalStorage();
 
   useFocusEffect(
     useCallback(() => {
-      getStoredData();
+      getUserDataStoredData();
       getNotesStoredData();
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []),
@@ -91,12 +95,12 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
   };
   const handleFinishOnboarding = (): void => {
     const newLocalState = {
-      ...dataStorage,
+      ...dataUserDataStorage,
       userActions: {
         onBoardingEnd: true,
       },
     };
-    saveStorageData(newLocalState);
+    saveUserDataStorage(newLocalState);
   };
 
   const renderLoader = () => {
@@ -108,11 +112,12 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
 
   return (
     <View style={styles.container}>
-      {!isFetchingProviders && !dataStorage?.userActions?.onBoardingEnd && (
-        <OverlayOnboarding onFinished={handleFinishOnboarding} />
-      )}
+      {!isFetchingProviders &&
+        !dataUserDataStorage?.userActions?.onBoardingEnd && (
+          <OverlayOnboarding onFinished={handleFinishOnboarding} />
+        )}
 
-      <AppHeader navLink="welcome" title="Find care" />
+      <AppHeader navLink="welcome" title={translations.findcare_button} />
       <HeaderProviders />
 
       <SectionList
@@ -122,13 +127,10 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
           <AlertBox
             style={styles.alertBox}
             type="success"
-            title={USA_STATES[state]}>
-            {state === 'NA' && (
-              <Text>
-                These providers serve all states, but accessing care may come
-                with some legal risk.
-              </Text>
-            )}
+            title={
+              state === 'NA' ? translations.national_header : USA_STATES[state]
+            }>
+            {state === 'NA' && <Text>{translations.national_copy}</Text>}
           </AlertBox>
         )}
         renderItem={({ item }) => (

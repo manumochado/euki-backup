@@ -1,4 +1,11 @@
-import { FC, ReactElement, useEffect, useRef, useState } from 'react';
+import {
+  FC,
+  ReactElement,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 
 import { StyleSheet, Dimensions, View, Pressable } from 'react-native';
 import { SwiperFlatList } from 'react-native-swiper-flatlist';
@@ -19,6 +26,7 @@ import { ProgressBar } from '@/components/ui/ProgressBar';
 import { Text } from '@/components/ui/CustomText';
 
 import useLocalStorage, { StorageSchema } from '@/lib/hooks/useLocalStorage';
+import { LocalizationContext } from '@/components/ui/Translations';
 
 const { width } = Dimensions.get('window');
 
@@ -31,7 +39,13 @@ const InitialForm: FC<InitialFormProps> = ({
   onCancel,
   onNotNow,
 }: InitialFormProps) => {
+  const { translations } = useContext(LocalizationContext);
+
   const [currentPosition, setCurrentPosition] = useState(0);
+  const [formResponses, setFormResponses] = useState<
+    StorageSchema['userResponse']
+  >({});
+
   const scrollRef = useRef<SwiperFlatList>(null);
   const navigation = useNavigation<any>();
   const { saveStorageData, dataStorage, getStoredData } = useLocalStorage();
@@ -40,10 +54,6 @@ const InitialForm: FC<InitialFormProps> = ({
     getStoredData();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  const [formResponses, setFormResponses] = useState<
-    StorageSchema['userResponse']
-  >({});
 
   const goToPrev = (): void => {
     const currentIndex: number = scrollRef.current?.getCurrentIndex() as number;
@@ -116,14 +126,16 @@ const InitialForm: FC<InitialFormProps> = ({
             onPress={goToPrev}>
             {currentPosition > 1 && (
               <Text style={styles.headerContainerActionsButtonLabel}>
-                {'<'} BACK
+                {'<'} {translations.back_button.toLocaleUpperCase()}
               </Text>
             )}
           </Pressable>
           <Pressable
             style={styles.headerContainerActionsButton}
             onPress={handleCancel}>
-            <Text style={styles.headerContainerActionsButtonLabel}>CANCEL</Text>
+            <Text style={styles.headerContainerActionsButtonLabel}>
+              {translations.cancel.toLocaleUpperCase()}
+            </Text>
           </Pressable>
         </View>
         {currentPosition > 0 && <ProgressBar progress={progress} />}

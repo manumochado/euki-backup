@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { FC, useContext, useState } from 'react';
 import Colors from '@/lib/constants/Colors';
 import {
   Alert,
@@ -13,11 +13,14 @@ import Filters from '@/components/complex/Filters';
 import EditAnswersMenu from '@/components/complex/EditAnswersMenu';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/CustomText';
+
+import { LocalizationContext } from '@/components/ui/Translations';
 import useLocalStorage from '@/lib/hooks/useLocalStorage';
 
 const activeBrlurImage: ImageSourcePropType = require('@/assets/images/blur_active.png');
 
 export const HeaderProviders: FC = () => {
+  const { translations } = useContext(LocalizationContext);
   const navigation = useNavigation<any>();
   const currentRoute = useRoute();
   const routeName = currentRoute.name;
@@ -30,10 +33,9 @@ export const HeaderProviders: FC = () => {
   };
 
   const handleOnselectEdit = async (selectedItem: any): Promise<void> => {
-    const { title } = selectedItem;
-    if (title === 'UPDATE ANSWERS') {
+    if (selectedItem === 'UPDATE ANSWERS') {
       navigation.navigate('welcomeForm');
-    } else if (title === 'DELETE ANSWERS') {
+    } else if (selectedItem === 'DELETE ANSWERS') {
       Alert.alert(
         'Confirm',
         'Are you sure you want to delete the entered data?',
@@ -78,7 +80,7 @@ export const HeaderProviders: FC = () => {
             source={activeBrlurImage}
             resizeMode="cover">
             <Text fontVariant="medium" color={Colors.black}>
-              PROVIDERS
+              {translations.nav_bar_providers.toLocaleUpperCase()}
             </Text>
           </ImageBackground>
         </Button>
@@ -100,7 +102,7 @@ export const HeaderProviders: FC = () => {
             source={activeBrlurImage}
             resizeMode="cover">
             <Text fontVariant="medium" color={Colors.black}>
-              SUPPORT
+              {translations.nav_bar_support.toLocaleUpperCase()}
             </Text>
           </ImageBackground>
         </Button>
@@ -114,7 +116,7 @@ export const HeaderProviders: FC = () => {
           color="white"
           className="items-end">
           <Text fontVariant="medium" color={Colors.black}>
-            FILTER
+            {translations.nav_bar_filter.toLocaleUpperCase()}
           </Text>
         </Button>
       </View>

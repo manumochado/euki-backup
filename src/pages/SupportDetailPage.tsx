@@ -1,12 +1,13 @@
+import { useContext, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { RouteProp, NavigationProp } from '@react-navigation/native';
 
 import Colors from '@/lib/constants/Colors';
+import { LANGUAGE_API } from '@/lib/constants/envConstants';
 
 import { useGetSupportBySlug } from '@/adapters/supportAdapters';
 
 import { AppRootShema } from '@/schemas/appRouterShemas';
-import { HoursSchema } from '@/schemas/providerSchemas';
 
 import {
   convertToSentence,
@@ -19,38 +20,40 @@ import Icon from '@/components/ui/Icon';
 import { Button } from '@/components/ui/Button';
 import { AppHeader } from '@/components/ui/Header';
 import LoadingScreen from '@/components/ui/LoadingScreen';
-import { useState } from 'react';
 import CreateNotes from '@/components/complex/CreateNotes';
-
-export type SupportDetailPageSchema = {
-  name: string;
-  id: string;
-  location: string;
-  services: any[];
-  paymentInfo: {
-    financialSupport?: string;
-    medicaid?: string;
-  };
-  providerInfo: {
-    website: string;
-    phone: string;
-  };
-  address?: string;
-  hours?: HoursSchema;
-  about: string;
-  dateupdated: string;
-};
+import { LocalizationContext } from '@/components/ui/Translations';
+import HTMLView from 'react-native-htmlview';
 
 type SupportDetailPageProps = {
   navigation: NavigationProp<any>;
   route: RouteProp<AppRootShema, 'supportDetail'>;
 };
 
+const renderUpdatedText = (
+  node: any,
+  index: number,
+  siblings: any,
+  parent: any,
+  defaultRenderer: any,
+) => {
+  if (node.name === 'p') {
+    return (
+      <Text size={12} key={index}>
+        {defaultRenderer(node.children, parent)}
+      </Text>
+    );
+  }
+};
+
 const SupportDetailPage = ({ route }: SupportDetailPageProps) => {
+  const { translations } = useContext(LocalizationContext);
   const { params } = route;
   const { urlSlug } = params;
 
-  const { data, isLoading } = useGetSupportBySlug(urlSlug, { locale: 'en-US' });
+  const { data, isLoading } = useGetSupportBySlug(urlSlug, {
+    locale:
+      LANGUAGE_API[translations.getLanguage() as keyof typeof LANGUAGE_API],
+  });
   const regions: string = formatRegionsListAsShortName(data?.regions);
 
   const [showNotes, setShowNotes] = useState<boolean>(false);
@@ -85,7 +88,7 @@ const SupportDetailPage = ({ route }: SupportDetailPageProps) => {
 
           <View style={[styles.boxBorderTop]}>
             <Text className="text-center" size={20}>
-              Support services
+              {translations.support_services_header}
             </Text>
             <View className="mt-3">
               <View style={styles.justifyBetween}>
@@ -95,7 +98,7 @@ const SupportDetailPage = ({ route }: SupportDetailPageProps) => {
                     name="financial-support"
                     color={Colors.light.secondary}
                   />
-                  <Text>Financial </Text>
+                  <Text>{translations.support_eligibility_header}</Text>
                 </View>
               </View>
               <View className="pl-5">
@@ -113,7 +116,7 @@ const SupportDetailPage = ({ route }: SupportDetailPageProps) => {
 
           <View style={[styles.boxBorderTop]}>
             <Text className="text-center" size={20}>
-              Eligibility
+              {translations.support_eligibility_header}
             </Text>
             <View className="mt-3">
               <Text>{data?.eligibility}</Text>
@@ -122,7 +125,7 @@ const SupportDetailPage = ({ route }: SupportDetailPageProps) => {
 
           <View style={[styles.boxBorderTop]}>
             <Text className="text-center" size={20}>
-              Contact info
+              {translations.support_contact_info_header}
             </Text>
             <View className="mt-3">
               <View style={styles.buttons}>
@@ -131,7 +134,9 @@ const SupportDetailPage = ({ route }: SupportDetailPageProps) => {
                     style={styles.button}
                     linkingUrl={data?.website}
                     color="primaryInverse">
-                    <Text color={Colors.light.primary}>Visit website</Text>
+                    <Text color={Colors.light.primary}>
+                      {translations.visit_website_button}
+                    </Text>
                   </Button>
                 )}
 
@@ -140,7 +145,9 @@ const SupportDetailPage = ({ route }: SupportDetailPageProps) => {
                     style={styles.button}
                     linkingUrl={transformToPhoneNumber(data.helplinePhone)}
                     color="primaryInverse">
-                    <Text color={Colors.light.primary}>Call Provider</Text>
+                    <Text color={Colors.light.primary}>
+                      {translations.call_provider_button}
+                    </Text>
                   </Button>
                 )}
               </View>
@@ -148,7 +155,7 @@ const SupportDetailPage = ({ route }: SupportDetailPageProps) => {
               {data?.website && (
                 <View className="mt-3">
                   <Text size={14} color={Colors.Gray2}>
-                    Website:
+                    {translations.support_website_header}
                   </Text>
                   <Text color={Colors.light.primary}>{data?.website}</Text>
                 </View>
@@ -157,7 +164,7 @@ const SupportDetailPage = ({ route }: SupportDetailPageProps) => {
               {data?.helplinePhone && (
                 <View className="mt-3">
                   <Text size={14} color={Colors.Gray2}>
-                    Phone number:
+                    {translations.provider_info_phone_number}
                   </Text>
                   <Text color={Colors.light.primary}>{data.helplinePhone}</Text>
                 </View>
@@ -166,10 +173,14 @@ const SupportDetailPage = ({ route }: SupportDetailPageProps) => {
           </View>
 
           <View className="mt-4">
-            <Text size={12}>
-              Information was last updated May 3, 2024. Report any inaccuracies
-              here.
-            </Text>
+            <HTMLView
+              renderNode={renderUpdatedText}
+              value={`<p>${translations
+                .formatString(translations.provider_info_last_updated, {
+                  date: data?.lastModified ?? '',
+                })
+                .toLocaleString()}</p>`}
+            />
           </View>
         </View>
       </ScrollView>
@@ -180,7 +191,7 @@ const SupportDetailPage = ({ route }: SupportDetailPageProps) => {
           color="lightPrimary">
           <Icon color={Colors.light.primary} size={25} name="edit" />
           <Text size={16} fontVariant="medium" color={Colors.black}>
-            NOTE
+            {translations.note_button.toLocaleUpperCase()}
           </Text>
         </Button>
       </View>

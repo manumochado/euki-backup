@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { FC, useContext, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
 import { Button } from '@/components/ui/Button';
@@ -6,6 +6,7 @@ import RadioButtons from '@/components/ui/RadioButtons';
 import Select, { OptionType } from '@/components/ui/Select';
 
 import { KeyValueType } from '@/schemas/commonShemas';
+import { LocalizationContext } from '@/components/ui/Translations';
 
 type InitialFormQ4Props = {
   onNextPage?: (stepValue?: KeyValueType) => void;
@@ -14,6 +15,8 @@ type InitialFormQ4Props = {
 const InitialFormQ4: FC<InitialFormQ4Props> = ({
   onNextPage,
 }: InitialFormQ4Props) => {
+  const { translations } = useContext(LocalizationContext);
+
   const [selectedRadioItem, setSelectedRadioItem] = useState<string>();
   const [finalValue, setFinalValue] = useState<string>();
 
@@ -31,19 +34,19 @@ const InitialFormQ4: FC<InitialFormQ4Props> = ({
   };
 
   const optionsSelect = [
-    { label: 'Within 25 miles ', value: '25' },
-    { label: 'Within 50 miles ', value: '50' },
-    { label: 'Within 100 miles ', value: '100' },
-    { label: 'Within 500 miles ', value: '500' },
+    { label: translations.carenav_question_5_distance_25, value: '25' },
+    { label: translations.carenav_question_5_distance_50, value: '50' },
+    { label: translations.carenav_question_5_distance_100, value: '100' },
+    { label: translations.carenav_question_5_distance_250, value: '250' },
+    { label: translations.carenav_question_5_distance_500, value: '500' },
   ];
 
   return (
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
-        <Text size={20}>How far can you travel?</Text>
+        <Text size={20}>{translations.carenav_quetsion_5}</Text>
         <Text className="mt-3">
-          If you need funding and/or travel support, Euki can help you find
-          options.
+          {translations.carenav_question_5_additional_text}
         </Text>
       </View>
       <View style={styles.sliderItemBody}>
@@ -57,7 +60,7 @@ const InitialFormQ4: FC<InitialFormQ4Props> = ({
             options={[
               {
                 key: 'anywhereWithinUS',
-                label: 'I can travel anywhere within the US.',
+                label: translations.carenav_question_5_answer_1,
                 value: 'anywhereWithinUS',
               },
             ]}
@@ -70,7 +73,7 @@ const InitialFormQ4: FC<InitialFormQ4Props> = ({
             options={[
               {
                 key: 'certainDistance',
-                label: 'I can travel within a certain distance:',
+                label: translations.carenav_question_5_answer_2,
                 value: 'certainDistance',
               },
             ]}
@@ -93,7 +96,7 @@ const InitialFormQ4: FC<InitialFormQ4Props> = ({
             options={[
               {
                 key: 'canNottAll',
-                label: 'I can’t travel at all.',
+                label: translations.carenav_question_5_answer_3,
                 value: 'canNottAll',
               },
             ]}
@@ -102,7 +105,7 @@ const InitialFormQ4: FC<InitialFormQ4Props> = ({
       </View>
       <View style={styles.sliderItemFooter}>
         <Button disabled={!finalValue} onPress={handleNextClick}>
-          <Text color={'white'}>NEXT</Text>
+          <Text color={'white'}>{translations.next.toLocaleUpperCase()}</Text>
         </Button>
       </View>
     </View>
