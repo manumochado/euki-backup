@@ -2,56 +2,43 @@ import { View } from 'react-native';
 
 import Icon from '@/components/ui/Icon';
 import { Text } from '@/components/ui/CustomText';
-import { RankingIcons } from '@/components/ui/RankingIcons';
 import Colors from '@/lib/constants/Colors';
 import { USA_STATES } from '@/lib/constants/usaStates';
 
-export const GetCostOptions = () => {
+export const GetAbortionTypeOptions = (translations: any) => {
   return [
     {
-      key: '200',
+      key: 'medication-abortion',
       label: (
         <View className="flex-row items-center">
-          <RankingIcons value={1} />
-          <Text>Below $200</Text>
+          <Icon
+            size={20}
+            color={Colors.light.secondary}
+            name="medication-abortion"
+          />
+          <Text> {translations.filter_abortion_type_medication} </Text>
         </View>
       ),
-      value: '200',
+      value: 'medication-abortion',
     },
     {
-      key: '200-500',
+      key: 'procedural-abortion',
       label: (
         <View className="flex-row items-center">
-          <RankingIcons value={2} />
-          <Text>$200-$500</Text>
+          <Icon
+            size={20}
+            color={Colors.light.secondary}
+            name="procedural-abortion"
+          />
+          <Text> {translations.filter_abortion_type_procedural} </Text>
         </View>
       ),
-      value: '200-500',
-    },
-    {
-      key: '500-1000',
-      label: (
-        <View className="flex-row items-center">
-          <RankingIcons value={4} />
-          <Text>$500-$1000</Text>
-        </View>
-      ),
-      value: '500-1000',
-    },
-    {
-      key: '1000',
-      label: (
-        <View className="flex-row items-center">
-          <RankingIcons value={5} />
-          <Text>Above $1000</Text>
-        </View>
-      ),
-      value: '1000',
+      value: 'procedural-abortion',
     },
   ];
 };
 
-export const GetCareOptions = (translations: any) => {
+export const GetModelOfCareOptions = (translations: any) => {
   return [
     {
       key: 'in-clinic',
@@ -82,63 +69,6 @@ export const GetCareOptions = (translations: any) => {
         </View>
       ),
       value: 'no-visit-required',
-    },
-  ];
-};
-
-export const GetSupportOptions = (translations: any) => {
-  return [
-    {
-      key: 'financial-support',
-      label: (
-        <View className="flex-row items-center">
-          <Icon
-            size={20}
-            color={Colors.light.secondary}
-            name="financial-support"
-          />
-          <Text> {translations.filter_support_financial} </Text>
-        </View>
-      ),
-      value: 'financial-support',
-    },
-    {
-      key: 'legal-support',
-      label: (
-        <View className="flex-row items-center">
-          <Icon size={20} color={Colors.light.secondary} name="legal-support" />
-          <Text> {translations.filter_support_legal} </Text>
-        </View>
-      ),
-      value: 'legal-support',
-    },
-    {
-      key: 'emotional-support',
-      label: (
-        <View className="flex-row items-center">
-          <Icon
-            size={20}
-            color={Colors.light.secondary}
-            name="emotional-support"
-          />
-          <Text> {translations.filter_support_emotional} </Text>
-        </View>
-      ),
-      value: 'emotional-support',
-    },
-    {
-      key: 'logistic-support',
-      label: (
-        <View className="flex-row items-center">
-          <Icon
-            size={20}
-            color={Colors.light.secondary}
-            name="logistic-support"
-          />
-          <Text> {translations.filter_support_logistical} </Text>
-        </View>
-      ),
-      value: 'logistic-support',
     },
   ];
 };

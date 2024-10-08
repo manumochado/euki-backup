@@ -3,7 +3,6 @@ import { SectionList, StyleSheet, View } from 'react-native';
 import { NavigationProp, useFocusEffect } from '@react-navigation/native';
 
 import Colors from '@/lib/constants/Colors';
-import { useInfiniteQuery } from '@tanstack/react-query';
 
 import { USA_STATES } from '@/lib/constants/usaStates';
 
@@ -15,10 +14,7 @@ import { AlertBox } from '@/components/ui/AlertBox';
 import OverlayOnboarding from '@/components/ui/svg/OverlayOnboarding';
 import { HeaderProviders } from '@/components/complex/HeaderProviders';
 
-import {
-  FetchAllProviders,
-  PageParamsType,
-} from '@/adapters/providersAdapters';
+import { useFetchProvidersAndTeleProviders } from '@/adapters/providersAdapters';
 import { groupClinicsByStates } from '@/lib/utils/providersUtils';
 import { ClinicsGroupByState } from '@/schemas/providerSchemas';
 
@@ -37,6 +33,10 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     useUserDataLocalStorage();
   const { dataNotesStorage, getNotesStoredData } = useNotesLocalStorage();
 
+  const [groupedClinics, setGroupedClinics] = useState<ClinicsGroupByState[]>(
+    [],
+  );
+
   useFocusEffect(
     useCallback(() => {
       getUserDataStoredData();
@@ -45,44 +45,18 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     }, []),
   );
 
-  const initialParams: PageParamsType = {
-    state: 0,
-    nextPage: null,
-  };
   const {
-    data: dataProviders,
-    isFetching: isFetchingProviders,
-    isFetchingNextPage: isFetchingNextPageProviders,
-    fetchNextPage,
-  } = useInfiniteQuery({
-    queryKey: ['providers'],
-    queryFn: ({ pageParam }) => FetchAllProviders(pageParam),
-    initialPageParam: initialParams,
-    getNextPageParam: lastPage => {
-      return {
-        state: lastPage?.state as number,
-        nextPage: lastPage?.data.next ? lastPage.data.next : null,
-      };
-    },
-  });
+    data: dataProvidersAndTeleProviders,
+    isLoading: isFetchingProviders,
+  } = useFetchProvidersAndTeleProviders();
 
-  // DATA FORMAT
-  const [groupedClinics, setGroupedClinics] = useState<ClinicsGroupByState[]>(
-    [],
-  );
   useEffect(() => {
-    if (dataProviders?.pages) {
-      const clinics =
-        dataProviders.pages.flatMap(page => page?.data.clinics) || [];
-      const areClinicsUndefined = clinics[0] === undefined;
-
-      if (!areClinicsUndefined) {
-        const groupedClinicsByStates = groupClinicsByStates(clinics);
-        setGroupedClinics(groupedClinicsByStates);
-      }
+    if (dataProvidersAndTeleProviders) {
+      setGroupedClinics(
+        groupClinicsByStates(dataProvidersAndTeleProviders?.clinics || []),
+      );
     }
-  }, [dataProviders]);
-  // END DATA FORMAT
+  }, [dataProvidersAndTeleProviders]);
 
   const handleOnPressProvider = (
     urlSlug: string,
@@ -104,7 +78,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
   };
 
   const renderLoader = () => {
-    if (isFetchingProviders || isFetchingNextPageProviders) {
+    if (isFetchingProviders) {
       return <LoadingScreen style={styles.loading} />;
     }
     return null;
@@ -141,10 +115,6 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
           />
         )}
         ListFooterComponent={renderLoader}
-        onEndReached={() => {
-          fetchNextPage();
-        }}
-        scrollEventThrottle={16}
       />
     </View>
   );

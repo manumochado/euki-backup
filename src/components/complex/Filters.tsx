@@ -11,9 +11,8 @@ import Select from '@/components/ui/Select';
 import { LocalizationContext } from '@/components/ui/Translations';
 
 import {
-  GetCareOptions,
-  GetCostOptions,
-  GetSupportOptions,
+  GetAbortionTypeOptions,
+  GetModelOfCareOptions,
   GetNotesOptions,
   GetstatesOptions,
 } from '@/lib/utils/FilterOptions';
@@ -33,29 +32,25 @@ const Filters: FC<FiltersProps> = props => {
 
   const handleOnFilter = (): void => {
     console.log({
-      costValue,
-      careValue,
-      supportOptionsValue,
+      abortionTypeOptions,
+      modelOfCareOptions,
       notesValue,
     });
     onFilter && onFilter();
   };
 
-  const [costValue, setCostValue] = useState<string[] | undefined>();
-  const handleOnSelectCost = (value: string[]): void => {
-    setCostValue(value);
-  };
-
-  const [careValue, setCareValue] = useState<string[] | undefined>();
-  const handleOnSelectCare = (value: string[]): void => {
-    setCareValue(value);
-  };
-
-  const [supportOptionsValue, setSupportOptionsValue] = useState<
+  const [abortionTypeOptions, setabortionTypeOptions] = useState<
     string[] | undefined
   >();
-  const handleOnSelectSupportOptions = (value: string[]): void => {
-    setSupportOptionsValue(value);
+  const handleOnSelectAbortionType = (value: string[]): void => {
+    setabortionTypeOptions(value);
+  };
+
+  const [modelOfCareOptions, setModelOfCareOptions] = useState<
+    string[] | undefined
+  >();
+  const handleOnSelectModelOfCareOptions = (value: string[]): void => {
+    setModelOfCareOptions(value);
   };
 
   const [notesValue, setNotesValue] = useState<string[] | undefined>();
@@ -67,7 +62,7 @@ const Filters: FC<FiltersProps> = props => {
     <View style={styles.container}>
       <View style={styles.header}>
         <Pressable onPress={handleOnCancel}>
-          <Text className="" fontVariant="medium" size={12}>
+          <Text fontVariant="medium" size={12}>
             {translations.cancel}
           </Text>
         </Pressable>
@@ -78,26 +73,30 @@ const Filters: FC<FiltersProps> = props => {
             <Text weight={'bold'} size={20}>
               {translations.nav_bar_providers}
             </Text>
+
             <View className="pl-5">
               <View className="mt-4">
                 <ExpandedText
                   labelProps={{ style: styles.labelExpanded }}
                   icon={{ size: 20 }}
-                  label={translations.filter_page_cost_header}>
+                  label={translations['filter_header_abortion type']}>
                   <CheckBoxButtons
-                    onChange={handleOnSelectCost}
-                    options={GetCostOptions()}
+                    onChange={handleOnSelectAbortionType}
+                    options={GetAbortionTypeOptions(translations)}
                   />
                 </ExpandedText>
               </View>
+            </View>
+
+            <View className="pl-5">
               <View className="mt-4">
                 <ExpandedText
                   labelProps={{ style: styles.labelExpanded }}
                   icon={{ size: 20 }}
                   label={translations['filter_header_model of care']}>
                   <CheckBoxButtons
-                    onChange={handleOnSelectCare}
-                    options={GetCareOptions(translations)}
+                    onChange={handleOnSelectModelOfCareOptions}
+                    options={GetModelOfCareOptions(translations)}
                   />
                 </ExpandedText>
               </View>
@@ -108,19 +107,6 @@ const Filters: FC<FiltersProps> = props => {
             <Text weight={'bold'} size={20}>
               {translations.nav_bar_support}
             </Text>
-            <View className="pl-5">
-              <View className="mt-4">
-                <ExpandedText
-                  labelProps={{ style: styles.labelExpanded }}
-                  icon={{ size: 20 }}
-                  label={translations.filter_header_support_options}>
-                  <CheckBoxButtons
-                    onChange={handleOnSelectSupportOptions}
-                    options={GetSupportOptions(translations)}
-                  />
-                </ExpandedText>
-              </View>
-            </View>
           </View>
 
           <View className="mt-8">
