@@ -2,6 +2,9 @@ import { KeyValueType } from '@/schemas/commonShemas';
 import { USA_STATES } from '@/lib/constants/usaStates';
 
 export const convertToSentence = (string: string): string => {
+  if (!string || typeof string !== 'string') {
+    throw new Error(`Invalid string value: ${string}`);
+  }
   const pascalCamelRegex = /([a-z])([A-Z])/g;
 
   const camelCaseString = string.replace(/_/g, ' ');

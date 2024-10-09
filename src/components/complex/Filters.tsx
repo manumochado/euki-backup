@@ -7,14 +7,18 @@ import { Text } from '@/components/ui/CustomText';
 import { ExpandedText } from '@/components/ui/ExpandedText';
 import CheckBoxButtons from '@/components/ui/CheckBoxButtons';
 import { Button } from '@/components/ui/Button';
-import Select from '@/components/ui/Select';
+// import Select from '@/components/ui/Select';
 import { LocalizationContext } from '@/components/ui/Translations';
+import { DropdownComponent, DropdownOption } from '../ui/DropDown';
+
+const statesOptions = GetstatesOptions();
 
 import {
   GetAbortionTypeOptions,
   GetModelOfCareOptions,
   GetNotesOptions,
   GetstatesOptions,
+  GetSupportOptions,
 } from '@/lib/utils/FilterOptions';
 
 export type FiltersProps = {
@@ -31,9 +35,12 @@ const Filters: FC<FiltersProps> = props => {
   };
 
   const handleOnFilter = (): void => {
-    console.log({
+    console.log('supportOptions filter -', {
       abortionTypeOptions,
       modelOfCareOptions,
+      supportOptions,
+      providerState,
+      supportState,
       notesValue,
     });
     onFilter && onFilter();
@@ -53,6 +60,21 @@ const Filters: FC<FiltersProps> = props => {
     setModelOfCareOptions(value);
   };
 
+  const [supportOptions, setSupportOptions] = useState<string[] | undefined>();
+  const handleOnSelectSupportOptions = (value: string[]): void => {
+    setSupportOptions(value);
+  };
+
+  const [providerState, setProviderState] = useState<string | undefined>();
+  const handleOnSelectProviderState = (value: DropdownOption): void => {
+    setProviderState(value.value);
+  };
+
+  const [supportState, setSupportState] = useState<string | undefined>();
+  const handleOnSelectSupportState = (value: DropdownOption): void => {
+    setSupportState(value.value);
+  };
+
   const [notesValue, setNotesValue] = useState<string[] | undefined>();
   const handleOnSelectNotes = (value: string[]): void => {
     setNotesValue(value);
@@ -70,13 +92,14 @@ const Filters: FC<FiltersProps> = props => {
       <ScrollView>
         <View style={styles.body}>
           <View>
-            <Text weight={'bold'} size={20}>
-              {translations.nav_bar_providers}
-            </Text>
+            <View className="mt-8">
+              <Text weight={'bold'} size={20}>
+                {translations.nav_bar_providers}
+              </Text>
 
-            <View className="pl-5">
-              <View className="mt-4">
+              <View className="mt-4 pl-5 bg-white">
                 <ExpandedText
+                  isExpanded
                   labelProps={{ style: styles.labelExpanded }}
                   icon={{ size: 20 }}
                   label={translations['filter_header_abortion type']}>
@@ -86,11 +109,10 @@ const Filters: FC<FiltersProps> = props => {
                   />
                 </ExpandedText>
               </View>
-            </View>
 
-            <View className="pl-5">
-              <View className="mt-4">
+              <View className="mt-4 pl-5 bg-white">
                 <ExpandedText
+                  isExpanded
                   labelProps={{ style: styles.labelExpanded }}
                   icon={{ size: 20 }}
                   label={translations['filter_header_model of care']}>
@@ -100,33 +122,64 @@ const Filters: FC<FiltersProps> = props => {
                   />
                 </ExpandedText>
               </View>
-            </View>
-          </View>
 
-          <View className="mt-8">
-            <Text weight={'bold'} size={20}>
-              {translations.nav_bar_support}
-            </Text>
-          </View>
-
-          <View className="mt-8">
-            <Text weight={'bold'} size={20}>
-              {translations.filter_header_state}
-            </Text>
-            <View className="pl-5">
-              <View className="mt-4">
-                <Select options={GetstatesOptions()} />
+              <View className="mt-4 pl-5 bg-white">
+                <ExpandedText
+                  isExpanded
+                  labelProps={{ style: styles.labelExpanded }}
+                  icon={{ size: 20 }}
+                  label={translations.filter_header_state}>
+                  <View className="mt-2">
+                    <DropdownComponent
+                      onChange={handleOnSelectProviderState}
+                      options={statesOptions}
+                    />
+                  </View>
+                </ExpandedText>
               </View>
             </View>
-          </View>
 
-          <View className="mt-8">
-            <Text weight={'bold'} size={20}>
-              {translations.filter_header_notes}
-            </Text>
-            <View className="pl-5">
-              <View className="mt-4">
+            <View className="mt-8">
+              <Text weight={'bold'} size={20}>
+                {translations.nav_bar_support}
+              </Text>
+
+              <View className="mt-4 pl-5 bg-white">
                 <ExpandedText
+                  isExpanded
+                  labelProps={{ style: styles.labelExpanded }}
+                  icon={{ size: 20 }}
+                  label={translations['filter_header_model of care']}>
+                  <CheckBoxButtons
+                    onChange={handleOnSelectSupportOptions}
+                    options={GetSupportOptions(translations)}
+                  />
+                </ExpandedText>
+              </View>
+
+              <View className="mt-4 pl-5 bg-white">
+                <ExpandedText
+                  isExpanded
+                  labelProps={{ style: styles.labelExpanded }}
+                  icon={{ size: 20 }}
+                  label={translations.filter_header_state}>
+                  <View className="mt-2">
+                    <DropdownComponent
+                      onChange={handleOnSelectSupportState}
+                      options={statesOptions}
+                    />
+                  </View>
+                </ExpandedText>
+              </View>
+            </View>
+
+            <View className="mt-8">
+              <Text weight={'bold'} size={20}>
+                {translations.filter_header_notes}
+              </Text>
+              <View className="mt-4 pl-5 bg-white">
+                <ExpandedText
+                  isExpanded
                   labelProps={{ style: styles.labelExpanded }}
                   icon={{ size: 20 }}
                   label={translations.filter_header_my_notes}>

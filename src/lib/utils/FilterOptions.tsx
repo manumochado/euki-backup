@@ -73,6 +73,63 @@ export const GetModelOfCareOptions = (translations: any) => {
   ];
 };
 
+export const GetSupportOptions = (translations: any) => {
+  return [
+    {
+      key: 'financial-support',
+      label: (
+        <View className="flex-row items-center">
+          <Icon
+            size={20}
+            color={Colors.light.secondary}
+            name="financial-support"
+          />
+          <Text> {translations.filter_support_financial} </Text>
+        </View>
+      ),
+      value: 'financial-support',
+    },
+    {
+      key: 'legal-support',
+      label: (
+        <View className="flex-row items-center">
+          <Icon size={20} color={Colors.light.secondary} name="legal-support" />
+          <Text> {translations.filter_support_legal} </Text>
+        </View>
+      ),
+      value: 'legal-support',
+    },
+    {
+      key: 'emotional-support',
+      label: (
+        <View className="flex-row items-center">
+          <Icon
+            size={20}
+            color={Colors.light.secondary}
+            name="emotional-support"
+          />
+          <Text> {translations.filter_support_emotional} </Text>
+        </View>
+      ),
+      value: 'emotional-support',
+    },
+    {
+      key: 'logistic-support',
+      label: (
+        <View className="flex-row items-center">
+          <Icon
+            size={20}
+            color={Colors.light.secondary}
+            name="logistic-support"
+          />
+          <Text> {translations.filter_support_logistical} </Text>
+        </View>
+      ),
+      value: 'logistic-support',
+    },
+  ];
+};
+
 export const GetNotesOptions = (translations: any) => {
   return [
     {
