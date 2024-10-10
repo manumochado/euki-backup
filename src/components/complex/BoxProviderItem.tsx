@@ -78,51 +78,66 @@ const CreateServices = (props: {
 }) => {
   const { translations } = useContext(LocalizationContext);
   const { services, providerType } = props;
-  const { medicaid, surgical, medicalByMail } = services;
+  const { surgical, medicalByMail } = services;
 
   return (
     <View>
       {providerType === 'teleProvider' && (
-        <View style={[styles.inlineItems, styles.service]}>
-          <Icon
-            size={24}
-            name="medication-abortion"
-            color={Colors.light.secondary}
-          />
-          <Text>{translations.medication_abortion_preview} </Text>
-          <Icon size={24} name="pills-by-mail" color={Colors.light.secondary} />
-        </View>
-      )}
-
-      {medicaid === true && providerType === 'provider' && (
-        <View style={[styles.inlineItems, styles.service]}>
-          <Icon
-            size={24}
-            name="medication-abortion"
-            color={Colors.light.secondary}
-          />
-          <Text>{translations.medication_abortion_preview} </Text>
-          {surgical === true && (
-            <Icon size={24} name="in-clinic" color={Colors.light.secondary} />
-          )}
-          {medicalByMail === true && (
+        <View>
+          <View style={[styles.inlineItems, styles.service]}>
             <Icon
               size={24}
-              name="virtual-visit"
+              name="medication-abortion"
               color={Colors.light.secondary}
             />
-          )}
+            <Text>{translations.medication_abortion_preview} </Text>
+            <Icon
+              size={24}
+              name="pills-by-mail"
+              color={Colors.light.secondary}
+            />
+          </View>
+          <View className="ml-5" style={[styles.inlineItems, styles.service]}>
+            <Icon
+              size={24}
+              name="pills-by-mail"
+              color={Colors.light.secondary}
+            />
+            <Text>{translations.no_visit_required} </Text>
+          </View>
         </View>
       )}
 
-      {medicaid === surgical && providerType === 'provider' && (
+      {providerType === 'provider' &&
+        (surgical === true || medicalByMail === true) && (
+          <View style={[styles.inlineItems, styles.service]}>
+            <Icon
+              size={24}
+              name="medication-abortion"
+              color={Colors.light.secondary}
+            />
+            <Text>{translations.medication_abortion_preview}</Text>
+            {surgical && (
+              <Icon size={24} name="in-clinic" color={Colors.light.secondary} />
+            )}
+            {medicalByMail && (
+              <Icon
+                size={24}
+                name="virtual-visit"
+                color={Colors.light.secondary}
+              />
+            )}
+          </View>
+        )}
+
+      {surgical === true && (
         <View style={[styles.inlineItems, styles.service]}>
           <Icon
             size={24}
             name="procedural-abortion"
             color={Colors.light.secondary}
           />
-          <Text>{translations.procedural_abortion_preview} </Text>
+          <Text>{translations.procedural_abortion_preview}</Text>
           <Icon size={24} name="in-clinic" color={Colors.light.secondary} />
         </View>
       )}

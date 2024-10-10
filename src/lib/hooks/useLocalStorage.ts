@@ -1,8 +1,9 @@
 import { useState } from 'react';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { DropdownOption } from '@/components/ui/DropDown';
 
-type StorageKeys = 'euky-storage';
+type StorageKeys = '  ';
 
 export type StorageSchema = {
   userResponse?: {
@@ -12,8 +13,13 @@ export type StorageSchema = {
     howFarCanTravel?: string;
     deleteDataOn?: string;
   };
-  userActions?: {
-    onBoardingEnd?: boolean;
+  filters?: {
+    abortionTypeOptions?: string[];
+    modelOfCareOptions?: string[];
+    supportOptions?: string[];
+    providerState?: DropdownOption;
+    supportState?: DropdownOption;
+    notesValue?: string[];
   };
 };
 

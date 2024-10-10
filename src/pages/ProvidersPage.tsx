@@ -15,8 +15,10 @@ import OverlayOnboarding from '@/components/ui/svg/OverlayOnboarding';
 import { HeaderProviders } from '@/components/complex/HeaderProviders';
 
 import { useFetchProvidersAndTeleProviders } from '@/adapters/providersAdapters';
-import { groupClinicsByStates } from '@/lib/utils/providersUtils';
 import { ClinicsGroupByState } from '@/schemas/providerSchemas';
+
+import { groupClinicsByStates } from '@/lib/utils/providersUtils';
+import { filterClinics } from '@/lib/utils/filterUtils';
 
 import useNotesLocalStorage from '@/lib/hooks/useNotesLocalStorage';
 import useUserDataLocalStorage from '@/lib/hooks/useUserDataLocalStorage';
@@ -33,9 +35,11 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     useUserDataLocalStorage();
   const { dataNotesStorage, getNotesStoredData } = useNotesLocalStorage();
 
-  const [groupedClinics, setGroupedClinics] = useState<ClinicsGroupByState[]>(
-    [],
-  );
+  const [allClinics, setAllClinics] = useState<ClinicsGroupByState[]>([]);
+
+  const [allClinicsFilter, setAllClinicsFilter] = useState<
+    ClinicsGroupByState[]
+  >([]);
 
   useFocusEffect(
     useCallback(() => {
@@ -52,9 +56,11 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
 
   useEffect(() => {
     if (dataProvidersAndTeleProviders) {
-      setGroupedClinics(
-        groupClinicsByStates(dataProvidersAndTeleProviders?.clinics || []),
+      const allClinics: ClinicsGroupByState[] = groupClinicsByStates(
+        dataProvidersAndTeleProviders?.clinics || [],
       );
+      setAllClinics(allClinics);
+      setAllClinicsFilter(allClinics);
     }
   }, [dataProvidersAndTeleProviders]);
 
@@ -84,6 +90,11 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     return null;
   };
 
+  const handleOnFilter = (filterState: any): void => {
+    const filteredClinics = filterClinics(filterState, allClinics);
+    setAllClinicsFilter(filteredClinics);
+  };
+
   return (
     <View style={styles.container}>
       {!isFetchingProviders &&
@@ -92,10 +103,10 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
         )}
 
       <AppHeader navLink="welcome" title={translations.findcare_button} />
-      <HeaderProviders />
+      <HeaderProviders onFilter={handleOnFilter} />
 
       <SectionList
-        sections={groupedClinics}
+        sections={allClinicsFilter}
         keyExtractor={(item, index) => `${item.id}-${index}`}
         renderSectionHeader={({ section: { state } }) => (
           <AlertBox

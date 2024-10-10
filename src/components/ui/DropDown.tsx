@@ -42,6 +42,8 @@ export const DropdownComponent: FC<DropdownProps> = ({
               <View style={styles.dropdownButtonStyle}>
                 {selectedItem && (
                   <Icon
+                    color={Colors.light.primary}
+                    size={18}
                     name={'checkmark'}
                     style={styles.dropdownButtonIconStyle}
                   />
@@ -66,7 +68,7 @@ export const DropdownComponent: FC<DropdownProps> = ({
                   ...(isSelected && { backgroundColor: '#D2D9DF' }),
                 }}>
                 {isSelected && (
-                  <View className="mr-2">
+                  <View className="mr-4">
                     <Icon
                       color={Colors.light.primary}
                       size={16}
@@ -99,12 +101,9 @@ const styles = StyleSheet.create({
   },
   dropdownButtonTxtStyle: {
     flex: 1,
-    fontSize: 18,
     fontWeight: '500',
-    color: '#151E26',
   },
   dropdownButtonIconStyle: {
-    fontSize: 28,
     marginRight: 8,
   },
   dropdownMenuStyle: {
@@ -115,7 +114,6 @@ const styles = StyleSheet.create({
     width: '100%',
     flexDirection: 'row',
     paddingHorizontal: 12,
-    justifyContent: 'center',
     alignItems: 'center',
     paddingVertical: 8,
   },

@@ -7,7 +7,6 @@ import { Text } from '@/components/ui/CustomText';
 import { ExpandedText } from '@/components/ui/ExpandedText';
 import CheckBoxButtons from '@/components/ui/CheckBoxButtons';
 import { Button } from '@/components/ui/Button';
-// import Select from '@/components/ui/Select';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { DropdownComponent, DropdownOption } from '../ui/DropDown';
 
@@ -23,7 +22,7 @@ import {
 
 export type FiltersProps = {
   onCancel?: () => void;
-  onFilter?: () => void;
+  onFilter?: (filterState: any) => void;
 };
 
 const Filters: FC<FiltersProps> = props => {
@@ -35,49 +34,45 @@ const Filters: FC<FiltersProps> = props => {
   };
 
   const handleOnFilter = (): void => {
-    console.log('supportOptions filter -', {
-      abortionTypeOptions,
-      modelOfCareOptions,
-      supportOptions,
-      providerState,
-      supportState,
-      notesValue,
-    });
-    onFilter && onFilter();
+    onFilter && onFilter(filterState);
   };
 
-  const [abortionTypeOptions, setabortionTypeOptions] = useState<
-    string[] | undefined
-  >();
+  const [filterState, setFilterState] = useState({
+    abortionTypeOptions: undefined,
+    modelOfCareOptions: undefined,
+    supportOptions: undefined,
+    providerState: undefined,
+    supportState: undefined,
+    notesValue: undefined,
+  });
+
+  const updateFilterState = (key: string, value: any): void => {
+    setFilterState(prevState => ({ ...prevState, [key]: value }));
+  };
+
   const handleOnSelectAbortionType = (value: string[]): void => {
-    setabortionTypeOptions(value);
+    updateFilterState('abortionTypeOptions', value);
   };
 
-  const [modelOfCareOptions, setModelOfCareOptions] = useState<
-    string[] | undefined
-  >();
   const handleOnSelectModelOfCareOptions = (value: string[]): void => {
-    setModelOfCareOptions(value);
+    updateFilterState('modelOfCareOptions', value);
   };
 
-  const [supportOptions, setSupportOptions] = useState<string[] | undefined>();
   const handleOnSelectSupportOptions = (value: string[]): void => {
-    setSupportOptions(value);
+    updateFilterState('supportOptions', value);
   };
 
-  const [providerState, setProviderState] = useState<string | undefined>();
   const handleOnSelectProviderState = (value: DropdownOption): void => {
-    setProviderState(value.value);
+    updateFilterState('providerState', value.value);
   };
 
-  const [supportState, setSupportState] = useState<string | undefined>();
   const handleOnSelectSupportState = (value: DropdownOption): void => {
-    setSupportState(value.value);
+    updateFilterState('supportState', value.value);
   };
 
-  const [notesValue, setNotesValue] = useState<string[] | undefined>();
   const handleOnSelectNotes = (value: string[]): void => {
-    setNotesValue(value);
+    const [notes] = value;
+    updateFilterState('notesValue', notes);
   };
 
   return (
@@ -197,12 +192,16 @@ const Filters: FC<FiltersProps> = props => {
       <View style={styles.footer}>
         <View>
           <Button onPress={handleOnFilter}>
-            <Text color={Colors.white}>SHOW RESULTS</Text>
+            <Text color={Colors.white}>
+              {translations.filter_show_results_button.toLocaleUpperCase()}
+            </Text>
           </Button>
         </View>
         <View className="mt-4">
-          <Button color="transparent">
-            <Text color={Colors.black}>CREAR ALL</Text>
+          <Button onPress={handleOnCancel} color="transparent">
+            <Text color={Colors.black}>
+              {translations.filter_clear_all_button.toLocaleUpperCase()}
+            </Text>
           </Button>
         </View>
       </View>
