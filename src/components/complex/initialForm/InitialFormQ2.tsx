@@ -13,6 +13,8 @@ import { KeyValueType } from '@/schemas/commonShemas';
 
 import { LocalizationContext } from '@/components/ui/Translations';
 
+import { getZipCodeByZip } from '../../../lib/data/dbQueries';
+
 type InitialFormQ2Props = {
   onNextPage?: (stepValue?: KeyValueType) => void;
 };
@@ -31,6 +33,15 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
     onNextPage && onNextPage({ zipCode });
   };
 
+  const handlePlayJsonClick = async () => {
+    try {
+      const result = await getZipCodeByZip('03854');
+      console.log(result);
+    } catch (error) {
+      console.error('Error fetching zip codes:', error);
+    }
+  };
+
   const isValidZipCode: boolean = zipCode.length >= 5;
 
   return (
@@ -47,6 +58,10 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
           placeholder={translations.zip_code}
           keyboardType={Platform.OS === 'android' ? 'numeric' : 'number-pad'}
         />
+
+        <Button onPress={handlePlayJsonClick}>
+          <Text color={'white'}>play json</Text>
+        </Button>
 
         {isValidZipCode && (
           <View>
