@@ -190,6 +190,6 @@
   "payment_info_4": "Encuentra apoyo financiero de <span>fondos de aborto</span>",
   "distance": "unas {miles} millas",
   "abortion": "Aborto",
-  "invalid_zip_code": "Código postal inválido",
+  "invalid_zip_code": "Ingresa un código postal valido (5 dígitos)",
   "not_found_zip_code": "Código postal no encontrado"
 }

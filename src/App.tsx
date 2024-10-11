@@ -20,6 +20,7 @@ import ProvidersPage from '@/pages/ProvidersPage';
 import ProviderDetailPage from '@/pages/ProviderDetailPage';
 import SupportPage from '@/pages/SupportPage';
 import SupportDetailPage from '@/pages/SupportDetailPage';
+import WebViewPage from '@/pages/WebViewPage';
 
 import Colors from '@/lib/constants/Colors';
 import { RootContext } from '@/lib/context/rootContext';
@@ -115,6 +116,11 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                   name="supportDetail"
                   component={SupportDetailPage}
                   options={{ ...pagesOption, title: 'Support Detail' }}
+                />
+                <Stack.Screen
+                  name="WebViewPage"
+                  component={WebViewPage}
+                  options={{ ...pagesOption, title: 'WebViewPage' }}
                 />
               </Stack.Navigator>
             </NavigationContainer>

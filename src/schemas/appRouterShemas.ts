@@ -12,4 +12,7 @@ export type AppRootShema = {
   };
   welcome: undefined;
   welcomeForm: undefined;
+  WebViewPage: {
+    url: string;
+  };
 };

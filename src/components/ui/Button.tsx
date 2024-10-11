@@ -2,14 +2,13 @@ import { ReactNode, useCallback } from 'react';
 import Colors from '@/lib/constants/Colors';
 import {
   GestureResponderEvent,
-  Linking,
   Pressable,
   PressableProps,
   StyleProp,
   StyleSheet,
   ViewStyle,
 } from 'react-native';
-
+import { useNavigation } from '@react-navigation/native';
 type ButtonProps = PressableProps & {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
@@ -35,11 +34,16 @@ const Button = (props: ButtonProps) => {
     ...rest
   } = props;
 
+  const navigation = useNavigation<any>();
+
   const handleLinkingUrl = useCallback(async () => {
     if (linkingUrl) {
-      await Linking.openURL(linkingUrl);
+      navigation.navigate('WebViewPage', {
+        url: linkingUrl,
+      });
+      //await Linking.openURL(linkingUrl);
     }
-  }, [linkingUrl]);
+  }, [linkingUrl, navigation]);
 
   const handlePress = (event: GestureResponderEvent) => {
     onPress && onPress(event);

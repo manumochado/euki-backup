@@ -5,7 +5,7 @@ import Colors from '@/lib/constants/Colors';
 import { Text } from '@/components/ui/CustomText';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-import { AlertBox } from '@/components/ui/AlertBox';
+//import { AlertBox } from '@/components/ui/AlertBox';
 import Icon from '@/components/ui/Icon';
 import { KeyValueType } from '@/schemas/commonShemas';
 import { LocalizationContext } from '@/components/ui/Translations';
@@ -25,7 +25,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
 
   useEffect(() => {
     const validateZipCode = async () => {
-      if (zipCode.length < 5) {
+      if (zipCode.length < 5 || zipCode.length > 5) {
         setUserLocation(null);
         setZipError(zipCode.length > 0 ? translations.invalid_zip_code : '');
         return;
@@ -57,7 +57,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
     onNextPage && onNextPage({ zipCode });
   };
 
-  const isValidZipCode = zipCode.length >= 5 && userLocation;
+  const isValidZipCode = zipCode.length === 5 && userLocation;
 
   return (
     <View style={styles.sliderItem}>
@@ -65,12 +65,23 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
         <Text size={20}>{translations.carenav_question_3}</Text>
       </View>
       <View style={styles.sliderItemBody}>
-        <Input
-          defaultValue={zipCode}
-          onChangeText={newText => handleOnChange(newText)}
-          placeholder={translations.zip_code}
-          keyboardType={Platform.OS === 'android' ? 'numeric' : 'number-pad'}
-        />
+        <View style={styles.inputContainer}>
+          <Input
+            defaultValue={zipCode}
+            onChangeText={newText => handleOnChange(newText)}
+            placeholder={translations.zip_code}
+            keyboardType={Platform.OS === 'android' ? 'numeric' : 'number-pad'}
+            style={styles.input}
+          />
+          {zipCode.length > 0 && (
+            <Icon
+              name={isValidZipCode ? 'checkmark' : 'info'}
+              size={24}
+              color={zipError ? Colors.light.errorText : 'green'}
+              style={styles.icon}
+            />
+          )}
+        </View>
 
         {zipError && (
           <Text color={Colors.light.errorText} size={12}>
@@ -78,7 +89,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
           </Text>
         )}
 
-        {isValidZipCode && (
+        {/* {isValidZipCode && (
           <View>
             <Text>{translations.carenav_question_2_restrictions}</Text>
             <AlertBox className="mt-5" title="Georgia state laws">
@@ -101,7 +112,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
               </View>
             </AlertBox>
           </View>
-        )}
+        )} */}
       </View>
       <View style={styles.sliderItemFooter}>
         <Button disabled={!isValidZipCode} onPress={handleNextClick}>
@@ -124,6 +135,19 @@ const styles = StyleSheet.create({
   },
   sliderItemFooter: {
     gap: 12,
+  },
+  inputContainer: {
+    position: 'relative',
+    justifyContent: 'center',
+  },
+  input: {
+    paddingRight: 40,
+  },
+  icon: {
+    position: 'absolute',
+    right: 10,
+    top: '40%',
+    transform: [{ translateY: -12 }],
   },
   warningItem: {
     marginVertical: 3,

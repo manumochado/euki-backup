@@ -190,6 +190,6 @@
   "payment_info_4": "Find financial support from <span>abortion funds</span>",
   "distance": "about {miles} miles",
   "abortion": "Abortion",
-  "invalid_zip_code": "Invalid zip code",
+  "invalid_zip_code": "Enter a valid US zip code (5 digits)",
   "not_found_zip_code": "Not found zip code"
 }
