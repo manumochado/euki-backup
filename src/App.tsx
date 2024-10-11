@@ -27,6 +27,7 @@ import { RootContext } from '@/lib/context/rootContext';
 import { useEffect } from 'react';
 import useLocalStorage from '@/lib/hooks/useLocalStorage';
 import dayjs from 'dayjs';
+import { copyDatabaseFile } from '../src/lib/data/dbConfig';
 
 const Stack = createNativeStackNavigator<AppRootShema>();
 
@@ -56,6 +57,14 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
       }
     })();
   }, [dataStorage, removeStorage]);
+
+  useEffect(() => {
+    const initializeDatabase = async () => {
+      await copyDatabaseFile();
+    };
+
+    initializeDatabase();
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

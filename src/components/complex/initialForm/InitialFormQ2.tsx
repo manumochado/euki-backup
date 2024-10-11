@@ -1,4 +1,4 @@
-import { FC, useContext, useState } from 'react';
+import { FC, useContext, useState, useEffect } from 'react';
 import { StyleSheet, View, Platform } from 'react-native';
 
 import Colors from '@/lib/constants/Colors';
@@ -13,6 +13,8 @@ import { KeyValueType } from '@/schemas/commonShemas';
 
 import { LocalizationContext } from '@/components/ui/Translations';
 
+import { getZipCodeByZip } from '../../../lib/data/dbQueries';
+
 type InitialFormQ2Props = {
   onNextPage?: (stepValue?: KeyValueType) => void;
 };
@@ -23,6 +25,25 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
   const { translations } = useContext(LocalizationContext);
 
   const [zipCode, setZipCode] = useState('');
+  const [userLocation, setUserLocation] = useState<any | null>(null);
+
+  useEffect(() => {
+    const validateZipCode = async () => {
+      if (zipCode.length >= 5) {
+        try {
+          const location = await getZipCodeByZip(zipCode);
+          setUserLocation(location);
+        } catch (error) {
+          console.error('Error al obtener la ubicación:', error);
+          setUserLocation(null);
+        }
+      } else {
+        setUserLocation(null);
+      }
+    };
+
+    validateZipCode();
+  }, [zipCode]);
   const handleOnChange = (value: string) => {
     setZipCode(value);
   };
@@ -31,7 +52,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
     onNextPage && onNextPage({ zipCode });
   };
 
-  const isValidZipCode: boolean = zipCode.length >= 5;
+  const isValidZipCode = zipCode.length >= 5 && userLocation;
 
   return (
     <View style={styles.sliderItem}>
