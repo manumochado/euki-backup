@@ -1,6 +1,7 @@
 import { ClinicsGroupByState } from '@/schemas/providerSchemas';
+import { SupportsGroupByState } from '@/schemas/supportSchemas';
 
-export const filterClinics = (
+export const filterProvidersClinics = (
   filterState: any,
   allClinics: ClinicsGroupByState[],
 ): ClinicsGroupByState[] => {
@@ -98,4 +99,90 @@ export const filterClinics = (
   });
 
   return filteredClinics;
+};
+
+export const filterSupports = (
+  filterState: any,
+  allSupports: SupportsGroupByState[],
+): SupportsGroupByState[] => {
+  const { providerState, notesValue, supportOptions } = filterState;
+
+  const filterByState = allSupports.filter(supportGroup => {
+    if (providerState) {
+      return supportGroup.state === providerState;
+    }
+    return true;
+  });
+
+  const filteredSupports = filterByState.map(supportGroup => {
+    const filteredSupport = supportGroup.data.filter(support => {
+      if (!supportOptions && !notesValue) {
+        return true;
+      }
+
+      // Has Notes
+      let isHasNotes = false;
+      if (notesValue) {
+        if (notesValue === 'notes') {
+          isHasNotes = !!support.notes;
+        }
+      }
+      // End Has Notes
+
+      // Financial support
+      let isFinancialSupport = false;
+      if (supportOptions?.length > 0) {
+        if (supportOptions.includes('financial-support')) {
+          // TODO
+          return true;
+        }
+      }
+      // End Financial support
+
+      // Legal support
+      let isLegalSupport = false;
+      if (supportOptions?.length > 0) {
+        if (supportOptions.includes('legal-support')) {
+          // TODO
+          return true;
+        }
+      }
+      // End Legal support
+
+      // Emotional support
+      let isEmotionalSupport = false;
+      if (supportOptions?.length > 0) {
+        if (supportOptions.includes('emotional-support')) {
+          // TODO
+          return true;
+        }
+      }
+      // End Emotional support
+
+      // Logistic support
+      let isLogisticSupport = false;
+      if (supportOptions?.length > 0) {
+        if (supportOptions.includes('logistic-support')) {
+          // TODO
+          return true;
+        }
+      }
+      // End Logistic support
+
+      return (
+        isHasNotes ||
+        isFinancialSupport ||
+        isLegalSupport ||
+        isEmotionalSupport ||
+        isLogisticSupport
+      );
+    });
+
+    return {
+      ...supportGroup,
+      data: filteredSupport,
+    };
+  });
+
+  return filteredSupports;
 };

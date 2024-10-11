@@ -18,7 +18,7 @@ import { useFetchProvidersAndTeleProviders } from '@/adapters/providersAdapters'
 import { ClinicsGroupByState } from '@/schemas/providerSchemas';
 
 import { groupClinicsByStates } from '@/lib/utils/providersUtils';
-import { filterClinics } from '@/lib/utils/filterUtils';
+import { filterProvidersClinics } from '@/lib/utils/filterUtils';
 
 import useNotesLocalStorage from '@/lib/hooks/useNotesLocalStorage';
 import useUserDataLocalStorage from '@/lib/hooks/useUserDataLocalStorage';
@@ -91,7 +91,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
   };
 
   const handleOnFilter = (filterState: any): void => {
-    const filteredClinics = filterClinics(filterState, allClinics);
+    const filteredClinics = filterProvidersClinics(filterState, allClinics);
     setAllClinicsFilter(filteredClinics);
   };
 
