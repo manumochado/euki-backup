@@ -189,5 +189,7 @@
   "payment_info_3": "Accepts insurance and Medicaid",
   "payment_info_4": "Find financial support from <span>abortion funds</span>",
   "distance": "about {miles} miles",
-  "abortion": "Abortion"
+  "abortion": "Abortion",
+  "invalid_zip_code": "Invalid zip code",
+  "not_found_zip_code": "Not found zip code"
 }

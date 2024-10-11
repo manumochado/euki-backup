@@ -189,5 +189,7 @@
   "payment_info_3": "Acepta seguros y Medicaid",
   "payment_info_4": "Encuentra apoyo financiero de <span>fondos de aborto</span>",
   "distance": "unas {miles} millas",
-  "abortion": "Aborto"
+  "abortion": "Aborto",
+  "invalid_zip_code": "Código postal inválido",
+  "not_found_zip_code": "Código postal no encontrado"
 }
