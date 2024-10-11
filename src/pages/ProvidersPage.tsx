@@ -55,6 +55,36 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     }, []),
   );
 
+  const groupByStateAndDistance = async (): Promise<void> => {
+    const storedData = await getStoredData();
+    const zipCode = storedData?.userResponse?.zipCode;
+    const howFarCanTravel = storedData?.userResponse?.howFarCanTravel;
+    const groupedAllClinicsByState = groupClinicsByStates(
+      dataProvidersAndTeleProviders?.clinics || [],
+    );
+    let groupedClinicsByStateResult = groupedAllClinicsByState;
+
+    if (zipCode && howFarCanTravel) {
+      const filteredByDistanceClinics = (await filterClinicsByDistance({
+        distanceInMiles: Number(howFarCanTravel),
+        statesClinicsData: groupedAllClinicsByState,
+        zipCode: zipCode.toString(),
+        minified: true,
+      })) as ProvidersItemSchema[];
+
+      groupedClinicsByStateResult = [
+        {
+          state: 'Nearest',
+          data: filteredByDistanceClinics,
+        },
+        ...groupedAllClinicsByState.filter(group => group.state === 'NA'),
+      ];
+    }
+
+    setAllClinics(groupedClinicsByStateResult);
+    setAllClinicsFilter(groupedClinicsByStateResult);
+  };
+
   const {
     data: dataProvidersAndTeleProviders,
     isLoading: isFetchingProviders,
@@ -62,36 +92,10 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
 
   useEffect(() => {
     if (dataProvidersAndTeleProviders) {
-      const orderData = async () => {
-        const storedData = await getStoredData();
-        const zipCode = storedData?.userResponse?.zipCode;
-        const howFarCanTravel = storedData?.userResponse?.howFarCanTravel;
-        const groupedAllClinicsByState = groupClinicsByStates(
-          dataProvidersAndTeleProviders?.clinics || [],
-        );
-        let groupedClinicsByStateResult = groupedAllClinicsByState;
-
-        if (zipCode && howFarCanTravel) {
-          const filteredByDistanceClinics = (await filterClinicsByDistance({
-            distanceInMiles: Number(howFarCanTravel),
-            statesClinicsData: groupedClinicsByStateResult,
-            zipCode: zipCode.toString(),
-            minified: true,
-          })) as ProvidersItemSchema[];
-
-          groupedClinicsByStateResult = [
-            {
-              state: 'Nearest',
-              data: filteredByDistanceClinics,
-            },
-            ...groupedAllClinicsByState.filter(group => group.state === 'NA'),
-          ];
-        }
-
-        setAllClinics(groupedClinicsByStateResult);
-        setAllClinicsFilter(groupedClinicsByStateResult);
-      };
-      orderData();
+      groupByStateAndDistance();
+      (async () => {
+        await groupByStateAndDistance();
+      })();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataProvidersAndTeleProviders]);

@@ -1,5 +1,6 @@
 import { ClinicsGroupByState } from '@/schemas/providerSchemas';
 import { SupportsGroupByState } from '@/schemas/supportSchemas';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const filterProvidersClinics = async (
   filterState: any,
@@ -20,14 +21,26 @@ export const filterProvidersClinics = async (
     return true;
   });
 
+  if (providerDistance) {
+    AsyncStorage.getItem('euky-storage')
+      .then(data => {
+        const storage = JSON.parse(data || '{}');
+        const newUserResponse = {
+          ...storage.userResponse,
+          howFarCanTravel: providerDistance,
+        };
+        storage.userResponse = newUserResponse;
+
+        AsyncStorage.setItem('euky-storage', JSON.stringify(storage));
+      })
+      .catch(error => {
+        console.log(error);
+      });
+  }
+
   const filteredClinics = filterByState.map(clinicGroup => {
     const filteredClinic = clinicGroup.data.filter(clinic => {
-      if (
-        !abortionTypeOptions &&
-        !modelOfCareOptions &&
-        !notesValue &&
-        !providerDistance
-      ) {
+      if (!abortionTypeOptions && !modelOfCareOptions && !notesValue) {
         return true;
       }
 
@@ -92,21 +105,13 @@ export const filterProvidersClinics = async (
       }
       // End No visit required
 
-      // Distance
-      let isDistance = false;
-      if (providerDistance) {
-        console.log('-------', providerDistance);
-        // isDistance = clinic.distance <= providerDistance;
-      }
-      // End Distance
       return (
         isHasNotes ||
         isMedicationAbortion ||
         isInClinicAbortion ||
         isInClinicVisit ||
         isVirtualVisit ||
-        isNoVisitRequired ||
-        isDistance
+        isNoVisitRequired
       );
     });
 
