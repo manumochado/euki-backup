@@ -54,7 +54,8 @@ const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
     try {
       const currentValue = await AsyncStorage.getItem(key);
       const jsonValue = JSON.parse(currentValue as string) as StorageSchema;
-      setDataStorage(jsonValue);
+      await setDataStorage(jsonValue);
+      return jsonValue;
     } catch (e) {
       console.error('Error retrieving data', e);
     }

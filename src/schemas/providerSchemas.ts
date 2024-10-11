@@ -61,6 +61,6 @@ export type ProvidersFormatedList = {
 };
 
 export type ClinicsGroupByState = {
-  state: keyof typeof USA_STATES;
+  state: 'Nearest' | keyof typeof USA_STATES;
   data: ProvidersItemSchema[];
 };

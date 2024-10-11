@@ -6,7 +6,9 @@ import Colors from '@/lib/constants/Colors';
 
 import { USA_STATES } from '@/lib/constants/usaStates';
 
-import BoxProviderItem from '@/components/complex/BoxProviderItem';
+import BoxProviderItem, {
+  ProvidersItemSchema,
+} from '@/components/complex/BoxProviderItem';
 import { Text } from '@/components/ui/CustomText';
 import LoadingScreen from '@/components/ui/LoadingScreen';
 import { AppHeader } from '@/components/ui/Header';
@@ -19,6 +21,7 @@ import { ClinicsGroupByState } from '@/schemas/providerSchemas';
 
 import { groupClinicsByStates } from '@/lib/utils/providersUtils';
 import { filterProvidersClinics } from '@/lib/utils/filterUtils';
+import filterClinicsByDistance from '@/lib/utils/filterByDistance';
 
 import useLocalStorage from '@/lib/hooks/useLocalStorage';
 import useNotesLocalStorage from '@/lib/hooks/useNotesLocalStorage';
@@ -59,13 +62,38 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
 
   useEffect(() => {
     if (dataProvidersAndTeleProviders) {
-      const groupedClinicsByState: ClinicsGroupByState[] = groupClinicsByStates(
-        dataProvidersAndTeleProviders?.clinics || [],
-      );
+      const orderData = async () => {
+        const storedData = await getStoredData();
+        const zipCode = storedData?.userResponse?.zipCode;
+        const howFarCanTravel = storedData?.userResponse?.howFarCanTravel;
+        const groupedAllClinicsByState = groupClinicsByStates(
+          dataProvidersAndTeleProviders?.clinics || [],
+        );
+        let groupedClinicsByStateResult = groupedAllClinicsByState;
 
-      setAllClinics(groupedClinicsByState);
-      setAllClinicsFilter(groupedClinicsByState);
+        if (zipCode && howFarCanTravel) {
+          const filteredByDistanceClinics = (await filterClinicsByDistance({
+            distanceInMiles: Number(howFarCanTravel),
+            statesClinicsData: groupedClinicsByStateResult,
+            zipCode: zipCode.toString(),
+            minified: true,
+          })) as ProvidersItemSchema[];
+
+          groupedClinicsByStateResult = [
+            {
+              state: 'Nearest',
+              data: filteredByDistanceClinics,
+            },
+            ...groupedAllClinicsByState.filter(group => group.state === 'NA'),
+          ];
+        }
+
+        setAllClinics(groupedClinicsByStateResult);
+        setAllClinicsFilter(groupedClinicsByStateResult);
+      };
+      orderData();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataProvidersAndTeleProviders]);
 
   const handleOnPressProvider = (
@@ -94,8 +122,11 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     return null;
   };
 
-  const handleOnFilter = (filterState: any): void => {
-    const filteredClinics = filterProvidersClinics(filterState, allClinics);
+  const handleOnFilter = async (filterState: any): Promise<void> => {
+    const filteredClinics = await filterProvidersClinics(
+      filterState,
+      allClinics,
+    );
     setAllClinicsFilter(filteredClinics);
 
     const newStorageData = {
@@ -118,15 +149,26 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
       <SectionList
         sections={allClinicsFilter}
         keyExtractor={(item, index) => `${item.id}-${index}`}
-        renderSectionHeader={({ section: { state } }) => (
-          <AlertBox
-            style={styles.alertBox}
-            type="success"
-            title={
-              state === 'NA' ? translations.national_header : USA_STATES[state]
-            }>
-            {state === 'NA' && <Text>{translations.national_copy}</Text>}
-          </AlertBox>
+        renderSectionHeader={({ section: { state, data } }) => (
+          <View>
+            {data.length > 0 && (
+              <AlertBox
+                style={styles.alertBox}
+                type="success"
+                title={
+                  state === 'NA'
+                    ? translations.national_header
+                    : state === 'Nearest'
+                    ? translations.other_options_header
+                    : USA_STATES[state]
+                }>
+                {state === 'NA' && <Text>{translations.national_copy}</Text>}
+                {state === 'Nearest' && (
+                  <Text>{translations.other_options_copy}</Text>
+                )}
+              </AlertBox>
+            )}
+          </View>
         )}
         renderItem={({ item }) => (
           <BoxProviderItem

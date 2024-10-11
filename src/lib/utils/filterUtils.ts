@@ -1,10 +1,10 @@
 import { ClinicsGroupByState } from '@/schemas/providerSchemas';
 import { SupportsGroupByState } from '@/schemas/supportSchemas';
 
-export const filterProvidersClinics = (
+export const filterProvidersClinics = async (
   filterState: any,
   allClinics: ClinicsGroupByState[],
-): ClinicsGroupByState[] => {
+): Promise<ClinicsGroupByState[]> => {
   const {
     providerState,
     notesValue,
