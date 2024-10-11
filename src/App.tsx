@@ -60,15 +60,10 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
 
   useEffect(() => {
     const initializeDatabase = async () => {
-      try {
-        await copyDatabaseFile(); // Solo copiar al inicio si es necesario
-        console.log('Base de datos copiada si fue necesario');
-      } catch (error) {
-        console.error('Error al copiar la base de datos:', error);
-      }
+      await copyDatabaseFile();
     };
 
-    initializeDatabase(); // Llamar cuando la app inicia
+    initializeDatabase();
   }, []);
 
   return (

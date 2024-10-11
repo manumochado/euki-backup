@@ -1,4 +1,4 @@
-import { FC, useContext, useState } from 'react';
+import { FC, useContext, useState, useEffect } from 'react';
 import { StyleSheet, View, Platform } from 'react-native';
 
 import Colors from '@/lib/constants/Colors';
@@ -25,6 +25,25 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
   const { translations } = useContext(LocalizationContext);
 
   const [zipCode, setZipCode] = useState('');
+  const [userLocation, setUserLocation] = useState<any | null>(null);
+
+  useEffect(() => {
+    const validateZipCode = async () => {
+      if (zipCode.length >= 5) {
+        try {
+          const location = await getZipCodeByZip(zipCode);
+          setUserLocation(location);
+        } catch (error) {
+          console.error('Error al obtener la ubicación:', error);
+          setUserLocation(null);
+        }
+      } else {
+        setUserLocation(null);
+      }
+    };
+
+    validateZipCode();
+  }, [zipCode]);
   const handleOnChange = (value: string) => {
     setZipCode(value);
   };
@@ -33,16 +52,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
     onNextPage && onNextPage({ zipCode });
   };
 
-  const handlePlayJsonClick = async () => {
-    try {
-      const result = await getZipCodeByZip('03854');
-      console.log(result);
-    } catch (error) {
-      console.error('Error fetching zip codes:', error);
-    }
-  };
-
-  const isValidZipCode: boolean = zipCode.length >= 5;
+  const isValidZipCode = zipCode.length >= 5 && userLocation;
 
   return (
     <View style={styles.sliderItem}>
@@ -58,10 +68,6 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
           placeholder={translations.zip_code}
           keyboardType={Platform.OS === 'android' ? 'numeric' : 'number-pad'}
         />
-
-        <Button onPress={handlePlayJsonClick}>
-          <Text color={'white'}>play json</Text>
-        </Button>
 
         {isValidZipCode && (
           <View>

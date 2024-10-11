@@ -1,15 +1,9 @@
 import { openDatabase } from './dbConfig';
 import SQLite from 'react-native-sqlite-storage';
 
-interface ZipCode {
-  zip: string;
-  lat: string;
-  lng: string;
-  city: string;
-  state_name: string;
-}
+import { UserLocation } from '@/lib/utils/types';
 
-export const getZipCodeByZip = async (zip: string): Promise<ZipCode[]> => {
+export const getZipCodeByZip = async (zip: string): Promise<UserLocation> => {
   const db = await openDatabase();
 
   return new Promise(async (outerResolve, outerReject) => {
@@ -26,24 +20,15 @@ export const getZipCodeByZip = async (zip: string): Promise<ZipCode[]> => {
           },
         );
 
-        const zipCodes: ZipCode[] = [];
+        const zipCodes: UserLocation[] = [];
         for (let i = 0; i < queryResults.rows.length; i++) {
           zipCodes.push(queryResults.rows.item(i));
         }
 
-        // Resuelve la promesa con los resultados
-        outerResolve(zipCodes);
+        outerResolve(zipCodes[0]);
       });
 
-      // Cierra la base de datos después de la transacción
-      db.close(
-        () => {
-          console.log('Base de datos cerrada correctamente');
-        },
-        error => {
-          console.error('Error al cerrar la base de datos:', error);
-        },
-      );
+      db.close();
     } catch (error) {
       outerReject(error);
     }
