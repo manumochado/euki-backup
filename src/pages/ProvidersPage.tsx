@@ -20,6 +20,7 @@ import { ClinicsGroupByState } from '@/schemas/providerSchemas';
 import { groupClinicsByStates } from '@/lib/utils/providersUtils';
 import { filterProvidersClinics } from '@/lib/utils/filterUtils';
 
+import useLocalStorage from '@/lib/hooks/useLocalStorage';
 import useNotesLocalStorage from '@/lib/hooks/useNotesLocalStorage';
 import useUserDataLocalStorage from '@/lib/hooks/useUserDataLocalStorage';
 import { LocalizationContext } from '@/components/ui/Translations';
@@ -35,6 +36,8 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     useUserDataLocalStorage();
   const { dataNotesStorage, getNotesStoredData } = useNotesLocalStorage();
 
+  const { dataStorage, getStoredData, saveStorageData } = useLocalStorage();
+
   const [allClinics, setAllClinics] = useState<ClinicsGroupByState[]>([]);
 
   const [allClinicsFilter, setAllClinicsFilter] = useState<
@@ -45,6 +48,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     useCallback(() => {
       getUserDataStoredData();
       getNotesStoredData();
+      getStoredData();
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []),
   );
@@ -56,11 +60,11 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
 
   useEffect(() => {
     if (dataProvidersAndTeleProviders) {
-      const allClinics: ClinicsGroupByState[] = groupClinicsByStates(
+      const filterClinics: ClinicsGroupByState[] = groupClinicsByStates(
         dataProvidersAndTeleProviders?.clinics || [],
       );
-      setAllClinics(allClinics);
-      setAllClinicsFilter(allClinics);
+      setAllClinics(filterClinics);
+      setAllClinicsFilter(filterClinics);
     }
   }, [dataProvidersAndTeleProviders]);
 
@@ -93,6 +97,12 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
   const handleOnFilter = (filterState: any): void => {
     const filteredClinics = filterProvidersClinics(filterState, allClinics);
     setAllClinicsFilter(filteredClinics);
+
+    const newStorageData = {
+      ...dataStorage,
+      filters: filterState,
+    };
+    saveStorageData(newStorageData);
   };
 
   return (

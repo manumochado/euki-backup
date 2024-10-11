@@ -15,8 +15,10 @@ import { groupSupportsByStates } from '@/lib/utils/supportsUtils';
 import { SupportsGroupByState } from '@/schemas/supportSchemas';
 import { Text } from '@/components/ui/CustomText';
 import { USA_STATES } from '@/lib/constants/usaStates';
-import useNotesLocalStorage from '@/lib/hooks/useNotesLocalStorage';
 import { filterSupports } from '@/lib/utils/filterUtils';
+
+import useNotesLocalStorage from '@/lib/hooks/useNotesLocalStorage';
+import useLocalStorage from '@/lib/hooks/useLocalStorage';
 
 type ProfileScreenProps = {
   navigation: NavigationProp<any>;
@@ -24,10 +26,12 @@ type ProfileScreenProps = {
 
 const SupportPage = ({ navigation }: ProfileScreenProps) => {
   const { dataNotesStorage, getNotesStoredData } = useNotesLocalStorage();
+  const { dataStorage, getStoredData, saveStorageData } = useLocalStorage();
 
   useFocusEffect(
     useCallback(() => {
       getNotesStoredData();
+      getStoredData();
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []),
   );
@@ -68,6 +72,11 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
   const handleOnFilter = (filterState: any): void => {
     const filtered = filterSupports(filterState, allSupports);
     setFilteredSupports(filtered);
+    const newStorageData = {
+      ...dataStorage,
+      filters: filterState,
+    };
+    saveStorageData(newStorageData);
   };
 
   return (

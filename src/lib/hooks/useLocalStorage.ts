@@ -3,7 +3,7 @@ import { useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DropdownOption } from '@/components/ui/DropDown';
 
-type StorageKeys = '  ';
+type StorageKeys = 'euky-storage';
 
 export type StorageSchema = {
   userResponse?: {
