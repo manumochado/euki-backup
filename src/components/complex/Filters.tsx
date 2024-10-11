@@ -8,7 +8,7 @@ import { ExpandedText } from '@/components/ui/ExpandedText';
 import CheckBoxButtons from '@/components/ui/CheckBoxButtons';
 import { Button } from '@/components/ui/Button';
 import { LocalizationContext } from '@/components/ui/Translations';
-import { DropdownComponent, DropdownOption } from '../ui/DropDown';
+import { DropdownComponent, DropdownSchema } from '../ui/DropDown';
 
 const statesOptions = GetstatesOptions();
 
@@ -62,11 +62,11 @@ const Filters: FC<FiltersProps> = props => {
     updateFilterState('supportOptions', value);
   };
 
-  const handleOnSelectProviderState = (value: DropdownOption): void => {
+  const handleOnSelectProviderState = (value: DropdownSchema): void => {
     updateFilterState('providerState', value.value);
   };
 
-  const handleOnSelectSupportState = (value: DropdownOption): void => {
+  const handleOnSelectSupportState = (value: DropdownSchema): void => {
     updateFilterState('supportState', value.value);
   };
 

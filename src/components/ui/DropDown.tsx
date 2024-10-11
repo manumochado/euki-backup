@@ -7,16 +7,16 @@ import Icon from './Icon';
 import { Text } from './CustomText';
 import Colors from '@/lib/constants/Colors';
 
-export type DropdownOption = {
+export type DropdownSchema = {
   label: string;
   value: string;
 };
 
 type DropdownProps = {
   placeholder?: string;
-  options: DropdownOption[];
-  defaultValue?: DropdownOption;
-  onChange?: (value: DropdownOption, index: number) => void;
+  options: DropdownSchema[];
+  defaultValue?: DropdownSchema;
+  onChange?: (value: DropdownSchema, index: number) => void;
 };
 
 export const DropdownComponent: FC<DropdownProps> = ({
@@ -25,7 +25,7 @@ export const DropdownComponent: FC<DropdownProps> = ({
   defaultValue = null,
   onChange,
 }) => {
-  const handleOnChange = (value: DropdownOption, index: number) => {
+  const handleOnChange = (value: DropdownSchema, index: number) => {
     onChange && onChange(value, index);
   };
   return (

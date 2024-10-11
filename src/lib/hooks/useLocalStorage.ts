@@ -1,7 +1,10 @@
 import { useState } from 'react';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { DropdownOption } from '@/components/ui/DropDown';
+import { DropdownSchema } from '@/components/ui/DropDown';
+
+import { ClinicsGroupByState } from '@/schemas/providerSchemas';
+import { SupportsGroupByState } from '@/schemas/supportSchemas';
 
 type StorageKeys = 'euky-storage';
 
@@ -17,10 +20,12 @@ export type StorageSchema = {
     abortionTypeOptions?: string[];
     modelOfCareOptions?: string[];
     supportOptions?: string[];
-    providerState?: DropdownOption;
-    supportState?: DropdownOption;
+    providerState?: DropdownSchema;
+    supportState?: DropdownSchema;
     notesValue?: string[];
   };
+  providers?: ClinicsGroupByState[];
+  supports?: SupportsGroupByState[];
 };
 
 const useLocalStorage = (key: StorageKeys = 'euky-storage') => {

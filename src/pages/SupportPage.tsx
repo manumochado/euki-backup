@@ -42,7 +42,7 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
   } = useFetchAllSupportsNew();
 
   const [allSupports, setAllSupports] = useState<SupportsGroupByState[]>([]);
-  const [filteredSupports, setFilteredSupports] = useState<
+  const [allSupportsFilter, setAllSupportsFilter] = useState<
     SupportsGroupByState[]
   >([]);
 
@@ -51,9 +51,18 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
       const groupedSupportsByStates = groupSupportsByStates(
         dataProvidersAndTeleProviders?.supportOrgs || [],
       );
-      setFilteredSupports(groupedSupportsByStates);
+      // Save allClinics to local storage
+      const newStorageData = {
+        ...dataStorage,
+        supports: groupedSupportsByStates,
+      };
+
+      saveStorageData(newStorageData);
       setAllSupports(groupedSupportsByStates);
+      setAllSupportsFilter(groupedSupportsByStates);
     }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataProvidersAndTeleProviders]);
 
   const handleOnPressSupport = (urlSlug: string): void => {
@@ -71,7 +80,7 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
 
   const handleOnFilter = (filterState: any): void => {
     const filtered = filterSupports(filterState, allSupports);
-    setFilteredSupports(filtered);
+    setAllSupportsFilter(filtered);
     const newStorageData = {
       ...dataStorage,
       filters: filterState,
@@ -84,7 +93,7 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
       <AppHeader navLink="welcome" title="Find care" />
       <HeaderProviders onFilter={handleOnFilter} />
       <SectionList
-        sections={filteredSupports}
+        sections={allSupportsFilter}
         keyExtractor={(item, index) => `${item.id}-${index}`}
         renderSectionHeader={({ section: { state } }) => (
           <AlertBox

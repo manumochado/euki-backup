@@ -35,7 +35,6 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
   const { dataUserDataStorage, saveUserDataStorage, getUserDataStoredData } =
     useUserDataLocalStorage();
   const { dataNotesStorage, getNotesStoredData } = useNotesLocalStorage();
-
   const { dataStorage, getStoredData, saveStorageData } = useLocalStorage();
 
   const [allClinics, setAllClinics] = useState<ClinicsGroupByState[]>([]);
@@ -60,12 +59,20 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
 
   useEffect(() => {
     if (dataProvidersAndTeleProviders) {
-      const filterClinics: ClinicsGroupByState[] = groupClinicsByStates(
+      const groupedClinicsByState: ClinicsGroupByState[] = groupClinicsByStates(
         dataProvidersAndTeleProviders?.clinics || [],
       );
-      setAllClinics(filterClinics);
-      setAllClinicsFilter(filterClinics);
+      // Save allClinics to local storage
+      const newStorageData = {
+        ...dataStorage,
+        providers: groupedClinicsByState,
+      };
+
+      saveStorageData(newStorageData);
+      setAllClinics(groupedClinicsByState);
+      setAllClinicsFilter(groupedClinicsByState);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataProvidersAndTeleProviders]);
 
   const handleOnPressProvider = (
