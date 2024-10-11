@@ -1,4 +1,4 @@
-import type { StateData, UserLocation } from './types';
+import type { StateData, UserLocation, ClinicData } from './types';
 import { getDistanceInMiles } from './distance';
 import { getZipCodeByZip } from '../data/dbQueries';
 
@@ -6,7 +6,7 @@ type FilterParams = {
   distanceInMiles: number;
   statesClinicsData: StateData[];
   zipCode: string;
-  minified?: boolean; // Nueva propiedad para controlar si se devuelven estados sin clínicas
+  minified?: boolean;
 };
 
 const filterClinicsByDistance = async ({
@@ -14,41 +14,38 @@ const filterClinicsByDistance = async ({
   statesClinicsData,
   zipCode,
   minified = false,
-}: FilterParams): Promise<StateData[]> => {
-  console.log('--- Iniciando filtrado de clínicas ---');
-  console.log(`ZipCode del usuario: ${zipCode}`);
-  console.log(`Distancia máxima permitida: ${distanceInMiles} millas`);
-  console.log(`Minified: ${minified}`);
-
-  // Obtener la ubicación del usuario (latitud/longitud) a partir del zipCode
+}: FilterParams): Promise<StateData[] | ClinicData[]> => {
   const userLocation: UserLocation | null = await getZipCodeByZip(zipCode);
-  console.log('Ubicación del usuario obtenida:', userLocation);
 
   if (!userLocation) {
-    throw new Error('No se pudo obtener la ubicación del usuario');
+    return statesClinicsData;
   }
 
-  // Mapear y filtrar las clínicas por distancia dentro de cada estado
+  let allClinics: ClinicData[] = [];
   let filteredStates: StateData[] = statesClinicsData.map(stateData => {
-    console.log(`Filtrando clínicas en el estado: ${stateData.state}`);
+    const filteredClinics = stateData.data
+      .map(clinic => {
+        const clinicDistance = getDistanceInMiles(
+          {
+            lat: userLocation.lat,
+            lon: userLocation.lng,
+          },
+          {
+            lat: clinic.latitude.toString(),
+            lon: clinic.longitude.toString(),
+          },
+        );
 
-    const filteredClinics = stateData.data.filter(clinic => {
-      const clinicDistance = getDistanceInMiles(
-        {
-          lat: userLocation.lat,
-          lon: userLocation.lng,
-        },
-        {
-          lat: clinic.latitude.toString(),
-          lon: clinic.longitude.toString(),
-        },
-      );
-      console.log(
-        `Distancia a la clínica ${clinic.name}: ${clinicDistance} millas`,
-      );
+        return {
+          ...clinic,
+          distance: clinicDistance,
+        };
+      })
+      .filter(clinic => clinic.distance && clinic.distance <= distanceInMiles);
 
-      return clinicDistance <= distanceInMiles;
-    });
+    if (minified) {
+      allClinics = [...allClinics, ...filteredClinics];
+    }
 
     return {
       ...stateData,
@@ -56,14 +53,14 @@ const filterClinicsByDistance = async ({
     };
   });
 
-  // Si minified es true, eliminamos los estados que no tienen clínicas tras el filtrado
+  filteredStates = filteredStates.filter(
+    stateData => stateData.data.length > 0,
+  );
+
   if (minified) {
-    filteredStates = filteredStates.filter(
-      stateData => stateData.data.length > 0,
-    );
+    return allClinics.sort((a, b) => a.distance! - b.distance!);
   }
 
-  console.log('--- Filtrado completado ---');
   return filteredStates;
 };
 

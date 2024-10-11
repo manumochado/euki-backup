@@ -9,7 +9,7 @@ type ServiceInfo = {
   medicalByMail?: boolean;
 };
 
-type ClinicData = {
+export type ClinicData = {
   id: string;
   location: string;
   name: string;
@@ -19,6 +19,7 @@ type ClinicData = {
   state: string;
   latitude: number;
   longitude: number;
+  distance?: number;
 };
 
 export type StateData = {
