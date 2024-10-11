@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { SectionList, StyleSheet, View } from 'react-native';
 import { NavigationProp, useFocusEffect } from '@react-navigation/native';
-import { useInfiniteQuery } from '@tanstack/react-query';
 
-import { FetchAllSupports, PageParamsType } from '@/adapters/supportAdapters';
+import { useFetchAllSupports } from '@/adapters/supportAdapters';
 
 import { AppHeader } from '@/components/ui/Header';
 import { HeaderProviders } from '@/components/complex/HeaderProviders';
@@ -16,7 +15,10 @@ import { groupSupportsByStates } from '@/lib/utils/supportsUtils';
 import { SupportsGroupByState } from '@/schemas/supportSchemas';
 import { Text } from '@/components/ui/CustomText';
 import { USA_STATES } from '@/lib/constants/usaStates';
+import { filterSupports } from '@/lib/utils/filterUtils';
+
 import useNotesLocalStorage from '@/lib/hooks/useNotesLocalStorage';
+import useLocalStorage from '@/lib/hooks/useLocalStorage';
 
 type ProfileScreenProps = {
   navigation: NavigationProp<any>;
@@ -24,62 +26,44 @@ type ProfileScreenProps = {
 
 const SupportPage = ({ navigation }: ProfileScreenProps) => {
   const { dataNotesStorage, getNotesStoredData } = useNotesLocalStorage();
+  const { dataStorage, getStoredData, saveStorageData } = useLocalStorage();
 
   useFocusEffect(
     useCallback(() => {
       getNotesStoredData();
+      getStoredData();
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []),
   );
 
-  const initialParams: PageParamsType = {
-    state: 0,
-    nextPage: null,
-  };
-
   const {
-    data: dataSupport,
-    isFetching: isFetchingSupport,
-    isFetchingNextPage: isFetchingNextPageSupport,
-    fetchNextPage,
-  } = useInfiniteQuery({
-    queryKey: ['supports'],
-    queryFn: ({ pageParam }) => FetchAllSupports(pageParam),
-    initialPageParam: initialParams,
-    getNextPageParam: lastPage => {
-      return {
-        state: lastPage?.state as number,
-        nextPage: lastPage?.data.next ? lastPage.data.next : null,
-      };
-    },
-  });
+    data: dataProvidersAndTeleProviders,
+    isLoading: isFetchingProviders,
+  } = useFetchAllSupports();
 
-  // DATA FORMAT
-  const [groupedSupports, setGroupedSupports] = useState<
+  const [allSupports, setAllSupports] = useState<SupportsGroupByState[]>([]);
+  const [allSupportsFilter, setAllSupportsFilter] = useState<
     SupportsGroupByState[]
   >([]);
 
   useEffect(() => {
-    if (dataSupport?.pages) {
-      const supportOrgs =
-        dataSupport?.pages.flatMap(page => page?.data.supportOrgs) || [];
+    if (dataProvidersAndTeleProviders) {
+      const groupedSupportsByStates = groupSupportsByStates(
+        dataProvidersAndTeleProviders?.supportOrgs || [],
+      );
+      // Save allClinics to local storage
+      const newStorageData = {
+        ...dataStorage,
+        supports: dataProvidersAndTeleProviders,
+      };
 
-      const aresupportOrgsUndefined = supportOrgs[0] === undefined;
-      if (!aresupportOrgsUndefined) {
-        const groupedSupportsByStates = groupSupportsByStates(supportOrgs);
-        setGroupedSupports(groupedSupportsByStates);
-      }
+      saveStorageData(newStorageData);
+      setAllSupports(groupedSupportsByStates);
+      setAllSupportsFilter(groupedSupportsByStates);
     }
-  }, [dataSupport]);
 
-  useEffect(() => {
-    if (isFetchingNextPageSupport === false && groupedSupports.length === 1) {
-      fetchNextPage();
-    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [groupedSupports]);
-
-  // END DATA FORMAT
+  }, [dataProvidersAndTeleProviders]);
 
   const handleOnPressSupport = (urlSlug: string): void => {
     navigation.navigate('supportDetail', {
@@ -88,18 +72,28 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
   };
 
   const renderLoader = () => {
-    if (isFetchingSupport || isFetchingNextPageSupport) {
+    if (isFetchingProviders) {
       return <LoadingScreen style={styles.loading} />;
     }
     return null;
   };
 
+  const handleOnFilter = (filterState: any): void => {
+    const filtered = filterSupports(filterState, allSupports);
+    setAllSupportsFilter(filtered);
+    const newStorageData = {
+      ...dataStorage,
+      filters: filterState,
+    };
+    saveStorageData(newStorageData);
+  };
+
   return (
     <View style={styles.container}>
       <AppHeader navLink="welcome" title="Find care" />
-      <HeaderProviders />
+      <HeaderProviders onFilter={handleOnFilter} />
       <SectionList
-        sections={groupedSupports}
+        sections={allSupportsFilter}
         keyExtractor={(item, index) => `${item.id}-${index}`}
         renderSectionHeader={({ section: { state } }) => (
           <AlertBox
@@ -122,12 +116,6 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
           />
         )}
         ListFooterComponent={renderLoader}
-        onEndReached={() => {
-          if (groupedSupports.length > 0) {
-            fetchNextPage();
-          }
-        }}
-        scrollEventThrottle={16}
       />
     </View>
   );

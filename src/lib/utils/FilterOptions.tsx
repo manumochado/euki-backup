@@ -2,56 +2,43 @@ import { View } from 'react-native';
 
 import Icon from '@/components/ui/Icon';
 import { Text } from '@/components/ui/CustomText';
-import { RankingIcons } from '@/components/ui/RankingIcons';
 import Colors from '@/lib/constants/Colors';
 import { USA_STATES } from '@/lib/constants/usaStates';
 
-export const GetCostOptions = () => {
+export const GetAbortionTypeOptions = (translations: any) => {
   return [
     {
-      key: '200',
+      key: 'medication-abortion',
       label: (
         <View className="flex-row items-center">
-          <RankingIcons value={1} />
-          <Text>Below $200</Text>
+          <Icon
+            size={20}
+            color={Colors.light.secondary}
+            name="medication-abortion"
+          />
+          <Text> {translations.filter_abortion_type_medication} </Text>
         </View>
       ),
-      value: '200',
+      value: 'medication-abortion',
     },
     {
-      key: '200-500',
+      key: 'procedural-abortion',
       label: (
         <View className="flex-row items-center">
-          <RankingIcons value={2} />
-          <Text>$200-$500</Text>
+          <Icon
+            size={20}
+            color={Colors.light.secondary}
+            name="procedural-abortion"
+          />
+          <Text> {translations.filter_abortion_type_procedural} </Text>
         </View>
       ),
-      value: '200-500',
-    },
-    {
-      key: '500-1000',
-      label: (
-        <View className="flex-row items-center">
-          <RankingIcons value={4} />
-          <Text>$500-$1000</Text>
-        </View>
-      ),
-      value: '500-1000',
-    },
-    {
-      key: '1000',
-      label: (
-        <View className="flex-row items-center">
-          <RankingIcons value={5} />
-          <Text>Above $1000</Text>
-        </View>
-      ),
-      value: '1000',
+      value: 'procedural-abortion',
     },
   ];
 };
 
-export const GetCareOptions = (translations: any) => {
+export const GetModelOfCareOptions = (translations: any) => {
   return [
     {
       key: 'in-clinic',
@@ -82,6 +69,31 @@ export const GetCareOptions = (translations: any) => {
         </View>
       ),
       value: 'no-visit-required',
+    },
+  ];
+};
+
+export const GetDistanceOptions = (translations: any) => {
+  return [
+    {
+      label: translations.carenav_question_5_distance_25,
+      value: '25',
+    },
+    {
+      label: translations.carenav_question_5_distance_50,
+      value: '50',
+    },
+    {
+      label: translations.carenav_question_5_distance_100,
+      value: '100',
+    },
+    {
+      label: translations.carenav_question_5_distance_250,
+      value: '250',
+    },
+    {
+      label: translations.carenav_question_5_distance_500,
+      value: '500',
     },
   ];
 };

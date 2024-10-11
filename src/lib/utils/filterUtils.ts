@@ -1,0 +1,211 @@
+import { ClinicsGroupByState } from '@/schemas/providerSchemas';
+import { SupportsGroupByState } from '@/schemas/supportSchemas';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+export const filterProvidersClinics = async (
+  filterState: any,
+  allClinics: ClinicsGroupByState[],
+): Promise<ClinicsGroupByState[]> => {
+  const {
+    providerState,
+    notesValue,
+    abortionTypeOptions,
+    modelOfCareOptions,
+    providerDistance,
+  } = filterState;
+
+  const filterByState = allClinics.filter(clinicGroup => {
+    if (providerState) {
+      return clinicGroup.state === providerState;
+    }
+    return true;
+  });
+
+  if (providerDistance) {
+    AsyncStorage.getItem('euky-storage')
+      .then(data => {
+        const storage = JSON.parse(data || '{}');
+        const newUserResponse = {
+          ...storage.userResponse,
+          howFarCanTravel: providerDistance,
+        };
+        storage.userResponse = newUserResponse;
+
+        AsyncStorage.setItem('euky-storage', JSON.stringify(storage));
+      })
+      .catch(error => {
+        console.log(error);
+      });
+  }
+
+  const filteredClinics = filterByState.map(clinicGroup => {
+    const filteredClinic = clinicGroup.data.filter(clinic => {
+      if (!abortionTypeOptions && !modelOfCareOptions && !notesValue) {
+        return true;
+      }
+
+      // Has Notes
+      let isHasNotes = false;
+      if (notesValue) {
+        if (notesValue === 'notes') {
+          isHasNotes = !!clinic.notes;
+        }
+      }
+      // End Has Notes
+
+      // Medication abortion
+      let isMedicationAbortion = false;
+      if (abortionTypeOptions?.length > 0) {
+        if (abortionTypeOptions.includes('medication-abortion')) {
+          isMedicationAbortion = clinic.services.additionalinfo === undefined;
+        }
+      }
+      // End Medication abortion
+
+      // In clinic abortion
+      let isInClinicAbortion = false;
+      if (abortionTypeOptions?.length > 0) {
+        if (abortionTypeOptions.includes('procedural-abortion')) {
+          isInClinicAbortion =
+            clinic.providerType === 'provider' && clinic.services?.surgical;
+        }
+      }
+      // End In clinic abortion
+
+      // In clinic visit
+      let isInClinicVisit = false;
+      if (modelOfCareOptions?.length > 0) {
+        if (modelOfCareOptions.includes('in-clinic')) {
+          isInClinicVisit =
+            clinic.providerType === 'provider' ||
+            clinic.services?.surgical === true;
+        }
+      }
+      // End In clinic visit
+
+      // Virtual visit
+      let isVirtualVisit = false;
+      if (modelOfCareOptions?.length > 0) {
+        if (modelOfCareOptions.includes('virtual-visit')) {
+          isVirtualVisit =
+            clinic.providerType === 'teleProvider' ||
+            clinic.services?.medicalByMail === true;
+        }
+      }
+      // End Virtual visit
+
+      // No visit required
+      let isNoVisitRequired = false;
+      if (modelOfCareOptions?.length > 0) {
+        if (modelOfCareOptions.includes('no-visit-required')) {
+          isNoVisitRequired =
+            clinic.providerType === 'teleProvider' ||
+            clinic.services?.medicalByMail === true;
+        }
+      }
+      // End No visit required
+
+      return (
+        isHasNotes ||
+        isMedicationAbortion ||
+        isInClinicAbortion ||
+        isInClinicVisit ||
+        isVirtualVisit ||
+        isNoVisitRequired
+      );
+    });
+
+    return {
+      ...clinicGroup,
+      data: filteredClinic,
+    };
+  });
+
+  return filteredClinics;
+};
+
+export const filterSupports = (
+  filterState: any,
+  allSupports: SupportsGroupByState[],
+): SupportsGroupByState[] => {
+  const { providerState, notesValue, supportOptions } = filterState;
+
+  const filterByState = allSupports.filter(supportGroup => {
+    if (providerState) {
+      return supportGroup.state === providerState;
+    }
+    return true;
+  });
+
+  const filteredSupports = filterByState.map(supportGroup => {
+    const filteredSupport = supportGroup.data.filter(support => {
+      if (!supportOptions && !notesValue) {
+        return true;
+      }
+
+      // Has Notes
+      let isHasNotes = false;
+      if (notesValue) {
+        if (notesValue === 'notes') {
+          isHasNotes = !!support.notes;
+        }
+      }
+      // End Has Notes
+
+      // Financial support
+      let isFinancialSupport = false;
+      if (supportOptions?.length > 0) {
+        if (supportOptions.includes('financial-support')) {
+          // TODO
+          return true;
+        }
+      }
+      // End Financial support
+
+      // Legal support
+      let isLegalSupport = false;
+      if (supportOptions?.length > 0) {
+        if (supportOptions.includes('legal-support')) {
+          // TODO
+          return true;
+        }
+      }
+      // End Legal support
+
+      // Emotional support
+      let isEmotionalSupport = false;
+      if (supportOptions?.length > 0) {
+        if (supportOptions.includes('emotional-support')) {
+          // TODO
+          return true;
+        }
+      }
+      // End Emotional support
+
+      // Logistic support
+      let isLogisticSupport = false;
+      if (supportOptions?.length > 0) {
+        if (supportOptions.includes('logistic-support')) {
+          // TODO
+          return true;
+        }
+      }
+      // End Logistic support
+
+      return (
+        isHasNotes ||
+        isFinancialSupport ||
+        isLegalSupport ||
+        isEmotionalSupport ||
+        isLogisticSupport
+      );
+    });
+
+    return {
+      ...supportGroup,
+      data: filteredSupport,
+    };
+  });
+
+  return filteredSupports;
+};

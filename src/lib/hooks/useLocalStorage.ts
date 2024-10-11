@@ -1,6 +1,10 @@
 import { useState } from 'react';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { DropdownSchema } from '@/components/ui/DropDown';
+
+import { ProvidersFormatedList } from '@/schemas/providerSchemas';
+import { SupportsFormatedList } from '@/schemas/supportSchemas';
 
 type StorageKeys = 'euky-storage';
 
@@ -12,9 +16,16 @@ export type StorageSchema = {
     howFarCanTravel?: string;
     deleteDataOn?: string;
   };
-  userActions?: {
-    onBoardingEnd?: boolean;
+  filters?: {
+    abortionTypeOptions?: string[];
+    modelOfCareOptions?: string[];
+    supportOptions?: string[];
+    providerState?: DropdownSchema;
+    supportState?: DropdownSchema;
+    notesValue?: string[];
   };
+  providers?: ProvidersFormatedList;
+  supports?: SupportsFormatedList;
 };
 
 const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
@@ -43,7 +54,8 @@ const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
     try {
       const currentValue = await AsyncStorage.getItem(key);
       const jsonValue = JSON.parse(currentValue as string) as StorageSchema;
-      setDataStorage(jsonValue);
+      await setDataStorage(jsonValue);
+      return jsonValue;
     } catch (e) {
       console.error('Error retrieving data', e);
     }

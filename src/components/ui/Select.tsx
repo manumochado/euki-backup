@@ -23,7 +23,7 @@ type SelectProps = {
   onChange?: (value: OptionType) => void;
 };
 
-const Select: FC<SelectProps> = (props: SelectProps) => {
+const Select: FC<SelectProps> = props => {
   const {
     options,
     onChange,

@@ -1,9 +1,12 @@
 import { API_URL, HEADERS } from '@/lib/constants/envConstants';
 import { KeyValueType } from '@/schemas/commonShemas';
 
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
 import {
   ProvidersSchemaResponse,
   ClinicSchema,
+  ProvidersFormatedList,
 } from '@/schemas/providerSchemas';
 
 import {
@@ -21,7 +24,7 @@ import {
 import { convertToQuery } from '@/lib/utils/stringUtils';
 import { QueryFunctionContext, useQuery } from '@tanstack/react-query';
 import { ProviderDetailPageSchema } from '@/pages/ProviderDetailPage';
-import { USA_STATES } from '@/lib/constants/usaStates';
+import { StorageSchema } from '@/lib/hooks/useLocalStorage';
 
 export function useGetProviderBySlug(slug: string, payload: KeyValueType) {
   return useQuery({
@@ -71,47 +74,75 @@ export async function GetTeleProviderBySlug(
   return formatedResponse;
 }
 
-export type PageParamsType = {
-  state: number;
-  nextPage: string | null;
-};
-
-export async function FetchAllProviders(pageParams: PageParamsType) {
-  let { state, nextPage } = pageParams;
-  const isTelehealth = state === 0;
-
-  if (nextPage === null) {
-    state += 1;
-    if (state === Object.keys(USA_STATES).length) {
-      console.log('No more');
-    }
-  }
-
-  const queryParams: KeyValueType = {
-    locale: 'en-US',
-    ...(!isTelehealth ? { state: Object.keys(USA_STATES)[state] } : {}),
-  };
-  const queryString = convertToQuery(queryParams);
-
-  const baseUrl = isTelehealth
-    ? `${API_URL}/telehealth-providers`
-    : `${API_URL}/providers`;
-
-  const url = nextPage ? nextPage : `${baseUrl}${queryString}`;
-
-  const response = await fetch(url, {
-    method: 'GET',
-    headers: HEADERS,
+export function useFetchProvidersAndTeleProviders() {
+  return useQuery({
+    queryKey: ['fetchProvidersAndTeleProviders'],
+    queryFn: FetchProvidersAndTeleProviders,
+    staleTime: 0,
+    retry: 3,
+    retryDelay: attemptIndex => Math.min(1000 * 2 ** attemptIndex, 30000),
   });
+}
 
-  const data = await response.json();
+export async function FetchProvidersAndTeleProviders(): Promise<ProvidersFormatedList> {
+  const fetchAllData = async (
+    url: string,
+    isTelehealth: boolean,
+    accumulatedData: ProvidersFormatedList = { clinics: [], next: null },
+  ): Promise<ProvidersFormatedList> => {
+    try {
+      const localStorage = await AsyncStorage.getItem('euky-storage');
+      const localStorageJson = JSON.parse(
+        localStorage as string,
+      ) as StorageSchema;
 
-  const formatedData = isTelehealth
-    ? await formatTeleProviders(data as TelehealthSchemaResponse)
-    : await formatProviders(data as ProvidersSchemaResponse);
+      if (localStorageJson && localStorageJson.providers) {
+        return localStorageJson.providers;
+      }
 
-  return {
-    data: formatedData,
-    state,
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: HEADERS,
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      const formattedData = isTelehealth
+        ? await formatTeleProviders(data as TelehealthSchemaResponse)
+        : await formatProviders(data as ProvidersSchemaResponse);
+
+      accumulatedData.clinics = accumulatedData.clinics.concat(
+        formattedData.clinics,
+      );
+      accumulatedData.next = data.next;
+
+      if (data.next) {
+        return fetchAllData(data.next, isTelehealth, accumulatedData);
+      } else if (isTelehealth) {
+        // Switch to fetching regular providers
+        return fetchAllData(
+          `${API_URL}/providers?locale=en-US`,
+          false,
+          accumulatedData,
+        );
+      } else {
+        // Save data to local storage
+        const newStorageData = {
+          ...localStorageJson,
+          providers: accumulatedData,
+        };
+        AsyncStorage.setItem('euky-storage', JSON.stringify(newStorageData));
+
+        return accumulatedData;
+      }
+    } catch (error) {
+      console.error('Error fetching providers:', error);
+      return accumulatedData;
+    }
   };
+
+  return fetchAllData(`${API_URL}/telehealth-providers?locale=en-US`, true);
 }

@@ -90,6 +90,7 @@ const ExpandedText: FC<ExpandedTextProps> = props => {
 
 const styles = StyleSheet.create({
   container: {
+    flex: 1,
     position: 'relative',
   },
   pressable: {

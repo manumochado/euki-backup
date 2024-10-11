@@ -7,20 +7,24 @@ import { Text } from '@/components/ui/CustomText';
 import { ExpandedText } from '@/components/ui/ExpandedText';
 import CheckBoxButtons from '@/components/ui/CheckBoxButtons';
 import { Button } from '@/components/ui/Button';
-import Select from '@/components/ui/Select';
 import { LocalizationContext } from '@/components/ui/Translations';
+import { DropdownComponent, DropdownSchema } from '../ui/DropDown';
+
+const statesOptions = GetstatesOptions();
 
 import {
-  GetCareOptions,
-  GetCostOptions,
-  GetSupportOptions,
+  GetAbortionTypeOptions,
+  GetDistanceOptions,
+  GetModelOfCareOptions,
   GetNotesOptions,
   GetstatesOptions,
+  GetSupportOptions,
 } from '@/lib/utils/FilterOptions';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export type FiltersProps = {
   onCancel?: () => void;
-  onFilter?: () => void;
+  onFilter?: (filterState: any) => void;
 };
 
 const Filters: FC<FiltersProps> = props => {
@@ -32,42 +36,72 @@ const Filters: FC<FiltersProps> = props => {
   };
 
   const handleOnFilter = (): void => {
-    console.log({
-      costValue,
-      careValue,
-      supportOptionsValue,
-      notesValue,
-    });
-    onFilter && onFilter();
+    onFilter && onFilter(filterState);
   };
 
-  const [costValue, setCostValue] = useState<string[] | undefined>();
-  const handleOnSelectCost = (value: string[]): void => {
-    setCostValue(value);
+  const [filterState, setFilterState] = useState({
+    abortionTypeOptions: undefined,
+    modelOfCareOptions: undefined,
+    supportOptions: undefined,
+    providerDistance: undefined,
+    providerState: undefined,
+    supportState: undefined,
+    notesValue: undefined,
+  });
+
+  const updateFilterState = (key: string, value: any): void => {
+    setFilterState(prevState => ({ ...prevState, [key]: value }));
   };
 
-  const [careValue, setCareValue] = useState<string[] | undefined>();
-  const handleOnSelectCare = (value: string[]): void => {
-    setCareValue(value);
+  const handleOnSelectAbortionType = (value: string[]): void => {
+    updateFilterState('abortionTypeOptions', value);
   };
 
-  const [supportOptionsValue, setSupportOptionsValue] = useState<
-    string[] | undefined
-  >();
+  const handleOnSelectModelOfCareOptions = (value: string[]): void => {
+    updateFilterState('modelOfCareOptions', value);
+  };
+
   const handleOnSelectSupportOptions = (value: string[]): void => {
-    setSupportOptionsValue(value);
+    updateFilterState('supportOptions', value);
   };
 
-  const [notesValue, setNotesValue] = useState<string[] | undefined>();
+  const handleOnSelectProviderDistance = (value: DropdownSchema): void => {
+    updateFilterState('providerDistance', value.value);
+
+    AsyncStorage.getItem('euky-storage')
+      .then(data => {
+        const storage = JSON.parse(data || '{}');
+        const newUserResponse = {
+          ...storage.userResponse,
+          howFarCanTravel: value.value,
+        };
+        storage.userResponse = newUserResponse;
+
+        AsyncStorage.setItem('euky-storage', JSON.stringify(storage));
+      })
+      .catch(error => {
+        console.log(error);
+      });
+  };
+
+  const handleOnSelectProviderState = (value: DropdownSchema): void => {
+    updateFilterState('providerState', value.value);
+  };
+
+  const handleOnSelectSupportState = (value: DropdownSchema): void => {
+    updateFilterState('supportState', value.value);
+  };
+
   const handleOnSelectNotes = (value: string[]): void => {
-    setNotesValue(value);
+    const [notes] = value;
+    updateFilterState('notesValue', notes);
   };
 
   return (
     <View style={styles.container}>
       <View style={styles.header}>
         <Pressable onPress={handleOnCancel}>
-          <Text className="" fontVariant="medium" size={12}>
+          <Text fontVariant="medium" size={12}>
             {translations.cancel}
           </Text>
         </Pressable>
@@ -75,72 +109,110 @@ const Filters: FC<FiltersProps> = props => {
       <ScrollView>
         <View style={styles.body}>
           <View>
-            <Text weight={'bold'} size={20}>
-              {translations.nav_bar_providers}
-            </Text>
-            <View className="pl-5">
-              <View className="mt-4">
+            <View className="mt-8">
+              <Text weight={'bold'} size={20}>
+                {translations.nav_bar_providers}
+              </Text>
+
+              <View className="mt-4 pl-5 bg-white">
                 <ExpandedText
+                  isExpanded
                   labelProps={{ style: styles.labelExpanded }}
                   icon={{ size: 20 }}
-                  label={translations.filter_page_cost_header}>
+                  label={translations['filter_header_abortion type']}>
                   <CheckBoxButtons
-                    onChange={handleOnSelectCost}
-                    options={GetCostOptions()}
+                    onChange={handleOnSelectAbortionType}
+                    options={GetAbortionTypeOptions(translations)}
                   />
                 </ExpandedText>
               </View>
-              <View className="mt-4">
+
+              <View className="mt-4 pl-5 bg-white">
                 <ExpandedText
+                  isExpanded
                   labelProps={{ style: styles.labelExpanded }}
                   icon={{ size: 20 }}
                   label={translations['filter_header_model of care']}>
                   <CheckBoxButtons
-                    onChange={handleOnSelectCare}
-                    options={GetCareOptions(translations)}
+                    onChange={handleOnSelectModelOfCareOptions}
+                    options={GetModelOfCareOptions(translations)}
                   />
                 </ExpandedText>
               </View>
-            </View>
-          </View>
 
-          <View className="mt-8">
-            <Text weight={'bold'} size={20}>
-              {translations.nav_bar_support}
-            </Text>
-            <View className="pl-5">
-              <View className="mt-4">
+              <View className="mt-4 pl-5 bg-white">
                 <ExpandedText
+                  isExpanded
                   labelProps={{ style: styles.labelExpanded }}
                   icon={{ size: 20 }}
-                  label={translations.filter_header_support_options}>
+                  label={translations.filter_header_distance}>
+                  <View className="mt-2">
+                    <DropdownComponent
+                      placeholder={translations.select_distance_dropdown}
+                      onChange={handleOnSelectProviderDistance}
+                      options={GetDistanceOptions(translations)}
+                    />
+                  </View>
+                </ExpandedText>
+              </View>
+
+              <View className="mt-4 pl-5 bg-white">
+                <ExpandedText
+                  isExpanded
+                  labelProps={{ style: styles.labelExpanded }}
+                  icon={{ size: 20 }}
+                  label={translations.filter_header_state}>
+                  <View className="mt-2">
+                    <DropdownComponent
+                      onChange={handleOnSelectProviderState}
+                      options={statesOptions}
+                    />
+                  </View>
+                </ExpandedText>
+              </View>
+            </View>
+
+            <View className="mt-8">
+              <Text weight={'bold'} size={20}>
+                {translations.nav_bar_support}
+              </Text>
+
+              <View className="mt-4 pl-5 bg-white">
+                <ExpandedText
+                  isExpanded
+                  labelProps={{ style: styles.labelExpanded }}
+                  icon={{ size: 20 }}
+                  label={translations['filter_header_model of care']}>
                   <CheckBoxButtons
                     onChange={handleOnSelectSupportOptions}
                     options={GetSupportOptions(translations)}
                   />
                 </ExpandedText>
               </View>
-            </View>
-          </View>
 
-          <View className="mt-8">
-            <Text weight={'bold'} size={20}>
-              {translations.filter_header_state}
-            </Text>
-            <View className="pl-5">
-              <View className="mt-4">
-                <Select options={GetstatesOptions()} />
+              <View className="mt-4 pl-5 bg-white">
+                <ExpandedText
+                  isExpanded
+                  labelProps={{ style: styles.labelExpanded }}
+                  icon={{ size: 20 }}
+                  label={translations.filter_header_state}>
+                  <View className="mt-2">
+                    <DropdownComponent
+                      onChange={handleOnSelectSupportState}
+                      options={statesOptions}
+                    />
+                  </View>
+                </ExpandedText>
               </View>
             </View>
-          </View>
 
-          <View className="mt-8">
-            <Text weight={'bold'} size={20}>
-              {translations.filter_header_notes}
-            </Text>
-            <View className="pl-5">
-              <View className="mt-4">
+            <View className="mt-8">
+              <Text weight={'bold'} size={20}>
+                {translations.filter_header_notes}
+              </Text>
+              <View className="mt-4 pl-5 bg-white">
                 <ExpandedText
+                  isExpanded
                   labelProps={{ style: styles.labelExpanded }}
                   icon={{ size: 20 }}
                   label={translations.filter_header_my_notes}>
@@ -158,12 +230,16 @@ const Filters: FC<FiltersProps> = props => {
       <View style={styles.footer}>
         <View>
           <Button onPress={handleOnFilter}>
-            <Text color={Colors.white}>SHOW RESULTS</Text>
+            <Text color={Colors.white}>
+              {translations.filter_show_results_button.toLocaleUpperCase()}
+            </Text>
           </Button>
         </View>
         <View className="mt-4">
-          <Button color="transparent">
-            <Text color={Colors.black}>CREAR ALL</Text>
+          <Button onPress={handleOnCancel} color="transparent">
+            <Text color={Colors.black}>
+              {translations.filter_clear_all_button.toLocaleUpperCase()}
+            </Text>
           </Button>
         </View>
       </View>

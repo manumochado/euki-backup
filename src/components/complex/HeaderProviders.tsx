@@ -19,7 +19,11 @@ import useLocalStorage from '@/lib/hooks/useLocalStorage';
 
 const activeBrlurImage: ImageSourcePropType = require('@/assets/images/blur_active.png');
 
-export const HeaderProviders: FC = () => {
+type HeaderProvidersProps = {
+  onFilter?: (filterState: any) => void;
+};
+
+export const HeaderProviders: FC<HeaderProvidersProps> = ({ onFilter }) => {
   const { translations } = useContext(LocalizationContext);
   const navigation = useNavigation<any>();
   const currentRoute = useRoute();
@@ -28,7 +32,15 @@ export const HeaderProviders: FC = () => {
 
   const { removeStorage } = useLocalStorage();
 
-  const handleFilter = (): void => {
+  const handleOnCancelFilter = (): void => {
+    toogleFilter();
+  };
+  const handleOnFilter = (filterState: any): void => {
+    onFilter && onFilter(filterState);
+    toogleFilter();
+  };
+
+  const toogleFilter = (): void => {
     setOpenFilters(!openFilters);
   };
 
@@ -57,7 +69,9 @@ export const HeaderProviders: FC = () => {
   };
 
   if (openFilters) {
-    return <Filters onCancel={handleFilter} />;
+    return (
+      <Filters onFilter={handleOnFilter} onCancel={handleOnCancelFilter} />
+    );
   }
 
   return (
@@ -110,7 +124,7 @@ export const HeaderProviders: FC = () => {
       <View className="flex-row" style={styles.containerButtons}>
         <EditAnswersMenu onSelect={handleOnselectEdit} />
         <Button
-          onPress={handleFilter}
+          onPress={toogleFilter}
           style={[styles.buttons, styles.buttons_simple, styles.buttons_right]}
           shape="square"
           color="white"
