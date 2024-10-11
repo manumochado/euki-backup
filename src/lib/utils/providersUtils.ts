@@ -32,6 +32,8 @@ const formatProviders = async (
       providerType: 'provider',
       state: clinic.state,
       notes: note,
+      latitude: clinic.latitude,
+      longitude: clinic.longitude,
     };
   });
 

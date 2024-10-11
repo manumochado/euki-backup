@@ -20,6 +20,9 @@ export type ProvidersItemSchema = {
   providerType: 'provider' | 'teleProvider';
   state: keyof typeof USA_STATES;
   notes?: string;
+  latitude: number;
+  longitude: number;
+  distance?: number;
 };
 
 interface BoxProviderItemProps {
