@@ -1,6 +1,10 @@
 import { useContext, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { RouteProp, NavigationProp } from '@react-navigation/native';
+import {
+  RouteProp,
+  NavigationProp,
+  useNavigation,
+} from '@react-navigation/native';
 
 import Colors from '@/lib/constants/Colors';
 import { LANGUAGE_API } from '@/lib/constants/envConstants';
@@ -49,6 +53,8 @@ const SupportDetailPage = ({ route }: SupportDetailPageProps) => {
   const { translations } = useContext(LocalizationContext);
   const { params } = route;
   const { urlSlug } = params;
+
+  const navigation = useNavigation<any>();
 
   const { data, isLoading } = useGetSupportBySlug(urlSlug, {
     locale:
@@ -180,6 +186,11 @@ const SupportDetailPage = ({ route }: SupportDetailPageProps) => {
                   date: data?.lastModified ?? '',
                 })
                 .toLocaleString()}</p>`}
+              onLinkPress={url =>
+                navigation.navigate('WebViewPage', {
+                  url: url,
+                })
+              }
             />
           </View>
         </View>

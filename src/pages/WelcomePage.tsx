@@ -117,6 +117,11 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
             style={styles.HTMLView}
             renderNode={renderNodeSize16}
             value={`<p>${translations.carenav_intro_lower_level_body_1}</p>`}
+            onLinkPress={url =>
+              navigation.navigate('WebViewPage', {
+                url: url,
+              })
+            }
           />
         </ExpandedText>
 
@@ -134,6 +139,11 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
             style={styles.HTMLView}
             renderNode={renderNodeSize16}
             value={`<p>${translations.carenav_intro_lower_level_body_2}</p>`}
+            onLinkPress={url =>
+              navigation.navigate('WebViewPage', {
+                url: url,
+              })
+            }
           />
         </ExpandedText>
 
@@ -151,6 +161,11 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
             style={styles.HTMLView}
             renderNode={renderNodeSize16}
             value={`<p>${translations.carenav_intro_lower_level_body_3}</p>`}
+            onLinkPress={url =>
+              navigation.navigate('WebViewPage', {
+                url: url,
+              })
+            }
           />
         </ExpandedText>
       </View>

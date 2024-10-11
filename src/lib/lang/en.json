@@ -191,5 +191,7 @@
   "distance": "about {miles} miles",
   "abortion": "Abortion",
   "see_outside_state": "See outside {state}",
-  "support_legal_judicialbypass": "Judicial bypass legal support"
+  "support_legal_judicialbypass": "Judicial bypass legal support",
+  "invalid_zip_code": "Enter a valid US zip code (5 digits)",
+  "not_found_zip_code": "Not found zip code"
 }

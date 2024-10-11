@@ -1,6 +1,10 @@
 import { useContext, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { RouteProp, NavigationProp } from '@react-navigation/native';
+import {
+  RouteProp,
+  NavigationProp,
+  useNavigation,
+} from '@react-navigation/native';
 import Colors from '@/lib/constants/Colors';
 import { LANGUAGE_API } from '@/lib/constants/envConstants';
 
@@ -73,6 +77,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
   const { translations } = useContext(LocalizationContext);
   const { params } = route;
   const { providerType, urlSlug } = params;
+  const navigation = useNavigation<any>();
 
   const getProviderData =
     providerType === 'provider'
@@ -149,6 +154,11 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                       <HTMLView
                         renderNode={renderNodeSize16}
                         value={`<p>${translations.payment_info_4}</p>`}
+                        onLinkPress={url =>
+                          navigation.navigate('WebViewPage', {
+                            url: url,
+                          })
+                        }
                       />
                     </View>
                   </View>
@@ -164,6 +174,11 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                       <HTMLView
                         renderNode={renderNodeSize16}
                         value={`<p>${translations.payment_info_3}</p>`}
+                        onLinkPress={url =>
+                          navigation.navigate('WebViewPage', {
+                            url: url,
+                          })
+                        }
                       />
                     </View>
                   </View>
@@ -220,6 +235,11 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                   date: data?.dateupdated ?? '',
                 })
                 .toLocaleString()}</p>`}
+              onLinkPress={url =>
+                navigation.navigate('WebViewPage', {
+                  url: url,
+                })
+              }
             />
           </View>
         </View>
@@ -245,6 +265,8 @@ const CreateServices = (props: {
 }) => {
   const { translations } = useContext(LocalizationContext);
   const { services, providerType } = props;
+
+  const navigation = useNavigation<any>();
 
   const { medical, medLmp, surgical, surgicalLmp, medicalByMail, legalstatus } =
     services;
@@ -272,6 +294,11 @@ const CreateServices = (props: {
               <HTMLView
                 renderNode={renderNodeSize16}
                 value={`<p>${translations.filter_model_in_clinic}</p>`}
+                onLinkPress={url =>
+                  navigation.navigate('WebViewPage', {
+                    url: url,
+                  })
+                }
               />
             </View>
           )}
@@ -285,6 +312,11 @@ const CreateServices = (props: {
               <HTMLView
                 renderNode={renderNodeSize16}
                 value={`<p>${translations.filter_model_virtual}</p>`}
+                onLinkPress={url =>
+                  navigation.navigate('WebViewPage', {
+                    url: url,
+                  })
+                }
               />
             </View>
           )}
@@ -323,6 +355,11 @@ const CreateServices = (props: {
                   weeks: surgicalLmp,
                 },
               )}</p>`}
+              onLinkPress={url =>
+                navigation.navigate('WebViewPage', {
+                  url: url,
+                })
+              }
             />
           </View>
           <View className="ml-7" style={[styles.inlineItems]}>
