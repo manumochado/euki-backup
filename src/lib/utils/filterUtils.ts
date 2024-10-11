@@ -5,8 +5,13 @@ export const filterProvidersClinics = (
   filterState: any,
   allClinics: ClinicsGroupByState[],
 ): ClinicsGroupByState[] => {
-  const { providerState, notesValue, abortionTypeOptions, modelOfCareOptions } =
-    filterState;
+  const {
+    providerState,
+    notesValue,
+    abortionTypeOptions,
+    modelOfCareOptions,
+    providerDistance,
+  } = filterState;
 
   const filterByState = allClinics.filter(clinicGroup => {
     if (providerState) {
@@ -17,7 +22,12 @@ export const filterProvidersClinics = (
 
   const filteredClinics = filterByState.map(clinicGroup => {
     const filteredClinic = clinicGroup.data.filter(clinic => {
-      if (!abortionTypeOptions && !modelOfCareOptions && !notesValue) {
+      if (
+        !abortionTypeOptions &&
+        !modelOfCareOptions &&
+        !notesValue &&
+        !providerDistance
+      ) {
         return true;
       }
 
@@ -82,13 +92,21 @@ export const filterProvidersClinics = (
       }
       // End No visit required
 
+      // Distance
+      let isDistance = false;
+      if (providerDistance) {
+        console.log('-------', providerDistance);
+        // isDistance = clinic.distance <= providerDistance;
+      }
+      // End Distance
       return (
         isHasNotes ||
         isMedicationAbortion ||
         isInClinicAbortion ||
         isInClinicVisit ||
         isVirtualVisit ||
-        isNoVisitRequired
+        isNoVisitRequired ||
+        isDistance
       );
     });
 

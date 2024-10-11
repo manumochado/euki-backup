@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { SectionList, StyleSheet, View } from 'react-native';
 import { NavigationProp, useFocusEffect } from '@react-navigation/native';
 
-import { useFetchAllSupportsNew } from '@/adapters/supportAdapters';
+import { useFetchAllSupports } from '@/adapters/supportAdapters';
 
 import { AppHeader } from '@/components/ui/Header';
 import { HeaderProviders } from '@/components/complex/HeaderProviders';
@@ -39,7 +39,7 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
   const {
     data: dataProvidersAndTeleProviders,
     isLoading: isFetchingProviders,
-  } = useFetchAllSupportsNew();
+  } = useFetchAllSupports();
 
   const [allSupports, setAllSupports] = useState<SupportsGroupByState[]>([]);
   const [allSupportsFilter, setAllSupportsFilter] = useState<
@@ -54,7 +54,7 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
       // Save allClinics to local storage
       const newStorageData = {
         ...dataStorage,
-        supports: groupedSupportsByStates,
+        supports: dataProvidersAndTeleProviders,
       };
 
       saveStorageData(newStorageData);

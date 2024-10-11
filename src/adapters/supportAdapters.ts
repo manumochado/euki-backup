@@ -12,6 +12,8 @@ import { USA_STATES } from '@/lib/constants/usaStates';
 
 import { formatSupports } from '@/lib/utils/supportsUtils';
 import { convertToQuery } from '@/lib/utils/stringUtils';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { StorageSchema } from '@/lib/hooks/useLocalStorage';
 
 export function useGetSupportBySlug(slug: string, payload: KeyValueType) {
   return useQuery({
@@ -41,56 +43,56 @@ export type PageParamsType = {
   nextPage: string | null;
 };
 
-export async function FetchAllSupports(pageParams: PageParamsType) {
-  let { state, nextPage } = pageParams;
+// export async function FetchAllSupports(pageParams: PageParamsType) {
+//   let { state, nextPage } = pageParams;
 
-  if (nextPage === null) {
-    state += 1;
-    if (state === Object.keys(USA_STATES).length) {
-      console.log('No more');
-    }
-  }
+//   if (nextPage === null) {
+//     state += 1;
+//     if (state === Object.keys(USA_STATES).length) {
+//       console.log('No more');
+//     }
+//   }
 
-  const stateId = Object.keys(USA_STATES)[state];
+//   const stateId = Object.keys(USA_STATES)[state];
 
-  const queryParams: KeyValueType = {
-    locale: 'es',
-    state: stateId,
-  };
-  const queryString = convertToQuery(queryParams);
-  const baseUrl = `${API_URL}/support-orgs/`;
-  const url = nextPage ? nextPage : `${baseUrl}${queryString}`;
+//   const queryParams: KeyValueType = {
+//     locale: 'es',
+//     state: stateId,
+//   };
+//   const queryString = convertToQuery(queryParams);
+//   const baseUrl = `${API_URL}/support-orgs/`;
+//   const url = nextPage ? nextPage : `${baseUrl}${queryString}`;
 
-  try {
-    const response = await fetch(url, {
-      method: 'GET',
-      headers: HEADERS,
-    });
+//   try {
+//     const response = await fetch(url, {
+//       method: 'GET',
+//       headers: HEADERS,
+//     });
 
-    const data: SupportResponse = await response.json();
-    if (data.supportOrgs.length) {
-      const formatedData = await formatSupports(data, stateId);
-      return {
-        data: formatedData,
-        state,
-      };
-    }
-  } catch (error) {
-    console.error(error);
-  }
-}
+//     const data: SupportResponse = await response.json();
+//     if (data.supportOrgs.length) {
+//       const formatedData = await formatSupports(data, stateId);
+//       return {
+//         data: formatedData,
+//         state,
+//       };
+//     }
+//   } catch (error) {
+//     console.error(error);
+//   }
+// }
 
-export function useFetchAllSupportsNew() {
+export function useFetchAllSupports() {
   return useQuery({
     queryKey: ['fetchAllSupports'],
-    queryFn: FetchAllSupportsNew,
+    queryFn: FetchAllSupports,
     staleTime: 1000 * 60 * 60,
     retry: 5,
     retryDelay: attemptIndex => Math.min(2000 * 2 ** attemptIndex, 30000),
   });
 }
 
-export async function FetchAllSupportsNew(): Promise<SupportsFormatedList> {
+export async function FetchAllSupports(): Promise<SupportsFormatedList> {
   const fetchAllData = async (
     stateIndex: number = 1,
     nextPage: string | null = null,
@@ -113,6 +115,15 @@ export async function FetchAllSupportsNew(): Promise<SupportsFormatedList> {
     const url = nextPage ? nextPage : `${baseUrl}${queryString}`;
 
     try {
+      const localStorage = await AsyncStorage.getItem('euky-storage');
+      const localStorageJson = JSON.parse(
+        localStorage as string,
+      ) as StorageSchema;
+
+      if (localStorageJson && localStorageJson.supports) {
+        return localStorageJson.supports;
+      }
+
       const response = await fetch(url, {
         method: 'GET',
         headers: HEADERS,
@@ -132,8 +143,20 @@ export async function FetchAllSupportsNew(): Promise<SupportsFormatedList> {
 
       if (data.next) {
         return fetchAllData(stateIndex, data.next, accumulatedData);
-      } else {
+      } else if (stateIndex + 1 < Object.keys(USA_STATES).length) {
         return fetchAllData(stateIndex + 1, null, accumulatedData);
+      } else {
+        // Save data to local storage
+        const newStorageData = {
+          ...localStorageJson,
+          supports: accumulatedData,
+        };
+        await AsyncStorage.setItem(
+          'euky-storage',
+          JSON.stringify(newStorageData),
+        );
+
+        return accumulatedData;
       }
     } catch (error) {
       console.error('Error fetching supports:', error);

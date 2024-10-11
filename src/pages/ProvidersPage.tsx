@@ -62,17 +62,10 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
       const groupedClinicsByState: ClinicsGroupByState[] = groupClinicsByStates(
         dataProvidersAndTeleProviders?.clinics || [],
       );
-      // Save allClinics to local storage
-      const newStorageData = {
-        ...dataStorage,
-        providers: groupedClinicsByState,
-      };
 
-      saveStorageData(newStorageData);
       setAllClinics(groupedClinicsByState);
       setAllClinicsFilter(groupedClinicsByState);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataProvidersAndTeleProviders]);
 
   const handleOnPressProvider = (

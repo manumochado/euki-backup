@@ -14,6 +14,7 @@ const statesOptions = GetstatesOptions();
 
 import {
   GetAbortionTypeOptions,
+  GetDistanceOptions,
   GetModelOfCareOptions,
   GetNotesOptions,
   GetstatesOptions,
@@ -41,6 +42,7 @@ const Filters: FC<FiltersProps> = props => {
     abortionTypeOptions: undefined,
     modelOfCareOptions: undefined,
     supportOptions: undefined,
+    providerDistance: undefined,
     providerState: undefined,
     supportState: undefined,
     notesValue: undefined,
@@ -60,6 +62,10 @@ const Filters: FC<FiltersProps> = props => {
 
   const handleOnSelectSupportOptions = (value: string[]): void => {
     updateFilterState('supportOptions', value);
+  };
+
+  const handleOnSelectProviderDistance = (value: DropdownSchema): void => {
+    updateFilterState('providerDistance', value.value);
   };
 
   const handleOnSelectProviderState = (value: DropdownSchema): void => {
@@ -115,6 +121,22 @@ const Filters: FC<FiltersProps> = props => {
                     onChange={handleOnSelectModelOfCareOptions}
                     options={GetModelOfCareOptions(translations)}
                   />
+                </ExpandedText>
+              </View>
+
+              <View className="mt-4 pl-5 bg-white">
+                <ExpandedText
+                  isExpanded
+                  labelProps={{ style: styles.labelExpanded }}
+                  icon={{ size: 20 }}
+                  label={translations.filter_header_distance}>
+                  <View className="mt-2">
+                    <DropdownComponent
+                      placeholder={translations.select_distance_dropdown}
+                      onChange={handleOnSelectProviderDistance}
+                      options={GetDistanceOptions(translations)}
+                    />
+                  </View>
                 </ExpandedText>
               </View>
 

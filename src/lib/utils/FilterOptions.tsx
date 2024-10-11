@@ -73,6 +73,31 @@ export const GetModelOfCareOptions = (translations: any) => {
   ];
 };
 
+export const GetDistanceOptions = (translations: any) => {
+  return [
+    {
+      label: translations.carenav_question_5_distance_25,
+      value: '25',
+    },
+    {
+      label: translations.carenav_question_5_distance_50,
+      value: '50',
+    },
+    {
+      label: translations.carenav_question_5_distance_100,
+      value: '100',
+    },
+    {
+      label: translations.carenav_question_5_distance_250,
+      value: '250',
+    },
+    {
+      label: translations.carenav_question_5_distance_500,
+      value: '500',
+    },
+  ];
+};
+
 export const GetSupportOptions = (translations: any) => {
   return [
     {
