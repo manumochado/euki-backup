@@ -20,6 +20,7 @@ import {
   GetstatesOptions,
   GetSupportOptions,
 } from '@/lib/utils/FilterOptions';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export type FiltersProps = {
   onCancel?: () => void;
@@ -66,6 +67,21 @@ const Filters: FC<FiltersProps> = props => {
 
   const handleOnSelectProviderDistance = (value: DropdownSchema): void => {
     updateFilterState('providerDistance', value.value);
+
+    AsyncStorage.getItem('euky-storage')
+      .then(data => {
+        const storage = JSON.parse(data || '{}');
+        const newUserResponse = {
+          ...storage.userResponse,
+          howFarCanTravel: value.value,
+        };
+        storage.userResponse = newUserResponse;
+
+        AsyncStorage.setItem('euky-storage', JSON.stringify(storage));
+      })
+      .catch(error => {
+        console.log(error);
+      });
   };
 
   const handleOnSelectProviderState = (value: DropdownSchema): void => {

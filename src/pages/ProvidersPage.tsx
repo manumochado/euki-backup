@@ -55,19 +55,18 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     }, []),
   );
 
-  const groupByStateAndDistance = async (): Promise<void> => {
+  const groupByStateAndDistance = async (
+    allClinicsByState: ClinicsGroupByState[],
+  ): Promise<void> => {
     const storedData = await getStoredData();
     const zipCode = storedData?.userResponse?.zipCode;
     const howFarCanTravel = storedData?.userResponse?.howFarCanTravel;
-    const groupedAllClinicsByState = groupClinicsByStates(
-      dataProvidersAndTeleProviders?.clinics || [],
-    );
-    let groupedClinicsByStateResult = groupedAllClinicsByState;
+    let groupedClinicsByStateResult = allClinicsByState;
 
     if (zipCode && howFarCanTravel) {
       const filteredByDistanceClinics = (await filterClinicsByDistance({
         distanceInMiles: Number(howFarCanTravel),
-        statesClinicsData: groupedAllClinicsByState,
+        statesClinicsData: allClinicsByState,
         zipCode: zipCode.toString(),
         minified: true,
       })) as ProvidersItemSchema[];
@@ -77,11 +76,9 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
           state: 'Nearest',
           data: filteredByDistanceClinics,
         },
-        ...groupedAllClinicsByState.filter(group => group.state === 'NA'),
+        ...allClinicsByState.filter(group => group.state === 'NA'),
       ];
     }
-
-    setAllClinics(groupedClinicsByStateResult);
     setAllClinicsFilter(groupedClinicsByStateResult);
   };
 
@@ -92,9 +89,12 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
 
   useEffect(() => {
     if (dataProvidersAndTeleProviders) {
-      groupByStateAndDistance();
       (async () => {
-        await groupByStateAndDistance();
+        const allClinicsByState = groupClinicsByStates(
+          dataProvidersAndTeleProviders?.clinics || [],
+        );
+        setAllClinics(allClinicsByState);
+        await groupByStateAndDistance(allClinicsByState);
       })();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -131,7 +131,9 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
       filterState,
       allClinics,
     );
-    setAllClinicsFilter(filteredClinics);
+    // setAllClinicsFilter(filteredClinics);
+
+    await groupByStateAndDistance(filteredClinics);
 
     const newStorageData = {
       ...dataStorage,
