@@ -1,4 +1,4 @@
-import { FC, ReactNode, useState } from 'react';
+import { FC, ReactNode, useEffect, useState } from 'react';
 import {
   Pressable,
   View,
@@ -18,7 +18,7 @@ type CheckBoxItem = {
 
 type CheckBoxProps = {
   options: CheckBoxItem[];
-  selectedItems?: string[];
+  defaultValues?: string[];
   onChange: (selectedItems: string[]) => void;
   containerStyle?: ViewStyle;
   textStyle?: TextStyle;
@@ -26,12 +26,18 @@ type CheckBoxProps = {
 
 const CheckBoxButtons: FC<CheckBoxProps> = ({
   options,
-  selectedItems = [],
+  defaultValues = [],
   onChange,
   containerStyle,
   textStyle,
 }) => {
-  const [selected, setSelected] = useState<string[]>(selectedItems);
+  const [selected, setSelected] = useState<string[]>(defaultValues);
+
+  useEffect(() => {
+    if (defaultValues.length > 0) {
+      setSelected(defaultValues);
+    }
+  }, [defaultValues]);
 
   const toggleItem = (value: string) => {
     const updatedSelected = selected.includes(value)
@@ -46,7 +52,6 @@ const CheckBoxButtons: FC<CheckBoxProps> = ({
     <View style={[styles.container, containerStyle]}>
       {options.map(option => {
         const isActive = selected.includes(option.value);
-
         return (
           <Pressable
             key={option.key}

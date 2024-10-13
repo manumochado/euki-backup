@@ -1,4 +1,4 @@
-import { FC, useContext, useState } from 'react';
+import { FC, useContext, useState, useEffect } from 'react';
 import { View, StyleSheet, Pressable, ScrollView } from 'react-native';
 
 import Colors from '@/lib/constants/Colors';
@@ -9,6 +9,7 @@ import CheckBoxButtons from '@/components/ui/CheckBoxButtons';
 import { Button } from '@/components/ui/Button';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { DropdownComponent, DropdownSchema } from '../ui/DropDown';
+import useLocalStorage, { FiltersSchema } from '@/lib/hooks/useLocalStorage';
 
 const statesOptions = GetstatesOptions();
 
@@ -29,7 +30,20 @@ export type FiltersProps = {
 
 const Filters: FC<FiltersProps> = props => {
   const { onCancel, onFilter } = props;
+  const { dataStorage, getStoredData } = useLocalStorage();
   const { translations } = useContext(LocalizationContext);
+
+  useEffect(() => {
+    getStoredData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (dataStorage && dataStorage?.filters) {
+      console.log('dataStorage?.filters', dataStorage.filters);
+      setFilterState(dataStorage?.filters);
+    }
+  }, [dataStorage]);
 
   const handleOnCancel = (): void => {
     onCancel && onCancel();
@@ -39,7 +53,7 @@ const Filters: FC<FiltersProps> = props => {
     onFilter && onFilter(filterState);
   };
 
-  const [filterState, setFilterState] = useState({
+  const [filterState, setFilterState] = useState<FiltersSchema>({
     abortionTypeOptions: undefined,
     modelOfCareOptions: undefined,
     supportOptions: undefined,
@@ -66,7 +80,7 @@ const Filters: FC<FiltersProps> = props => {
   };
 
   const handleOnSelectProviderDistance = (value: DropdownSchema): void => {
-    updateFilterState('providerDistance', value.value);
+    updateFilterState('providerDistance', value);
 
     AsyncStorage.getItem('euky-storage')
       .then(data => {
@@ -85,16 +99,15 @@ const Filters: FC<FiltersProps> = props => {
   };
 
   const handleOnSelectProviderState = (value: DropdownSchema): void => {
-    updateFilterState('providerState', value.value);
+    updateFilterState('providerState', value);
   };
 
   const handleOnSelectSupportState = (value: DropdownSchema): void => {
-    updateFilterState('supportState', value.value);
+    updateFilterState('supportState', value);
   };
 
   const handleOnSelectNotes = (value: string[]): void => {
-    const [notes] = value;
-    updateFilterState('notesValue', notes);
+    updateFilterState('notesValue', value);
   };
 
   return (
@@ -121,6 +134,7 @@ const Filters: FC<FiltersProps> = props => {
                   icon={{ size: 20 }}
                   label={translations['filter_header_abortion type']}>
                   <CheckBoxButtons
+                    defaultValues={filterState.abortionTypeOptions}
                     onChange={handleOnSelectAbortionType}
                     options={GetAbortionTypeOptions(translations)}
                   />
@@ -134,6 +148,7 @@ const Filters: FC<FiltersProps> = props => {
                   icon={{ size: 20 }}
                   label={translations['filter_header_model of care']}>
                   <CheckBoxButtons
+                    defaultValues={filterState.modelOfCareOptions}
                     onChange={handleOnSelectModelOfCareOptions}
                     options={GetModelOfCareOptions(translations)}
                   />
@@ -148,6 +163,7 @@ const Filters: FC<FiltersProps> = props => {
                   label={translations.filter_header_distance}>
                   <View className="mt-2">
                     <DropdownComponent
+                      defaultValue={filterState.providerDistance}
                       placeholder={translations.select_distance_dropdown}
                       onChange={handleOnSelectProviderDistance}
                       options={GetDistanceOptions(translations)}
@@ -164,6 +180,7 @@ const Filters: FC<FiltersProps> = props => {
                   label={translations.filter_header_state}>
                   <View className="mt-2">
                     <DropdownComponent
+                      defaultValue={filterState.providerState}
                       onChange={handleOnSelectProviderState}
                       options={statesOptions}
                     />
@@ -184,6 +201,7 @@ const Filters: FC<FiltersProps> = props => {
                   icon={{ size: 20 }}
                   label={translations['filter_header_model of care']}>
                   <CheckBoxButtons
+                    defaultValues={filterState.supportOptions}
                     onChange={handleOnSelectSupportOptions}
                     options={GetSupportOptions(translations)}
                   />
@@ -198,6 +216,7 @@ const Filters: FC<FiltersProps> = props => {
                   label={translations.filter_header_state}>
                   <View className="mt-2">
                     <DropdownComponent
+                      defaultValue={filterState.supportState}
                       onChange={handleOnSelectSupportState}
                       options={statesOptions}
                     />
@@ -217,6 +236,7 @@ const Filters: FC<FiltersProps> = props => {
                   icon={{ size: 20 }}
                   label={translations.filter_header_my_notes}>
                   <CheckBoxButtons
+                    defaultValues={filterState.notesValue}
                     onChange={handleOnSelectNotes}
                     options={GetNotesOptions(translations)}
                   />

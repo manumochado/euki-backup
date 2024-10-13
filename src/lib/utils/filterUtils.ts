@@ -1,9 +1,10 @@
 import { ClinicsGroupByState } from '@/schemas/providerSchemas';
 import { SupportsGroupByState } from '@/schemas/supportSchemas';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { FiltersSchema } from '../hooks/useLocalStorage';
 
 export const filterProvidersClinics = async (
-  filterState: any,
+  filterState: FiltersSchema,
   allClinics: ClinicsGroupByState[],
 ): Promise<ClinicsGroupByState[]> => {
   const {
@@ -16,7 +17,7 @@ export const filterProvidersClinics = async (
 
   const filterByState = allClinics.filter(clinicGroup => {
     if (providerState) {
-      return clinicGroup.state === providerState;
+      return clinicGroup.state === providerState.value;
     }
     return true;
   });
@@ -46,8 +47,8 @@ export const filterProvidersClinics = async (
 
       // Has Notes
       let isHasNotes = false;
-      if (notesValue) {
-        if (notesValue === 'notes') {
+      if (notesValue && notesValue.length > 0) {
+        if (notesValue.includes('notes')) {
           isHasNotes = !!clinic.notes;
         }
       }
@@ -55,7 +56,7 @@ export const filterProvidersClinics = async (
 
       // Medication abortion
       let isMedicationAbortion = false;
-      if (abortionTypeOptions?.length > 0) {
+      if (abortionTypeOptions && abortionTypeOptions.length > 0) {
         if (abortionTypeOptions.includes('medication-abortion')) {
           isMedicationAbortion = clinic.services.additionalinfo === undefined;
         }
@@ -64,7 +65,7 @@ export const filterProvidersClinics = async (
 
       // In clinic abortion
       let isInClinicAbortion = false;
-      if (abortionTypeOptions?.length > 0) {
+      if (abortionTypeOptions && abortionTypeOptions?.length > 0) {
         if (abortionTypeOptions.includes('procedural-abortion')) {
           isInClinicAbortion =
             clinic.providerType === 'provider' && clinic.services?.surgical;
@@ -74,7 +75,7 @@ export const filterProvidersClinics = async (
 
       // In clinic visit
       let isInClinicVisit = false;
-      if (modelOfCareOptions?.length > 0) {
+      if (modelOfCareOptions && modelOfCareOptions?.length > 0) {
         if (modelOfCareOptions.includes('in-clinic')) {
           isInClinicVisit =
             clinic.providerType === 'provider' ||
@@ -85,7 +86,7 @@ export const filterProvidersClinics = async (
 
       // Virtual visit
       let isVirtualVisit = false;
-      if (modelOfCareOptions?.length > 0) {
+      if (modelOfCareOptions && modelOfCareOptions?.length > 0) {
         if (modelOfCareOptions.includes('virtual-visit')) {
           isVirtualVisit =
             clinic.providerType === 'teleProvider' ||
@@ -96,7 +97,7 @@ export const filterProvidersClinics = async (
 
       // No visit required
       let isNoVisitRequired = false;
-      if (modelOfCareOptions?.length > 0) {
+      if (modelOfCareOptions && modelOfCareOptions?.length > 0) {
         if (modelOfCareOptions.includes('no-visit-required')) {
           isNoVisitRequired =
             clinic.providerType === 'teleProvider' ||
@@ -125,14 +126,14 @@ export const filterProvidersClinics = async (
 };
 
 export const filterSupports = (
-  filterState: any,
+  filterState: FiltersSchema,
   allSupports: SupportsGroupByState[],
 ): SupportsGroupByState[] => {
   const { providerState, notesValue, supportOptions } = filterState;
 
   const filterByState = allSupports.filter(supportGroup => {
     if (providerState) {
-      return supportGroup.state === providerState;
+      return supportGroup.state === providerState.value;
     }
     return true;
   });
@@ -145,8 +146,8 @@ export const filterSupports = (
 
       // Has Notes
       let isHasNotes = false;
-      if (notesValue) {
-        if (notesValue === 'notes') {
+      if (notesValue && notesValue.length > 0) {
+        if (notesValue.includes('notes')) {
           isHasNotes = !!support.notes;
         }
       }
@@ -154,7 +155,7 @@ export const filterSupports = (
 
       // Financial support
       let isFinancialSupport = false;
-      if (supportOptions?.length > 0) {
+      if (supportOptions && supportOptions?.length > 0) {
         if (supportOptions.includes('financial-support')) {
           // TODO
           return true;
@@ -164,7 +165,7 @@ export const filterSupports = (
 
       // Legal support
       let isLegalSupport = false;
-      if (supportOptions?.length > 0) {
+      if (supportOptions && supportOptions?.length > 0) {
         if (supportOptions.includes('legal-support')) {
           // TODO
           return true;
@@ -174,7 +175,7 @@ export const filterSupports = (
 
       // Emotional support
       let isEmotionalSupport = false;
-      if (supportOptions?.length > 0) {
+      if (supportOptions && supportOptions?.length > 0) {
         if (supportOptions.includes('emotional-support')) {
           // TODO
           return true;
@@ -184,7 +185,7 @@ export const filterSupports = (
 
       // Logistic support
       let isLogisticSupport = false;
-      if (supportOptions?.length > 0) {
+      if (supportOptions && supportOptions?.length > 0) {
         if (supportOptions.includes('logistic-support')) {
           // TODO
           return true;

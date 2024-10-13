@@ -8,6 +8,16 @@ import { SupportsFormatedList } from '@/schemas/supportSchemas';
 
 type StorageKeys = 'euky-storage';
 
+export type FiltersSchema = {
+  abortionTypeOptions?: string[];
+  modelOfCareOptions?: string[];
+  supportOptions?: string[];
+  providerDistance?: DropdownSchema;
+  providerState?: DropdownSchema;
+  supportState?: DropdownSchema;
+  notesValue?: string[];
+};
+
 export type StorageSchema = {
   userResponse?: {
     lastPrediod?: string;
@@ -16,14 +26,7 @@ export type StorageSchema = {
     howFarCanTravel?: string;
     deleteDataOn?: string;
   };
-  filters?: {
-    abortionTypeOptions?: string[];
-    modelOfCareOptions?: string[];
-    supportOptions?: string[];
-    providerState?: DropdownSchema;
-    supportState?: DropdownSchema;
-    notesValue?: string[];
-  };
+  filters?: FiltersSchema;
   providers?: ProvidersFormatedList;
   supports?: SupportsFormatedList;
 };

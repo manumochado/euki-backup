@@ -18,7 +18,7 @@ import { USA_STATES } from '@/lib/constants/usaStates';
 import { filterSupports } from '@/lib/utils/filterUtils';
 
 import useNotesLocalStorage from '@/lib/hooks/useNotesLocalStorage';
-import useLocalStorage from '@/lib/hooks/useLocalStorage';
+import useLocalStorage, { FiltersSchema } from '@/lib/hooks/useLocalStorage';
 
 type ProfileScreenProps = {
   navigation: NavigationProp<any>;
@@ -47,20 +47,21 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
   >([]);
 
   useEffect(() => {
-    if (dataProvidersAndTeleProviders) {
-      const groupedSupportsByStates = groupSupportsByStates(
-        dataProvidersAndTeleProviders?.supportOrgs || [],
-      );
-      // Save allClinics to local storage
-      const newStorageData = {
-        ...dataStorage,
-        supports: dataProvidersAndTeleProviders,
-      };
+    (async () => {
+      if (dataProvidersAndTeleProviders) {
+        const groupedSupportsByStates = groupSupportsByStates(
+          dataProvidersAndTeleProviders?.supportOrgs || [],
+        );
 
-      saveStorageData(newStorageData);
-      setAllSupports(groupedSupportsByStates);
-      setAllSupportsFilter(groupedSupportsByStates);
-    }
+        setAllSupports(groupedSupportsByStates);
+        setAllSupportsFilter(groupedSupportsByStates);
+
+        const storedData = await getStoredData();
+        if (storedData && storedData?.filters) {
+          applyFilters(storedData.filters, groupedSupportsByStates);
+        }
+      }
+    })();
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataProvidersAndTeleProviders]);
@@ -78,14 +79,24 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
     return null;
   };
 
-  const handleOnFilter = (filterState: any): void => {
-    const filtered = filterSupports(filterState, allSupports);
+  const applyFilters = async (
+    filters: FiltersSchema,
+    supports: SupportsGroupByState[],
+  ): Promise<void> => {
+    const filtered = filterSupports(filters, supports);
     setAllSupportsFilter(filtered);
+  };
+
+  const handleOnFilter = async (filters: FiltersSchema): Promise<void> => {
+    // Save filters
     const newStorageData = {
       ...dataStorage,
-      filters: filterState,
+      filters: filters,
     };
-    saveStorageData(newStorageData);
+    await saveStorageData(newStorageData);
+
+    // Apply filters
+    applyFilters(filters, allSupports);
   };
 
   return (

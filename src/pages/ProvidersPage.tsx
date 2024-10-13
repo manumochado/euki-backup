@@ -23,10 +23,10 @@ import { groupClinicsByStates } from '@/lib/utils/providersUtils';
 import { filterProvidersClinics } from '@/lib/utils/filterUtils';
 import filterClinicsByDistance from '@/lib/utils/filterByDistance';
 
-import useLocalStorage from '@/lib/hooks/useLocalStorage';
+import { LocalizationContext } from '@/components/ui/Translations';
 import useNotesLocalStorage from '@/lib/hooks/useNotesLocalStorage';
 import useUserDataLocalStorage from '@/lib/hooks/useUserDataLocalStorage';
-import { LocalizationContext } from '@/components/ui/Translations';
+import useLocalStorage, { FiltersSchema } from '@/lib/hooks/useLocalStorage';
 
 type ProvidersPageProps = {
   navigation: NavigationProp<any>;
@@ -40,7 +40,9 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
   const { dataNotesStorage, getNotesStoredData } = useNotesLocalStorage();
   const { dataStorage, getStoredData, saveStorageData } = useLocalStorage();
 
-  const [allClinics, setAllClinics] = useState<ClinicsGroupByState[]>([]);
+  const [allAPIClinicsByState, setAllAPIClinicsByState] = useState<
+    ClinicsGroupByState[]
+  >([]);
 
   const [allClinicsFilter, setAllClinicsFilter] = useState<
     ClinicsGroupByState[]
@@ -55,7 +57,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     }, []),
   );
 
-  const groupByStateAndDistance = async (
+  const setByStateAndDistance = async (
     allClinicsByState: ClinicsGroupByState[],
   ): Promise<void> => {
     const storedData = await getStoredData();
@@ -87,14 +89,36 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     isLoading: isFetchingProviders,
   } = useFetchProvidersAndTeleProviders();
 
+  useFocusEffect(
+    useCallback(() => {
+      // (async () => {
+      //   if (dataProvidersAndTeleProviders) {
+      //     // Apply filters if they exist
+      //     const storedData = await getStoredData();
+      //     if (storedData && storedData?.filters) {
+      //       applyFilters(storedData.filters);
+      //     }
+      //   }
+      // })();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [dataProvidersAndTeleProviders]),
+  );
+
   useEffect(() => {
     if (dataProvidersAndTeleProviders) {
       (async () => {
         const allClinicsByState = groupClinicsByStates(
           dataProvidersAndTeleProviders?.clinics || [],
         );
-        setAllClinics(allClinicsByState);
-        await groupByStateAndDistance(allClinicsByState);
+
+        setAllAPIClinicsByState(allClinicsByState);
+        await setByStateAndDistance(allClinicsByState);
+
+        // Apply filters if they exist
+        const storedData = await getStoredData();
+        if (storedData && storedData?.filters) {
+          applyFilters(storedData.filters, allClinicsByState);
+        }
       })();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -126,20 +150,27 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     return null;
   };
 
-  const handleOnFilter = async (filterState: any): Promise<void> => {
+  const applyFilters = async (
+    filters: FiltersSchema,
+    allClinicsByState: ClinicsGroupByState[],
+  ): Promise<void> => {
     const filteredClinics = await filterProvidersClinics(
-      filterState,
-      allClinics,
+      filters,
+      allClinicsByState,
     );
-    // setAllClinicsFilter(filteredClinics);
+    await setByStateAndDistance(filteredClinics);
+  };
 
-    await groupByStateAndDistance(filteredClinics);
-
+  const handleOnFilter = async (filters: FiltersSchema): Promise<void> => {
+    // Save filters
     const newStorageData = {
       ...dataStorage,
-      filters: filterState,
+      filters: filters,
     };
-    saveStorageData(newStorageData);
+    await saveStorageData(newStorageData);
+
+    // Apply filters
+    applyFilters(filters, allAPIClinicsByState);
   };
 
   return (
