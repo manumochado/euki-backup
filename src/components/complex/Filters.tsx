@@ -1,5 +1,5 @@
 import { FC, useContext, useState, useEffect } from 'react';
-import { View, StyleSheet, Pressable, ScrollView } from 'react-native';
+import { View, StyleSheet, Pressable, ScrollView, Alert } from 'react-native';
 
 import Colors from '@/lib/constants/Colors';
 
@@ -40,17 +40,31 @@ const Filters: FC<FiltersProps> = props => {
 
   useEffect(() => {
     if (dataStorage && dataStorage?.filters) {
-      console.log('dataStorage?.filters', dataStorage.filters);
       setFilterState(dataStorage?.filters);
     }
   }, [dataStorage]);
+
+  const handleOnFilter = (): void => {
+    onFilter && onFilter(filterState);
+  };
 
   const handleOnCancel = (): void => {
     onCancel && onCancel();
   };
 
-  const handleOnFilter = (): void => {
-    onFilter && onFilter(filterState);
+  const handleOnClear = (): void => {
+    Alert.alert('Confirm', 'Are you sure you want to clear all filters?', [
+      {
+        text: 'Cancel',
+        style: 'cancel',
+      },
+      {
+        text: 'OK',
+        onPress: async () => {
+          onFilter && onFilter({});
+        },
+      },
+    ]);
   };
 
   const [filterState, setFilterState] = useState<FiltersSchema>({
@@ -256,7 +270,7 @@ const Filters: FC<FiltersProps> = props => {
           </Button>
         </View>
         <View className="mt-4">
-          <Button onPress={handleOnCancel} color="transparent">
+          <Button onPress={handleOnClear} color="transparent">
             <Text color={Colors.black}>
               {translations.filter_clear_all_button.toLocaleUpperCase()}
             </Text>
