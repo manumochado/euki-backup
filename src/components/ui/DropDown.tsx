@@ -17,6 +17,7 @@ type DropdownProps = {
   options: DropdownSchema[];
   defaultValue?: DropdownSchema;
   onChange?: (value: DropdownSchema, index: number) => void;
+  isDisabled?: boolean;
 };
 
 export const DropdownComponent: FC<DropdownProps> = ({
@@ -24,6 +25,7 @@ export const DropdownComponent: FC<DropdownProps> = ({
   options = [],
   defaultValue = null,
   onChange,
+  isDisabled = false,
 }) => {
   const handleOnChange = (value: DropdownSchema, index: number) => {
     onChange && onChange(value, index);
@@ -32,6 +34,7 @@ export const DropdownComponent: FC<DropdownProps> = ({
     options.length > 0 && (
       <View>
         <SelectDropdown
+          disabled={isDisabled}
           defaultValue={defaultValue}
           data={options}
           onSelect={(selectedItem, index) => {
@@ -39,7 +42,11 @@ export const DropdownComponent: FC<DropdownProps> = ({
           }}
           renderButton={(selectedItem, isOpened) => {
             return (
-              <View style={styles.dropdownButtonStyle}>
+              <View
+                style={[
+                  styles.dropdownButtonStyle,
+                  isDisabled && styles.dropdownButtonStyleDisabled,
+                ]}>
                 {selectedItem && (
                   <Icon
                     color={Colors.light.primary}
@@ -98,6 +105,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+  },
+  dropdownButtonStyleDisabled: {
+    backgroundColor: `${Colors.Gray1}`,
+    borderColor: Colors.Gray2,
+    opacity: 0.5,
   },
   dropdownButtonTxtStyle: {
     flex: 1,

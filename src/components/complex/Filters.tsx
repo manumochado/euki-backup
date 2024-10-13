@@ -169,22 +169,24 @@ const Filters: FC<FiltersProps> = props => {
                 </ExpandedText>
               </View>
 
-              <View className="mt-4 pl-5 bg-white">
-                <ExpandedText
-                  isExpanded
-                  labelProps={{ style: styles.labelExpanded }}
-                  icon={{ size: 20 }}
-                  label={translations.filter_header_distance}>
-                  <View className="mt-2">
-                    <DropdownComponent
-                      defaultValue={filterState.providerDistance}
-                      placeholder={translations.select_distance_dropdown}
-                      onChange={handleOnSelectProviderDistance}
-                      options={GetDistanceOptions(translations)}
-                    />
-                  </View>
-                </ExpandedText>
-              </View>
+              {dataStorage?.userResponse?.zipCode && (
+                <View className="mt-4 pl-5 bg-white">
+                  <ExpandedText
+                    isExpanded
+                    labelProps={{ style: styles.labelExpanded }}
+                    icon={{ size: 20 }}
+                    label={translations.filter_header_distance}>
+                    <View className="mt-2">
+                      <DropdownComponent
+                        defaultValue={filterState.providerDistance}
+                        placeholder={translations.select_distance_dropdown}
+                        onChange={handleOnSelectProviderDistance}
+                        options={GetDistanceOptions(translations)}
+                      />
+                    </View>
+                  </ExpandedText>
+                </View>
+              )}
 
               <View className="mt-4 pl-5 bg-white">
                 <ExpandedText
