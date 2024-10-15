@@ -23,7 +23,7 @@ export type StorageSchema = {
     lastPrediod?: string;
     zipCode?: number;
     areMinor?: boolean;
-    howFarCanTravel?: string;
+    howFarCanTravel?: DropdownSchema;
     deleteDataOn?: string;
   };
   filters?: FiltersSchema;
