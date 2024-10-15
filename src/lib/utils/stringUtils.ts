@@ -48,3 +48,8 @@ export const formatRegionsListAsShortName = (regions?: string[]): string => {
   }
   return '';
 };
+
+export const sanitizeHtml = (html: string) => {
+  console.log(html.replace(/\\/g, '').replace(/"/g, '"'));
+  return html.replace(/\\/g, '').replace(/"/g, '"');
+};

@@ -1,7 +1,7 @@
 {
   "carenav_intro_header": "Encontrar atención de aborto ahora",
-  "carenav_intro_button": "Encontrar atención",
-  "carenav_intro_body_1": "El aborto está legalmente restringido en varios estados de EE. UU., lo que dificulta el acceso seguro a la atención.\n\nEuki está aquí para ayudarte a encontrar de manera segura la atención de aborto que deseas y necesitas, sin importar dónde vivas.",
+  "carenav_intro_button": "Buscar atención",
+  "carenav_intro_body_1": "<b>Aunque esta función está disponible para todes, está diseñada para quienes buscan atención en Estados Unidos e incluye únicamente información sobre proveedores que trabajan en el país.</b>\n\nEl aborto está legalmente restringido en muchos estados de EE. UU., lo que dificulta el acceso seguro a la atención de aborto.\n\nEuki está aquí para ayudarte a encontrar de manera segura la atención de aborto que deseas y necesitas, sin importar en qué código postal te encuentres.",
   "carenav_intro_body_3": "Puede que te estés preguntando cómo Euki encuentra las mejores opciones de atención para ti. Aquí tienes respuestas a las preguntas más comunes:",
   "carenav_intro_body_2": "Cómo te ayuda Euki a encontrar atención",
   "carenav_intro_lower_level_body_1": "<b>Información personal</b>\nEuki necesita conocer cierta información personal para encontrar las mejores opciones de atención para ti. Por ejemplo, tu código postal ayudará a determinar qué clínicas son más accesibles para ti, y compartir cuántas semanas tiene tu embarazo ayudará a la aplicación a saber qué métodos de aborto son adecuados para ti. Euki no almacena esta información personal en ningún lugar; solo se utiliza para filtrar tus opciones de atención.\n\n<b>Enlaces externos</b>\nCuando haces clic en un enlace en el Navegador de Atencion, se abrirá en un navegador seguro dentro de la aplicación. Debido a que los enlaces no se abren en el navegador que sueles usar, no dejarán un historial de búsqueda en tu dispositivo.\n\n<b>Política de privacidad</b>\nLee más sobre cómo Euki protege tu privacidad al usar otras partes de la aplicación.",
@@ -118,7 +118,7 @@
   "support_contact_info_header": "Datos de contacto",
   "call_support_org_button": "Llamar para apoyo",
   "support_website_header": "Sitio web:",
-  "some_legal_risks_helpline_copy": "Contacta a la Línea de Asistencia Legal de Repro para más información sobre riesgos legales: <a href=\"tel:8448682812\">844.868.2812<a/>",
+  "some_legal_risks_helpline_copy": "Contacta a la Línea de Asistencia Legal de Repro para más información sobre riesgos legales: <a href=\"tel:8448682812\">844.868.2812</a>",
   "some_legal_risks_parental_consent_copy": "Se necesita consentimiento parental o una autorización judicial",
   "some_legal_risks_state_GA_limit_viability": "Aborto está permitido hasta {weeks} semanas y {days} días",
   "reminder_1_header": "Tu periodo podría estar retrasado",
@@ -191,7 +191,5 @@
   "distance": "unas {miles} millas",
   "abortion": "Aborto",
   "see_outside_state": "Buscar fuera de {state}",
-  "support_legal_judicialbypass": "Apoyo legal para la autorización judicial",
-  "invalid_zip_code": "Ingresa un código postal valido (5 dígitos)",
-  "not_found_zip_code": "Código postal no encontrado"
+  "support_legal_judicialbypass": "Apoyo legal para la autorización judicial"
 }

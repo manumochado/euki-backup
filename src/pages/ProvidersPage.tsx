@@ -73,9 +73,6 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     // const howFarCanTravel = storedData?.userResponse?.howFarCanTravel?.value;
     let groupedClinicsByStateResult = allClinicsByState;
 
-    console.log('zipCode', zipCode);
-    console.log('howFarCanTravel', howFarCanTravel);
-
     if (zipCode && howFarCanTravel) {
       const filteredByDistanceClinics = (await filterClinicsByDistance({
         distanceInMiles: Number(howFarCanTravel),

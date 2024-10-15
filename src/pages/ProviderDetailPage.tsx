@@ -1,5 +1,5 @@
 import { useContext, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import {
   RouteProp,
   NavigationProp,
@@ -14,14 +14,17 @@ import {
 } from '@/adapters/providersAdapters';
 
 import {
+  sanitizeHtml,
   transformToPhoneNumber,
   // convertToSentence,
 } from '@/lib/utils/stringUtils';
+import { renderNodeSize16 } from '@/lib/utils/htmlRenderUtils';
 
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import { HoursSchema } from '@/schemas/providerSchemas';
 import { KeyValueType } from '@/schemas/commonShemas';
 
+import HTMLView from 'react-native-htmlview';
 import { Text } from '@/components/ui/CustomText';
 import LoadingScreen from '@/components/ui/LoadingScreen';
 import Icon from '@/components/ui/Icon';
@@ -29,8 +32,13 @@ import { Button } from '@/components/ui/Button';
 import { AppHeader } from '@/components/ui/Header';
 import CreateNotes from '@/components/complex/CreateNotes';
 import { LocalizationContext } from '@/components/ui/Translations';
-import HTMLView from 'react-native-htmlview';
-import { renderNodeSize16 } from '@/lib/utils/htmlRenderUtils';
+import { AlertBox } from '@/components/ui/AlertBox';
+import {
+  useGestationalLimitsByState,
+  usePolicyMinorsByState,
+  useWaitingPeriodsByState,
+} from '@/adapters/policyAdapters';
+import { USA_STATES } from '@/lib/constants/usaStates';
 
 export type ProviderDetailPageSchema = {
   name: string;
@@ -50,6 +58,11 @@ export type ProviderDetailPageSchema = {
   hours?: HoursSchema;
   about: string;
   dateupdated: string;
+  legalStatus?: string;
+  state?: string;
+  maxCostPills?: number;
+  costPills?: number;
+  priceList?: string;
 };
 
 type ProviderDetailPageProps = {
@@ -79,21 +92,51 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
   const { providerType, urlSlug } = params;
   const navigation = useNavigation<any>();
 
-  const getProviderData =
+  const [showNotes, setShowNotes] = useState<boolean>(false);
+
+  const getProviderFn =
     providerType === 'provider'
       ? useGetProviderBySlug
       : useGetTeleProviderBySlug;
-  const { data, isLoading } = getProviderData(urlSlug, {
+  const { data, isLoading } = getProviderFn(urlSlug, {
     locale:
       LANGUAGE_API[translations.getLanguage() as keyof typeof LANGUAGE_API],
   });
-  const [showNotes, setShowNotes] = useState<boolean>(false);
+  const stateFullName = USA_STATES[data?.state as keyof typeof USA_STATES];
+  const abortionCost = data?.maxCostPills ?? data?.costPills;
+
+  // Get GestationalLimits
+  const {
+    data: dataGestationalLimits,
+    isLoading: isLoadingDataGestationalLimits,
+  } = useGestationalLimitsByState(stateFullName);
+  const gestationalLimit =
+    dataGestationalLimits?.gestational_limits?.[stateFullName];
+  // END Get GestationalLimits
+
+  // Get Policy minors
+  const { data: dataPolicyMinors, isLoading: isLoadingDataPolicyMinors } =
+    usePolicyMinorsByState(stateFullName);
+  const policyMinors = dataPolicyMinors?.minors?.[stateFullName];
+  console.log('--policyMinors', policyMinors);
+  // END Get Policy minors
+
+  // Get WaitingPeriods
+  const { data: dataWaitingPeriods, isLoading: isLoadingDataWaitingPeriods } =
+    useWaitingPeriodsByState(stateFullName);
+  const waitingPeriods = dataWaitingPeriods?.waiting_periods?.[stateFullName];
+  // END Get WaitingPeriods
 
   const handleOnOverlayClose = () => {
     setShowNotes(!showNotes);
   };
 
-  if (isLoading) {
+  if (
+    isLoading ||
+    isLoadingDataGestationalLimits ||
+    isLoadingDataWaitingPeriods ||
+    isLoadingDataPolicyMinors
+  ) {
     return <LoadingScreen />;
   }
 
@@ -122,6 +165,130 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
             </View>
           </View>
 
+          {/* {data?.legalStatus === 'extraLegal' && (
+          )} */}
+
+          <View className="pt-5 mt-4">
+            <AlertBox
+              title={translations.some_legal_risks_header}
+              type="warning">
+              <View>
+                <View className="flex-row gap-2">
+                  <Icon
+                    size={16}
+                    name="warning"
+                    color={Colors.light.warningYellow}
+                  />
+                  <View className="flex-1">
+                    <HTMLView
+                      renderNode={renderNodeSize16}
+                      value={`<p>${translations.some_legal_risks_shield_laws_copy}</p>`}
+                      onLinkPress={url =>
+                        navigation.navigate('WebViewPage', {
+                          url: url,
+                        })
+                      }
+                    />
+                  </View>
+                </View>
+
+                {gestationalLimit?.banned_after_weeks_since_LMP && (
+                  <View className="flex-row gap-2 mt-3">
+                    <Icon
+                      size={16}
+                      name="warning"
+                      color={Colors.light.warningYellow}
+                    />
+                    <View className="flex-1">
+                      <HTMLView
+                        renderNode={renderNodeSize16}
+                        value={`<p>${translations.formatString(
+                          translations.some_legal_risks_state_GA_limit_viability,
+                          {
+                            weeks:
+                              gestationalLimit?.banned_after_weeks_since_LMP,
+                            days: 0,
+                          },
+                        )}</p>`}
+                      />
+                    </View>
+                  </View>
+                )}
+
+                {policyMinors &&
+                  (policyMinors.parental_consent_required ||
+                    policyMinors.judicial_bypass_available) && (
+                    <View className="flex-row gap-2 mt-3">
+                      <Icon
+                        size={16}
+                        name="warning"
+                        color={Colors.light.warningYellow}
+                      />
+                      <View className="flex-1">
+                        <HTMLView
+                          renderNode={renderNodeSize16}
+                          value={`<p>${translations.formatString(
+                            translations.some_legal_risks_parental_consent_copy,
+                          )}</p>`}
+                        />
+                      </View>
+                    </View>
+                  )}
+
+                {waitingPeriods && waitingPeriods.waiting_period_hours > 0 && (
+                  <View className="flex-row gap-2 mt-3">
+                    <Icon
+                      size={16}
+                      name="warning"
+                      color={Colors.light.warningYellow}
+                    />
+                    <View className="flex-1">
+                      <HTMLView
+                        renderNode={renderNodeSize16}
+                        value={`<p>${translations.formatString(
+                          translations.some_legal_risks_waiting_copy,
+                          {
+                            hours: waitingPeriods.waiting_period_hours,
+                          },
+                        )}</p>`}
+                      />
+                    </View>
+                  </View>
+                )}
+
+                <View className="flex-row gap-2 mt-3">
+                  <Icon
+                    size={16}
+                    name="warning"
+                    color={Colors.light.warningYellow}
+                  />
+                  <View className="flex-1">
+                    <HTMLView
+                      renderNode={renderNodeSize16}
+                      onLinkPress={url => {
+                        Linking.openURL(url);
+                      }}
+                      value={`<p>${sanitizeHtml(
+                        translations.some_legal_risks_helpline_copy,
+                      )}</p>`}
+                    />
+                  </View>
+                </View>
+
+                <View className="mt-2">
+                  <Text size={12}>
+                    {translations.formatString(
+                      translations.some_legal_risks_date_updated,
+                      {
+                        date: data?.dateupdated ?? '',
+                      },
+                    )}
+                  </Text>
+                </View>
+              </View>
+            </AlertBox>
+          </View>
+
           {data && (
             <View style={[styles.boxBorderTop]}>
               <Text className="text-center" size={20}>
@@ -137,7 +304,9 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
           )}
 
           {(data?.paymentInfo.financialSupport ||
-            data?.paymentInfo.medicaid) && (
+            data?.paymentInfo.medicaid ||
+            data?.priceList ||
+            abortionCost) && (
             <View style={[styles.boxBorderTop]}>
               <Text className="text-center" size={20}>
                 {translations.payment_info_header}
@@ -180,6 +349,52 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                           })
                         }
                       />
+                    </View>
+                  </View>
+                )}
+                {abortionCost && (
+                  <View style={styles.justifyBetween}>
+                    <View style={[styles.inlineItems]}>
+                      <Icon
+                        size={24}
+                        name="medication-abortion"
+                        color={Colors.light.secondary}
+                      />
+                      <HTMLView
+                        renderNode={renderNodeSize16}
+                        value={`<p>${translations.formatString(
+                          translations.payment_info_1,
+                          {
+                            dollars: abortionCost,
+                          },
+                        )}</p>`}
+                        onLinkPress={url =>
+                          navigation.navigate('WebViewPage', {
+                            url: url,
+                          })
+                        }
+                      />
+                    </View>
+                  </View>
+                )}
+
+                {data?.priceList && (
+                  <View style={styles.justifyBetween}>
+                    <View style={[styles.inlineItems]}>
+                      <Icon
+                        size={24}
+                        name="checkmark"
+                        color={Colors.light.secondary}
+                      />
+                      <Text
+                        color={Colors.light.primary}
+                        onPress={() =>
+                          navigation.navigate('WebViewPage', {
+                            url: data.priceList,
+                          })
+                        }>
+                        {translations.formatString(translations.payment_info_2)}
+                      </Text>
                     </View>
                   </View>
                 )}
@@ -230,16 +445,16 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
           <View className="mt-4">
             <HTMLView
               renderNode={renderUpdatedText}
-              value={`<p>${translations
-                .formatString(translations.provider_info_last_updated, {
-                  date: data?.dateupdated ?? '',
-                })
-                .toLocaleString()}</p>`}
               onLinkPress={url =>
                 navigation.navigate('WebViewPage', {
                   url: url,
                 })
               }
+              value={`<p>${translations
+                .formatString(translations.provider_info_last_updated, {
+                  date: data?.dateupdated ?? '',
+                })
+                .toLocaleString()}</p>`}
             />
           </View>
         </View>
@@ -411,6 +626,7 @@ const styles = StyleSheet.create({
   inlineItems: {
     alignItems: 'center',
     flexDirection: 'row',
+    gap: 3,
   },
   overlay: {
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
