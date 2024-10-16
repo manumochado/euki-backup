@@ -118,7 +118,6 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
   const { data: dataPolicyMinors, isLoading: isLoadingDataPolicyMinors } =
     usePolicyMinorsByState(stateFullName);
   const policyMinors = dataPolicyMinors?.minors?.[stateFullName];
-  console.log('--policyMinors', policyMinors);
   // END Get Policy minors
 
   // Get WaitingPeriods

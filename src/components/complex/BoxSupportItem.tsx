@@ -13,7 +13,7 @@ export type SupportItemSchema = {
   id: string;
   regions: string[];
   name: string;
-  services: KeyValueType;
+  services: KeyValueType[];
   urlSlug: string;
   notes?: string;
   state?: keyof typeof USA_STATES;
@@ -55,6 +55,7 @@ const BoxSuppportItem: FC<BoxSuppportItemProps> = (
               color={Colors.light.secondary}
             />
           ))} */}
+          <CreateServices services={support.services} />
         </View>
       </View>
       {note && (
@@ -66,6 +67,67 @@ const BoxSuppportItem: FC<BoxSuppportItemProps> = (
         </View>
       )}
     </Pressable>
+  );
+};
+
+const CreateServices = (props: { services: KeyValueType[] }) => {
+  const { services } = props;
+
+  const hasFinancialSupport = services.some(
+    service => service.key === 'gasMoney' || service.key === 'wageReplacement',
+  );
+
+  const hasLegalSupport = services.some(
+    service => service.key === 'teenJudicialBypass',
+  );
+
+  const hasEmotionalSupport = services.some(
+    service => service.key === 'emotionalSupport',
+  );
+
+  const hasLogisticalSupport = services.some(
+    service =>
+      service.key === 'childcare' ||
+      service.key === 'foodAssistance' ||
+      service.key === 'longDistanceTravel' ||
+      service.key === 'lodging',
+  );
+
+  return (
+    <View style={styles.containerIcons}>
+      {hasFinancialSupport && (
+        <Icon
+          key="financial-support"
+          size={24}
+          name="financial-support"
+          color={Colors.light.secondary}
+        />
+      )}
+      {hasLegalSupport && (
+        <Icon
+          key="legal-support"
+          size={24}
+          name="legal-support"
+          color={Colors.light.secondary}
+        />
+      )}
+      {hasEmotionalSupport && (
+        <Icon
+          key="emotional-support"
+          size={24}
+          name="emotional-support"
+          color={Colors.light.secondary}
+        />
+      )}
+      {hasLogisticalSupport && (
+        <Icon
+          key="logistic-support"
+          size={24}
+          name="logistic-support"
+          color={Colors.light.secondary}
+        />
+      )}
+    </View>
   );
 };
 

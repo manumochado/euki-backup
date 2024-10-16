@@ -51,7 +51,7 @@ export const formatSupports = async (
 
   const supports: SupportItemSchema[] = supportOrgs.map(supportOrg => {
     const [urlSlug] = supportOrg.url.split('/').slice(-1);
-    const [services] = supportOrg.services;
+    const services = supportOrg.services;
     const note = storageNotes[supportOrg.id] as string;
     return {
       id: supportOrg.id,

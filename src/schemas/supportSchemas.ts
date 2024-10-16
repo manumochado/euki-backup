@@ -2,7 +2,7 @@ import { SupportItemSchema } from '@/components/complex/BoxSupportItem';
 import { USA_STATES } from '@/lib/constants/usaStates';
 import { KeyValueType } from './commonShemas';
 
-type SupportServiceSchema = KeyValueType;
+type SupportServiceSchema = KeyValueType[];
 
 type SupportStatusSchema = {
   closure: string;

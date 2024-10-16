@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useContext, useEffect, useState } from 'react';
 import { SectionList, StyleSheet, View } from 'react-native';
 import { NavigationProp, useFocusEffect } from '@react-navigation/native';
 
@@ -19,12 +19,14 @@ import { filterSupports } from '@/lib/utils/filterUtils';
 
 import useNotesLocalStorage from '@/lib/hooks/useNotesLocalStorage';
 import useLocalStorage, { FiltersSchema } from '@/lib/hooks/useLocalStorage';
+import { LocalizationContext } from '@/components/ui/Translations';
 
 type ProfileScreenProps = {
   navigation: NavigationProp<any>;
 };
 
 const SupportPage = ({ navigation }: ProfileScreenProps) => {
+  const { translations } = useContext(LocalizationContext);
   const { dataNotesStorage, getNotesStoredData } = useNotesLocalStorage();
   const { dataStorage, getStoredData, saveStorageData } = useLocalStorage();
 
@@ -111,12 +113,7 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
             style={styles.alertBox}
             type="success"
             title={USA_STATES[state]}>
-            {state === 'NA' && (
-              <Text>
-                These providers serve all states, but accessing care may come
-                with some legal risk.
-              </Text>
-            )}
+            {state === 'NA' && <Text>{translations.national_copy}</Text>}
           </AlertBox>
         )}
         renderItem={({ item }) => (
