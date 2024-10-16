@@ -32,7 +32,6 @@ const InitialFormQ3: FC<InitialFormQ3Props> = ({
         <ExpandedText
           isInlineIcon
           icon={{ icon: 'info', iconExpanded: 'info-fill', size: 20 }}
-          isAbsoluteContent
           labelProps={{ size: 20, lineHeight: 30 }}
           label={translations.carenav_question_4}>
           <Text className="mt-3" size={16}>
@@ -74,10 +73,11 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'space-between',
   },
-  sliderItemHeader: {},
-  sliderItemBody: {
-    marginTop: '50%',
+  sliderItemHeader: {
     flex: 1,
+  },
+  sliderItemBody: {
+    flex: 2,
   },
   sliderItemFooter: {
     gap: 12,

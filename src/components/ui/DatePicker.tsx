@@ -18,7 +18,7 @@ const DatePicker: FC<DatePickerProps> = (props: DatePickerProps) => {
     <DateTimePicker
       selectedItemColor={Colors.light.primary}
       headerButtonColor={Colors.light.primary}
-      headerButtonsPosition={'right'}
+      // headerButtonsPosition={'right'}
       calendarTextStyle={styles.calendarTextStyle}
       dayContainerStyle={styles.dayContainerStyle}
       {...props}

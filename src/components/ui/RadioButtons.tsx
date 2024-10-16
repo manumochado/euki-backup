@@ -46,7 +46,9 @@ const RadioButtons: FC<RadioButtonsProps> = ({
               {isActive && <View style={styles.radioInner} />}
             </View>
             {typeof option.label === 'string' ? (
-              <Text style={[textStyle]}>{option.label}</Text>
+              <Text className="flex-1" style={[textStyle]}>
+                {option.label}
+              </Text>
             ) : (
               option.label
             )}

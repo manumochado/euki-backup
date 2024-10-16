@@ -77,7 +77,7 @@ const ExpandedText: FC<ExpandedTextProps> = props => {
           {label}
           {isInlineIcon && <Text {...restLabelProps}>{printIcon()}</Text>}
         </Text>
-        {!isInlineIcon && printIcon()}
+        <View>{!isInlineIcon && printIcon()}</View>
       </Pressable>
       {isExpandedState && (
         <View style={[isAbsoluteContent && styles.isAbsoluteContent]}>
@@ -96,7 +96,6 @@ const styles = StyleSheet.create({
   pressable: {
     display: 'flex',
     flexDirection: 'row',
-    gap: 16,
   },
   title: {
     flex: 1,

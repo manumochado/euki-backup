@@ -39,18 +39,19 @@ const OverlayOnboarding: FC<OverlayOnboardingProps> = ({
 
   const steps: KeyValueType[] = [
     {
-      topPosition: -50,
+      topPosition: 0,
       label: translations.onboarding_provider_header,
       description: translations.onboarding_provider_support_text,
     },
     {
-      topPosition: -5,
+      topPosition: 200,
       label: translations.onboarding_customize_results_header,
       description: translations.onboarding_customize_results_text,
     },
   ];
 
   const topPosition = useRef(new Animated.Value(-overlayDimentionsH)).current;
+  console.log(topPosition);
   const startAnimation = (topValue: number) => {
     Animated.timing(topPosition, {
       toValue: topValue,
@@ -116,7 +117,7 @@ const styles = StyleSheet.create({
   instructions: {
     paddingHorizontal: 40,
     paddingVertical: 15,
-    top: '40%',
+    top: 180,
     left: 0,
     position: 'absolute',
     right: 0,
