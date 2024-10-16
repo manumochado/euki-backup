@@ -133,11 +133,11 @@ export const filterSupports = (
   filterState: FiltersSchema,
   allSupports: SupportsGroupByState[],
 ): SupportsGroupByState[] => {
-  const { providerState, notesValue, supportOptions } = filterState;
+  const { supportState, notesValue, supportOptions } = filterState;
 
   const filterByState = allSupports.filter(supportGroup => {
-    if (providerState) {
-      return supportGroup.state === providerState.value;
+    if (supportState) {
+      return supportGroup.state === supportState.value;
     }
     return true;
   });
