@@ -205,11 +205,10 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
 
   return (
     <View style={styles.container}>
-      {/* {!isFetchingProviders &&
+      {!isFetchingProviders &&
         !dataUserDataStorage?.userActions?.onBoardingEnd && (
           <OverlayOnboarding onFinished={handleFinishOnboarding} />
-        )} */}
-      <OverlayOnboarding onFinished={handleFinishOnboarding} />
+        )}
 
       <AppHeader navLink="welcome" title={translations.findcare_button} />
       <HeaderProviders onFilter={handleOnFilter} />

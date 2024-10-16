@@ -18,6 +18,8 @@ export type OverlayOnboardingProps = SvgProps & {
   onFinished: () => void;
 };
 
+const topZeroPosition = -(Dimensions.get('screen').width / 2);
+
 const OverlayOnboarding: FC<OverlayOnboardingProps> = ({
   onFinished,
   ...rest
@@ -39,19 +41,18 @@ const OverlayOnboarding: FC<OverlayOnboardingProps> = ({
 
   const steps: KeyValueType[] = [
     {
-      topPosition: 0,
+      topPosition: topZeroPosition + 80,
       label: translations.onboarding_provider_header,
       description: translations.onboarding_provider_support_text,
     },
     {
-      topPosition: 200,
+      topPosition: topZeroPosition + 130,
       label: translations.onboarding_customize_results_header,
       description: translations.onboarding_customize_results_text,
     },
   ];
 
   const topPosition = useRef(new Animated.Value(-overlayDimentionsH)).current;
-  console.log(topPosition);
   const startAnimation = (topValue: number) => {
     Animated.timing(topPosition, {
       toValue: topValue,
@@ -74,19 +75,21 @@ const OverlayOnboarding: FC<OverlayOnboardingProps> = ({
     <Animated.View style={[styles.onboardingContainer, { top: topPosition }]}>
       <Pressable onPress={handleNextPress}>
         <Svg
+          style={{ transform: [{ scale: 1.8 }] }}
           width={overlayDimentionsW}
-          height={overlayDimentionsH}
+          height={overlayDimentionsW}
           fill="none"
-          viewBox="0 50 375 414"
+          viewBox="0 0 600 600"
           {...rest}>
           <Path
             fill="#614FC2"
             fillOpacity={0.95}
             fillRule="evenodd"
-            d="M490 162C490 -3.68542 355.685 -138 190 -138C24.3146 -138 -110 -3.68542 -110 162C-110 327.685 24.3146 462 190 462C355.685 462 490 327.685 490 162ZM45 121C22.9086 121 5 138.909 5 161V163C5 185.091 22.9086 203 45 203H332C354.091 203 372 185.091 372 163V161C372 138.909 354.091 121 332 121H45Z"
+            d="M600 300C600 134.315 465.685 0 300 0S0 134.315 0 300s134.315 300 300 300 300-134.315 300-300Zm-424-39c-21.539 0-39 17.461-39 39s17.461 39 39 39h245c21.539 0 39-17.461 39-39s-17.461-39-39-39H176Z"
             clipRule="evenodd"
           />
         </Svg>
+
         <View style={styles.instructions}>
           <Text
             weight={700}
@@ -117,7 +120,7 @@ const styles = StyleSheet.create({
   instructions: {
     paddingHorizontal: 40,
     paddingVertical: 15,
-    top: 180,
+    top: topZeroPosition + 450,
     left: 0,
     position: 'absolute',
     right: 0,
