@@ -28,7 +28,7 @@ export type SupportOrgSchema = {
 
 export type SupportResponse = {
   supportOrgs: SupportOrgSchema[];
-  next: string;
+  next: string | null;
 };
 
 // FORMATED SCHEMAS //

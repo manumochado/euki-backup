@@ -11,7 +11,7 @@ import { AlertBox } from '@/components/ui/AlertBox';
 import LoadingScreen from '@/components/ui/LoadingScreen';
 
 import Colors from '@/lib/constants/Colors';
-import { groupSupportsByStates } from '@/lib/utils/supportsUtils';
+import { orderSupportsByStates } from '@/lib/utils/supportsUtils';
 import { SupportsGroupByState } from '@/schemas/supportSchemas';
 import { Text } from '@/components/ui/CustomText';
 import { USA_STATES } from '@/lib/constants/usaStates';
@@ -49,8 +49,8 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
   useEffect(() => {
     (async () => {
       if (dataProvidersAndTeleProviders) {
-        const groupedSupportsByStates = groupSupportsByStates(
-          dataProvidersAndTeleProviders?.supportOrgs || [],
+        const groupedSupportsByStates = orderSupportsByStates(
+          dataProvidersAndTeleProviders,
         );
 
         setAllSupports(groupedSupportsByStates);
