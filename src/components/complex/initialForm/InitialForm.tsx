@@ -80,11 +80,19 @@ const InitialForm: FC<InitialFormProps> = ({
     const newFormData = { ...formResponses, ...stepValue };
     setFormResponses(newFormData);
     if (isLastSlider) {
-      await saveStorageData({
+      const newStorageData: StorageSchema = {
         ...dataStorage,
         userResponse: newFormData,
-      });
-      navigation.navigate('providers');
+        filters: {
+          ...dataStorage?.filters,
+          providerDistance: newFormData.howFarCanTravel,
+        },
+      };
+      const saveResult = await saveStorageData(newStorageData);
+
+      if (saveResult?.result) {
+        navigation.navigate('providers');
+      }
     }
   };
 

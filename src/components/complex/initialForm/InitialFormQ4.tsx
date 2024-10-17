@@ -18,7 +18,7 @@ const InitialFormQ4: FC<InitialFormQ4Props> = ({
   const { translations } = useContext(LocalizationContext);
 
   const [selectedRadioItem, setSelectedRadioItem] = useState<string>();
-  const [finalValue, setFinalValue] = useState<string>();
+  const [finalValue, setFinalValue] = useState<string | OptionType>();
 
   const handleOnSelectRadio = (itemValue: string) => {
     setFinalValue(undefined);
@@ -26,7 +26,7 @@ const InitialFormQ4: FC<InitialFormQ4Props> = ({
   };
 
   const handleOnChangeSelect = (option: OptionType) => {
-    setFinalValue(option.value);
+    setFinalValue(option);
   };
 
   const handleNextClick = () => {
