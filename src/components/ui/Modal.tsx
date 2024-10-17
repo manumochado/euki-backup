@@ -1,6 +1,6 @@
 import Colors from '@/lib/constants/Colors';
 import { FC } from 'react';
-import { Alert, Modal, Pressable, StyleSheet, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import Icon from './Icon';
 
 type ModalProps = {
@@ -14,8 +14,10 @@ const ModalComponent: FC<ModalProps> = ({
   isVisible = false,
   onClose,
 }) => {
-  const handleOnCLose = (): void => {
-    onClose && onClose();
+  const handleOnClose = (): void => {
+    if (onClose) {
+      onClose();
+    }
   };
 
   return (
@@ -23,17 +25,13 @@ const ModalComponent: FC<ModalProps> = ({
       animationType="slide"
       transparent={true}
       visible={isVisible}
-      onRequestClose={() => {
-        Alert.alert('Modal has been closed.');
-      }}>
+      onRequestClose={handleOnClose}>
       <View style={styles.centeredView}>
         <View style={styles.modalView}>
-          <Pressable
-            className="absolute right-0 top-0 p-5"
-            onPress={handleOnCLose}>
+          <Pressable style={[styles.closeButton]} onPress={handleOnClose}>
             <Icon color={Colors.light.primary} size={20} name="close-x" />
           </Pressable>
-          {children && children}
+          {children}
         </View>
       </View>
     </Modal>
@@ -59,8 +57,12 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     elevation: 5,
     backgroundColor: Colors.white,
-    // width: '100%',
-    // height: '100%',
+  },
+  closeButton: {
+    padding: 5,
+    position: 'absolute',
+    right: 0,
+    top: 0,
   },
 });
 
