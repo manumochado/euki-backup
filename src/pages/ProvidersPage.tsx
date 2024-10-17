@@ -209,7 +209,6 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
         !dataUserDataStorage?.userActions?.onBoardingEnd && (
           <OverlayOnboarding onFinished={handleFinishOnboarding} />
         )}
-      <OverlayOnboarding onFinished={handleFinishOnboarding} />
 
       <AppHeader navLink="welcome" title={translations.findcare_button} />
       <HeaderProviders onFilter={handleOnFilter} />
