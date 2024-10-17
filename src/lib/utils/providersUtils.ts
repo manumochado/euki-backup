@@ -25,7 +25,7 @@ const formatProviders = async (
     const note = storageNotes[clinic.id] as string;
     return {
       id: clinic.id,
-      location: `${clinic.streetAddress}, ${clinic.city}, ${clinic.state} ${clinic.zipcode}`,
+      location: `${clinic.formattedCityState}`,
       name: clinic.name,
       services: clinic.services,
       urlSlug: urlSlug,
@@ -98,6 +98,7 @@ const formatSingleProviderDetailPage = (response: {
     hours: clinic.hours,
     about: clinic.services.additionalinfo,
     dateupdated: clinic.dateupdated,
+    state: clinic.state as string,
   };
   return result;
 };
@@ -123,6 +124,7 @@ const formatSingleTeleProviderDetailPage = (response: {
     },
     about: telehealthProvider.services.additionalInfo,
     dateupdated: telehealthProvider.dateUpdated,
+    legalStatus: telehealthProvider.legalStatus,
   };
   return result;
 };

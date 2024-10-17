@@ -17,7 +17,10 @@ import OverlayOnboarding from '@/components/ui/svg/OverlayOnboarding';
 import { HeaderProviders } from '@/components/complex/HeaderProviders';
 
 import { useFetchProvidersAndTeleProviders } from '@/adapters/providersAdapters';
-import { ClinicsGroupByState } from '@/schemas/providerSchemas';
+import {
+  ClinicsGroupByState,
+  ProvidersFormatedList,
+} from '@/schemas/providerSchemas';
 
 import { groupClinicsByStates } from '@/lib/utils/providersUtils';
 import { filterProvidersClinics } from '@/lib/utils/filterUtils';
@@ -48,21 +51,26 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     ClinicsGroupByState[]
   >([]);
 
+  const [isLoading, setIsLoading] = useState(false);
+
   useFocusEffect(
     useCallback(() => {
       getUserDataStoredData();
       getNotesStoredData();
       getStoredData();
+      // console.log('EEEEEEEEEEEEEEEE');
+      // console.log(allAPIClinicsByState);
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []),
   );
 
   const setByStateAndDistance = async (
     allClinicsByState: ClinicsGroupByState[],
+    howFarCanTravel?: string,
   ): Promise<void> => {
     const storedData = await getStoredData();
     const zipCode = storedData?.userResponse?.zipCode;
-    const howFarCanTravel = storedData?.userResponse?.howFarCanTravel;
+    // const howFarCanTravel = storedData?.userResponse?.howFarCanTravel?.value;
     let groupedClinicsByStateResult = allClinicsByState;
 
     if (zipCode && howFarCanTravel) {
@@ -91,34 +99,49 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
 
   useFocusEffect(
     useCallback(() => {
-      // (async () => {
-      //   if (dataProvidersAndTeleProviders) {
-      //     // Apply filters if they exist
-      //     const storedData = await getStoredData();
-      //     if (storedData && storedData?.filters) {
-      //       applyFilters(storedData.filters);
-      //     }
-      //   }
-      // })();
+      (async () => {
+        const storedData = await getStoredData();
+        const apiCacheData = storedData?.providers;
+        if (apiCacheData) {
+          orderAndFilterInitialData(apiCacheData);
+        }
+      })();
       // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [dataProvidersAndTeleProviders]),
+    }, []),
   );
+
+  const orderAndFilterInitialData = async (
+    initialData: ProvidersFormatedList,
+  ): Promise<void> => {
+    const storedData = await getStoredData();
+    const allClinicsByState = groupClinicsByStates(initialData?.clinics || []);
+    const howFarCanTravel = storedData?.filters?.providerDistance?.value;
+
+    setAllAPIClinicsByState(allClinicsByState);
+    await setByStateAndDistance(allClinicsByState, howFarCanTravel);
+
+    // Apply filters if they exist
+    if (storedData && storedData?.filters) {
+      applyFilters(storedData.filters, allClinicsByState);
+    }
+  };
 
   useEffect(() => {
     if (dataProvidersAndTeleProviders) {
       (async () => {
-        const allClinicsByState = groupClinicsByStates(
-          dataProvidersAndTeleProviders?.clinics || [],
-        );
+        await orderAndFilterInitialData(dataProvidersAndTeleProviders);
+        // const allClinicsByState = groupClinicsByStates(
+        //   dataProvidersAndTeleProviders?.clinics || [],
+        // );
 
-        setAllAPIClinicsByState(allClinicsByState);
-        await setByStateAndDistance(allClinicsByState);
+        // setAllAPIClinicsByState(allClinicsByState);
+        // await setByStateAndDistance(allClinicsByState);
 
-        // Apply filters if they exist
-        const storedData = await getStoredData();
-        if (storedData && storedData?.filters) {
-          applyFilters(storedData.filters, allClinicsByState);
-        }
+        // // Apply filters if they exist
+        // const storedData = await getStoredData();
+        // if (storedData && storedData?.filters) {
+        //   applyFilters(storedData.filters, allClinicsByState);
+        // }
       })();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -154,14 +177,17 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     filters: FiltersSchema,
     allClinicsByState: ClinicsGroupByState[],
   ): Promise<void> => {
+    const howFarCanTravel = filters.providerDistance?.value;
     const filteredClinics = await filterProvidersClinics(
       filters,
       allClinicsByState,
     );
-    await setByStateAndDistance(filteredClinics);
+    await setByStateAndDistance(filteredClinics, howFarCanTravel);
+    setIsLoading(false);
   };
 
   const handleOnFilter = async (filters: FiltersSchema): Promise<void> => {
+    setIsLoading(true);
     // Save filters
     const newStorageData = {
       ...dataStorage,
@@ -172,6 +198,10 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     // Apply filters
     applyFilters(filters, allAPIClinicsByState);
   };
+
+  if (isLoading) {
+    return <LoadingScreen />;
+  }
 
   return (
     <View style={styles.container}>

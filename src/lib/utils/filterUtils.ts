@@ -41,7 +41,11 @@ export const filterProvidersClinics = async (
 
   const filteredClinics = filterByState.map(clinicGroup => {
     const filteredClinic = clinicGroup.data.filter(clinic => {
-      if (!abortionTypeOptions && !modelOfCareOptions && !notesValue) {
+      if (
+        (!abortionTypeOptions || abortionTypeOptions.length === 0) &&
+        (!modelOfCareOptions || modelOfCareOptions.length === 0) &&
+        (!notesValue || notesValue.length === 0)
+      ) {
         return true;
       }
 
@@ -140,7 +144,10 @@ export const filterSupports = (
 
   const filteredSupports = filterByState.map(supportGroup => {
     const filteredSupport = supportGroup.data.filter(support => {
-      if (!supportOptions && !notesValue) {
+      if (
+        (!supportOptions || supportOptions.length === 0) &&
+        (!notesValue || notesValue.length === 0)
+      ) {
         return true;
       }
 

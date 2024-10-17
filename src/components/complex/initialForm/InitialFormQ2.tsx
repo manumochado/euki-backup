@@ -27,21 +27,25 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
     const validateZipCode = async () => {
       if (zipCode.length < 5 || zipCode.length > 5) {
         setUserLocation(null);
-        setZipError(zipCode.length > 0 ? translations.invalid_zip_code : '');
+        setZipError(
+          zipCode.length > 0
+            ? translations['enter_a_valid_us_zip_code_(5_digits)']
+            : '',
+        );
         return;
       }
 
       try {
         const location = await getZipCodeByZip(zipCode);
         if (!location) {
-          setZipError(translations.not_found_zip_code);
+          setZipError(translations['enter_a_valid_us_zip_code_(5_digits)']);
           setUserLocation(null);
         } else {
           setUserLocation(location);
           setZipError('');
         }
       } catch (error) {
-        setZipError(translations.not_found_zip_code);
+        setZipError(translations['enter_a_valid_us_zip_code_(5_digits)']);
         setUserLocation(null);
       }
     };

@@ -1,7 +1,7 @@
 {
   "carenav_intro_header": "Find abortion care now",
   "carenav_intro_button": "Find care now",
-  "carenav_intro_body_1": "Abortion is legally restricted in several US states, which makes it difficult for people to safely access care. \n\nEuki is here to help you securely find the abortion care you want and need—no matter where you live.",
+  "carenav_intro_body_1": "<b>While this feature is available to all users, it is designed for people seeking care in the United States and only includes information about providers working in the US.</b>\n\nAbortion is legally restricted in many US states, which makes it difficult for people to safely access care. \n\nEuki is here to help you securely find the abortion care you want and need—no matter what zip code you're in.",
   "carenav_intro_body_3": "You may be wondering how Euki finds the best care options for you. Here are answers to the most common questions:",
   "carenav_intro_body_2": "How Euki helps you find care",
   "carenav_intro_lower_level_body_1": "<b>Personal information</b>\nEuki needs to know some personal information to find your best options for care. For example, your zip code will help determine which clinics are most accessible to you, and sharing how long you’ve been pregnant will help the app know which abortion methods are right for you. Euki does not store this personal information anywhere—it is only used to filter your options for care.\n\n<b>External links</b>\nWhen you click a link in Euki’s Care Navigator, it will open in a secure, in-app browser. Because links don’t open in the browser you usually use, they will leave no search history on your device.\u2028\n\n<b>Privacy policy</b>\nRead more about how Euki protects your privacy when using other parts of the app.",
@@ -118,7 +118,7 @@
   "support_contact_info_header": "Contact info",
   "call_support_org_button": "Call support org",
   "support_website_header": "Website:",
-  "some_legal_risks_helpline_copy": "Contact Repro Legal Helpline for more info about legal risk <a href=\"tel:8448682812\">844.868.2812<a/>",
+  "some_legal_risks_helpline_copy": "Contact Repro Legal Helpline for more info about legal risk <a href=\"tel:8448682812\">844.868.2812</a>",
   "some_legal_risks_parental_consent_copy": "Parental consent or judicial bypass waiver needed",
   "some_legal_risks_state_GA_limit_viability": "Abortion is allowed up to {weeks} weeks and {days} days",
   "reminder_1_header": "Your period might be late",
@@ -191,7 +191,5 @@
   "distance": "about {miles} miles",
   "abortion": "Abortion",
   "see_outside_state": "See outside {state}",
-  "support_legal_judicialbypass": "Judicial bypass legal support",
-  "invalid_zip_code": "Enter a valid US zip code (5 digits)",
-  "not_found_zip_code": "Not found zip code"
+  "support_legal_judicialbypass": "Judicial bypass legal support"
 }

@@ -77,9 +77,10 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
           <Image style={{ width: 216, height: 200 }} source={imageUrl} />
         </View>
         <View>
-          <Text style={styles.paragraph}>
-            {translations.carenav_intro_body_1}
-          </Text>
+          <HTMLView
+            renderNode={renderNodeSize16}
+            value={`<p>${translations.carenav_intro_body_1}</p>`}
+          />
         </View>
       </View>
 
@@ -97,9 +98,10 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
         <Text size={20} style={styles.paragraph}>
           {translations.carenav_intro_body_2}
         </Text>
-        <Text style={styles.paragraph}>
-          {translations.carenav_intro_body_3}
-        </Text>
+        <HTMLView
+          renderNode={renderNodeSize16}
+          value={`<p>${translations.carenav_intro_body_3}</p>`}
+        />
       </View>
 
       <View>
