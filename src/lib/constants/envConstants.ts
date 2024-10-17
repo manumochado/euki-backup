@@ -7,10 +7,16 @@ const LANGUAGE_API = {
 
 const API_URL = 'https://www.ineedana.com/api/v2';
 
-const HEADERS = new Headers({
+// const HEADERS = new Headers({
+//   Accept: 'application/json',
+//   'Content-Type': 'application/json',
+//   Authorization: `Bearer ${token}`,
+// });
+
+const HEADERS = {
   Accept: 'application/json',
   'Content-Type': 'application/json',
   Authorization: `Bearer ${token}`,
-});
+};
 
 export { API_URL, HEADERS, LANGUAGE_API };
