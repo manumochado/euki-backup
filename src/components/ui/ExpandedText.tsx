@@ -75,7 +75,7 @@ const ExpandedText: FC<ExpandedTextProps> = props => {
       <Pressable style={[styles.pressable]} onPress={handleClick}>
         <Text style={[styles.title, labelStyle]} {...restLabelProps}>
           {label}
-          {isInlineIcon && <Text {...restLabelProps}>{printIcon()}</Text>}
+          {isInlineIcon && <Text {...restLabelProps}> {printIcon()}</Text>}
         </Text>
         <View>{!isInlineIcon && printIcon()}</View>
       </Pressable>
