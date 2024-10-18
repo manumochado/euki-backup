@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useContext, useEffect, useState } from 'react';
 import { SectionList, StyleSheet, View } from 'react-native';
 import { NavigationProp, useFocusEffect } from '@react-navigation/native';
 
@@ -11,7 +11,7 @@ import { AlertBox } from '@/components/ui/AlertBox';
 import LoadingScreen from '@/components/ui/LoadingScreen';
 
 import Colors from '@/lib/constants/Colors';
-import { groupSupportsByStates } from '@/lib/utils/supportsUtils';
+import { orderSupportsByStates } from '@/lib/utils/supportsUtils';
 import { SupportsGroupByState } from '@/schemas/supportSchemas';
 import { Text } from '@/components/ui/CustomText';
 import { USA_STATES } from '@/lib/constants/usaStates';
@@ -19,12 +19,14 @@ import { filterSupports } from '@/lib/utils/filterUtils';
 
 import useNotesLocalStorage from '@/lib/hooks/useNotesLocalStorage';
 import useLocalStorage, { FiltersSchema } from '@/lib/hooks/useLocalStorage';
+import { LocalizationContext } from '@/components/ui/Translations';
 
 type ProfileScreenProps = {
   navigation: NavigationProp<any>;
 };
 
 const SupportPage = ({ navigation }: ProfileScreenProps) => {
+  const { translations } = useContext(LocalizationContext);
   const { dataNotesStorage, getNotesStoredData } = useNotesLocalStorage();
   const { dataStorage, getStoredData, saveStorageData } = useLocalStorage();
 
@@ -49,8 +51,8 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
   useEffect(() => {
     (async () => {
       if (dataProvidersAndTeleProviders) {
-        const groupedSupportsByStates = groupSupportsByStates(
-          dataProvidersAndTeleProviders?.supportOrgs || [],
+        const groupedSupportsByStates = orderSupportsByStates(
+          dataProvidersAndTeleProviders,
         );
 
         setAllSupports(groupedSupportsByStates);
@@ -111,12 +113,7 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
             style={styles.alertBox}
             type="success"
             title={USA_STATES[state]}>
-            {state === 'NA' && (
-              <Text>
-                These providers serve all states, but accessing care may come
-                with some legal risk.
-              </Text>
-            )}
+            {state === 'NA' && <Text>{translations.national_copy}</Text>}
           </AlertBox>
         )}
         renderItem={({ item }) => (

@@ -34,10 +34,17 @@ const PregnantTime = ({
   if (pregnantCalculated) {
     const translationsKey =
       pregnantCalculated.days === 1 ? keySingle : keyPlural;
-    const langs = translations.formatString(translations[translationsKey], {
-      weeks: pregnantCalculated.weeks,
-      days: pregnantCalculated.days,
-    });
+    let langs: string = translations.formatString(
+      translations[translationsKey],
+      {
+        weeks: pregnantCalculated.weeks,
+        days: pregnantCalculated.days,
+      },
+    );
+    if (pregnantCalculated.weeks === 1) {
+      langs = langs.replace('semanas', 'semana');
+      langs = langs.replace('weeks', 'week');
+    }
     return (
       <Text style={styles.paragraph} size={14}>
         {langs}
@@ -94,7 +101,6 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
         <ExpandedText
           isInlineIcon
           icon={{ icon: 'info', iconExpanded: 'info-fill', size: 22 }}
-          isAbsoluteContent
           labelProps={{ size: 20, lineHeight: 30 }}
           label={translations.carenav_question_2}>
           <Text className="mt-3" size={16}>
@@ -221,10 +227,11 @@ const styles = StyleSheet.create({
   datePickerContainer: {
     backgroundColor: Colors.white,
   },
-  sliderItemHeader: {},
-  sliderItemBody: {
-    marginTop: '25%',
+  sliderItemHeader: {
     flex: 1,
+  },
+  sliderItemBody: {
+    flex: 3,
   },
   sliderItemBodyContent: {
     position: 'relative',

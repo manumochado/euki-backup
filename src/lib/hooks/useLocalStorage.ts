@@ -39,6 +39,9 @@ const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
     try {
       await AsyncStorage.setItem(key, stringData);
       setDataStorage(value);
+      return {
+        result: true,
+      };
     } catch (e) {
       console.error('Error saving data', e);
     }
@@ -48,6 +51,9 @@ const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
     try {
       await AsyncStorage.removeItem(key);
       setDataStorage(undefined);
+      return {
+        result: true,
+      };
     } catch (e) {
       console.error('Error removing data', e);
     }

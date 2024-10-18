@@ -1,41 +1,52 @@
 import Colors from '@/lib/constants/Colors';
-import { Alert, Modal, StyleSheet, View } from 'react-native';
+import { FC } from 'react';
+import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import Icon from './Icon';
 
 type ModalProps = {
   children?: React.ReactNode;
   isVisible?: boolean;
+  onClose?: () => void;
 };
 
-const ModalComponent = (props: ModalProps) => {
-  const { children, isVisible = false } = props;
-  // const [modalVisible, setModalVisible] = useState(isVisible);
+const ModalComponent: FC<ModalProps> = ({
+  children,
+  isVisible = false,
+  onClose,
+}) => {
+  const handleOnClose = (): void => {
+    if (onClose) {
+      onClose();
+    }
+  };
+
   return (
-    <View style={styles.centeredView}>
-      <Modal
-        animationType="slide"
-        transparent={true}
-        visible={isVisible}
-        onRequestClose={() => {
-          Alert.alert('Modal has been closed.');
-        }}>
-        <View style={styles.centeredView}>
-          <View style={styles.modalView}>{children && children}</View>
+    <Modal
+      animationType="slide"
+      transparent={true}
+      visible={isVisible}
+      onRequestClose={handleOnClose}>
+      <View style={styles.centeredView}>
+        <View style={styles.modalView}>
+          <Pressable style={[styles.closeButton]} onPress={handleOnClose}>
+            <Icon color={Colors.light.primary} size={20} name="close-x" />
+          </Pressable>
+          {children}
         </View>
-      </Modal>
-    </View>
+      </View>
+    </Modal>
   );
 };
 
 const styles = StyleSheet.create({
   centeredView: {
+    position: 'relative',
     flex: 1,
     justifyContent: 'center',
-    alignItems: 'center',
-    marginTop: 22,
+    padding: 30,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
   },
   modalView: {
-    margin: 20,
-    borderRadius: 20,
     padding: 35,
     shadowColor: '#000',
     shadowOffset: {
@@ -46,8 +57,12 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     elevation: 5,
     backgroundColor: Colors.white,
-    width: '100%',
-    height: '100%',
+  },
+  closeButton: {
+    padding: 5,
+    position: 'absolute',
+    right: 0,
+    top: 0,
   },
 });
 

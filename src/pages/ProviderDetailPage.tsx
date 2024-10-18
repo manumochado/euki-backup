@@ -1,5 +1,5 @@
 import { useContext, useState } from 'react';
-import { Linking, ScrollView, StyleSheet, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import {
   RouteProp,
   NavigationProp,
@@ -39,6 +39,7 @@ import {
   useWaitingPeriodsByState,
 } from '@/adapters/policyAdapters';
 import { USA_STATES } from '@/lib/constants/usaStates';
+import ModalComponent from '@/components/ui/Modal';
 
 export type ProviderDetailPageSchema = {
   name: string;
@@ -118,7 +119,6 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
   const { data: dataPolicyMinors, isLoading: isLoadingDataPolicyMinors } =
     usePolicyMinorsByState(stateFullName);
   const policyMinors = dataPolicyMinors?.minors?.[stateFullName];
-  console.log('--policyMinors', policyMinors);
   // END Get Policy minors
 
   // Get WaitingPeriods
@@ -486,8 +486,27 @@ const CreateServices = (props: {
   const { medical, medLmp, surgical, surgicalLmp, medicalByMail, legalstatus } =
     services;
 
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [modalTitle, setModalTitle] = useState('');
+  const [modalLabel, setModalLabel] = useState('');
+
+  const handleToggleModal = (): void => {
+    setIsModalVisible(!isModalVisible);
+  };
+
+  const openModal = (titleKey: string, titleLabel: string): void => {
+    handleToggleModal();
+    setModalTitle(titleKey);
+    setModalLabel(titleLabel);
+  };
+
   return (
     <View>
+      <ModalComponent onClose={handleToggleModal} isVisible={isModalVisible}>
+        <Text size={20}>{modalTitle}</Text>
+        <Text className="mt-4">{modalLabel}</Text>
+      </ModalComponent>
+
       {(medical === true || providerType === 'teleProvider') && (
         <View>
           <View style={[styles.inlineItems]}>
@@ -496,7 +515,13 @@ const CreateServices = (props: {
               name="medication-abortion"
               color={Colors.light.secondary}
             />
-            <Text>
+            <Text
+              onPress={() => {
+                openModal(
+                  translations.filter_abortion_type_medication,
+                  translations.definition_overlay_medication_abortion_copy,
+                );
+              }}>
               {translations.formatString(
                 translations['medication_abortion_GA_limit_[x] wk'],
                 { weeks: medLmp },
@@ -506,15 +531,16 @@ const CreateServices = (props: {
           {medical === true && (
             <View className="ml-5" style={[styles.inlineItems]}>
               <Icon size={24} name="in-clinic" color={Colors.light.secondary} />
-              <HTMLView
-                renderNode={renderNodeSize16}
-                value={`<p>${translations.filter_model_in_clinic}</p>`}
-                onLinkPress={url =>
-                  navigation.navigate('WebViewPage', {
-                    url: url,
-                  })
-                }
-              />
+              <Text
+                color={Colors.light.primary}
+                onPress={() => {
+                  openModal(
+                    translations.filter_model_in_clinic,
+                    translations.definition_overlay_in_clinic_copy,
+                  );
+                }}>
+                {translations.filter_model_in_clinic}
+              </Text>
             </View>
           )}
           {(medicalByMail === true || legalstatus === 'legal') && (
@@ -524,15 +550,16 @@ const CreateServices = (props: {
                 name="virtual-visit"
                 color={Colors.light.secondary}
               />
-              <HTMLView
-                renderNode={renderNodeSize16}
-                value={`<p>${translations.filter_model_virtual}</p>`}
-                onLinkPress={url =>
-                  navigation.navigate('WebViewPage', {
-                    url: url,
-                  })
-                }
-              />
+              <Text
+                color={Colors.light.primary}
+                onPress={() => {
+                  openModal(
+                    translations.filter_model_virtual,
+                    translations.definition_overlay_virtual_visit_copy,
+                  );
+                }}>
+                {translations.filter_model_virtual}
+              </Text>
             </View>
           )}
         </View>
@@ -546,8 +573,14 @@ const CreateServices = (props: {
               name="pills-by-mail"
               color={Colors.light.secondary}
             />
-            <Text color={Colors.light.primary}>
-              {' '}
+            <Text
+              onPress={() => {
+                openModal(
+                  translations.no_visit_required,
+                  translations.definition_overlay_no_visit_copy,
+                );
+              }}
+              color={Colors.light.primary}>
               {translations.no_visit_required}
             </Text>
           </View>
@@ -556,7 +589,15 @@ const CreateServices = (props: {
 
       {surgical === true && (
         <View>
-          <View className="mt-5" style={[styles.inlineItems]}>
+          <Pressable
+            onPress={() => {
+              openModal(
+                translations.filter_abortion_type_procedural,
+                translations.definition_overlay_procedural_abortion_copy,
+              );
+            }}
+            className="mt-5"
+            style={[styles.inlineItems]}>
             <Icon
               size={24}
               name="procedural-abortion"
@@ -576,10 +617,18 @@ const CreateServices = (props: {
                 })
               }
             />
-          </View>
+          </Pressable>
+
           <View className="ml-7" style={[styles.inlineItems]}>
             <Icon size={24} name="in-clinic" color={Colors.light.secondary} />
-            <Text color={Colors.light.primary}>
+            <Text
+              onPress={() => {
+                openModal(
+                  translations.filter_model_in_clinic,
+                  translations.definition_overlay_in_clinic_copy,
+                );
+              }}
+              color={Colors.light.primary}>
               {translations.filter_model_in_clinic}
             </Text>
           </View>

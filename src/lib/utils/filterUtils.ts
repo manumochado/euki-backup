@@ -133,11 +133,11 @@ export const filterSupports = (
   filterState: FiltersSchema,
   allSupports: SupportsGroupByState[],
 ): SupportsGroupByState[] => {
-  const { providerState, notesValue, supportOptions } = filterState;
+  const { supportState, notesValue, supportOptions } = filterState;
 
   const filterByState = allSupports.filter(supportGroup => {
-    if (providerState) {
-      return supportGroup.state === providerState.value;
+    if (supportState) {
+      return supportGroup.state === supportState.value;
     }
     return true;
   });
@@ -164,8 +164,10 @@ export const filterSupports = (
       let isFinancialSupport = false;
       if (supportOptions && supportOptions?.length > 0) {
         if (supportOptions.includes('financial-support')) {
-          // TODO
-          return true;
+          isFinancialSupport = support.services.some(
+            service =>
+              service.key === 'gasMoney' || service.key === 'wageReplacement',
+          );
         }
       }
       // End Financial support
@@ -174,8 +176,9 @@ export const filterSupports = (
       let isLegalSupport = false;
       if (supportOptions && supportOptions?.length > 0) {
         if (supportOptions.includes('legal-support')) {
-          // TODO
-          return true;
+          isLegalSupport = support.services.some(
+            service => service.key === 'teenJudicialBypass',
+          );
         }
       }
       // End Legal support
@@ -184,8 +187,9 @@ export const filterSupports = (
       let isEmotionalSupport = false;
       if (supportOptions && supportOptions?.length > 0) {
         if (supportOptions.includes('emotional-support')) {
-          // TODO
-          return true;
+          isEmotionalSupport = support.services.some(
+            service => service.key === 'emotionalSupport',
+          );
         }
       }
       // End Emotional support
@@ -194,8 +198,13 @@ export const filterSupports = (
       let isLogisticSupport = false;
       if (supportOptions && supportOptions?.length > 0) {
         if (supportOptions.includes('logistic-support')) {
-          // TODO
-          return true;
+          isLogisticSupport = support.services.some(
+            service =>
+              service.key === 'childcare' ||
+              service.key === 'foodAssistance' ||
+              service.key === 'longDistanceTravel' ||
+              service.key === 'lodging',
+          );
         }
       }
       // End Logistic support

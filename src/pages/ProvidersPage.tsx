@@ -64,6 +64,45 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     }, []),
   );
 
+  const {
+    data: dataProvidersAndTeleProviders,
+    isLoading: isFetchingProviders,
+  } = useFetchProvidersAndTeleProviders();
+
+  useFocusEffect(
+    useCallback(() => {
+      (async () => {
+        const storedData = await getStoredData();
+        const apiCacheData = storedData?.providers;
+        if (apiCacheData) {
+          orderAndFilterInitialData(apiCacheData);
+        }
+      })();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []),
+  );
+
+  useEffect(() => {
+    if (dataProvidersAndTeleProviders) {
+      (async () => {
+        await orderAndFilterInitialData(dataProvidersAndTeleProviders);
+        // const allClinicsByState = groupClinicsByStates(
+        //   dataProvidersAndTeleProviders?.clinics || [],
+        // );
+
+        // setAllAPIClinicsByState(allClinicsByState);
+        // await setByStateAndDistance(allClinicsByState);
+
+        // // Apply filters if they exist
+        // const storedData = await getStoredData();
+        // if (storedData && storedData?.filters) {
+        //   applyFilters(storedData.filters, allClinicsByState);
+        // }
+      })();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dataProvidersAndTeleProviders]);
+
   const setByStateAndDistance = async (
     allClinicsByState: ClinicsGroupByState[],
     howFarCanTravel?: string,
@@ -92,24 +131,6 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     setAllClinicsFilter(groupedClinicsByStateResult);
   };
 
-  const {
-    data: dataProvidersAndTeleProviders,
-    isLoading: isFetchingProviders,
-  } = useFetchProvidersAndTeleProviders();
-
-  useFocusEffect(
-    useCallback(() => {
-      (async () => {
-        const storedData = await getStoredData();
-        const apiCacheData = storedData?.providers;
-        if (apiCacheData) {
-          orderAndFilterInitialData(apiCacheData);
-        }
-      })();
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []),
-  );
-
   const orderAndFilterInitialData = async (
     initialData: ProvidersFormatedList,
   ): Promise<void> => {
@@ -125,27 +146,6 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
       applyFilters(storedData.filters, allClinicsByState);
     }
   };
-
-  useEffect(() => {
-    if (dataProvidersAndTeleProviders) {
-      (async () => {
-        await orderAndFilterInitialData(dataProvidersAndTeleProviders);
-        // const allClinicsByState = groupClinicsByStates(
-        //   dataProvidersAndTeleProviders?.clinics || [],
-        // );
-
-        // setAllAPIClinicsByState(allClinicsByState);
-        // await setByStateAndDistance(allClinicsByState);
-
-        // // Apply filters if they exist
-        // const storedData = await getStoredData();
-        // if (storedData && storedData?.filters) {
-        //   applyFilters(storedData.filters, allClinicsByState);
-        // }
-      })();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dataProvidersAndTeleProviders]);
 
   const handleOnPressProvider = (
     urlSlug: string,

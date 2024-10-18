@@ -1,6 +1,7 @@
 import { FC } from 'react';
 import { StyleSheet } from 'react-native';
 import DateTimePicker from 'react-native-ui-datepicker';
+import Icon from '@/components/ui/Icon';
 import {
   DatePickerSingleProps,
   DatePickerRangeProps,
@@ -16,9 +17,15 @@ type DatePickerProps =
 const DatePicker: FC<DatePickerProps> = (props: DatePickerProps) => {
   return (
     <DateTimePicker
+      buttonNextIcon={
+        <Icon color={Colors.light.primary} size={20} name="arrow-right" />
+      }
+      buttonPrevIcon={
+        <Icon color={Colors.light.primary} size={20} name="arrow-left" />
+      }
       selectedItemColor={Colors.light.primary}
       headerButtonColor={Colors.light.primary}
-      headerButtonsPosition={'right'}
+      // headerButtonsPosition={'right'}
       calendarTextStyle={styles.calendarTextStyle}
       dayContainerStyle={styles.dayContainerStyle}
       {...props}

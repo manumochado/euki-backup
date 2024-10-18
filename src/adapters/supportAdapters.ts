@@ -8,8 +8,6 @@ import {
 } from '@/schemas/supportSchemas';
 import { KeyValueType } from '@/schemas/commonShemas';
 
-import { USA_STATES } from '@/lib/constants/usaStates';
-
 import { formatSupports } from '@/lib/utils/supportsUtils';
 import { convertToQuery } from '@/lib/utils/stringUtils';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -43,45 +41,6 @@ export type PageParamsType = {
   nextPage: string | null;
 };
 
-// export async function FetchAllSupports(pageParams: PageParamsType) {
-//   let { state, nextPage } = pageParams;
-
-//   if (nextPage === null) {
-//     state += 1;
-//     if (state === Object.keys(USA_STATES).length) {
-//       console.log('No more');
-//     }
-//   }
-
-//   const stateId = Object.keys(USA_STATES)[state];
-
-//   const queryParams: KeyValueType = {
-//     locale: 'es',
-//     state: stateId,
-//   };
-//   const queryString = convertToQuery(queryParams);
-//   const baseUrl = `${API_URL}/support-orgs/`;
-//   const url = nextPage ? nextPage : `${baseUrl}${queryString}`;
-
-//   try {
-//     const response = await fetch(url, {
-//       method: 'GET',
-//       headers: HEADERS,
-//     });
-
-//     const data: SupportResponse = await response.json();
-//     if (data.supportOrgs.length) {
-//       const formatedData = await formatSupports(data, stateId);
-//       return {
-//         data: formatedData,
-//         state,
-//       };
-//     }
-//   } catch (error) {
-//     console.error(error);
-//   }
-// }
-
 export function useFetchAllSupports() {
   return useQuery({
     queryKey: ['fetchAllSupports'],
@@ -94,20 +53,12 @@ export function useFetchAllSupports() {
 
 export async function FetchAllSupports(): Promise<SupportsFormatedList> {
   const fetchAllData = async (
-    stateIndex: number = 1,
     nextPage: string | null = null,
-    accumulatedData: SupportsFormatedList = { supportOrgs: [], next: null },
+    accumulatedData: SupportResponse = { supportOrgs: [], next: null },
   ): Promise<SupportsFormatedList> => {
-    if (stateIndex >= Object.keys(USA_STATES).length) {
-      console.log('No more states to fetch');
-      return accumulatedData;
-    }
-
-    const stateId = Object.keys(USA_STATES)[stateIndex];
-
     const queryParams: KeyValueType = {
       locale: 'es',
-      state: stateId,
+      orderby: 'alphabetical',
     };
 
     const queryString = convertToQuery(queryParams);
@@ -134,33 +85,32 @@ export async function FetchAllSupports(): Promise<SupportsFormatedList> {
       }
 
       const data: SupportResponse = await response.json();
-      const formattedData = await formatSupports(data, stateId);
 
       accumulatedData.supportOrgs = accumulatedData.supportOrgs.concat(
-        formattedData.supportOrgs,
+        data.supportOrgs,
       );
       accumulatedData.next = data.next;
 
       if (data.next) {
-        return fetchAllData(stateIndex, data.next, accumulatedData);
-      } else if (stateIndex + 1 < Object.keys(USA_STATES).length) {
-        return fetchAllData(stateIndex + 1, null, accumulatedData);
+        return fetchAllData(data.next, accumulatedData);
       } else {
+        const formatedData = await formatSupports(accumulatedData);
         // Save data to local storage
         const newStorageData = {
           ...localStorageJson,
-          supports: accumulatedData,
+          supports: formatedData,
         };
         await AsyncStorage.setItem(
           'euky-storage',
           JSON.stringify(newStorageData),
         );
 
-        return accumulatedData;
+        return formatedData;
       }
     } catch (error) {
       console.error('Error fetching supports:', error);
-      return accumulatedData;
+      const formatedData = await formatSupports(accumulatedData);
+      return formatedData;
     }
   };
 

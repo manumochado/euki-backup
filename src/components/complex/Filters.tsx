@@ -101,7 +101,7 @@ const Filters: FC<FiltersProps> = props => {
         const storage = JSON.parse(data || '{}');
         const newUserResponse = {
           ...storage.userResponse,
-          howFarCanTravel: value.value,
+          howFarCanTravel: value,
         };
         storage.userResponse = newUserResponse;
 
