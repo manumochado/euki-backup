@@ -2,6 +2,7 @@ import { ReactNode, useCallback } from 'react';
 import Colors from '@/lib/constants/Colors';
 import {
   GestureResponderEvent,
+  Linking,
   Pressable,
   PressableProps,
   StyleProp,
@@ -37,11 +38,15 @@ const Button = (props: ButtonProps) => {
   const navigation = useNavigation<any>();
 
   const handleLinkingUrl = useCallback(async () => {
+    console.log(linkingUrl);
     if (linkingUrl) {
-      navigation.navigate('WebViewPage', {
-        url: linkingUrl,
-      });
-      //await Linking.openURL(linkingUrl);
+      if (linkingUrl.includes('http')) {
+        navigation.navigate('WebViewPage', {
+          url: linkingUrl,
+        });
+      } else {
+        await Linking.openURL(linkingUrl);
+      }
     }
   }, [linkingUrl, navigation]);
 
