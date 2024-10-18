@@ -3,10 +3,11 @@ import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
 import { Button } from '@/components/ui/Button';
 import RadioButtons from '@/components/ui/RadioButtons';
-import Select, { OptionType } from '@/components/ui/Select';
+import { OptionType } from '@/components/ui/Select';
 
 import { KeyValueType } from '@/schemas/commonShemas';
 import { LocalizationContext } from '@/components/ui/Translations';
+import { DropdownComponent } from '@/components/ui/DropDown';
 
 type InitialFormQ4Props = {
   onNextPage?: (stepValue?: KeyValueType) => void;
@@ -79,7 +80,7 @@ const InitialFormQ4: FC<InitialFormQ4Props> = ({
             ]}
           />
           {selectedRadioItem === 'certainDistance' && (
-            <Select
+            <DropdownComponent
               placeholder="Select distance"
               onChange={handleOnChangeSelect}
               options={optionsSelect}

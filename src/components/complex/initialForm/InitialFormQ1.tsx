@@ -11,7 +11,6 @@ import { Text } from '@/components/ui/CustomText';
 import { ExpandedText } from '@/components/ui/ExpandedText';
 import { Button } from '@/components/ui/Button';
 import RadioButtons from '@/components/ui/RadioButtons';
-import Select from '@/components/ui/Select';
 import DatePicker from '@/components/ui/DatePicker';
 import Icon from '@/components/ui/Icon';
 
@@ -20,6 +19,7 @@ import { RootContext } from '@/lib/context/rootContext';
 import { LocalizationContext } from '@/components/ui/Translations';
 
 import { KeyValueType } from '@/schemas/commonShemas';
+import { DropdownComponent } from '@/components/ui/DropDown';
 
 const PregnantTime = ({
   time,
@@ -193,7 +193,7 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
 
             <View>
               {selectedRadioItem === 'estimate' && (
-                <Select
+                <DropdownComponent
                   placeholder={translations.select_range}
                   onChange={value => {
                     setFinalValue(value.value);
