@@ -290,6 +290,20 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
                 <Text>{getMinorsAbortionText()}</Text>
               </View>
               <View style={styles.warningItem}>
+                <View style={styles.warningIcon}>
+                  <Icon
+                    name="warning"
+                    size={16}
+                    color={Colors.light.warningYellow}
+                  />
+                </View>
+                <Text>
+                  {
+                    'Contact Repro Legal Helpline for more info about legal risk 844.868.281'
+                  }
+                </Text>
+              </View>
+              <View style={styles.warningItem}>
                 <Text className="ml-5" size={12} />
               </View>
             </AlertBox>
@@ -333,7 +347,7 @@ const styles = StyleSheet.create({
     transform: [{ translateY: -12 }],
   },
   warningItem: {
-    marginVertical: 5,
+    marginVertical: 8,
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: 6,
