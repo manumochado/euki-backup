@@ -29,6 +29,7 @@ export type StorageSchema = {
   filters?: FiltersSchema;
   providers?: ProvidersFormatedList;
   supports?: SupportsFormatedList;
+  waitingPeriod?: string;
 };
 
 const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
@@ -70,7 +71,33 @@ const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
     }
   };
 
-  return { dataStorage, saveStorageData, removeStorage, getStoredData };
+  const saveWithKey = async (key: string, value: any) => {
+    try {
+      await AsyncStorage.setItem(key, JSON.stringify(value));
+      setDataStorage(value);
+    } catch (e) {
+      console.error('Error saving data', e);
+    }
+  };
+
+  const getByKey = async (key: string) => {
+    try {
+      const currentValue = await AsyncStorage.getItem(key);
+      const jsonValue = JSON.parse(currentValue as string);
+      return jsonValue;
+    } catch (e) {
+      console.error('Error retrieving data', e);
+    }
+  };
+
+  return {
+    dataStorage,
+    saveStorageData,
+    removeStorage,
+    getStoredData,
+    saveWithKey,
+    getByKey,
+  };
 };
 
 export default useLocalStorage;

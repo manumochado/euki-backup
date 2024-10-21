@@ -1,15 +1,29 @@
-import { FC, useContext, useState, useEffect } from 'react';
+import {
+  FC,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+  useRef,
+} from 'react';
 import { StyleSheet, View, Platform } from 'react-native';
 
 import Colors from '@/lib/constants/Colors';
 import { Text } from '@/components/ui/CustomText';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-//import { AlertBox } from '@/components/ui/AlertBox';
+import { AlertBox } from '@/components/ui/AlertBox';
 import Icon from '@/components/ui/Icon';
 import { KeyValueType } from '@/schemas/commonShemas';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { getZipCodeByZip } from '../../../lib/data/dbQueries';
+import type { UserLocation } from '../../../lib/utils/types';
+import useLocalStorage from '../../../lib/hooks/useLocalStorage';
+import {
+  GestationalLimitsData,
+  WaitingPeriodsData,
+  AbortionLawsData,
+} from '../../../lib/utils/types';
 
 type InitialFormQ2Props = {
   onNextPage?: (stepValue?: KeyValueType) => void;
@@ -20,15 +34,25 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
 }: InitialFormQ2Props) => {
   const { translations } = useContext(LocalizationContext);
   const [zipCode, setZipCode] = useState('');
-  const [userLocation, setUserLocation] = useState<any | null>(null);
+  const [userLocation, setUserLocation] = useState<UserLocation | null>(null);
   const [zipError, setZipError] = useState<string>('');
+  const [limit, setLimit] = useState<{ week: number; day: number } | null>(
+    null,
+  );
+  const [waitingPeriod, setWaitingPeriod] = useState<number | null>(null);
+  const [parentConsentRequired, setParentConsentRequired] = useState<
+    boolean | null
+  >(null);
 
-  useEffect(() => {
-    const validateZipCode = async () => {
-      if (zipCode.length < 5 || zipCode.length > 5) {
+  const { getByKey } = useLocalStorage();
+  const isFetchingData = useRef(false);
+
+  const validateZipCode = useCallback(
+    async (zip: string) => {
+      if (zip.length !== 5) {
         setUserLocation(null);
         setZipError(
-          zipCode.length > 0
+          zip.length > 0
             ? translations['enter_a_valid_us_zip_code_(5_digits)']
             : '',
         );
@@ -36,7 +60,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
       }
 
       try {
-        const location = await getZipCodeByZip(zipCode);
+        const location: UserLocation = await getZipCodeByZip(zip);
         if (!location) {
           setZipError(translations['enter_a_valid_us_zip_code_(5_digits)']);
           setUserLocation(null);
@@ -45,13 +69,118 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
           setZipError('');
         }
       } catch (error) {
+        console.error('Error validating zip code:', error);
         setZipError(translations['enter_a_valid_us_zip_code_(5_digits)']);
         setUserLocation(null);
       }
-    };
+    },
+    [translations],
+  );
 
-    validateZipCode();
-  }, [zipCode, translations]);
+  const fetchLawsData = useCallback(
+    async (location: UserLocation) => {
+      console.log('fetchLimitsAndWaitingPeriod');
+      if (isFetchingData.current) {
+        return;
+      }
+      isFetchingData.current = true;
+
+      try {
+        const gestationalLimitList = (await getByKey(
+          'gestationalLimits',
+        )) as GestationalLimitsData;
+
+        const waitingPeriodsList = (await getByKey(
+          'waitingPeriods',
+        )) as WaitingPeriodsData;
+
+        const MenorsAbortionLawsList = (await getByKey(
+          'policyMinors',
+        )) as AbortionLawsData;
+
+        if (
+          gestationalLimitList &&
+          gestationalLimitList.gestational_limits &&
+          waitingPeriodsList &&
+          waitingPeriodsList.waiting_periods &&
+          MenorsAbortionLawsList &&
+          MenorsAbortionLawsList.minors
+        ) {
+          const gestationalLimitResult = Object.entries(
+            gestationalLimitList.gestational_limits,
+          ).find(
+            ([state]) =>
+              state.toLowerCase() === location.state_name.toLowerCase(),
+          );
+
+          const waitingPeriodResult = Object.entries(
+            waitingPeriodsList.waiting_periods,
+          ).find(
+            ([state]) =>
+              state.toLowerCase() === location.state_name.toLowerCase(),
+          );
+
+          const minorsResult = Object.entries(
+            MenorsAbortionLawsList.minors,
+          ).find(
+            ([state]) =>
+              state.toLowerCase() === location.state_name.toLowerCase(),
+          );
+
+          if (gestationalLimitResult) {
+            const [, data] = gestationalLimitResult;
+            setLimit({
+              week: data.banned_after_weeks_since_LMP || 0,
+              day: 0,
+            });
+          } else {
+            setLimit(null);
+          }
+
+          if (waitingPeriodResult) {
+            const [, data] = waitingPeriodResult;
+            setWaitingPeriod(data.waiting_period_hours || 0);
+          } else {
+            setWaitingPeriod(null);
+          }
+
+          if (minorsResult) {
+            console.log(minorsResult);
+            const [, data] = minorsResult;
+            setParentConsentRequired(data.parental_consent_required || false);
+          } else {
+            setParentConsentRequired(null);
+          }
+        } else {
+          setLimit(null);
+          setWaitingPeriod(null);
+        }
+      } catch (error) {
+        console.error('Error fetching data:', error);
+        setLimit(null);
+        setWaitingPeriod(null);
+      } finally {
+        isFetchingData.current = false; // Libera el flag después del fetch
+      }
+    },
+    [getByKey],
+  );
+
+  useEffect(() => {
+    if (zipCode.length === 5) {
+      validateZipCode(zipCode);
+    } else {
+      setUserLocation(null);
+      setLimit(null);
+      setWaitingPeriod(null);
+    }
+  }, [zipCode, validateZipCode]);
+
+  useEffect(() => {
+    if (userLocation && !isFetchingData.current) {
+      fetchLawsData(userLocation);
+    }
+  }, [userLocation, fetchLawsData]);
 
   const handleOnChange = (value: string) => {
     setZipCode(value);
@@ -63,6 +192,36 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
 
   const isValidZipCode = zipCode.length === 5 && userLocation;
 
+  const getAbortionLimitText = () => {
+    if (!limit) {
+      return 'No information available';
+    }
+    if (limit.week > 35) {
+      return 'Abortion is allowed with no time limit';
+    }
+
+    if (limit.week === 0) {
+      return 'Abortion is allowed with no time limit';
+    }
+    return `Abortion is allowed up to ${limit.week} weeks`;
+  };
+
+  const getWaitingPeriodText = () => {
+    if (waitingPeriod === null) {
+      return 'No information available';
+    }
+    return `There is a waiting period of ${waitingPeriod} hours between 1st appointment and abortion care`;
+  };
+
+  const getMinorsAbortionText = () => {
+    if (parentConsentRequired === null) {
+      return 'No information available';
+    }
+    return parentConsentRequired
+      ? 'Parental consent or a judicial bypass waiver is needed.'
+      : 'Parental consent or a judicial bypass waiver is not needed.';
+  };
+
   return (
     <View style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
@@ -71,17 +230,18 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
       <View style={styles.sliderItemBody}>
         <View style={styles.inputContainer}>
           <Input
-            defaultValue={zipCode}
-            onChangeText={newText => handleOnChange(newText)}
+            value={zipCode}
+            onChangeText={handleOnChange}
             placeholder={translations.zip_code}
             keyboardType={Platform.OS === 'android' ? 'numeric' : 'number-pad'}
             style={styles.input}
+            maxLength={5}
           />
           {zipCode.length > 0 && (
             <Icon
               name={isValidZipCode ? 'checkmark' : 'info'}
               size={24}
-              color={zipError ? Colors.light.errorText : 'green'}
+              color={isValidZipCode ? 'green' : 'red'}
               style={styles.icon}
             />
           )}
@@ -93,30 +253,48 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
           </Text>
         )}
 
-        {/* {isValidZipCode && (
+        {isValidZipCode && userLocation && (
           <View>
             <Text>{translations.carenav_question_2_restrictions}</Text>
-            <AlertBox className="mt-5" title="Georgia state laws">
+            <AlertBox
+              className="mt-5"
+              title={`${userLocation.state_name} state laws`}>
               <View style={styles.warningItem}>
-                <Icon name="warning" color={Colors.light.warningYellow} />
-                <Text>Abortion up to 6 weeks</Text>
+                <View style={styles.warningIcon}>
+                  <Icon
+                    name="warning"
+                    size={16}
+                    color={Colors.light.warningYellow}
+                  />
+                </View>
+                <Text>{getAbortionLimitText()}</Text>
               </View>
               <View style={styles.warningItem}>
-                <Icon name="warning" color={Colors.light.warningYellow} />
-                <Text>48 hrs waiting period</Text>
+                <View style={styles.warningIcon}>
+                  <Icon
+                    name="warning"
+                    size={16}
+                    color={Colors.light.warningYellow}
+                  />
+                </View>
+                <Text>{getWaitingPeriodText()}</Text>
               </View>
               <View style={styles.warningItem}>
-                <Icon name="warning" color={Colors.light.warningYellow} />
-                <Text>Parental consent required</Text>
+                <View style={styles.warningIcon}>
+                  <Icon
+                    name="warning"
+                    size={16}
+                    color={Colors.light.warningYellow}
+                  />
+                </View>
+                <Text>{getMinorsAbortionText()}</Text>
               </View>
               <View style={styles.warningItem}>
-                <Text className="ml-5" size={12}>
-                  updated as of [date]
-                </Text>
+                <Text className="ml-5" size={12} />
               </View>
             </AlertBox>
           </View>
-        )} */}
+        )}
       </View>
       <View style={styles.sliderItemFooter}>
         <Button disabled={!isValidZipCode} onPress={handleNextClick}>
@@ -154,10 +332,13 @@ const styles = StyleSheet.create({
     transform: [{ translateY: -12 }],
   },
   warningItem: {
-    marginVertical: 3,
+    marginVertical: 5,
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     gap: 6,
+  },
+  warningIcon: {
+    marginTop: 1,
   },
 });
 

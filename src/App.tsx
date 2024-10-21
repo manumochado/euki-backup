@@ -29,6 +29,11 @@ import { useEffect } from 'react';
 import useLocalStorage from '@/lib/hooks/useLocalStorage';
 import dayjs from 'dayjs';
 import { copyDatabaseFile } from '../src/lib/data/dbConfig';
+import {
+  getWaitingPeriods,
+  getPolicyMinors,
+  getGestationalLimits,
+} from '@/adapters/policyAdapters';
 
 const Stack = createNativeStackNavigator<AppRootShema>();
 
@@ -43,7 +48,8 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
   const { latestBleedingTracking = 0 } = props;
   const isDarkMode = useColorScheme() === 'dark';
 
-  const { dataStorage, removeStorage } = useLocalStorage();
+  const { dataStorage, removeStorage, saveWithKey, getByKey } =
+    useLocalStorage();
 
   useEffect((): void => {
     (async () => {
@@ -66,6 +72,35 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
 
     initializeDatabase();
   }, []);
+
+  useEffect(() => {
+    const loadInitialData = async () => {
+      if (
+        (await getByKey('waitingPeriods')) === undefined ||
+        (await getByKey('waitingPeriods')) === null
+      ) {
+        const waitingPeriods = await getWaitingPeriods();
+        await saveWithKey('waitingPeriods', waitingPeriods);
+      }
+
+      if (
+        (await getByKey('policyMinors')) === undefined ||
+        (await getByKey('policyMinors')) === null
+      ) {
+        const policyMinors = await getPolicyMinors();
+        await saveWithKey('policyMinors', policyMinors);
+      }
+
+      if (
+        (await getByKey('gestationalLimits')) === undefined ||
+        (await getByKey('gestationalLimits')) === null
+      ) {
+        const gestationalLimits = await getGestationalLimits();
+        await saveWithKey('gestationalLimits', gestationalLimits);
+      }
+    };
+    loadInitialData();
+  }, [getByKey, saveWithKey]);
 
   return (
     <QueryClientProvider client={queryClient}>
