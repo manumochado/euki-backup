@@ -8,67 +8,47 @@ type FilterParams = {
   distanceInMiles: number;
   statesClinicsData: ClinicsGroupByState[];
   zipCode: string;
-  minified?: boolean;
 };
 
 const filterClinicsByDistance = async ({
   distanceInMiles,
   statesClinicsData,
   zipCode,
-  minified = false,
-}: FilterParams): Promise<ClinicsGroupByState[] | ProvidersItemSchema[]> => {
+}: FilterParams): Promise<ProvidersItemSchema[]> => {
   const userLocation: UserLocation | null = await getZipCodeByZip(zipCode);
 
   if (!userLocation) {
-    return statesClinicsData;
+    return statesClinicsData.flatMap(stateData => stateData.data);
   }
 
   let allClinics: ProvidersItemSchema[] = [];
-  let filteredStates: ClinicsGroupByState[] = statesClinicsData.map(
-    stateData => {
-      const filteredClinics = stateData.data
-        .filter(clinic => clinic.latitude && clinic.longitude)
-        .map(clinic => {
-          const clinicDistance = getDistanceInMiles(
-            {
-              lat: userLocation.lat,
-              lon: userLocation.lng,
-            },
-            {
-              lat: clinic.latitude.toString(),
-              lon: clinic.longitude.toString(),
-            },
-          );
 
-          return {
-            ...clinic,
-            distance: clinicDistance,
-          };
-        })
-        .filter(
-          clinic => clinic.distance && clinic.distance <= distanceInMiles,
+  statesClinicsData.forEach(stateData => {
+    const clinicsWithDistance = stateData.data
+      .filter(clinic => clinic.latitude && clinic.longitude)
+      .map(clinic => {
+        const clinicDistance = getDistanceInMiles(
+          {
+            lat: userLocation.lat,
+            lon: userLocation.lng,
+          },
+          {
+            lat: clinic.latitude.toString(),
+            lon: clinic.longitude.toString(),
+          },
         );
 
-      if (minified) {
-        allClinics = [...allClinics, ...filteredClinics];
-      }
+        return {
+          ...clinic,
+          distance: clinicDistance,
+          inDistanceRange: clinicDistance <= distanceInMiles,
+        };
+      });
 
-      return {
-        ...stateData,
-        data: filteredClinics,
-      };
-    },
-  );
+    allClinics = [...allClinics, ...clinicsWithDistance];
+  });
 
-  filteredStates = filteredStates.filter(
-    stateData => stateData.data.length > 0,
-  );
-
-  if (minified) {
-    return allClinics.sort((a, b) => a.distance! - b.distance!);
-  }
-
-  return filteredStates;
+  return allClinics.sort((a, b) => a.distance! - b.distance!);
 };
 
 export default filterClinicsByDistance;

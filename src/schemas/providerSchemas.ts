@@ -45,6 +45,7 @@ export type ClinicSchema = {
   website: string;
   yelp: string;
   zipcode: string;
+  inDistanceRange?: boolean;
 };
 
 export type ProvidersSchemaResponse = {

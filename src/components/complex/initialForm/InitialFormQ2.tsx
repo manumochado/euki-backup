@@ -296,6 +296,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
           </View>
         )}
       </View>
+
       <View style={styles.sliderItemFooter}>
         <Button disabled={!isValidZipCode} onPress={handleNextClick}>
           <Text color={'white'}>{translations.next.toLocaleUpperCase()}</Text>
