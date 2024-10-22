@@ -62,7 +62,7 @@ export async function FetchAllSupports(): Promise<SupportsFormatedList> {
     };
 
     const queryString = convertToQuery(queryParams);
-    const baseUrl = `${API_URL}/support-orgs/`;
+    const baseUrl = `${API_URL}/support-orgs`;
     const url = nextPage ? nextPage : `${baseUrl}${queryString}`;
 
     try {
