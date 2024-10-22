@@ -100,7 +100,6 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
         distanceInMiles: Number(howFarCanTravel),
         statesClinicsData: allClinicsByState,
         zipCode: zipCode.toString(),
-        minified: true,
       })) as ProvidersItemSchema[];
 
       groupedClinicsByStateResult = [

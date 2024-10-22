@@ -33,8 +33,8 @@ const filterClinicsByDistance = async ({
             lon: userLocation.lng,
           },
           {
-            lat: clinic.latitude.toString(),
-            lon: clinic.longitude.toString(),
+            lat: clinic.latitude?.toString() || '',
+            lon: clinic.longitude?.toString() || '',
           },
         );
 
