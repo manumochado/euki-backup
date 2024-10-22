@@ -7,7 +7,6 @@ import Icon from '@/components/ui/Icon';
 import { Text } from '@/components/ui/CustomText';
 // import { RankingIcons } from '@/components/ui/RankingIcons';
 
-import { USA_STATES } from '@/lib/constants/usaStates';
 import { KeyValueType } from '@/schemas/commonShemas';
 import { LocalizationContext } from '@/components/ui/Translations';
 
@@ -18,10 +17,10 @@ export type ProvidersItemSchema = {
   services: KeyValueType;
   urlSlug: string;
   providerType: 'provider' | 'teleProvider';
-  state: keyof typeof USA_STATES;
+  state: string[];
   notes?: string;
-  latitude: number;
-  longitude: number;
+  latitude?: number;
+  longitude?: number;
   distance?: number;
 };
 
@@ -53,9 +52,9 @@ const BoxProviderItem: FC<BoxProviderItemProps> = (
               : provider.location}
           </Text>
         </View>
-        <View className="basis-1/12">
+        {/* <View className="basis-1/12">
           <Icon size={24} name="pin" color={Colors.light.primary} />
-        </View>
+        </View> */}
       </View>
       <View style={styles.body}>
         <CreateServices
@@ -100,14 +99,14 @@ const CreateServices = (props: {
               color={Colors.light.secondary}
             />
           </View>
-          <View className="ml-5" style={[styles.inlineItems, styles.service]}>
+          {/* <View className="ml-5" style={[styles.inlineItems, styles.service]}>
             <Icon
               size={24}
               name="pills-by-mail"
               color={Colors.light.secondary}
             />
             <Text>{translations.no_visit_required} </Text>
-          </View>
+          </View> */}
         </View>
       )}
 

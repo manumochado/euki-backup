@@ -74,9 +74,9 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
 
   const optionsSelect = [
     { label: translations.less_than_6_wks, value: '6' },
-    { label: translations['6_to_10_wks'], value: '6-10' },
-    { label: translations['10_to_12_wks'], value: '10-12' },
-    { label: translations.more_than_12_wks, value: '12' },
+    { label: translations['6_to_10_wks'], value: '10' },
+    { label: translations['10_to_12_wks'], value: '12' },
+    { label: translations.more_than_12_wks, value: '1000' },
   ];
 
   const handleOnSelectRadio = (itemValue: string) => {
@@ -92,7 +92,12 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
   };
 
   const handleNextClick = () => {
-    onNextPage && onNextPage({ lastPrediod: finalValue });
+    const weeksPregnant =
+      calculateGestationalAge(finalValue)?.weeks ?? finalValue;
+    onNextPage &&
+      onNextPage({
+        weeksPregnant: String(weeksPregnant),
+      });
   };
 
   return (

@@ -6,6 +6,7 @@ import { FiltersSchema } from '../hooks/useLocalStorage';
 export const filterProvidersClinics = async (
   filterState: FiltersSchema,
   allClinics: ClinicsGroupByState[],
+  weeksPregnant?: string,
 ): Promise<ClinicsGroupByState[]> => {
   const {
     providerState,
@@ -15,13 +16,7 @@ export const filterProvidersClinics = async (
     providerDistance,
   } = filterState;
 
-  const filterByState = allClinics.filter(clinicGroup => {
-    if (providerState) {
-      return clinicGroup.state === providerState.value;
-    }
-    return true;
-  });
-
+  // Save providerDistance on local storage
   if (providerDistance) {
     AsyncStorage.getItem('euky-storage')
       .then(data => {
@@ -39,15 +34,36 @@ export const filterProvidersClinics = async (
       });
   }
 
+  let filterByState = allClinics.filter(clinicGroup => {
+    if (providerState) {
+      return clinicGroup.state === providerState.value;
+    }
+    return true;
+  });
+
   const filteredClinics = filterByState.map(clinicGroup => {
     const filteredClinic = clinicGroup.data.filter(clinic => {
       if (
         (!abortionTypeOptions || abortionTypeOptions.length === 0) &&
         (!modelOfCareOptions || modelOfCareOptions.length === 0) &&
-        (!notesValue || notesValue.length === 0)
+        (!notesValue || notesValue.length === 0) &&
+        !weeksPregnant
       ) {
         return true;
       }
+
+      // weeksPregnant
+      let isWeeksPregnant = false;
+      if (weeksPregnant) {
+        const weeksPregnantNumber = Number(weeksPregnant);
+        const overallLmpNumber = Number(clinic.services.overallLmp);
+        if (weeksPregnantNumber > 12) {
+          isWeeksPregnant = overallLmpNumber > 12;
+        } else {
+          isWeeksPregnant = weeksPregnantNumber <= overallLmpNumber;
+        }
+      }
+      // End weeksPregnant
 
       // Has Notes
       let isHasNotes = false;
@@ -71,8 +87,7 @@ export const filterProvidersClinics = async (
       let isInClinicAbortion = false;
       if (abortionTypeOptions && abortionTypeOptions?.length > 0) {
         if (abortionTypeOptions.includes('procedural-abortion')) {
-          isInClinicAbortion =
-            clinic.providerType === 'provider' && clinic.services?.surgical;
+          isInClinicAbortion = clinic.services?.surgical;
         }
       }
       // End In clinic abortion
@@ -116,7 +131,8 @@ export const filterProvidersClinics = async (
         isInClinicAbortion ||
         isInClinicVisit ||
         isVirtualVisit ||
-        isNoVisitRequired
+        isNoVisitRequired ||
+        isWeeksPregnant
       );
     });
 

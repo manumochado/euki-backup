@@ -84,7 +84,7 @@ const InitialForm: FC<InitialFormProps> = ({
         ...dataStorage,
         userResponse: newFormData,
         filters: {
-          ...dataStorage?.filters,
+          // ...dataStorage?.filters,
           providerDistance: newFormData.howFarCanTravel,
         },
       };

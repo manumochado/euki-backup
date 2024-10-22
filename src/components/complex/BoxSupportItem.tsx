@@ -41,9 +41,9 @@ const BoxSuppportItem: FC<BoxSuppportItemProps> = (
           <Text color={Colors.light.primary}>{support.name}</Text>
           <Text size={14}>{formatRegionsListAsShortName(support.regions)}</Text>
         </View>
-        <View className="basis-1/12">
+        {/* <View className="basis-1/12">
           <Icon size={24} name="pin" color={Colors.light.primary} />
-        </View>
+        </View> */}
       </View>
       <View style={styles.body}>
         <View style={styles.containerIcons}>

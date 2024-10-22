@@ -46,11 +46,9 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
   const [allAPIClinicsByState, setAllAPIClinicsByState] = useState<
     ClinicsGroupByState[]
   >([]);
-
   const [allClinicsFilter, setAllClinicsFilter] = useState<
     ClinicsGroupByState[]
   >([]);
-
   const [isLoading, setIsLoading] = useState(false);
 
   useFocusEffect(
@@ -58,8 +56,6 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
       getUserDataStoredData();
       getNotesStoredData();
       getStoredData();
-      // console.log('EEEEEEEEEEEEEEEE');
-      // console.log(allAPIClinicsByState);
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []),
   );
@@ -86,18 +82,6 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     if (dataProvidersAndTeleProviders) {
       (async () => {
         await orderAndFilterInitialData(dataProvidersAndTeleProviders);
-        // const allClinicsByState = groupClinicsByStates(
-        //   dataProvidersAndTeleProviders?.clinics || [],
-        // );
-
-        // setAllAPIClinicsByState(allClinicsByState);
-        // await setByStateAndDistance(allClinicsByState);
-
-        // // Apply filters if they exist
-        // const storedData = await getStoredData();
-        // if (storedData && storedData?.filters) {
-        //   applyFilters(storedData.filters, allClinicsByState);
-        // }
       })();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -106,10 +90,9 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
   const setByStateAndDistance = async (
     allClinicsByState: ClinicsGroupByState[],
     howFarCanTravel?: string,
-  ): Promise<void> => {
+  ): Promise<ClinicsGroupByState[]> => {
     const storedData = await getStoredData();
     const zipCode = storedData?.userResponse?.zipCode;
-    // const howFarCanTravel = storedData?.userResponse?.howFarCanTravel?.value;
     let groupedClinicsByStateResult = allClinicsByState;
 
     if (zipCode && howFarCanTravel) {
@@ -128,7 +111,20 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
         ...allClinicsByState.filter(group => group.state === 'NA'),
       ];
     }
-    setAllClinicsFilter(groupedClinicsByStateResult);
+    return groupedClinicsByStateResult;
+  };
+
+  const applyAllFilters = async (
+    allClinicsByState: ClinicsGroupByState[],
+    filters?: FiltersSchema,
+    howFarCanTravel?: string,
+    weeksPregnant?: string,
+  ): Promise<ClinicsGroupByState[]> => {
+    const filteredClinics = filters
+      ? await filterProvidersClinics(filters, allClinicsByState, weeksPregnant)
+      : allClinicsByState;
+
+    return await setByStateAndDistance(filteredClinics, howFarCanTravel);
   };
 
   const orderAndFilterInitialData = async (
@@ -137,25 +133,26 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     const storedData = await getStoredData();
     const allClinicsByState = groupClinicsByStates(initialData?.clinics || []);
     const howFarCanTravel = storedData?.filters?.providerDistance?.value;
+    const weeksPregnant = storedData?.userResponse?.weeksPregnant;
 
     setAllAPIClinicsByState(allClinicsByState);
-    await setByStateAndDistance(allClinicsByState, howFarCanTravel);
+    const filteredClinics = await applyAllFilters(
+      allClinicsByState,
+      storedData?.filters,
+      howFarCanTravel,
+      weeksPregnant,
+    );
 
-    // Apply filters if they exist
-    if (storedData && storedData?.filters) {
-      applyFilters(storedData.filters, allClinicsByState);
-    }
+    setAllClinicsFilter(filteredClinics);
   };
 
   const handleOnPressProvider = (
     urlSlug: string,
     providerType: string,
   ): void => {
-    navigation.navigate('providerDetail', {
-      urlSlug,
-      providerType,
-    });
+    navigation.navigate('providerDetail', { urlSlug, providerType });
   };
+
   const handleFinishOnboarding = (): void => {
     const newLocalState = {
       ...dataUserDataStorage,
@@ -173,30 +170,29 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     return null;
   };
 
-  const applyFilters = async (
-    filters: FiltersSchema,
-    allClinicsByState: ClinicsGroupByState[],
-  ): Promise<void> => {
-    const howFarCanTravel = filters.providerDistance?.value;
-    const filteredClinics = await filterProvidersClinics(
-      filters,
-      allClinicsByState,
-    );
-    await setByStateAndDistance(filteredClinics, howFarCanTravel);
-    setIsLoading(false);
-  };
-
   const handleOnFilter = async (filters: FiltersSchema): Promise<void> => {
-    setIsLoading(true);
-    // Save filters
-    const newStorageData = {
-      ...dataStorage,
-      filters: filters,
-    };
-    await saveStorageData(newStorageData);
+    try {
+      setIsLoading(true);
 
-    // Apply filters
-    applyFilters(filters, allAPIClinicsByState);
+      const newStorageData = { ...dataStorage, filters: filters };
+      await saveStorageData(newStorageData);
+
+      const howFarCanTravel = filters.providerDistance?.value;
+      const weeksPregnant = dataStorage?.userResponse?.weeksPregnant;
+
+      const filteredClinics = await applyAllFilters(
+        allAPIClinicsByState,
+        filters,
+        howFarCanTravel,
+        weeksPregnant,
+      );
+
+      setAllClinicsFilter(filteredClinics);
+    } catch (error) {
+      console.error('Error:', error);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   if (isLoading) {
