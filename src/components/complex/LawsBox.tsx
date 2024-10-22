@@ -20,6 +20,7 @@ import {
 import useLocalStorage from '@/lib/hooks/useLocalStorage';
 import HTMLView from 'react-native-htmlview';
 import { renderNodeSize16 } from '@/lib/utils/htmlRenderUtils';
+import { dateExtract } from '@/lib/utils/helper';
 
 type LawsBoxProps = {
   state: string;
@@ -36,6 +37,7 @@ const LawsBox: FC<LawsBoxProps> = ({ state, telemedicine }) => {
   const [parentConsentRequired, setParentConsentRequired] = useState<
     boolean | null
   >(null);
+  const [dateUpdated, setDateUpdated] = useState<string | null>(null);
 
   const { getByKey } = useLocalStorage();
   const isFetchingData = useRef(false);
@@ -91,6 +93,8 @@ const LawsBox: FC<LawsBoxProps> = ({ state, telemedicine }) => {
             week: data.banned_after_weeks_since_LMP || 0,
             day: 0,
           });
+
+          setDateUpdated(dateExtract(data));
         } else {
           setLimit(null);
         }
@@ -212,7 +216,11 @@ const LawsBox: FC<LawsBoxProps> = ({ state, telemedicine }) => {
           />
         </View>
         <View style={[styles.warningItem, styles.updateText]}>
-          <Text>{'Updated: '}</Text>
+          <Text>
+            {dateUpdated != null
+              ? `Updated ${dateUpdated}`
+              : 'Updated: No information'}
+          </Text>
         </View>
       </AlertBox>
     </View>
