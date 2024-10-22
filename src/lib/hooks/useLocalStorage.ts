@@ -20,7 +20,7 @@ export type FiltersSchema = {
 
 export type StorageSchema = {
   userResponse?: {
-    lastPrediod?: string;
+    weeksPregnant?: string;
     zipCode?: number;
     areMinor?: boolean;
     howFarCanTravel?: DropdownSchema;

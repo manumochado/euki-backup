@@ -12,6 +12,8 @@ import { ProvidersItemSchema } from '@/components/complex/BoxProviderItem';
 import { ProviderDetailPageSchema } from '@/pages/ProviderDetailPage';
 import { getStoredData } from '@/lib/utils/localStorageUtils';
 import { StorageNotesSchema } from '../hooks/useNotesLocalStorage';
+import { USA_STATES } from '../constants/usaStates';
+import { getRegionName } from './stringUtils';
 
 const formatProviders = async (
   response: ProvidersSchemaResponse,
@@ -30,7 +32,7 @@ const formatProviders = async (
       services: clinic.services,
       urlSlug: urlSlug,
       providerType: 'provider',
-      state: clinic.state,
+      state: [clinic.state as string],
       notes: note,
       latitude: clinic.latitude,
       longitude: clinic.longitude,
@@ -61,7 +63,7 @@ const formatTeleProviders = async (
       services: clinic.services,
       urlSlug: urlSlug,
       providerType: 'teleProvider',
-      state: 'NA',
+      state: clinic.teleServiceStates,
       notes: note,
     };
   });
@@ -129,28 +131,79 @@ const formatSingleTeleProviderDetailPage = (response: {
   return result;
 };
 
+// const groupClinicsByStates = (
+//   clinics: ProvidersItemSchema[],
+// ): ClinicsGroupByState[] => {
+//   return clinics.reduce<ClinicsGroupByState[]>((accumulator, currentClinic) => {
+//     if (!currentClinic) {
+//       return accumulator;
+//     }
+
+//     const { state = '' } = currentClinic;
+//     const existingStateGroup = accumulator.find(group => group.state === state);
+
+//     if (existingStateGroup) {
+//       existingStateGroup.data = [...existingStateGroup.data, currentClinic];
+//     } else {
+//       accumulator.push({
+//         state,
+//         data: [currentClinic],
+//       });
+//     }
+
+//     return accumulator;
+//   }, []);
+// };
+
 const groupClinicsByStates = (
   clinics: ProvidersItemSchema[],
 ): ClinicsGroupByState[] => {
-  return clinics.reduce<ClinicsGroupByState[]>((accumulator, currentClinic) => {
-    if (!currentClinic) {
-      return accumulator;
+  const groupedClinics: { [key: string]: ProvidersItemSchema[] } = {};
+
+  clinics.forEach(clinic => {
+    // Check if the clinic exists and if 'state' is an array
+    if (!clinic || !Array.isArray(clinic.state)) {
+      return;
     }
 
-    const { state = '' } = currentClinic;
-    const existingStateGroup = accumulator.find(group => group.state === state);
+    // Iterate over all states associated with the clinic
+    clinic.state.forEach(state => {
+      const stateName = state.length === 2 ? state : getRegionName(state);
+      const stateNameFound = USA_STATES[stateName as keyof typeof USA_STATES];
 
-    if (existingStateGroup) {
-      existingStateGroup.data = [...existingStateGroup.data, currentClinic];
-    } else {
-      accumulator.push({
+      if (stateName && stateNameFound) {
+        if (!groupedClinics[stateName]) {
+          groupedClinics[stateName] = [];
+        }
+        // Add the clinic to the corresponding state group
+        groupedClinics[stateName].push(clinic);
+      }
+    });
+  });
+
+  // Convert the grouped object into an array
+  const groupedClinicsByStates = Object.entries(groupedClinics).map(
+    ([state, data]) => {
+      return {
         state,
-        data: [currentClinic],
-      });
-    }
+        data,
+      };
+    },
+  );
 
-    return accumulator;
-  }, []);
+  // Sort the groups alphabetically by state
+  groupedClinicsByStates.sort((a, b) => a.state.localeCompare(b.state));
+
+  // Move 'National' (NA) to the beginning if it exists
+  const nationalIndex = groupedClinicsByStates.findIndex(
+    group => group.state === 'NA',
+  );
+  if (nationalIndex !== -1) {
+    const [nationalGroup] = groupedClinicsByStates.splice(nationalIndex, 1);
+    groupedClinicsByStates.unshift(nationalGroup);
+  }
+
+  return groupedClinicsByStates;
 };
 
 export {
