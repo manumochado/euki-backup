@@ -201,7 +201,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
     }
 
     if (limit.week === 0) {
-      return 'Abortion is allowed with no time limit';
+      return 'Abortion is not allowed';
     }
     return `Abortion is allowed up to ${limit.week} weeks`;
   };
