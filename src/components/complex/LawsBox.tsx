@@ -18,12 +18,17 @@ import {
   WaitingPeriodsData,
 } from '@/lib/utils/types';
 import useLocalStorage from '@/lib/hooks/useLocalStorage';
+import HTMLView from 'react-native-htmlview';
+import { renderNodeSize16 } from '@/lib/utils/htmlRenderUtils';
 
 type LawsBoxProps = {
   state: string;
+  telemedicine?: {
+    legal: boolean;
+  };
 };
 
-const LawsBox: FC<LawsBoxProps> = ({ state }) => {
+const LawsBox: FC<LawsBoxProps> = ({ state, telemedicine }) => {
   const [limit, setLimit] = useState<{ week: number; day: number } | null>(
     null,
   );
@@ -67,6 +72,8 @@ const LawsBox: FC<LawsBoxProps> = ({ state }) => {
         ).find(
           ([stateName]) => stateName.toLowerCase() === state.toLowerCase(),
         );
+
+        console.log(gestationalLimitResult);
 
         const waitingPeriodResult = Object.entries(
           waitingPeriodsList.waiting_periods,
@@ -120,67 +127,92 @@ const LawsBox: FC<LawsBoxProps> = ({ state }) => {
     }
   }, [state, fetchLawsData]);
 
-  const getAbortionLimitText = () => {
-    if (!limit) {
-      return 'No information available';
-    }
-    if (limit.week > 35) {
-      return 'Abortion is allowed with no time limit';
+  const getTitleText = () => {
+    let title = '';
+    if (!telemedicine) {
+      title = `${state} state laws`;
     }
 
-    if (limit.week === 0) {
-      return 'Abortion is not allowed';
+    if (telemedicine && telemedicine.legal) {
+      title = `${state} state laws`;
     }
-    return `Abortion is allowed up to ${limit.week} weeks`;
-  };
 
-  const getWaitingPeriodText = () => {
-    if (waitingPeriod === null) {
-      return 'No information available';
+    if (telemedicine && !telemedicine.legal) {
+      title = translations.some_legal_risks_header;
     }
-    return `There is a waiting period of ${waitingPeriod} hours between 1st appointment and abortion care`;
-  };
 
-  const getMinorsAbortionText = () => {
-    if (parentConsentRequired === null) {
-      return 'No information available';
-    }
-    return parentConsentRequired
-      ? 'Parental consent or a judicial bypass waiver is needed.'
-      : 'Parental consent or a judicial bypass waiver is not needed.';
+    return title;
   };
 
   return (
     <View>
       <Text>{translations.carenav_question_2_restrictions}</Text>
-      <AlertBox className="mt-5" title={`${state} state laws`}>
-        <View style={styles.warningItem}>
-          <View style={styles.warningIcon}>
-            <Icon name="warning" size={16} color={Colors.light.warningYellow} />
+      <AlertBox className="mt-5" title={getTitleText()}>
+        {telemedicine && !telemedicine.legal && (
+          <View style={styles.warningItem}>
+            <View style={styles.warningIcon}>
+              <Icon
+                name="warning"
+                size={16}
+                color={Colors.light.warningYellow}
+              />
+            </View>
+            <Text>{translations.some_legal_risks_shield_laws_copy}</Text>
           </View>
-          <Text>{getAbortionLimitText()}</Text>
-        </View>
-        <View style={styles.warningItem}>
-          <View style={styles.warningIcon}>
-            <Icon name="warning" size={16} color={Colors.light.warningYellow} />
-          </View>
-          <Text>{getWaitingPeriodText()}</Text>
-        </View>
-        <View style={styles.warningItem}>
-          <View style={styles.warningIcon}>
-            <Icon name="warning" size={16} color={Colors.light.warningYellow} />
-          </View>
-          <Text>{getMinorsAbortionText()}</Text>
-        </View>
+        )}
         <View style={styles.warningItem}>
           <View style={styles.warningIcon}>
             <Icon name="warning" size={16} color={Colors.light.warningYellow} />
           </View>
           <Text>
-            {
-              'Contact Repro Legal Helpline for more info about legal risk 844.868.281'
-            }
+            {translations.some_legal_risks_state_GA_limit_viability
+              .replace('{weeks}', limit?.week?.toString() || '0')
+              .replace('{days}', '0')}
           </Text>
+        </View>
+        <View style={styles.warningItem}>
+          <View style={styles.warningIcon}>
+            <Icon name="warning" size={16} color={Colors.light.warningYellow} />
+          </View>
+          <HTMLView
+            renderNode={renderNodeSize16}
+            value={`<p>${translations.formatString(
+              translations.some_legal_risks_waiting_copy,
+              {
+                hours: waitingPeriod || 0,
+              },
+            )}</p>`}
+          />
+        </View>
+        {parentConsentRequired && (
+          <View style={styles.warningItem}>
+            <View style={styles.warningIcon}>
+              <Icon
+                name="warning"
+                size={16}
+                color={Colors.light.warningYellow}
+              />
+            </View>
+
+            <HTMLView
+              renderNode={renderNodeSize16}
+              value={`<p>${translations.formatString(
+                translations.some_legal_risks_parental_consent_copy,
+              )}</p>`}
+            />
+          </View>
+        )}
+        <View style={styles.warningItem}>
+          <View style={styles.warningIcon}>
+            <Icon name="warning" size={16} color={Colors.light.warningYellow} />
+          </View>
+          <HTMLView
+            renderNode={renderNodeSize16}
+            value={translations.some_legal_risks_helpline_copy}
+          />
+        </View>
+        <View style={[styles.warningItem, styles.updateText]}>
+          <Text>{'Updated: '}</Text>
         </View>
       </AlertBox>
     </View>
@@ -198,5 +230,10 @@ const styles = StyleSheet.create({
   },
   warningIcon: {
     marginTop: 1,
+  },
+
+  updateText: {
+    marginLeft: 25,
+    color: Colors.light.primary,
   },
 });

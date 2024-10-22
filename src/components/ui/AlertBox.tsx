@@ -21,7 +21,7 @@ const AlertBox: FC<AlertBoxProps> = props => {
 
 const styles = StyleSheet.create({
   container: {
-    padding: 16,
+    padding: 20,
   },
   warning: {
     backgroundColor: Colors.light.warningYellowLight,
