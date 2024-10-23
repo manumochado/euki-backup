@@ -213,15 +213,23 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                         name="abortion-fund"
                         color={Colors.light.secondary}
                       />
-                      <HTMLView
-                        renderNode={renderNodeSize16}
-                        value={`<p>${translations.payment_info_4}</p>`}
-                        onLinkPress={url =>
-                          navigation.navigate('WebViewPage', {
-                            url: url,
-                          })
-                        }
-                      />
+                      <Pressable
+                        onPress={() => {
+                          openModal(
+                            translations.definition_overlay_abortionfunds_header,
+                            translations.definition_overlay_abortionfund,
+                          );
+                        }}>
+                        <HTMLView
+                          renderNode={renderNodeSize16}
+                          value={`<p>${translations.payment_info_4}</p>`}
+                          onLinkPress={url =>
+                            navigation.navigate('WebViewPage', {
+                              url: url,
+                            })
+                          }
+                        />
+                      </Pressable>
                     </View>
                   </View>
                 )}
