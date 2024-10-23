@@ -35,7 +35,7 @@ export const convertToQuery = (params: KeyValueType): string => {
 
 export const transformToPhoneNumber = (number: string): string => {
   const digitsOnly = number.replace(/\D/g, '');
-  return `tel:+${digitsOnly}`;
+  return `tel:+1${digitsOnly}`;
 };
 
 export const getRegionName = (value: string): string | undefined => {
