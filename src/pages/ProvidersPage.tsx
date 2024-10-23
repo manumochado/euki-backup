@@ -161,8 +161,15 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
   const handleOnPressProvider = (
     urlSlug: string,
     providerType: string,
+    state?: string,
+    distance?: number,
   ): void => {
-    navigation.navigate('providerDetail', { urlSlug, providerType });
+    navigation.navigate('providerDetail', {
+      urlSlug,
+      providerType,
+      state,
+      distance,
+    });
   };
 
   const handleFinishOnboarding = (): void => {
@@ -271,12 +278,13 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
             )}
           </View>
         )}
-        renderItem={({ item }) =>
+        renderItem={({ item, section }) =>
           item.inDistanceRange || showAllResults ? (
             <MemoizedBoxProviderItem
               onPress={handleOnPressProvider}
               note={dataNotesStorage[item.id]}
               provider={item}
+              state={section.state as string}
             />
           ) : null
         }

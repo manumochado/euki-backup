@@ -85,7 +85,7 @@ const renderUpdatedText = (
 const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
   const { translations } = useContext(LocalizationContext);
   const { params } = route;
-  const { providerType, urlSlug } = params;
+  const { providerType, urlSlug, state, distance } = params;
   const navigation = useNavigation<any>();
 
   const [showNotes, setShowNotes] = useState<boolean>(false);
@@ -98,11 +98,25 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
     locale:
       LANGUAGE_API[translations.getLanguage() as keyof typeof LANGUAGE_API],
   });
-  const stateFullName = USA_STATES[data?.state as keyof typeof USA_STATES];
+  const stateFullName = USA_STATES[state as keyof typeof USA_STATES];
   const abortionCost = data?.maxCostPills ?? data?.costPills;
 
   const handleOnOverlayClose = () => {
     setShowNotes(!showNotes);
+  };
+
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [modalTitle, setModalTitle] = useState('');
+  const [modalLabel, setModalLabel] = useState('');
+
+  const handleToggleModal = (): void => {
+    setIsModalVisible(!isModalVisible);
+  };
+
+  const openModal = (titleKey: string, titleLabel: string): void => {
+    handleToggleModal();
+    setModalTitle(titleKey);
+    setModalLabel(titleLabel);
   };
 
   if (isLoading) {
@@ -111,6 +125,10 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
 
   return (
     <View style={styles.container}>
+      <ModalComponent onClose={handleToggleModal} isVisible={isModalVisible}>
+        <Text size={20}>{modalTitle}</Text>
+        <Text className="mt-4">{modalLabel}</Text>
+      </ModalComponent>
       {showNotes && (
         <CreateNotes
           noteId={data?.id as string}
@@ -127,6 +145,22 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                 {data?.isVirtual
                   ? translations.online_provider
                   : data?.location}
+
+                {distance && (
+                  <Text
+                    color={Colors.light.primary}
+                    onPress={() => {
+                      openModal(
+                        translations.definition_overlay_distancecalc_header,
+                        translations.definition_overlay_distancecalc_copy,
+                      );
+                    }}>
+                    {' '}
+                    {translations.formatString(translations.distance_calc, {
+                      miles: Math.round(distance),
+                    })}
+                  </Text>
+                )}
               </Text>
             </View>
             {/* <View className="basis-1/12">
@@ -140,7 +174,11 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
           <View className="pt-5 mt-4">
             <LawsBox
               state={stateFullName}
-              telemedicine={{ legal: data?.legalStatus === 'legal' }}
+              telemedicine={
+                providerType !== 'provider'
+                  ? { legal: data?.legalStatus === 'legal' }
+                  : undefined
+              }
             />
           </View>
 

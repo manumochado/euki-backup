@@ -27,6 +27,7 @@ export type ProvidersItemSchema = {
 
 interface BoxProviderItemProps {
   provider: ProvidersItemSchema;
+  state?: string;
   onPress?: Function;
   note?: string;
 }
@@ -36,10 +37,16 @@ const BoxProviderItem: FC<BoxProviderItemProps> = (
 ) => {
   const { translations } = useContext(LocalizationContext);
 
-  const { provider, onPress, note } = props;
+  const { provider, onPress, note, state } = props;
 
   const handleOnpress = (): void => {
-    onPress && onPress(provider.urlSlug, provider.providerType);
+    onPress &&
+      onPress(
+        provider.urlSlug,
+        provider.providerType,
+        state,
+        provider.distance,
+      );
   };
 
   return (

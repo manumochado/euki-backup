@@ -6,6 +6,8 @@ export type AppRootShema = {
   providerDetail: {
     urlSlug: string;
     providerType: ProvidersItemSchema['providerType'];
+    state?: string;
+    distance?: number;
   };
   supportDetail: {
     urlSlug: string;
