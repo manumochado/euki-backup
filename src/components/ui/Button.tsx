@@ -38,7 +38,6 @@ const Button = (props: ButtonProps) => {
   const navigation = useNavigation<any>();
 
   const handleLinkingUrl = useCallback(async () => {
-    console.log(linkingUrl);
     if (linkingUrl) {
       if (linkingUrl.includes('http')) {
         navigation.navigate('WebViewPage', {

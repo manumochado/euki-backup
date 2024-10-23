@@ -1,5 +1,5 @@
-import { useCallback, useContext, useEffect, useState } from 'react';
-import { SectionList, StyleSheet, View } from 'react-native';
+import { memo, useCallback, useContext, useEffect, useState } from 'react';
+import { SectionList, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { NavigationProp, useFocusEffect } from '@react-navigation/native';
 
 import Colors from '@/lib/constants/Colors';
@@ -43,6 +43,8 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
   const { dataNotesStorage, getNotesStoredData } = useNotesLocalStorage();
   const { dataStorage, getStoredData, saveStorageData } = useLocalStorage();
 
+  const [showAllResults, setShowAllResults] = useState(false);
+
   const [allAPIClinicsByState, setAllAPIClinicsByState] = useState<
     ClinicsGroupByState[]
   >([]);
@@ -70,6 +72,9 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
       (async () => {
         const storedData = await getStoredData();
         const apiCacheData = storedData?.providers;
+        if (!storedData?.filters?.providerDistance) {
+          setShowAllResults(true);
+        }
         if (apiCacheData) {
           orderAndFilterInitialData(apiCacheData);
         }
@@ -87,7 +92,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataProvidersAndTeleProviders]);
 
-  const setByStateAndDistance = async (
+  const groupByStateAndDistance = async (
     allClinicsByState: ClinicsGroupByState[],
     howFarCanTravel?: string,
   ): Promise<ClinicsGroupByState[]> => {
@@ -119,11 +124,19 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     howFarCanTravel?: string,
     weeksPregnant?: string,
   ): Promise<ClinicsGroupByState[]> => {
-    const filteredClinics = filters
-      ? await filterProvidersClinics(filters, allClinicsByState, weeksPregnant)
+    const groupedByStateAndDistanceResult = howFarCanTravel
+      ? await groupByStateAndDistance(allClinicsByState, howFarCanTravel)
       : allClinicsByState;
 
-    return await setByStateAndDistance(filteredClinics, howFarCanTravel);
+    const filteredClinics = filters
+      ? await filterProvidersClinics(
+          filters,
+          groupedByStateAndDistanceResult,
+          weeksPregnant,
+        )
+      : groupedByStateAndDistanceResult;
+
+    return filteredClinics;
   };
 
   const orderAndFilterInitialData = async (
@@ -162,9 +175,23 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     saveUserDataStorage(newLocalState);
   };
 
-  const renderLoader = () => {
+  const handleOnPressMoreResults = (): void => {
+    setShowAllResults(true);
+  };
+
+  const renderFooterList = () => {
     if (isFetchingProviders) {
       return <LoadingScreen style={styles.loading} />;
+    } else if (!showAllResults) {
+      return (
+        <TouchableOpacity
+          style={styles.moreResults}
+          onPress={handleOnPressMoreResults}>
+          <Text size={14} weight="bold" color={Colors.light.primary}>
+            {translations.more_results.toLocaleUpperCase()}
+          </Text>
+        </TouchableOpacity>
+      );
     }
     return null;
   };
@@ -178,6 +205,13 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
 
       const howFarCanTravel = filters.providerDistance?.value;
       const weeksPregnant = dataStorage?.userResponse?.weeksPregnant;
+
+      if (filters?.providerDistance) {
+        setShowAllResults(false);
+      }
+      if (Object.keys(filters).length === 0) {
+        setShowAllResults(true);
+      }
 
       const filteredClinics = await applyAllFilters(
         allAPIClinicsByState,
@@ -198,6 +232,8 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     return <LoadingScreen />;
   }
 
+  const MemoizedBoxProviderItem = memo(BoxProviderItem);
+
   return (
     <View style={styles.container}>
       {!isFetchingProviders &&
@@ -209,6 +245,9 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
       <HeaderProviders onFilter={handleOnFilter} />
 
       <SectionList
+        windowSize={5}
+        initialNumToRender={10}
+        maxToRenderPerBatch={20}
         sections={allClinicsFilter}
         keyExtractor={(item, index) => `${item.id}-${index}`}
         renderSectionHeader={({ section: { state, data } }) => (
@@ -232,14 +271,16 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
             )}
           </View>
         )}
-        renderItem={({ item }) => (
-          <BoxProviderItem
-            onPress={handleOnPressProvider}
-            note={dataNotesStorage[item.id]}
-            provider={item}
-          />
-        )}
-        ListFooterComponent={renderLoader}
+        renderItem={({ item }) =>
+          item.inDistanceRange || showAllResults ? (
+            <MemoizedBoxProviderItem
+              onPress={handleOnPressProvider}
+              note={dataNotesStorage[item.id]}
+              provider={item}
+            />
+          ) : null
+        }
+        ListFooterComponent={renderFooterList}
       />
     </View>
   );
@@ -256,6 +297,16 @@ const styles = StyleSheet.create({
   loading: {
     position: 'static',
     padding: 20,
+  },
+  moreResults: {
+    alignItems: 'center',
+    borderBottomColor: Colors.black,
+    borderBottomWidth: 1,
+    borderTopColor: Colors.black,
+    borderTopWidth: 1,
+    justifyContent: 'center',
+    paddingVertical: 24,
+    paddingHorizontal: 6,
   },
 });
 

@@ -22,6 +22,7 @@ export type ProvidersItemSchema = {
   latitude?: number;
   longitude?: number;
   distance?: number;
+  inDistanceRange?: boolean;
 };
 
 interface BoxProviderItemProps {
@@ -49,6 +50,11 @@ const BoxProviderItem: FC<BoxProviderItemProps> = (
           <Text size={14}>
             {provider.providerType === 'teleProvider'
               ? translations.online_provider
+              : provider.distance
+              ? `${provider.location}, ${translations.formatString(
+                  translations.distance,
+                  { miles: parseInt(provider.distance.toString(), 10) },
+                )}`
               : provider.location}
           </Text>
         </View>

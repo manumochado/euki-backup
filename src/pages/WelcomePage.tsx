@@ -69,9 +69,9 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
       <View style={styles.container}>
         <View className="flex-row justify-between">
           <Text size={20}>{translations.carenav_intro_header}</Text>
-          <Pressable>
+          {/* <Pressable>
             <Icon color={Colors.light.primary} size={25} name="book-mark" />
-          </Pressable>
+          </Pressable> */}
         </View>
         <View style={styles.containerCenter}>
           <Image style={{ width: 216, height: 200 }} source={imageUrl} />

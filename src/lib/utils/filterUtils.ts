@@ -30,44 +30,56 @@ export const filterProvidersClinics = async (
         AsyncStorage.setItem('euky-storage', JSON.stringify(storage));
       })
       .catch(error => {
-        console.log(error);
+        console.error(error);
       });
   }
 
-  let filterByState = allClinics.filter(clinicGroup => {
+  const filterByState = allClinics.filter(clinicGroup => {
     if (providerState) {
       return clinicGroup.state === providerState.value;
     }
     return true;
   });
 
-  const filteredClinics = filterByState.map(clinicGroup => {
+  const filterByWeeksPregnant = filterByState.map(clinicGroup => {
+    if (weeksPregnant) {
+      const filteredClinic = clinicGroup.data.filter(clinic => {
+        const weeksPregnantNumber = Number(weeksPregnant);
+        const overallLmpNumber = Number(clinic.services.overallLmp);
+        const isTeleProvider = clinic.providerType === 'teleProvider';
+        if (isTeleProvider) {
+          return true;
+        }
+
+        if (weeksPregnantNumber > 12) {
+          return overallLmpNumber > 12;
+        } else {
+          return weeksPregnantNumber <= overallLmpNumber;
+        }
+      });
+
+      return {
+        ...clinicGroup,
+        data: filteredClinic,
+      };
+    }
+    return clinicGroup;
+  });
+
+  const filteredClinics = filterByWeeksPregnant.map(clinicGroup => {
     const filteredClinic = clinicGroup.data.filter(clinic => {
       if (
         (!abortionTypeOptions || abortionTypeOptions.length === 0) &&
         (!modelOfCareOptions || modelOfCareOptions.length === 0) &&
-        (!notesValue || notesValue.length === 0) &&
-        !weeksPregnant
+        (!notesValue || notesValue.length === 0)
+        // !weeksPregnant
       ) {
         return true;
       }
 
-      // weeksPregnant
-      let isWeeksPregnant = false;
-      if (weeksPregnant) {
-        const weeksPregnantNumber = Number(weeksPregnant);
-        const overallLmpNumber = Number(clinic.services.overallLmp);
-        if (weeksPregnantNumber > 12) {
-          isWeeksPregnant = overallLmpNumber > 12;
-        } else {
-          isWeeksPregnant = weeksPregnantNumber <= overallLmpNumber;
-        }
-      }
-      // End weeksPregnant
-
       // Has Notes
       let isHasNotes = false;
-      if (notesValue && notesValue.length > 0) {
+      if (notesValue && notesValue?.length > 0) {
         if (notesValue.includes('notes')) {
           isHasNotes = !!clinic.notes;
         }
@@ -76,7 +88,7 @@ export const filterProvidersClinics = async (
 
       // Medication abortion
       let isMedicationAbortion = false;
-      if (abortionTypeOptions && abortionTypeOptions.length > 0) {
+      if (abortionTypeOptions && abortionTypeOptions?.length > 0) {
         if (abortionTypeOptions.includes('medication-abortion')) {
           isMedicationAbortion = clinic.services.additionalinfo === undefined;
         }
@@ -131,8 +143,8 @@ export const filterProvidersClinics = async (
         isInClinicAbortion ||
         isInClinicVisit ||
         isVirtualVisit ||
-        isNoVisitRequired ||
-        isWeeksPregnant
+        isNoVisitRequired
+        // isWeeksPregnant
       );
     });
 

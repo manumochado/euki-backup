@@ -87,9 +87,9 @@ const SupportDetailPage = ({ route }: SupportDetailPageProps) => {
               <Text size={20}>{data?.name}</Text>
               <Text className="mt-2">{regions}</Text>
             </View>
-            <View className="basis-1/12">
+            {/* <View className="basis-1/12">
               <Icon size={24} name="pin" color={Colors.light.primary} />
-            </View>
+            </View> */}
           </View>
 
           <View style={[styles.boxBorderTop]}>

@@ -1,5 +1,5 @@
 import { useContext, useState } from 'react';
-import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import {
   RouteProp,
   NavigationProp,
@@ -14,7 +14,6 @@ import {
 } from '@/adapters/providersAdapters';
 
 import {
-  sanitizeHtml,
   transformToPhoneNumber,
   // convertToSentence,
 } from '@/lib/utils/stringUtils';
@@ -32,12 +31,8 @@ import { Button } from '@/components/ui/Button';
 import { AppHeader } from '@/components/ui/Header';
 import CreateNotes from '@/components/complex/CreateNotes';
 import { LocalizationContext } from '@/components/ui/Translations';
-import { AlertBox } from '@/components/ui/AlertBox';
-import {
-  useGestationalLimitsByState,
-  usePolicyMinorsByState,
-  useWaitingPeriodsByState,
-} from '@/adapters/policyAdapters';
+import LawsBox from '@/components/complex/LawsBox';
+
 import { USA_STATES } from '@/lib/constants/usaStates';
 import ModalComponent from '@/components/ui/Modal';
 
@@ -106,37 +101,11 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
   const stateFullName = USA_STATES[data?.state as keyof typeof USA_STATES];
   const abortionCost = data?.maxCostPills ?? data?.costPills;
 
-  // Get GestationalLimits
-  const {
-    data: dataGestationalLimits,
-    isLoading: isLoadingDataGestationalLimits,
-  } = useGestationalLimitsByState(stateFullName);
-  const gestationalLimit =
-    dataGestationalLimits?.gestational_limits?.[stateFullName];
-  // END Get GestationalLimits
-
-  // Get Policy minors
-  const { data: dataPolicyMinors, isLoading: isLoadingDataPolicyMinors } =
-    usePolicyMinorsByState(stateFullName);
-  const policyMinors = dataPolicyMinors?.minors?.[stateFullName];
-  // END Get Policy minors
-
-  // Get WaitingPeriods
-  const { data: dataWaitingPeriods, isLoading: isLoadingDataWaitingPeriods } =
-    useWaitingPeriodsByState(stateFullName);
-  const waitingPeriods = dataWaitingPeriods?.waiting_periods?.[stateFullName];
-  // END Get WaitingPeriods
-
   const handleOnOverlayClose = () => {
     setShowNotes(!showNotes);
   };
 
-  if (
-    isLoading ||
-    isLoadingDataGestationalLimits ||
-    isLoadingDataWaitingPeriods ||
-    isLoadingDataPolicyMinors
-  ) {
+  if (isLoading) {
     return <LoadingScreen />;
   }
 
@@ -160,133 +129,19 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                   : data?.location}
               </Text>
             </View>
-            <View className="basis-1/12">
+            {/* <View className="basis-1/12">
               <Icon size={24} name="pin" color={Colors.light.primary} />
-            </View>
+            </View> */}
           </View>
 
           {/* {data?.legalStatus === 'extraLegal' && (
           )} */}
 
           <View className="pt-5 mt-4">
-            <AlertBox
-              title={translations.some_legal_risks_header}
-              type="warning">
-              <View>
-                <View className="flex-row gap-2">
-                  <Icon
-                    size={16}
-                    name="warning"
-                    color={Colors.light.warningYellow}
-                  />
-                  <View className="flex-1">
-                    <HTMLView
-                      renderNode={renderNodeSize16}
-                      value={`<p>${translations.some_legal_risks_shield_laws_copy}</p>`}
-                      onLinkPress={url =>
-                        navigation.navigate('WebViewPage', {
-                          url: url,
-                        })
-                      }
-                    />
-                  </View>
-                </View>
-
-                {gestationalLimit?.banned_after_weeks_since_LMP && (
-                  <View className="flex-row gap-2 mt-3">
-                    <Icon
-                      size={16}
-                      name="warning"
-                      color={Colors.light.warningYellow}
-                    />
-                    <View className="flex-1">
-                      <HTMLView
-                        renderNode={renderNodeSize16}
-                        value={`<p>${translations.formatString(
-                          translations.some_legal_risks_state_GA_limit_viability,
-                          {
-                            weeks:
-                              gestationalLimit?.banned_after_weeks_since_LMP,
-                            days: 0,
-                          },
-                        )}</p>`}
-                      />
-                    </View>
-                  </View>
-                )}
-
-                {policyMinors &&
-                  (policyMinors.parental_consent_required ||
-                    policyMinors.judicial_bypass_available) && (
-                    <View className="flex-row gap-2 mt-3">
-                      <Icon
-                        size={16}
-                        name="warning"
-                        color={Colors.light.warningYellow}
-                      />
-                      <View className="flex-1">
-                        <HTMLView
-                          renderNode={renderNodeSize16}
-                          value={`<p>${translations.formatString(
-                            translations.some_legal_risks_parental_consent_copy,
-                          )}</p>`}
-                        />
-                      </View>
-                    </View>
-                  )}
-
-                {waitingPeriods && waitingPeriods.waiting_period_hours > 0 && (
-                  <View className="flex-row gap-2 mt-3">
-                    <Icon
-                      size={16}
-                      name="warning"
-                      color={Colors.light.warningYellow}
-                    />
-                    <View className="flex-1">
-                      <HTMLView
-                        renderNode={renderNodeSize16}
-                        value={`<p>${translations.formatString(
-                          translations.some_legal_risks_waiting_copy,
-                          {
-                            hours: waitingPeriods.waiting_period_hours,
-                          },
-                        )}</p>`}
-                      />
-                    </View>
-                  </View>
-                )}
-
-                <View className="flex-row gap-2 mt-3">
-                  <Icon
-                    size={16}
-                    name="warning"
-                    color={Colors.light.warningYellow}
-                  />
-                  <View className="flex-1">
-                    <HTMLView
-                      renderNode={renderNodeSize16}
-                      onLinkPress={url => {
-                        Linking.openURL(url);
-                      }}
-                      value={`<p>${sanitizeHtml(
-                        translations.some_legal_risks_helpline_copy,
-                      )}</p>`}
-                    />
-                  </View>
-                </View>
-
-                <View className="mt-2">
-                  <Text size={12}>
-                    {translations.formatString(
-                      translations.some_legal_risks_date_updated,
-                      {
-                        date: data?.dateupdated ?? '',
-                      },
-                    )}
-                  </Text>
-                </View>
-              </View>
-            </AlertBox>
+            <LawsBox
+              state={stateFullName}
+              telemedicine={{ legal: data?.legalStatus === 'legal' }}
+            />
           </View>
 
           {data && (
