@@ -17,7 +17,7 @@ import {
   transformToPhoneNumber,
   // convertToSentence,
 } from '@/lib/utils/stringUtils';
-import { renderNodeSize16 } from '@/lib/utils/htmlRenderUtils';
+import { HtmlRenderBySizeFN } from '@/lib/utils/htmlRenderUtils';
 
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import { HoursSchema } from '@/schemas/providerSchemas';
@@ -83,10 +83,12 @@ const renderUpdatedText = (
 };
 
 const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
+  const navigation = useNavigation<any>();
+  const RenderNodeSize16 = HtmlRenderBySizeFN(16, navigation);
+
   const { translations } = useContext(LocalizationContext);
   const { params } = route;
   const { providerType, urlSlug, state, distance } = params;
-  const navigation = useNavigation<any>();
 
   const [showNotes, setShowNotes] = useState<boolean>(false);
 
@@ -127,7 +129,10 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
     <View style={styles.container}>
       <ModalComponent onClose={handleToggleModal} isVisible={isModalVisible}>
         <Text size={20}>{modalTitle}</Text>
-        <Text className="mt-4">{modalLabel}</Text>
+        <HTMLView
+          renderNode={RenderNodeSize16}
+          value={`<p>${modalLabel}</p>`}
+        />
       </ModalComponent>
       {showNotes && (
         <CreateNotes
@@ -221,13 +226,8 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                           );
                         }}>
                         <HTMLView
-                          renderNode={renderNodeSize16}
+                          renderNode={RenderNodeSize16}
                           value={`<p>${translations.payment_info_4}</p>`}
-                          onLinkPress={url =>
-                            navigation.navigate('WebViewPage', {
-                              url: url,
-                            })
-                          }
                         />
                       </Pressable>
                     </View>
@@ -242,13 +242,8 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                         color={Colors.light.secondary}
                       />
                       <HTMLView
-                        renderNode={renderNodeSize16}
+                        renderNode={RenderNodeSize16}
                         value={`<p>${translations.payment_info_3}</p>`}
-                        onLinkPress={url =>
-                          navigation.navigate('WebViewPage', {
-                            url: url,
-                          })
-                        }
                       />
                     </View>
                   </View>
@@ -262,18 +257,13 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                         color={Colors.light.secondary}
                       />
                       <HTMLView
-                        renderNode={renderNodeSize16}
+                        renderNode={RenderNodeSize16}
                         value={`<p>${translations.formatString(
                           translations.payment_info_1,
                           {
                             dollars: abortionCost,
                           },
                         )}</p>`}
-                        onLinkPress={url =>
-                          navigation.navigate('WebViewPage', {
-                            url: url,
-                          })
-                        }
                       />
                     </View>
                   </View>
@@ -346,11 +336,6 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
           <View className="mt-4">
             <HTMLView
               renderNode={renderUpdatedText}
-              onLinkPress={url =>
-                navigation.navigate('WebViewPage', {
-                  url: url,
-                })
-              }
               value={`<p>${translations
                 .formatString(translations.provider_info_last_updated, {
                   date: data?.dateupdated ?? '',
@@ -383,6 +368,7 @@ const CreateServices = (props: {
   const { services, providerType } = props;
 
   const navigation = useNavigation<any>();
+  const RenderNodeSize16 = HtmlRenderBySizeFN(16, navigation);
 
   const { medical, medLmp, surgical, surgicalLmp, medicalByMail, legalstatus } =
     services;
@@ -424,7 +410,7 @@ const CreateServices = (props: {
                 );
               }}>
               <HTMLView
-                renderNode={renderNodeSize16}
+                renderNode={RenderNodeSize16}
                 value={`<p>${translations.formatString(
                   translations['medication_abortion_GA_limit_[x] wk'],
                   {
@@ -510,7 +496,7 @@ const CreateServices = (props: {
               color={Colors.light.secondary}
             />
             <HTMLView
-              renderNode={renderNodeSize16}
+              renderNode={RenderNodeSize16}
               value={`<p>${translations.formatString(
                 translations['procedural_abortion_GA_limit_[x] wk'],
                 {

@@ -21,7 +21,7 @@ import { LocalizationContext } from '@/components/ui/Translations';
 import HTMLView from 'react-native-htmlview';
 
 import useLocalStorage from '@/lib/hooks/useLocalStorage';
-import { renderNodeSize16 } from '@/lib/utils/htmlRenderUtils';
+import { HtmlRenderBySizeFN } from '@/lib/utils/htmlRenderUtils';
 
 const imageUrl: ImageSourcePropType = require('@/assets/images/find_abortion_care_now.png');
 
@@ -33,6 +33,8 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
   const { dataStorage, getStoredData } = useLocalStorage();
   const isUserDataRecolected = !!dataStorage;
   const [expandedId, setExpandedId] = useState<number | null>(null);
+
+  const RenderNodeSize16 = HtmlRenderBySizeFN(16, navigation);
 
   const { translations, initializeAppLanguage } =
     useContext(LocalizationContext);
@@ -76,7 +78,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
         </View>
         <View>
           <HTMLView
-            renderNode={renderNodeSize16}
+            renderNode={RenderNodeSize16}
             value={`<p>${translations.carenav_intro_body_1}</p>`}
           />
         </View>
@@ -97,7 +99,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
           {translations.carenav_intro_body_2}
         </Text>
         <HTMLView
-          renderNode={renderNodeSize16}
+          renderNode={RenderNodeSize16}
           value={`<p>${translations.carenav_intro_body_3}</p>`}
         />
       </View>
@@ -115,13 +117,13 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
           icon={{ size: 16 }}>
           <HTMLView
             style={styles.HTMLView}
-            renderNode={renderNodeSize16}
+            renderNode={RenderNodeSize16}
             value={`<p>${translations.carenav_intro_lower_level_body_1}</p>`}
-            onLinkPress={url =>
+            onLinkPress={url => {
               navigation.navigate('WebViewPage', {
                 url: url,
-              })
-            }
+              });
+            }}
           />
         </ExpandedText>
 
@@ -137,7 +139,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
           icon={{ size: 16 }}>
           <HTMLView
             style={styles.HTMLView}
-            renderNode={renderNodeSize16}
+            renderNode={RenderNodeSize16}
             value={`<p>${translations.carenav_intro_lower_level_body_2}</p>`}
             onLinkPress={url =>
               navigation.navigate('WebViewPage', {
@@ -159,7 +161,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
           icon={{ size: 16 }}>
           <HTMLView
             style={styles.HTMLView}
-            renderNode={renderNodeSize16}
+            renderNode={RenderNodeSize16}
             value={`<p>${translations.carenav_intro_lower_level_body_3}</p>`}
             onLinkPress={url =>
               navigation.navigate('WebViewPage', {

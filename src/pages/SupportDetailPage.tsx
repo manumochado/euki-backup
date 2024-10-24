@@ -92,42 +92,20 @@ const SupportDetailPage = ({ route }: SupportDetailPageProps) => {
             </View> */}
           </View>
 
-          <View style={[styles.boxBorderTop]}>
-            <Text className="text-center" size={20}>
-              {translations.support_services_header}
-            </Text>
-            <View className="mt-3">
-              <View style={styles.justifyBetween}>
-                <View className="gap-2" style={[styles.inlineItems]}>
-                  <Icon
-                    size={24}
-                    name="financial-support"
-                    color={Colors.light.secondary}
-                  />
-                  <Text>{translations.support_eligibility_header}</Text>
-                </View>
-              </View>
-              <View className="pl-5">
-                {data?.services.map(service => (
-                  <View className="mb-2 mt-2">
-                    <Text>
-                      <Text color={Colors.light.secondary}> • </Text>
-                      {convertToSentence(service.key)}
-                    </Text>
-                  </View>
-                ))}
-              </View>
-            </View>
+          <View>
+            {data?.services && <CreateServices services={data?.services} />}
           </View>
 
-          <View style={[styles.boxBorderTop]}>
-            <Text className="text-center" size={20}>
-              {translations.support_eligibility_header}
-            </Text>
-            <View className="mt-3">
-              <Text>{data?.eligibility}</Text>
+          {data?.eligibility && (
+            <View style={[styles.boxBorderTop]}>
+              <Text className="text-center" size={20}>
+                {translations.support_eligibility_header}
+              </Text>
+              <View className="mt-3">
+                <Text>{data?.eligibility}</Text>
+              </View>
             </View>
-          </View>
+          )}
 
           <View style={[styles.boxBorderTop]}>
             <Text className="text-center" size={20}>
@@ -206,6 +184,102 @@ const SupportDetailPage = ({ route }: SupportDetailPageProps) => {
           </Text>
         </Button>
       </View>
+    </View>
+  );
+};
+
+const CreateServices = (props: { services: any[] }) => {
+  const { services } = props;
+  const { translations } = useContext(LocalizationContext);
+
+  const renderServiceList = (
+    filteredServices: any[],
+    title: string,
+    iconName: string,
+  ) => (
+    <View>
+      <View style={styles.justifyBetween}>
+        <View className="gap-2" style={[styles.inlineItems]}>
+          <Icon size={24} name={iconName} color={Colors.light.secondary} />
+          <Text>{title}</Text>
+        </View>
+      </View>
+      <View className="pl-5">
+        {filteredServices.map(service => (
+          <View className="mb-2 mt-2" key={service.key}>
+            <Text>
+              <Text color={Colors.light.secondary}> • </Text>
+              {convertToSentence(service.key)}
+            </Text>
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+
+  const financialSupportServices = services.filter(service =>
+    ['gasMoney', 'wageReplacement'].includes(service.key),
+  );
+
+  const legalSupportServices = services.filter(
+    service => service.key === 'teenJudicialBypass',
+  );
+
+  const emotionalSupportServices = services.filter(
+    service => service.key === 'emotionalSupport',
+  );
+
+  const logisticalSupportServices = services.filter(service =>
+    ['childcare', 'foodAssistance', 'longDistanceTravel', 'lodging'].includes(
+      service.key,
+    ),
+  );
+
+  const hasSupportServices =
+    financialSupportServices.length > 0 ||
+    legalSupportServices.length > 0 ||
+    emotionalSupportServices.length > 0 ||
+    logisticalSupportServices.length > 0;
+
+  return (
+    <View>
+      {hasSupportServices && (
+        <View style={[styles.boxBorderTop]}>
+          <Text className="text-center" size={20}>
+            {translations.support_services_header}
+          </Text>
+
+          <View className="mt-3">
+            {financialSupportServices.length > 0 &&
+              renderServiceList(
+                financialSupportServices,
+                translations.filter_support_financial,
+                'financial-support',
+              )}
+
+            {legalSupportServices.length > 0 &&
+              renderServiceList(
+                legalSupportServices,
+                translations.filter_support_legal,
+                'legal-support',
+              )}
+
+            {emotionalSupportServices.length > 0 &&
+              renderServiceList(
+                emotionalSupportServices,
+                translations.filter_support_emotional,
+                'emotional-support',
+              )}
+
+            {logisticalSupportServices.length > 0 &&
+              renderServiceList(
+                logisticalSupportServices,
+                translations.filter_support_logistical,
+                'logistic-support',
+              )}
+          </View>
+        </View>
+      )}
     </View>
   );
 };

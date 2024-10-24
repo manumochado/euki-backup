@@ -1,7 +1,7 @@
 import { Text } from '@/components/ui/CustomText';
 import Colors from '@/lib/constants/Colors';
 
-export const htmlRenderBySizeFN = (size: number = 16) => {
+export const HtmlRenderBySizeFN = (size: number = 16, navigation: any) => {
   const renderHtmlAsText = (
     node: any,
     index: number,
@@ -25,7 +25,15 @@ export const htmlRenderBySizeFN = (size: number = 16) => {
     }
     if (node.name === 'a') {
       return (
-        <Text size={size} className="underline" key={index}>
+        <Text
+          onPress={() => {
+            navigation.navigate('WebViewPage', {
+              url: node.attribs.href,
+            });
+          }}
+          size={size}
+          className="underline"
+          key={index}>
           {defaultRenderer(node.children, parent)}
         </Text>
       );
@@ -40,6 +48,3 @@ export const htmlRenderBySizeFN = (size: number = 16) => {
   };
   return renderHtmlAsText;
 };
-
-export const renderNodeSize14 = htmlRenderBySizeFN(14);
-export const renderNodeSize16 = htmlRenderBySizeFN();

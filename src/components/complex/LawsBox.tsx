@@ -19,8 +19,9 @@ import {
 } from '@/lib/utils/types';
 import useLocalStorage from '@/lib/hooks/useLocalStorage';
 import HTMLView from 'react-native-htmlview';
-import { renderNodeSize16 } from '@/lib/utils/htmlRenderUtils';
+import { HtmlRenderBySizeFN } from '@/lib/utils/htmlRenderUtils';
 import { dateExtract } from '@/lib/utils/helper';
+import { useNavigation } from '@react-navigation/native';
 
 type LawsBoxProps = {
   state: string;
@@ -30,6 +31,9 @@ type LawsBoxProps = {
 };
 
 const LawsBox: FC<LawsBoxProps> = ({ state, telemedicine }) => {
+  const navigation = useNavigation();
+  const RenderNodeSize16 = HtmlRenderBySizeFN(16, navigation);
+
   const [limit, setLimit] = useState<{ week: number; day: number } | null>(
     null,
   );
@@ -179,7 +183,7 @@ const LawsBox: FC<LawsBoxProps> = ({ state, telemedicine }) => {
             <Icon name="warning" size={16} color={Colors.light.warningYellow} />
           </View>
           <HTMLView
-            renderNode={renderNodeSize16}
+            renderNode={RenderNodeSize16}
             value={`<p>${translations.formatString(
               translations.some_legal_risks_waiting_copy,
               {
@@ -199,7 +203,7 @@ const LawsBox: FC<LawsBoxProps> = ({ state, telemedicine }) => {
             </View>
 
             <HTMLView
-              renderNode={renderNodeSize16}
+              renderNode={RenderNodeSize16}
               value={`<p>${translations.formatString(
                 translations.some_legal_risks_parental_consent_copy,
               )}</p>`}
@@ -211,7 +215,7 @@ const LawsBox: FC<LawsBoxProps> = ({ state, telemedicine }) => {
             <Icon name="warning" size={16} color={Colors.light.warningYellow} />
           </View>
           <HTMLView
-            renderNode={renderNodeSize16}
+            renderNode={RenderNodeSize16}
             value={translations.some_legal_risks_helpline_copy}
           />
         </View>

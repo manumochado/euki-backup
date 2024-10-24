@@ -77,7 +77,7 @@ const BoxProviderItem: FC<BoxProviderItemProps> = (
       </View>
       {note && (
         <View style={[styles.inlineItems, styles.footer]}>
-          <Icon size={24} name="pin" color={Colors.light.primary} />
+          <Icon size={24} name="edit" color={Colors.light.primary} />
           <Text style={styles.comments} color={Colors.Gray2}>
             {note}
           </Text>

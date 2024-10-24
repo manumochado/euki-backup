@@ -215,7 +215,7 @@ const Filters: FC<FiltersProps> = props => {
                   isExpanded
                   labelProps={{ style: styles.labelExpanded }}
                   icon={{ size: 20 }}
-                  label={translations['filter_header_model of care']}>
+                  label={translations.filter_header_support_options}>
                   <CheckBoxButtons
                     defaultValues={filterState.supportOptions}
                     onChange={handleOnSelectSupportOptions}
