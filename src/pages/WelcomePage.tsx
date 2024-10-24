@@ -5,7 +5,6 @@ import {
   View,
   StyleSheet,
   ScrollView,
-  Pressable,
 } from 'react-native';
 import {
   NavigationProp,
@@ -18,7 +17,6 @@ import { AppHeader } from '@/components/ui/Header';
 import { Button } from '@/components/ui/Button';
 import { ExpandedText } from '@/components/ui/ExpandedText';
 import { Text } from '@/components/ui/CustomText';
-import Icon from '@/components/ui/Icon';
 import { LocalizationContext } from '@/components/ui/Translations';
 import HTMLView from 'react-native-htmlview';
 
