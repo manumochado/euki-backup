@@ -119,9 +119,7 @@ export const filterProvidersClinics = async (
       let isVirtualVisit = false;
       if (modelOfCareOptions && modelOfCareOptions?.length > 0) {
         if (modelOfCareOptions.includes('virtual-visit')) {
-          isVirtualVisit =
-            clinic.providerType === 'teleProvider' ||
-            clinic.services?.medicalByMail === true;
+          isVirtualVisit = clinic.services?.medicalByMail === true;
         }
       }
       // End Virtual visit
@@ -130,9 +128,7 @@ export const filterProvidersClinics = async (
       let isNoVisitRequired = false;
       if (modelOfCareOptions && modelOfCareOptions?.length > 0) {
         if (modelOfCareOptions.includes('no-visit-required')) {
-          isNoVisitRequired =
-            clinic.providerType === 'teleProvider' ||
-            clinic.services?.medicalByMail === true;
+          isNoVisitRequired = clinic.providerType === 'teleProvider';
         }
       }
       // End No visit required
