@@ -6,7 +6,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, TouchableOpacity, Linking } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { AlertBox } from '../ui/AlertBox';
@@ -148,6 +148,17 @@ const LawsBox: FC<LawsBoxProps> = ({ state, telemedicine }) => {
     return title;
   };
 
+  const extractMainText = (htmlString: string): string => {
+    const regex = /<[^>]*>|[0-9.]+/g;
+    return htmlString.replace(regex, '').trim();
+  };
+
+  const extractPhone = (input: string): string => {
+    const phoneRegex = /<a href="tel:(.*?)">/;
+    const phoneMatch = input.match(phoneRegex);
+    return phoneMatch ? phoneMatch[1] : '';
+  };
+
   return (
     <View>
       <Text>{translations.carenav_question_2_restrictions}</Text>
@@ -210,12 +221,27 @@ const LawsBox: FC<LawsBoxProps> = ({ state, telemedicine }) => {
           <View style={styles.warningIcon}>
             <Icon name="warning" size={16} color={Colors.light.warningYellow} />
           </View>
-          <HTMLView
-            renderNode={renderNodeSize16}
-            value={translations.some_legal_risks_helpline_copy}
-          />
+
+          <View style={styles.phoneContainer}>
+            <Text>
+              {extractMainText(translations.some_legal_risks_helpline_copy)}
+            </Text>
+
+            <TouchableOpacity
+              onPress={() => {
+                Linking.openURL(
+                  `tel: +1 ${extractPhone(
+                    translations.some_legal_risks_helpline_copy,
+                  )}`,
+                );
+              }}>
+              <Text style={styles.phoneText}>
+                {extractPhone(translations.some_legal_risks_helpline_copy)}
+              </Text>
+            </TouchableOpacity>
+          </View>
         </View>
-        <View style={[styles.warningItem, styles.updateText]}>
+        <View style={styles.updateText}>
           <Text>
             {dateUpdated != null
               ? `Updated ${dateUpdated}`
@@ -232,8 +258,10 @@ export default LawsBox;
 const styles = StyleSheet.create({
   warningItem: {
     marginVertical: 8,
+    marginRight: 35,
     flexDirection: 'row',
     alignItems: 'flex-start',
+    justifyContent: 'flex-start',
     gap: 6,
   },
   warningIcon: {
@@ -242,6 +270,17 @@ const styles = StyleSheet.create({
 
   updateText: {
     marginLeft: 25,
+    marginTop: 5,
     color: Colors.light.primary,
+  },
+
+  phoneContainer: {
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    justifyContent: 'flex-start',
+  },
+
+  phoneText: {
+    textDecorationLine: 'underline',
   },
 });
