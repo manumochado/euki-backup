@@ -416,18 +416,23 @@ const CreateServices = (props: {
               name="medication-abortion"
               color={Colors.light.secondary}
             />
-            <Text
+            <Pressable
               onPress={() => {
                 openModal(
                   translations.filter_abortion_type_medication,
                   translations.definition_overlay_medication_abortion_copy,
                 );
               }}>
-              {translations.formatString(
-                translations['medication_abortion_GA_limit_[x] wk'],
-                { weeks: medLmp },
-              )}
-            </Text>
+              <HTMLView
+                renderNode={renderNodeSize16}
+                value={`<p>${translations.formatString(
+                  translations['medication_abortion_GA_limit_[x] wk'],
+                  {
+                    weeks: medLmp,
+                  },
+                )}</p>`}
+              />
+            </Pressable>
           </View>
           {medical === true && (
             <View className="ml-5" style={[styles.inlineItems]}>
