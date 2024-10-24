@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
   instructions: {
     paddingHorizontal: 40,
     paddingVertical: 15,
-    top: topZeroPosition + 450,
+    bottom: 0,
     left: 0,
     position: 'absolute',
     right: 0,
