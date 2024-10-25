@@ -1,5 +1,5 @@
 import { FC, useContext, useState, useEffect, useCallback } from 'react';
-import { StyleSheet, View, Platform } from 'react-native';
+import { StyleSheet, View, Platform, ScrollView } from 'react-native';
 
 import Colors from '@/lib/constants/Colors';
 import { Text } from '@/components/ui/CustomText';
@@ -77,36 +77,43 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
       <View style={styles.sliderItemHeader}>
         <Text size={20}>{translations.carenav_question_3}</Text>
       </View>
-      <View style={styles.sliderItemBody}>
-        <View style={styles.inputContainer}>
-          <Input
-            value={zipCode}
-            onChangeText={handleOnChange}
-            placeholder={translations.zip_code}
-            keyboardType={Platform.OS === 'android' ? 'numeric' : 'number-pad'}
-            style={styles.input}
-            maxLength={5}
-          />
-          {zipCode.length > 0 && (
-            <Icon
-              name={isValidZipCode ? 'checkmark' : 'info'}
-              size={24}
-              color={isValidZipCode ? 'green' : 'red'}
-              style={styles.icon}
+      <ScrollView>
+        <View style={styles.sliderItemBody}>
+          <View style={styles.inputContainer}>
+            <Input
+              value={zipCode}
+              onChangeText={handleOnChange}
+              placeholder={translations.zip_code}
+              keyboardType={
+                Platform.OS === 'android' ? 'numeric' : 'number-pad'
+              }
+              style={styles.input}
+              maxLength={5}
             />
+            {zipCode.length > 0 && (
+              <Icon
+                name={isValidZipCode ? 'checkmark' : 'info'}
+                size={24}
+                color={isValidZipCode ? 'green' : 'red'}
+                style={styles.icon}
+              />
+            )}
+          </View>
+
+          {zipError && (
+            <Text color={Colors.light.errorText} size={12}>
+              {zipError}
+            </Text>
+          )}
+
+          {isValidZipCode && userLocation && (
+            <>
+              <LawsBox state={userLocation.state_name} />
+              <View style={styles.separator} />
+            </>
           )}
         </View>
-
-        {zipError && (
-          <Text color={Colors.light.errorText} size={12}>
-            {zipError}
-          </Text>
-        )}
-
-        {isValidZipCode && userLocation && (
-          <LawsBox state={userLocation.state_name} />
-        )}
-      </View>
+      </ScrollView>
 
       <View style={styles.sliderItemFooter}>
         <Button disabled={!isValidZipCode} onPress={handleNextClick}>
@@ -124,7 +131,7 @@ const styles = StyleSheet.create({
   },
   sliderItemHeader: {},
   sliderItemBody: {
-    marginTop: '30%',
+    marginTop: '20%',
     flex: 1,
   },
   sliderItemFooter: {
@@ -135,6 +142,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   input: {
+    color: 'black',
     paddingRight: 40,
   },
   icon: {
@@ -151,6 +159,9 @@ const styles = StyleSheet.create({
   },
   warningIcon: {
     marginTop: 1,
+  },
+  separator: {
+    height: 20,
   },
 });
 
