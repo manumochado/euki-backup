@@ -90,6 +90,8 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
   const { params } = route;
   const { providerType, urlSlug, state, distance } = params;
 
+  console.log('urlSlug', urlSlug);
+
   const [showNotes, setShowNotes] = useState<boolean>(false);
 
   const getProviderFn =
