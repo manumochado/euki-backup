@@ -66,13 +66,26 @@ export const filterProvidersClinics = async (
     return clinicGroup;
   });
 
+  console.log('__filterB__');
+  console.log('__filterB__');
+  console.log('__filterB__');
+  console.log('__filterB__');
+  console.log('__filterB__');
+  console.log(
+    '__filterB__',
+    JSON.stringify(filterByWeeksPregnant[0].data.length),
+  );
+  console.log('__filterB__');
+  console.log('__filterB__');
+  console.log('__filterB__');
+  console.log('__filterB__');
+
   const filteredClinics = filterByWeeksPregnant.map(clinicGroup => {
     const filteredClinic = clinicGroup.data.filter(clinic => {
       if (
         (!abortionTypeOptions || abortionTypeOptions.length === 0) &&
         (!modelOfCareOptions || modelOfCareOptions.length === 0) &&
         (!notesValue || notesValue.length === 0)
-        // !weeksPregnant
       ) {
         return true;
       }
@@ -150,7 +163,12 @@ export const filterProvidersClinics = async (
     };
   });
 
-  return filteredClinics;
+  // Return only the clinics that have data
+  const filteredClinicsWithData = filteredClinics.filter(
+    clinic => clinic.data.length > 0,
+  );
+
+  return filteredClinicsWithData;
 };
 
 export const filterSupports = (

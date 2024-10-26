@@ -101,11 +101,12 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     let groupedClinicsByStateResult = allClinicsByState;
 
     if (zipCode && howFarCanTravel) {
-      const filteredByDistanceClinics = (await filterClinicsByDistance({
-        distanceInMiles: Number(howFarCanTravel),
-        statesClinicsData: allClinicsByState,
-        zipCode: zipCode.toString(),
-      })) as ProvidersItemSchema[];
+      const filteredByDistanceClinics: ProvidersItemSchema[] =
+        await filterClinicsByDistance({
+          distanceInMiles: Number(howFarCanTravel),
+          statesClinicsData: allClinicsByState,
+          zipCode: zipCode.toString(),
+        });
 
       groupedClinicsByStateResult = [
         {
