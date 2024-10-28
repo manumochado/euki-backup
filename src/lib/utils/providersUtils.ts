@@ -101,6 +101,7 @@ const formatSingleProviderDetailPage = (response: {
     about: clinic.services.additionalinfo,
     dateupdated: clinic.dateupdated,
     state: clinic.state as string,
+    addressLink: clinic.addressLink,
   };
   return result;
 };

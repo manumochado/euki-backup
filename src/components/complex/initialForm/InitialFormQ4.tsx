@@ -32,7 +32,21 @@ const InitialFormQ4: FC<InitialFormQ4Props> = ({
 
   const handleNextClick = () => {
     if (finalValue === 'canNottAll') {
-      onNextPage && onNextPage({ howFarCanTravel: optionsSelect[0] });
+      onNextPage &&
+        onNextPage({
+          howFarCanTravel: {
+            label: 'canNottAll',
+            value: '0',
+          },
+        });
+    } else if (finalValue === 'anywhereWithinUS') {
+      onNextPage &&
+        onNextPage({
+          howFarCanTravel: {
+            label: 'anywhereWithinUS',
+            value: '99999',
+          },
+        });
     } else {
       onNextPage && onNextPage({ howFarCanTravel: finalValue as string });
     }

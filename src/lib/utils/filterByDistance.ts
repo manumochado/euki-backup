@@ -23,35 +23,40 @@ const filterClinicsByDistance = async ({
 
   let allClinics: ProvidersItemSchema[] = [];
 
+  const userCanTravel = distanceInMiles !== 0;
+  const teleProvidersSetting = userCanTravel
+    ? { distance: 99999, inDistanceRange: false }
+    : { distance: -1, inDistanceRange: true };
+
   statesClinicsData.forEach(stateData => {
-    const clinicsWithDistance = stateData.data
-      .filter(clinic => clinic.latitude && clinic.longitude)
-      .map(clinic => {
-        if (clinic.providerType === 'teleProvider') {
+    const clinicsWithDistance = stateData.data.map(clinic => {
+      if (clinic.providerType === 'teleProvider') {
+        const isInUserState = clinic.state.includes(userLocation.state_name);
+        if (isInUserState) {
           return {
             ...clinic,
-            distance: 0,
-            inDistanceRange: true,
+            ...teleProvidersSetting,
           };
         }
+      }
 
-        const clinicDistance = getDistanceInMiles(
-          {
-            lat: userLocation.lat,
-            lon: userLocation.lng,
-          },
-          {
-            lat: clinic.latitude?.toString() || '',
-            lon: clinic.longitude?.toString() || '',
-          },
-        );
+      const clinicDistance = getDistanceInMiles(
+        {
+          lat: userLocation.lat,
+          lon: userLocation.lng,
+        },
+        {
+          lat: clinic.latitude?.toString() || '',
+          lon: clinic.longitude?.toString() || '',
+        },
+      );
 
-        return {
-          ...clinic,
-          distance: clinicDistance,
-          inDistanceRange: clinicDistance <= distanceInMiles,
-        };
-      });
+      return {
+        ...clinic,
+        distance: clinicDistance,
+        inDistanceRange: clinicDistance <= distanceInMiles,
+      };
+    });
 
     allClinics = [...allClinics, ...clinicsWithDistance];
   });

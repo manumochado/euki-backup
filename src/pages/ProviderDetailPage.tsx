@@ -14,7 +14,6 @@ import {
 } from '@/adapters/providersAdapters';
 
 import {
-  getRegionName,
   transformToPhoneNumber,
   // convertToSentence,
 } from '@/lib/utils/stringUtils';
@@ -61,6 +60,7 @@ export type ProviderDetailPageSchema = {
   maxCostPills?: number;
   costPills?: number;
   priceList?: string;
+  addressLink?: string;
 };
 
 type ProviderDetailPageProps = {
@@ -330,8 +330,82 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                 )}
               </View>
 
+              {data?.address && (
+                <View className="mt-4">
+                  <Text size={14} color={Colors.Gray2}>
+                    {translations.provider_info_address}
+                  </Text>
+                  <Pressable
+                    onPress={() => {
+                      navigation.navigate('WebViewPage', {
+                        url: data.addressLink,
+                      });
+                    }}>
+                    <Text color={Colors.light.primary} className="underline">
+                      {data?.address}
+                    </Text>
+                    <Text color={Colors.light.primary} className="underline">
+                      {data?.location}
+                    </Text>
+                  </Pressable>
+                </View>
+              )}
+
+              {data?.hours && (
+                <View className="mt-4">
+                  <View>
+                    <Text size={14} color={Colors.Gray2}>
+                      {translations.provider_info_hours}
+                    </Text>
+                    <Text fontVariant="medium">{data?.hours.timeZone}</Text>
+                  </View>
+                  <View className="mt-1" style={styles.inlineItems}>
+                    <View className="w-1/3 mt-1">
+                      <Text>Monday</Text>
+                    </View>
+                    <Text>{data?.hours.Monday}</Text>
+                  </View>
+                  <View style={styles.inlineItems}>
+                    <View className="w-1/3 mt-1">
+                      <Text>Tuesday</Text>
+                    </View>
+                    <Text>{data?.hours.Tuesday}</Text>
+                  </View>
+                  <View style={styles.inlineItems}>
+                    <View className="w-1/3 mt-1">
+                      <Text>Wednesday</Text>
+                    </View>
+                    <Text>{data?.hours.Wednesday}</Text>
+                  </View>
+                  <View style={styles.inlineItems}>
+                    <View className="w-1/3 mt-1">
+                      <Text>Thursday</Text>
+                    </View>
+                    <Text>{data?.hours.Thursday}</Text>
+                  </View>
+                  <View style={styles.inlineItems}>
+                    <View className="w-1/3 mt-1">
+                      <Text>Friday</Text>
+                    </View>
+                    <Text>{data?.hours.Friday}</Text>
+                  </View>
+                  <View style={styles.inlineItems}>
+                    <View className="w-1/3 mt-1">
+                      <Text>Saturday</Text>
+                    </View>
+                    <Text>{data?.hours.Saturday}</Text>
+                  </View>
+                  <View style={styles.inlineItems}>
+                    <View className="w-1/3 mt-1">
+                      <Text>Sunday</Text>
+                    </View>
+                    <Text>{data?.hours.Sunday}</Text>
+                  </View>
+                </View>
+              )}
+
               {data?.about && (
-                <View className="mt-3">
+                <View className="mt-4">
                   <Text size={14} color={Colors.Gray2}>
                     {translations.about_provider_header}
                   </Text>

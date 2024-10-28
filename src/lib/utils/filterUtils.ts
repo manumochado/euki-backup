@@ -66,7 +66,6 @@ export const filterProvidersClinics = async (
     return clinicGroup;
   });
 
-
   const filteredClinics = filterByWeeksPregnant.map(clinicGroup => {
     const filteredClinic = clinicGroup.data.filter(clinic => {
       if (
