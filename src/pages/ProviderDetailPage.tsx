@@ -14,6 +14,7 @@ import {
 } from '@/adapters/providersAdapters';
 
 import {
+  getRegionName,
   transformToPhoneNumber,
   // convertToSentence,
 } from '@/lib/utils/stringUtils';
@@ -90,8 +91,6 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
   const { translations } = useContext(LocalizationContext);
   const { params } = route;
   const { providerType, urlSlug, state, distance } = params;
-
-  console.log('urlSlug', urlSlug);
 
   const [showNotes, setShowNotes] = useState<boolean>(false);
 
@@ -180,8 +179,14 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
           )} */}
 
           <View className="pt-5 mt-4">
+            <Text>{providerType}</Text>
+            <Text>{data?.state}</Text>
             <LawsBox
-              state={stateFullName}
+              state={
+                providerType === 'teleProvider'
+                  ? stateFullName
+                  : USA_STATES[data?.state as keyof typeof USA_STATES]
+              }
               telemedicine={
                 providerType !== 'provider'
                   ? { legal: data?.legalStatus === 'legal' }
