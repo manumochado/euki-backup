@@ -35,6 +35,7 @@ import LawsBox from '@/components/complex/LawsBox';
 
 import { USA_STATES } from '@/lib/constants/usaStates';
 import ModalComponent from '@/components/ui/Modal';
+import { customRound } from '@/lib/utils/helper';
 
 export type ProviderDetailPageSchema = {
   name: string;
@@ -164,7 +165,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                     }}>
                     {' '}
                     {translations.formatString(translations.distance_calc, {
-                      miles: Math.round(distance),
+                      miles: customRound(distance),
                     })}
                   </Text>
                 )}

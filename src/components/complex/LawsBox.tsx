@@ -79,8 +79,6 @@ const LawsBox: FC<LawsBoxProps> = ({ state, telemedicine }) => {
           ([stateName]) => stateName.toLowerCase() === state.toLowerCase(),
         );
 
-        console.log(gestationalLimitResult);
-
         const waitingPeriodResult = Object.entries(
           waitingPeriodsList.waiting_periods,
         ).find(

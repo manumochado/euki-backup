@@ -9,6 +9,7 @@ import { Text } from '@/components/ui/CustomText';
 
 import { KeyValueType } from '@/schemas/commonShemas';
 import { LocalizationContext } from '@/components/ui/Translations';
+import { customRound } from '@/lib/utils/helper';
 
 export type ProvidersItemSchema = {
   id: string;
@@ -60,7 +61,7 @@ const BoxProviderItem: FC<BoxProviderItemProps> = (
               : provider.distance
               ? `${provider.location}, ${translations.formatString(
                   translations.distance,
-                  { miles: parseInt(provider.distance.toString(), 10) },
+                  { miles: customRound(provider.distance) },
                 )}`
               : provider.location}
           </Text>
