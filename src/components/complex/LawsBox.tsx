@@ -163,6 +163,23 @@ const LawsBox: FC<LawsBoxProps> = ({ state, telemedicine }) => {
     return phoneMatch ? phoneMatch[1] : '';
   };
 
+  const gestationalLimitText = (): string => {
+    const weeksParsedTonumber = Number(limit?.week || 0);
+
+    console.log('--------limit--------');
+    console.log(weeksParsedTonumber);
+
+    if (weeksParsedTonumber !== 99) {
+      return `${translations.some_legal_risks_state_GA_limit_viability
+        .replace('{weeks}', limit?.week?.toString() || '0')
+        .replace('{days}', '0')}`;
+    } else {
+      return translations
+        .formatString(translations.some_legal_risks_viability)
+        .toString();
+    }
+  };
+
   return (
     <View>
       <Text>{translations.carenav_question_2_restrictions}</Text>
@@ -183,11 +200,7 @@ const LawsBox: FC<LawsBoxProps> = ({ state, telemedicine }) => {
           <View style={styles.warningIcon}>
             <Icon name="warning" size={16} color={Colors.light.warningYellow} />
           </View>
-          <Text>
-            {translations.some_legal_risks_state_GA_limit_viability
-              .replace('{weeks}', limit?.week?.toString() || '0')
-              .replace('{days}', '0')}
-          </Text>
+          <Text>{gestationalLimitText()}</Text>
         </View>
         <View style={styles.warningItem}>
           <View style={styles.warningIcon}>

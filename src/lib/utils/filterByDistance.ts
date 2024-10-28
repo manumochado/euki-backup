@@ -17,6 +17,8 @@ const filterClinicsByDistance = async ({
 }: FilterParams): Promise<ProvidersItemSchema[]> => {
   const userLocation: UserLocation | null = await getZipCodeByZip(zipCode);
 
+  console.log(statesClinicsData[0].data[0]);
+
   if (!userLocation) {
     return statesClinicsData.flatMap(stateData => stateData.data);
   }
@@ -27,6 +29,14 @@ const filterClinicsByDistance = async ({
     const clinicsWithDistance = stateData.data
       .filter(clinic => clinic.latitude && clinic.longitude)
       .map(clinic => {
+        if (clinic.providerType === 'teleProvider') {
+          return {
+            ...clinic,
+            distance: 0,
+            inDistanceRange: true,
+          };
+        }
+
         const clinicDistance = getDistanceInMiles(
           {
             lat: userLocation.lat,
