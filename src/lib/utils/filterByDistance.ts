@@ -17,8 +17,6 @@ const filterClinicsByDistance = async ({
 }: FilterParams): Promise<ProvidersItemSchema[]> => {
   const userLocation: UserLocation | null = await getZipCodeByZip(zipCode);
 
-  console.log(statesClinicsData[0].data[0]);
-
   if (!userLocation) {
     return statesClinicsData.flatMap(stateData => stateData.data);
   }

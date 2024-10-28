@@ -43,7 +43,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
   const { dataNotesStorage, getNotesStoredData } = useNotesLocalStorage();
   const { dataStorage, getStoredData, saveStorageData } = useLocalStorage();
 
-  const [showAllResults, setShowAllResults] = useState(false);
+  const [showAllResults, setShowAllResults] = useState(true);
 
   const [allAPIClinicsByState, setAllAPIClinicsByState] = useState<
     ClinicsGroupByState[]
@@ -72,9 +72,6 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
       (async () => {
         const storedData = await getStoredData();
         const apiCacheData = storedData?.providers;
-        if (!storedData?.filters?.providerDistance) {
-          setShowAllResults(true);
-        }
         if (apiCacheData) {
           orderAndFilterInitialData(apiCacheData);
         }
@@ -128,6 +125,10 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     const groupedByStateAndDistanceResult = howFarCanTravel
       ? await groupByStateAndDistance(allClinicsByState, howFarCanTravel)
       : allClinicsByState;
+
+    if (filters?.providerDistance) {
+      setShowAllResults(false);
+    }
 
     const filteredClinics = filters
       ? await filterProvidersClinics(
@@ -213,13 +214,6 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
 
       const howFarCanTravel = filters.providerDistance?.value;
       const weeksPregnant = dataStorage?.userResponse?.weeksPregnant;
-
-      if (filters?.providerDistance) {
-        setShowAllResults(false);
-      }
-      if (Object.keys(filters).length === 0) {
-        setShowAllResults(true);
-      }
 
       const filteredClinics = await applyAllFilters(
         allAPIClinicsByState,

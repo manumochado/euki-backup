@@ -45,16 +45,16 @@ export const filterProvidersClinics = async (
     if (weeksPregnant) {
       const filteredClinic = clinicGroup.data.filter(clinic => {
         const weeksPregnantNumber = Number(weeksPregnant);
-        const overallLmpNumber = Number(clinic.services.overallLmp);
+        const clinicOverallLmpNumber = Number(clinic.services.overallLmp);
         const isTeleProvider = clinic.providerType === 'teleProvider';
         if (isTeleProvider) {
           return true;
         }
 
         if (weeksPregnantNumber > 12) {
-          return overallLmpNumber > 12;
+          return clinicOverallLmpNumber > 12;
         } else {
-          return weeksPregnantNumber <= overallLmpNumber;
+          return weeksPregnantNumber <= clinicOverallLmpNumber;
         }
       });
 
@@ -66,19 +66,6 @@ export const filterProvidersClinics = async (
     return clinicGroup;
   });
 
-  console.log('__filterB__');
-  console.log('__filterB__');
-  console.log('__filterB__');
-  console.log('__filterB__');
-  console.log('__filterB__');
-  console.log(
-    '__filterB__',
-    JSON.stringify(filterByWeeksPregnant[0].data.length),
-  );
-  console.log('__filterB__');
-  console.log('__filterB__');
-  console.log('__filterB__');
-  console.log('__filterB__');
 
   const filteredClinics = filterByWeeksPregnant.map(clinicGroup => {
     const filteredClinic = clinicGroup.data.filter(clinic => {
