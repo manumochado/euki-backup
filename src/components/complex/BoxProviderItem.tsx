@@ -94,7 +94,7 @@ const CreateServices = (props: {
 }) => {
   const { translations } = useContext(LocalizationContext);
   const { services, providerType } = props;
-  const { surgical, medicalByMail } = services;
+  const { surgical, medicalByMail, medLmp } = services;
 
   return (
     <View>
@@ -125,7 +125,7 @@ const CreateServices = (props: {
       )}
 
       {providerType === 'provider' &&
-        (surgical === true || medicalByMail === true) && (
+        (surgical === true || medicalByMail === true || medLmp > 0) && (
           <View style={[styles.inlineItems, styles.service]}>
             <Icon
               size={24}
@@ -133,7 +133,7 @@ const CreateServices = (props: {
               color={Colors.light.secondary}
             />
             <Text>{translations.medication_abortion_preview}</Text>
-            {surgical && (
+            {(surgical || medLmp > 0) && (
               <Icon size={24} name="in-clinic" color={Colors.light.secondary} />
             )}
             {medicalByMail && (
