@@ -28,9 +28,14 @@ type LawsBoxProps = {
   telemedicine?: {
     legal: boolean;
   };
+  fromZipCode?: boolean;
 };
 
-const LawsBox: FC<LawsBoxProps> = ({ state, telemedicine }) => {
+const LawsBox: FC<LawsBoxProps> = ({
+  state,
+  telemedicine,
+  fromZipCode = false,
+}) => {
   const navigation = useNavigation();
   const RenderNodeSize16 = HtmlRenderBySizeFN(16, navigation);
 
@@ -177,7 +182,9 @@ const LawsBox: FC<LawsBoxProps> = ({ state, telemedicine }) => {
 
   return (
     <View>
-      <Text>{translations.carenav_question_2_restrictions}</Text>
+      {fromZipCode && (
+        <Text>{translations.carenav_question_2_restrictions}</Text>
+      )}
       <AlertBox className="mt-5" title={getTitleText()}>
         {telemedicine && !telemedicine.legal && (
           <View style={styles.warningItem}>

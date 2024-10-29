@@ -108,7 +108,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
 
           {isValidZipCode && userLocation && (
             <>
-              <LawsBox state={userLocation.state_name} />
+              <LawsBox state={userLocation.state_name} fromZipCode={true} />
               <View style={styles.separator} />
             </>
           )}
