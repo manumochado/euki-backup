@@ -97,7 +97,7 @@ const LawsBox: FC<LawsBoxProps> = ({
         if (gestationalLimitResult) {
           const [, data] = gestationalLimitResult;
           setLimit({
-            week: data.banned_after_weeks_since_LMP || 0,
+            week: data.banned_after_weeks_since_LMP,
             day: 0,
           });
 
@@ -260,6 +260,25 @@ const LawsBox: FC<LawsBoxProps> = ({
             </TouchableOpacity>
           </View>
         </View>
+
+        {limit?.week === undefined && (
+          <View style={styles.warningItem}>
+            <View style={styles.warningIcon}>
+              <Icon
+                name="warning"
+                size={16}
+                color={Colors.light.warningYellow}
+              />
+            </View>
+
+            <View style={styles.phoneContainer}>
+              <Text>
+                {extractMainText(translations.some_legal_risks_norestrictions)}
+              </Text>
+            </View>
+          </View>
+        )}
+
         <View style={styles.updateText}>
           <Text>
             {dateUpdated != null

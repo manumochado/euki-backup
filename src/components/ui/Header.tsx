@@ -38,7 +38,10 @@ const AppHeader: FC<AppHeaderProps> = ({
       if (navLink === 'backToNative') {
         NativeModules.EukiNavigation.dismiss();
       } else {
-        navigation.navigate(navLink);
+        const currentRoute =
+          navigation.getState().routes[navigation.getState().routes.length - 1]
+            .name;
+        navigation.navigate(navLink, { from: currentRoute });
       }
     } else {
       navigation.goBack();

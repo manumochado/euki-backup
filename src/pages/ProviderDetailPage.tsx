@@ -1,9 +1,10 @@
-import { useContext, useState } from 'react';
+import { useCallback, useContext, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import {
   RouteProp,
   NavigationProp,
   useNavigation,
+  useFocusEffect,
 } from '@react-navigation/native';
 import Colors from '@/lib/constants/Colors';
 import { LANGUAGE_API } from '@/lib/constants/envConstants';
@@ -36,6 +37,7 @@ import LawsBox from '@/components/complex/LawsBox';
 import { USA_STATES } from '@/lib/constants/usaStates';
 import ModalComponent from '@/components/ui/Modal';
 import { customRound } from '@/lib/utils/helper';
+import useLocalStorage from '@/lib/hooks/useLocalStorage';
 
 export type ProviderDetailPageSchema = {
   name: string;
@@ -104,13 +106,26 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
   const stateFullName = USA_STATES[state as keyof typeof USA_STATES];
   const abortionCost = data?.maxCostPills ?? data?.costPills;
 
-  const handleOnOverlayClose = () => {
-    setShowNotes(!showNotes);
-  };
+  const { dataStorage, getStoredData } = useLocalStorage();
+
+  const storedClinic = dataStorage?.providers?.clinics?.find(clinic => {
+    return clinic.urlSlug === urlSlug;
+  });
 
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [modalTitle, setModalTitle] = useState('');
   const [modalLabel, setModalLabel] = useState('');
+
+  useFocusEffect(
+    useCallback(() => {
+      getStoredData();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []),
+  );
+
+  const handleOnOverlayClose = () => {
+    setShowNotes(!showNotes);
+  };
 
   const handleModalLinkPress = () => {
     handleToggleModal();
@@ -151,16 +166,16 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
           onOverlayClose={handleOnOverlayClose}
         />
       )}
-      <AppHeader title={translations.nav_bar_providers} />
+      <AppHeader navLink="providers" title={translations.nav_bar_providers} />
       <ScrollView>
         <View style={styles.content}>
           <View style={[styles.header]}>
             <View className="basis-11/12">
-              <Text size={20}>{data?.name}</Text>
+              <Text size={20}>{storedClinic?.name ?? data?.name}</Text>
               <Text>
-                {data?.isVirtual
+                {storedClinic?.providerType === 'teleProvider'
                   ? translations.online_provider
-                  : data?.location}
+                  : storedClinic?.location ?? data?.location}
                 {typeof distance === 'number' &&
                   !isNaN(distance) &&
                   distance !== 99999 && (
@@ -185,12 +200,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
             </View> */}
           </View>
 
-          {/* {data?.legalStatus === 'extraLegal' && (
-          )} */}
-
           <View className="pt-5 mt-4">
-            <Text>{providerType}</Text>
-            <Text>{data?.state}</Text>
             <LawsBox
               state={
                 providerType === 'teleProvider'
@@ -205,14 +215,14 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
             />
           </View>
 
-          {data && (
+          {storedClinic && (
             <View style={[styles.boxBorderTop]}>
               <Text className="text-center" size={20}>
                 {translations.abortion_services_header_provider_page}
               </Text>
               <View className="mt-3">
                 <CreateServices
-                  services={data.services}
+                  services={storedClinic?.services ?? data?.services}
                   providerType={providerType}
                 />
               </View>
@@ -414,12 +424,14 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                 </View>
               )}
 
-              {data?.about && (
+              {storedClinic?.services.additionalInfo && (
                 <View className="mt-4">
                   <Text size={14} color={Colors.Gray2}>
                     {translations.about_provider_header}
                   </Text>
-                  <Text>{data?.about}</Text>
+                  <Text>
+                    {storedClinic?.services.additionalInfo ?? data?.about}
+                  </Text>
                 </View>
               )}
             </View>

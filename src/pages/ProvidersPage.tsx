@@ -33,9 +33,14 @@ import useLocalStorage, { FiltersSchema } from '@/lib/hooks/useLocalStorage';
 
 type ProvidersPageProps = {
   navigation: NavigationProp<any>;
+  route: {
+    params?: {
+      from?: string;
+    };
+  };
 };
 
-const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
+const ProvidersPage = ({ navigation, route }: ProvidersPageProps) => {
   const { translations } = useContext(LocalizationContext);
 
   const { dataUserDataStorage, saveUserDataStorage, getUserDataStoredData } =
@@ -44,6 +49,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
   const { dataStorage, getStoredData, saveStorageData } = useLocalStorage();
 
   const [showAllResults, setShowAllResults] = useState(true);
+  const [previousRoute, setPreviousRoute] = useState(route.params?.from);
 
   const [allAPIClinicsByState, setAllAPIClinicsByState] = useState<
     ClinicsGroupByState[]
@@ -122,12 +128,18 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     howFarCanTravel?: string,
     weeksPregnant?: string,
   ): Promise<ClinicsGroupByState[]> => {
+    setShowAllResults(true);
     const groupedByStateAndDistanceResult = howFarCanTravel
       ? await groupByStateAndDistance(allClinicsByState, howFarCanTravel)
       : allClinicsByState;
 
+    // If the user is applying a distance filter, we need to check if the previous route was the provider detail page.
     if (filters?.providerDistance) {
-      setShowAllResults(false);
+      if (previousRoute === 'providerDetail') {
+        setPreviousRoute('');
+      } else {
+        setShowAllResults(false);
+      }
     }
 
     const filteredClinics = filters

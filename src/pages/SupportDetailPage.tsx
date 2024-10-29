@@ -141,7 +141,15 @@ const SupportDetailPage = ({ route }: SupportDetailPageProps) => {
                   <Text size={14} color={Colors.Gray2}>
                     {translations.support_website_header}
                   </Text>
-                  <Text color={Colors.light.primary}>{data?.website}</Text>
+                  <Text
+                    onPress={() => {
+                      navigation.navigate('WebViewPage', {
+                        url: data?.website,
+                      });
+                    }}
+                    color={Colors.light.primary}>
+                    {data?.website}
+                  </Text>
                 </View>
               )}
 

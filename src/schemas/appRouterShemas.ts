@@ -1,7 +1,9 @@
 import { ProvidersItemSchema } from '@/components/complex/BoxProviderItem';
 
 export type AppRootShema = {
-  providers: undefined;
+  providers: {
+    from?: string;
+  };
   support: undefined;
   providerDetail: {
     urlSlug: string;
