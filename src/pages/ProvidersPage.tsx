@@ -166,8 +166,6 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     state?: string,
     distance?: number,
   ): void => {
-    console.log('jejejeje');
-    console.log(state);
     navigation.navigate('providerDetail', {
       urlSlug,
       providerType,

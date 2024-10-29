@@ -86,7 +86,6 @@ const renderUpdatedText = (
 
 const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
   const navigation = useNavigation<any>();
-  const RenderNodeSize16 = HtmlRenderBySizeFN(16, navigation);
 
   const { translations } = useContext(LocalizationContext);
   const { params } = route;
@@ -113,6 +112,10 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
   const [modalTitle, setModalTitle] = useState('');
   const [modalLabel, setModalLabel] = useState('');
 
+  const handleModalLinkPress = () => {
+    handleToggleModal();
+  };
+
   const handleToggleModal = (): void => {
     setIsModalVisible(!isModalVisible);
   };
@@ -122,6 +125,12 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
     setModalTitle(titleKey);
     setModalLabel(titleLabel);
   };
+
+  const RenderNodeSize16 = HtmlRenderBySizeFN(
+    16,
+    navigation,
+    handleModalLinkPress,
+  );
 
   if (isLoading) {
     return <LoadingScreen />;
@@ -152,22 +161,23 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                 {data?.isVirtual
                   ? translations.online_provider
                   : data?.location}
-
-                {distance && (
-                  <Text
-                    color={Colors.light.primary}
-                    onPress={() => {
-                      openModal(
-                        translations.definition_overlay_distancecalc_header,
-                        translations.definition_overlay_distancecalc_copy,
-                      );
-                    }}>
-                    {' '}
-                    {translations.formatString(translations.distance_calc, {
-                      miles: customRound(distance),
-                    })}
-                  </Text>
-                )}
+                {typeof distance === 'number' &&
+                  !isNaN(distance) &&
+                  distance !== 99999 && (
+                    <Text
+                      color={Colors.light.primary}
+                      onPress={() => {
+                        openModal(
+                          translations.definition_overlay_distancecalc_header,
+                          translations.definition_overlay_distancecalc_copy,
+                        );
+                      }}>
+                      {' '}
+                      {translations.formatString(translations.distance_calc, {
+                        miles: customRound(distance),
+                      })}
+                    </Text>
+                  )}
               </Text>
             </View>
             {/* <View className="basis-1/12">

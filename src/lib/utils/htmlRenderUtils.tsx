@@ -1,7 +1,11 @@
 import { Text } from '@/components/ui/CustomText';
 import Colors from '@/lib/constants/Colors';
 
-export const HtmlRenderBySizeFN = (size: number = 16, navigation: any) => {
+export const HtmlRenderBySizeFN = (
+  size: number = 16,
+  navigation: any,
+  onLinkPress?: () => void,
+) => {
   const renderHtmlAsText = (
     node: any,
     index: number,
@@ -27,6 +31,7 @@ export const HtmlRenderBySizeFN = (size: number = 16, navigation: any) => {
       return (
         <Text
           onPress={() => {
+            onLinkPress?.();
             navigation.navigate('WebViewPage', {
               url: node.attribs.href,
             });

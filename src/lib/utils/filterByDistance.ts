@@ -26,7 +26,7 @@ const filterClinicsByDistance = async ({
   const userCanTravel = distanceInMiles !== 0;
   const teleProvidersSetting = userCanTravel
     ? { distance: 99999, inDistanceRange: false }
-    : { distance: -1, inDistanceRange: true };
+    : { distance: 0, inDistanceRange: true };
 
   statesClinicsData.forEach(stateData => {
     const clinicsWithDistance = stateData.data.map(clinic => {
@@ -61,7 +61,11 @@ const filterClinicsByDistance = async ({
     allClinics = [...allClinics, ...clinicsWithDistance];
   });
 
-  return allClinics.sort((a, b) => a.distance! - b.distance!);
+  const uniqueClinics = Array.from(
+    new Map(allClinics.map(clinic => [clinic.id, clinic])).values(),
+  );
+
+  return uniqueClinics.sort((a, b) => a.distance! - b.distance!);
 };
 
 export default filterClinicsByDistance;

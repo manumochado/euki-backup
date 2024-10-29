@@ -132,15 +132,15 @@ export const filterProvidersClinics = async (
       }
       // End No visit required
 
-      return (
+      const isFiltered =
         isHasNotes ||
         isMedicationAbortion ||
         isInClinicAbortion ||
         isInClinicVisit ||
         isVirtualVisit ||
-        isNoVisitRequired
-        // isWeeksPregnant
-      );
+        isNoVisitRequired;
+
+      return isFiltered;
     });
 
     return {
