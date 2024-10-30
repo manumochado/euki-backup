@@ -48,10 +48,12 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
   const [allAPIClinicsByState, setAllAPIClinicsByState] = useState<
     ClinicsGroupByState[]
   >([]);
-  const [allClinicsFilter, setAllClinicsFilter] = useState<
-    ClinicsGroupByState[]
-  >([]);
   const [isLoading, setIsLoading] = useState(false);
+
+  const [separatedLists, setSeparatedLists] = useState<{
+    inRange: ClinicsGroupByState[];
+    outOfRange: ClinicsGroupByState[];
+  }>({ inRange: [], outOfRange: [] });
 
   useFocusEffect(
     useCallback(() => {
@@ -138,7 +140,31 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
         )
       : groupedByStateAndDistanceResult;
 
-    return filteredClinics;
+    const separated = filteredClinics.reduce(
+      (acc, section) => {
+        const inRangeItems = section.data.filter(item => item.inDistanceRange);
+        const outOfRangeItems = section.data.filter(
+          item => !item.inDistanceRange,
+        );
+
+        if (inRangeItems.length > 0) {
+          acc.inRange.push({ ...section, data: inRangeItems });
+        }
+        if (outOfRangeItems.length > 0) {
+          acc.outOfRange.push({ ...section, data: outOfRangeItems });
+        }
+        return acc;
+      },
+      {
+        inRange: [] as ClinicsGroupByState[],
+        outOfRange: [] as ClinicsGroupByState[],
+      },
+    );
+
+    setSeparatedLists(separated);
+    return showAllResults
+      ? [...separated.inRange, ...separated.outOfRange]
+      : separated.inRange;
   };
 
   const orderAndFilterInitialData = async (
@@ -150,14 +176,12 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     const weeksPregnant = storedData?.userResponse?.weeksPregnant;
 
     setAllAPIClinicsByState(allClinicsByState);
-    const filteredClinics = await applyAllFilters(
+    await applyAllFilters(
       allClinicsByState,
       storedData?.filters,
       howFarCanTravel,
       weeksPregnant,
     );
-
-    setAllClinicsFilter(filteredClinics);
   };
 
   const handleOnPressProvider = (
@@ -191,16 +215,17 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     setShowAllResults(true);
   };
 
-  const renderFooterList = () => {
-    if (isFetchingProviders) {
-      return <LoadingScreen style={styles.loading} />;
-    } else if (!showAllResults) {
+  const renderFooterComponent = () => {
+    if (!showAllResults && separatedLists.outOfRange.length > 0) {
       return (
         <TouchableOpacity
           style={styles.moreResults}
           onPress={handleOnPressMoreResults}>
           <Text size={14} weight="bold" color={Colors.light.primary}>
-            {translations.more_results.toLocaleUpperCase()}
+            {`${translations.more_results.toLocaleUpperCase()} (${separatedLists.outOfRange.reduce(
+              (acc, section) => acc + section.data.length,
+              0,
+            )})`}
           </Text>
         </TouchableOpacity>
       );
@@ -218,14 +243,12 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
       const howFarCanTravel = filters.providerDistance?.value;
       const weeksPregnant = dataStorage?.userResponse?.weeksPregnant;
 
-      const filteredClinics = await applyAllFilters(
+      await applyAllFilters(
         allAPIClinicsByState,
         filters,
         howFarCanTravel,
         weeksPregnant,
       );
-
-      setAllClinicsFilter(filteredClinics);
     } catch (error) {
       console.error('Error:', error);
     } finally {
@@ -238,6 +261,56 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
   }
 
   const MemoizedBoxProviderItem = memo(BoxProviderItem);
+
+  // const renderItem = ({
+  //   item,
+  //   section,
+  // }: {
+  //   item: ProvidersItemSchema;
+  //   section: ClinicsGroupByState;
+  // }) => {
+  //   const stateName = Array.isArray(section.data[0].state)
+  //     ? section.data[0].state[0].toString()
+  //     : section.state.toString();
+
+  //   return (
+  //     <MemoizedBoxProviderItem
+  //       onPress={handleOnPressProvider}
+  //       note={dataNotesStorage[item.id]}
+  //       provider={item}
+  //       state={section.state as string}
+  //       stateName={stateName}
+  //     />
+  //   );
+  // };
+
+  const renderSectionHeader = ({
+    section: { state, data },
+  }: {
+    section: ClinicsGroupByState;
+  }) => {
+    return (
+      <View>
+        {data.length > 0 && (
+          <AlertBox
+            style={styles.alertBox}
+            type="success"
+            title={
+              state === 'NA'
+                ? translations.national_header
+                : state === 'Nearest'
+                ? translations.other_options_header
+                : USA_STATES[state]
+            }>
+            {state === 'NA' && <Text>{translations.national_copy}</Text>}
+            {state === 'Nearest' && (
+              <Text>{translations.other_options_copy}</Text>
+            )}
+          </AlertBox>
+        )}
+      </View>
+    );
+  };
 
   return (
     <View style={styles.container}>
@@ -252,35 +325,19 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
       <SectionList
         windowSize={5}
         initialNumToRender={10}
-        maxToRenderPerBatch={20}
-        sections={allClinicsFilter}
+        maxToRenderPerBatch={5}
+        updateCellsBatchingPeriod={50}
+        removeClippedSubviews={true}
+        onEndReachedThreshold={0.5}
+        sections={
+          showAllResults
+            ? [...separatedLists.inRange, ...separatedLists.outOfRange]
+            : separatedLists.inRange
+        }
         keyExtractor={(item, index) => `${item.id}-${index}`}
-        renderSectionHeader={({ section: { state, data } }) => (
-          <View>
-            {data.length > 0 && (
-              <AlertBox
-                style={styles.alertBox}
-                type="success"
-                title={
-                  state === 'NA'
-                    ? translations.national_header
-                    : state === 'Nearest'
-                    ? translations.other_options_header
-                    : USA_STATES[state]
-                }>
-                {state === 'NA' && <Text>{translations.national_copy}</Text>}
-                {state === 'Nearest' && (
-                  <Text>{translations.other_options_copy}</Text>
-                )}
-              </AlertBox>
-            )}
-          </View>
-        )}
+        renderSectionHeader={renderSectionHeader}
+        ListFooterComponent={renderFooterComponent}
         renderItem={({ item, section }) => {
-          // const stateName = Array.isArray(section.data[0].state)
-          //   ? section.data[0].state[0].toString()
-          //   : section.state.toString();
-
           return item.inDistanceRange || showAllResults ? (
             <MemoizedBoxProviderItem
               onPress={handleOnPressProvider}
@@ -291,7 +348,6 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
             />
           ) : null;
         }}
-        ListFooterComponent={renderFooterList}
       />
     </View>
   );

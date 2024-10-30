@@ -108,6 +108,9 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
       <SectionList
         sections={allSupportsFilter}
         keyExtractor={(item, index) => `${item.id}-${index}`}
+        bounces={true}
+        alwaysBounceVertical={true}
+        showsVerticalScrollIndicator={true}
         renderSectionHeader={({ section: { state } }) => (
           <AlertBox
             style={styles.alertBox}

@@ -38,7 +38,6 @@ import { USA_STATES } from '@/lib/constants/usaStates';
 import ModalComponent from '@/components/ui/Modal';
 import { customRound } from '@/lib/utils/helper';
 import useLocalStorage from '@/lib/hooks/useLocalStorage';
-import { UserLocation } from '@/lib/utils/types';
 
 export type ProviderDetailPageSchema = {
   name: string;
