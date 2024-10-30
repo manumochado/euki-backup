@@ -91,7 +91,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
 
   const { translations } = useContext(LocalizationContext);
   const { params } = route;
-  const { providerType, urlSlug, state, distance } = params;
+  const { providerType, urlSlug, state, distance, stateName } = params;
 
   const [showNotes, setShowNotes] = useState<boolean>(false);
 
@@ -204,7 +204,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
             <LawsBox
               state={
                 providerType === 'teleProvider'
-                  ? stateFullName
+                  ? stateFullName || stateName || ''
                   : USA_STATES[data?.state as keyof typeof USA_STATES]
               }
               telemedicine={

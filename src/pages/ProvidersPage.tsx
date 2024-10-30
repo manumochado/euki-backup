@@ -33,14 +33,9 @@ import useLocalStorage, { FiltersSchema } from '@/lib/hooks/useLocalStorage';
 
 type ProvidersPageProps = {
   navigation: NavigationProp<any>;
-  route: {
-    params?: {
-      from?: string;
-    };
-  };
 };
 
-const ProvidersPage = ({ navigation, route }: ProvidersPageProps) => {
+const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
   const { translations } = useContext(LocalizationContext);
 
   const { dataUserDataStorage, saveUserDataStorage, getUserDataStoredData } =
@@ -49,7 +44,6 @@ const ProvidersPage = ({ navigation, route }: ProvidersPageProps) => {
   const { dataStorage, getStoredData, saveStorageData } = useLocalStorage();
 
   const [showAllResults, setShowAllResults] = useState(true);
-  const [previousRoute, setPreviousRoute] = useState(route.params?.from);
 
   const [allAPIClinicsByState, setAllAPIClinicsByState] = useState<
     ClinicsGroupByState[]
@@ -128,18 +122,12 @@ const ProvidersPage = ({ navigation, route }: ProvidersPageProps) => {
     howFarCanTravel?: string,
     weeksPregnant?: string,
   ): Promise<ClinicsGroupByState[]> => {
-    setShowAllResults(true);
     const groupedByStateAndDistanceResult = howFarCanTravel
       ? await groupByStateAndDistance(allClinicsByState, howFarCanTravel)
       : allClinicsByState;
 
-    // If the user is applying a distance filter, we need to check if the previous route was the provider detail page.
     if (filters?.providerDistance) {
-      if (previousRoute === 'providerDetail') {
-        setPreviousRoute('');
-      } else {
-        setShowAllResults(false);
-      }
+      setShowAllResults(false);
     }
 
     const filteredClinics = filters
@@ -177,12 +165,15 @@ const ProvidersPage = ({ navigation, route }: ProvidersPageProps) => {
     providerType: string,
     state?: string,
     distance?: number,
+    stateName?: string,
   ): void => {
+    console.log('provider----------', stateName);
     navigation.navigate('providerDetail', {
       urlSlug,
       providerType,
       state,
       distance,
+      stateName,
     });
   };
 
@@ -285,16 +276,21 @@ const ProvidersPage = ({ navigation, route }: ProvidersPageProps) => {
             )}
           </View>
         )}
-        renderItem={({ item, section }) =>
-          item.inDistanceRange || showAllResults ? (
+        renderItem={({ item, section }) => {
+          const stateName = Array.isArray(section.data[0].state)
+            ? section.data[0].state[0].toString()
+            : section.state.toString();
+
+          return item.inDistanceRange || showAllResults ? (
             <MemoizedBoxProviderItem
               onPress={handleOnPressProvider}
               note={dataNotesStorage[item.id]}
               provider={item}
               state={section.state as string}
+              stateName={stateName}
             />
-          ) : null
-        }
+          ) : null;
+        }}
         ListFooterComponent={renderFooterList}
       />
     </View>

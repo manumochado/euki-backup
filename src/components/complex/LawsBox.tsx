@@ -115,7 +115,11 @@ const LawsBox: FC<LawsBoxProps> = ({
 
         if (minorsResult) {
           const [, data] = minorsResult;
-          setParentConsentRequired(data.parental_consent_required || false);
+          setParentConsentRequired(
+            data.parental_notification_required ||
+              data.parental_consent_required ||
+              false,
+          );
         } else {
           setParentConsentRequired(null);
         }
@@ -167,7 +171,9 @@ const LawsBox: FC<LawsBoxProps> = ({
   };
 
   const gestationalLimitText = (): string => {
-    const weeksParsedTonumber = Number(limit?.week || 0);
+    const weeksParsedTonumber = Number(limit?.week || undefined);
+
+    console.log('weeksParsedTonumberXXXX', weeksParsedTonumber);
 
     if (weeksParsedTonumber !== 99) {
       return `${translations.some_legal_risks_state_GA_limit_viability
@@ -198,27 +204,66 @@ const LawsBox: FC<LawsBoxProps> = ({
             <Text>{translations.some_legal_risks_shield_laws_copy}</Text>
           </View>
         )}
-        <View style={styles.warningItem}>
-          <View style={styles.warningIcon}>
-            <Icon name="warning" size={16} color={Colors.light.warningYellow} />
+
+        {((telemedicine && telemedicine.legal && limit?.week !== undefined) ||
+          (!telemedicine && limit?.week !== undefined)) && (
+          <View style={styles.warningItem}>
+            <View style={styles.warningIcon}>
+              <Icon
+                name="warning"
+                size={16}
+                color={Colors.light.warningYellow}
+              />
+            </View>
+            <Text>{gestationalLimitText()}</Text>
           </View>
-          <Text>{gestationalLimitText()}</Text>
-        </View>
-        <View style={styles.warningItem}>
-          <View style={styles.warningIcon}>
-            <Icon name="warning" size={16} color={Colors.light.warningYellow} />
-          </View>
-          <HTMLView
-            renderNode={RenderNodeSize16}
-            value={`<p>${translations.formatString(
-              translations.some_legal_risks_waiting_copy,
-              {
-                hours: waitingPeriod || 0,
-              },
-            )}</p>`}
-          />
-        </View>
-        {parentConsentRequired && (
+        )}
+
+        {((telemedicine && telemedicine.legal && limit?.week !== undefined) ||
+          (!telemedicine && limit?.week !== undefined)) &&
+          limit?.week !== 0 && (
+            <View style={styles.warningItem}>
+              <View style={styles.warningIcon}>
+                <Icon
+                  name="warning"
+                  size={16}
+                  color={Colors.light.warningYellow}
+                />
+              </View>
+              <HTMLView
+                renderNode={RenderNodeSize16}
+                value={`<p>${translations.formatString(
+                  translations.some_legal_risks_waiting_copy,
+                  {
+                    hours: waitingPeriod || 0,
+                  },
+                )}</p>`}
+              />
+            </View>
+          )}
+
+        {((telemedicine && telemedicine.legal) || !telemedicine) &&
+          limit?.week === undefined && (
+            <View style={styles.warningItem}>
+              <View style={styles.warningIcon}>
+                <Icon
+                  name="warning"
+                  size={16}
+                  color={Colors.light.warningYellow}
+                />
+              </View>
+
+              <View style={styles.phoneContainer}>
+                <Text>
+                  {extractMainText(
+                    translations.some_legal_risks_norestrictions,
+                  )}
+                </Text>
+              </View>
+            </View>
+          )}
+
+        {parentConsentRequired && limit?.week !== 0 && (
           <View style={styles.warningItem}>
             <View style={styles.warningIcon}>
               <Icon
@@ -260,24 +305,6 @@ const LawsBox: FC<LawsBoxProps> = ({
             </TouchableOpacity>
           </View>
         </View>
-
-        {limit?.week === undefined && (
-          <View style={styles.warningItem}>
-            <View style={styles.warningIcon}>
-              <Icon
-                name="warning"
-                size={16}
-                color={Colors.light.warningYellow}
-              />
-            </View>
-
-            <View style={styles.phoneContainer}>
-              <Text>
-                {extractMainText(translations.some_legal_risks_norestrictions)}
-              </Text>
-            </View>
-          </View>
-        )}
 
         <View style={styles.updateText}>
           <Text>

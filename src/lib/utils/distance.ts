@@ -27,5 +27,13 @@ export const getDistanceInMiles = (
 
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 
-  return R * c;
+  let distance = R * c * 1.2;
+
+  if (distance < 10) {
+    distance = distance < 7.5 ? 5 : 10;
+  } else {
+    distance = Math.ceil(distance / 10) * 10;
+  }
+
+  return distance;
 };

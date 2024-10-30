@@ -24,6 +24,7 @@ export type ProvidersItemSchema = {
   longitude?: number;
   distance?: number;
   inDistanceRange?: boolean;
+  stateName?: string;
 };
 
 interface BoxProviderItemProps {
@@ -31,6 +32,7 @@ interface BoxProviderItemProps {
   state?: string;
   onPress?: Function;
   note?: string;
+  stateName?: string;
 }
 
 const BoxProviderItem: FC<BoxProviderItemProps> = (
@@ -38,15 +40,17 @@ const BoxProviderItem: FC<BoxProviderItemProps> = (
 ) => {
   const { translations } = useContext(LocalizationContext);
 
-  const { provider, onPress, note, state } = props;
+  const { provider, onPress, note, state, stateName } = props;
 
   const handleOnpress = (): void => {
+    console.log('provider', provider);
     onPress &&
       onPress(
         provider.urlSlug,
         provider.providerType,
         state,
         provider.distance,
+        stateName,
       );
   };
 
