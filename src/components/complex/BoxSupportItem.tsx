@@ -17,7 +17,7 @@ export type SupportItemSchema = {
   urlSlug: string;
   notes?: string;
   state?: keyof typeof USA_STATES;
-  stateName?: string;
+  stateName?: string[];
 };
 
 interface BoxSuppportItemProps {

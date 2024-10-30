@@ -277,9 +277,9 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
           </View>
         )}
         renderItem={({ item, section }) => {
-          const stateName = Array.isArray(section.data[0].state)
-            ? section.data[0].state[0].toString()
-            : section.state.toString();
+          // const stateName = Array.isArray(section.data[0].state)
+          //   ? section.data[0].state[0].toString()
+          //   : section.state.toString();
 
           return item.inDistanceRange || showAllResults ? (
             <MemoizedBoxProviderItem
@@ -287,7 +287,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
               note={dataNotesStorage[item.id]}
               provider={item}
               state={section.state as string}
-              stateName={stateName}
+              stateName={item.state}
             />
           ) : null;
         }}

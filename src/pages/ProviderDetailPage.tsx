@@ -1,4 +1,4 @@
-import { useCallback, useContext, useState } from 'react';
+import { useCallback, useContext, useState, useEffect } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import {
   RouteProp,
@@ -38,6 +38,7 @@ import { USA_STATES } from '@/lib/constants/usaStates';
 import ModalComponent from '@/components/ui/Modal';
 import { customRound } from '@/lib/utils/helper';
 import useLocalStorage from '@/lib/hooks/useLocalStorage';
+import { UserLocation } from '@/lib/utils/types';
 
 export type ProviderDetailPageSchema = {
   name: string;
@@ -94,6 +95,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
   const { providerType, urlSlug, state, distance, stateName } = params;
 
   const [showNotes, setShowNotes] = useState<boolean>(false);
+  const [stateNameText, setStateNameText] = useState('');
 
   const getProviderFn =
     providerType === 'provider'
@@ -106,7 +108,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
   const stateFullName = USA_STATES[state as keyof typeof USA_STATES];
   const abortionCost = data?.maxCostPills ?? data?.costPills;
 
-  const { dataStorage, getStoredData } = useLocalStorage();
+  const { dataStorage, getStoredData, getByKey } = useLocalStorage();
 
   const storedClinic = dataStorage?.providers?.clinics?.find(clinic => {
     return clinic.urlSlug === urlSlug;
@@ -122,6 +124,39 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []),
   );
+
+  useEffect(() => {
+    const getData = async () => {
+      if (providerType === 'teleProvider') {
+        if (stateFullName) {
+          setStateNameText(stateFullName);
+          return; // Evita continuar si `stateFullName` ya está definido
+        }
+        if (stateName) {
+          const userLocation = await getByKey('userLocation');
+
+          const stateMatched = stateName.find(
+            state =>
+              state.toLowerCase() === userLocation.state_name.toLowerCase(),
+          );
+
+          if (stateMatched) {
+            setStateNameText(stateMatched);
+          } else {
+            setStateNameText(stateName[0]);
+          }
+          return; // Evita la llamada final si `stateMatched` o `stateName[0]` ya se estableció
+        }
+      }
+
+      // Este ajuste solo se aplicará si el `providerType` no es 'teleProvider'
+      setStateNameText(
+        USA_STATES[data?.state as keyof typeof USA_STATES] || '',
+      );
+    };
+
+    getData();
+  }, [providerType, stateFullName, stateName, data, getByKey]);
 
   const handleOnOverlayClose = () => {
     setShowNotes(!showNotes);
@@ -202,11 +237,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
 
           <View className="pt-5 mt-4">
             <LawsBox
-              state={
-                providerType === 'teleProvider'
-                  ? stateFullName || stateName || ''
-                  : USA_STATES[data?.state as keyof typeof USA_STATES]
-              }
+              state={stateNameText}
               telemedicine={
                 providerType !== 'provider'
                   ? { legal: data?.legalStatus === 'legal' }

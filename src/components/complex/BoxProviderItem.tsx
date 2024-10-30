@@ -32,7 +32,7 @@ interface BoxProviderItemProps {
   state?: string;
   onPress?: Function;
   note?: string;
-  stateName?: string;
+  stateName?: string[];
 }
 
 const BoxProviderItem: FC<BoxProviderItemProps> = (

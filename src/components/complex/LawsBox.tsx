@@ -221,7 +221,8 @@ const LawsBox: FC<LawsBoxProps> = ({
 
         {((telemedicine && telemedicine.legal && limit?.week !== undefined) ||
           (!telemedicine && limit?.week !== undefined)) &&
-          limit?.week !== 0 && (
+          limit?.week !== 0 &&
+          waitingPeriod && (
             <View style={styles.warningItem}>
               <View style={styles.warningIcon}>
                 <Icon

@@ -11,6 +11,7 @@ import { LocalizationContext } from '@/components/ui/Translations';
 import { getZipCodeByZip } from '../../../lib/data/dbQueries';
 import type { UserLocation } from '../../../lib/utils/types';
 import LawsBox from '../LawsBox';
+import useLocalStorage from '@/lib/hooks/useLocalStorage';
 
 type InitialFormQ2Props = {
   onNextPage?: (stepValue?: KeyValueType) => void;
@@ -23,6 +24,8 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
   const [zipCode, setZipCode] = useState('');
   const [userLocation, setUserLocation] = useState<UserLocation | null>(null);
   const [zipError, setZipError] = useState<string>('');
+
+  const { saveWithKey } = useLocalStorage();
 
   const validateZipCode = useCallback(
     async (zip: string) => {
@@ -38,11 +41,13 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
 
       try {
         const location: UserLocation = await getZipCodeByZip(zip);
+
         if (!location) {
           setZipError(translations['enter_a_valid_us_zip_code_(5_digits)']);
           setUserLocation(null);
         } else {
           setUserLocation(location);
+          saveWithKey('userLocation', location);
           setZipError('');
         }
       } catch (error) {
