@@ -53,11 +53,7 @@ export const filterProvidersClinics = async (
           return true;
         }
 
-        if (weeksPregnantNumber > 12) {
-          return clinicOverallLmpNumber > 12;
-        } else {
-          return weeksPregnantNumber <= clinicOverallLmpNumber;
-        }
+        return weeksPregnantNumber <= clinicOverallLmpNumber;
       });
 
       return {
