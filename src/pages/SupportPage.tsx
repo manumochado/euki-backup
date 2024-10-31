@@ -1,4 +1,4 @@
-import { useCallback, useContext, useEffect, useState } from 'react';
+import { useCallback, useContext, useEffect, useState, memo } from 'react';
 import { SectionList, StyleSheet, View } from 'react-native';
 import { NavigationProp, useFocusEffect } from '@react-navigation/native';
 
@@ -24,6 +24,33 @@ import { LocalizationContext } from '@/components/ui/Translations';
 type ProfileScreenProps = {
   navigation: NavigationProp<any>;
 };
+
+// Memoizar el componente BoxSupportItem
+const MemoizedBoxSupportItem = memo(BoxSuppportItem);
+
+// Memoizar los renderizadores
+const renderSectionHeader =
+  translations =>
+  ({ section: { state } }) =>
+    (
+      <AlertBox
+        style={styles.alertBox}
+        type="success"
+        title={USA_STATES[state]}>
+        {state === 'NA' && <Text>{translations.national_copy}</Text>}
+      </AlertBox>
+    );
+
+const renderItem =
+  (dataNotesStorage, onPressSupport) =>
+  ({ item }) =>
+    (
+      <MemoizedBoxSupportItem
+        note={dataNotesStorage[item.id]}
+        onPress={onPressSupport}
+        support={item}
+      />
+    );
 
 const SupportPage = ({ navigation }: ProfileScreenProps) => {
   const { translations } = useContext(LocalizationContext);
@@ -64,43 +91,59 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
         }
       }
     })();
-
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataProvidersAndTeleProviders]);
 
-  const handleOnPressSupport = (urlSlug: string): void => {
-    navigation.navigate('supportDetail', {
-      urlSlug,
-    });
-  };
+  const handleOnPressSupport = useCallback(
+    (urlSlug: string): void => {
+      navigation.navigate('supportDetail', {
+        urlSlug,
+      });
+    },
+    [navigation],
+  );
 
-  const renderLoader = () => {
+  const renderLoader = useCallback(() => {
     if (isFetchingProviders) {
       return <LoadingScreen style={styles.loading} />;
     }
     return null;
-  };
+  }, [isFetchingProviders]);
 
-  const applyFilters = async (
-    filters: FiltersSchema,
-    supports: SupportsGroupByState[],
-  ): Promise<void> => {
-    const notesStorage = await getNotesStoredData();
-    const filtered = filterSupports(filters, supports, notesStorage);
-    setAllSupportsFilter(filtered);
-  };
+  const applyFilters = useCallback(
+    async (
+      filters: FiltersSchema,
+      supports: SupportsGroupByState[],
+    ): Promise<void> => {
+      const notesStorage = await getNotesStoredData();
+      const filtered = filterSupports(filters, supports, notesStorage);
+      setAllSupportsFilter(filtered);
+    },
+    [getNotesStoredData],
+  );
 
-  const handleOnFilter = async (filters: FiltersSchema): Promise<void> => {
-    // Save filters
-    const newStorageData = {
-      ...dataStorage,
-      filters: filters,
-    };
-    await saveStorageData(newStorageData);
+  const handleOnFilter = useCallback(
+    async (filters: FiltersSchema): Promise<void> => {
+      const newStorageData = {
+        ...dataStorage,
+        filters: filters,
+      };
+      await saveStorageData(newStorageData);
+      applyFilters(filters, allSupports);
+    },
+    [dataStorage, saveStorageData, applyFilters, allSupports],
+  );
 
-    // Apply filters
-    applyFilters(filters, allSupports);
-  };
+  // Memoizar los renderizadores con sus dependencias
+  const memoizedRenderItem = useCallback(
+    renderItem(dataNotesStorage, handleOnPressSupport),
+    [dataNotesStorage, handleOnPressSupport],
+  );
+
+  const memoizedRenderSectionHeader = useCallback(
+    renderSectionHeader(translations),
+    [translations],
+  );
 
   return (
     <View style={styles.container}>
@@ -109,25 +152,19 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
       <SectionList
         sections={allSupportsFilter}
         keyExtractor={(item, index) => `${item.id}-${index}`}
-        bounces={true}
-        alwaysBounceVertical={true}
-        showsVerticalScrollIndicator={true}
-        renderSectionHeader={({ section: { state } }) => (
-          <AlertBox
-            style={styles.alertBox}
-            type="success"
-            title={USA_STATES[state]}>
-            {state === 'NA' && <Text>{translations.national_copy}</Text>}
-          </AlertBox>
-        )}
-        renderItem={({ item }) => (
-          <BoxSuppportItem
-            note={dataNotesStorage[item.id]}
-            onPress={handleOnPressSupport}
-            support={item}
-          />
-        )}
+        renderSectionHeader={memoizedRenderSectionHeader}
+        renderItem={memoizedRenderItem}
         ListFooterComponent={renderLoader}
+        windowSize={5}
+        initialNumToRender={10}
+        maxToRenderPerBatch={5}
+        updateCellsBatchingPeriod={50}
+        removeClippedSubviews={true}
+        getItemLayout={(data, index) => ({
+          length: 100,
+          offset: 100 * index,
+          index,
+        })}
       />
     </View>
   );
@@ -147,4 +184,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default SupportPage;
+export default memo(SupportPage);
