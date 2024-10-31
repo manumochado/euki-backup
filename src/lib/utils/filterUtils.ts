@@ -2,11 +2,13 @@ import { ClinicsGroupByState } from '@/schemas/providerSchemas';
 import { SupportsGroupByState } from '@/schemas/supportSchemas';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { FiltersSchema } from '../hooks/useLocalStorage';
+import { KeyValueType } from '@/schemas/commonShemas';
 
 export const filterProvidersClinics = async (
   filterState: FiltersSchema,
   allClinics: ClinicsGroupByState[],
   weeksPregnant?: string,
+  dataNotesStorage?: KeyValueType,
 ): Promise<ClinicsGroupByState[]> => {
   const {
     providerState,
@@ -80,7 +82,7 @@ export const filterProvidersClinics = async (
       let isHasNotes = false;
       if (notesValue && notesValue?.length > 0) {
         if (notesValue.includes('notes')) {
-          isHasNotes = !!clinic.notes;
+          isHasNotes = Object.keys(dataNotesStorage as []).includes(clinic.id);
         }
       }
       // End Has Notes
@@ -160,6 +162,7 @@ export const filterProvidersClinics = async (
 export const filterSupports = (
   filterState: FiltersSchema,
   allSupports: SupportsGroupByState[],
+  dataNotesStorage?: KeyValueType,
 ): SupportsGroupByState[] => {
   const { supportState, notesValue, supportOptions } = filterState;
 
@@ -183,7 +186,8 @@ export const filterSupports = (
       let isHasNotes = false;
       if (notesValue && notesValue.length > 0) {
         if (notesValue.includes('notes')) {
-          isHasNotes = !!support.notes;
+          // isHasNotes = !!support.notes;
+          isHasNotes = Object.keys(dataNotesStorage as []).includes(support.id);
         }
       }
       // End Has Notes

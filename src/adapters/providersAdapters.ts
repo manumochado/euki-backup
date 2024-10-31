@@ -96,51 +96,61 @@ export async function FetchProvidersAndTeleProviders(): Promise<ProvidersFormate
         localStorage as string,
       ) as StorageSchema;
 
-      if (localStorageJson && localStorageJson.providers) {
-        return localStorageJson.providers;
-      }
+      try {
+        if (localStorageJson && localStorageJson.providers) {
+          return localStorageJson.providers;
+        }
 
-      const response = await fetch(url, {
-        method: 'GET',
-        headers: HEADERS,
-      });
+        const response = await fetch(url, {
+          method: 'GET',
+          headers: HEADERS,
+        });
 
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
 
-      const data = await response.json();
-      const formattedData = isTelehealth
-        ? await formatTeleProviders(data as TelehealthSchemaResponse)
-        : await formatProviders(data as ProvidersSchemaResponse);
+        const data = await response.json();
+        const formattedData = isTelehealth
+          ? await formatTeleProviders(data as TelehealthSchemaResponse)
+          : await formatProviders(data as ProvidersSchemaResponse);
 
-      accumulatedData.clinics = accumulatedData.clinics.concat(
-        formattedData.clinics,
-      );
-      accumulatedData.next = data.next;
-
-      if (data.next) {
-        return fetchAllData(data.next, isTelehealth, accumulatedData);
-      } else if (isTelehealth) {
-        // Switch to fetching regular providers
-        return fetchAllData(
-          `${API_URL}/providers?locale=en-US`,
-          false,
-          accumulatedData,
+        accumulatedData.clinics = accumulatedData.clinics.concat(
+          formattedData.clinics,
         );
-      } else {
-        // Save data to local storage
+        accumulatedData.next = data.next;
+
+        if (data.next) {
+          return fetchAllData(data.next, isTelehealth, accumulatedData);
+        } else if (isTelehealth) {
+          // Switch to fetching regular providers
+          return fetchAllData(
+            `${API_URL}/providers?locale=en-US`,
+            false,
+            accumulatedData,
+          );
+        } else {
+          // Save data to local storage
+          const newStorageData = {
+            ...localStorageJson,
+            providers: accumulatedData,
+          };
+          AsyncStorage.setItem('euky-storage', JSON.stringify(newStorageData));
+
+          return accumulatedData;
+        }
+      } catch (error) {
+        console.error('Error fetching providers:', error);
         const newStorageData = {
           ...localStorageJson,
           providers: accumulatedData,
         };
         AsyncStorage.setItem('euky-storage', JSON.stringify(newStorageData));
-
         return accumulatedData;
       }
     } catch (error) {
       console.error('Error fetching providers:', error);
-      return accumulatedData;
+      return { clinics: [], next: null };
     }
   };
 

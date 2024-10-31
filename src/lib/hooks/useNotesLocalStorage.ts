@@ -40,6 +40,7 @@ const useNotesLocalStorage = (key: StorageKeys = 'euky-notes-storage') => {
         : '{}';
       const jsonValue = JSON.parse(currentValueString) as StorageNotesSchema;
       setDataNotesStorage(jsonValue);
+      return jsonValue;
     } catch (e) {
       console.error('Error retrieving data', e);
     }

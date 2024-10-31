@@ -454,17 +454,16 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                 </View>
               )}
 
-              {storedClinic?.services.additionalInfo ||
-                (data?.about && (
-                  <View className="mt-4">
-                    <Text size={14} color={Colors.Gray2}>
-                      {translations.about_provider_header}
-                    </Text>
-                    <Text>
-                      {storedClinic?.services.additionalInfo ?? data?.about}
-                    </Text>
-                  </View>
-                ))}
+              {(storedClinic?.services.additionalInfo || data?.about) && (
+                <View className="mt-4">
+                  <Text size={14} color={Colors.Gray2}>
+                    {translations.about_provider_header}
+                  </Text>
+                  <Text>
+                    {storedClinic?.services.additionalInfo ?? data?.about}
+                  </Text>
+                </View>
+              )}
             </View>
           </View>
 

@@ -137,6 +137,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
           filters,
           groupedByStateAndDistanceResult,
           weeksPregnant,
+          dataNotesStorage,
         )
       : groupedByStateAndDistanceResult;
 
@@ -318,6 +319,8 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
         !dataUserDataStorage?.userActions?.onBoardingEnd && (
           <OverlayOnboarding onFinished={handleFinishOnboarding} />
         )}
+
+      {isFetchingProviders && <LoadingScreen />}
 
       <AppHeader navLink="welcome" title={translations.findcare_button} />
       <HeaderProviders onFilter={handleOnFilter} />

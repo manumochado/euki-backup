@@ -85,7 +85,8 @@ const SupportPage = ({ navigation }: ProfileScreenProps) => {
     filters: FiltersSchema,
     supports: SupportsGroupByState[],
   ): Promise<void> => {
-    const filtered = filterSupports(filters, supports);
+    const notesStorage = await getNotesStoredData();
+    const filtered = filterSupports(filters, supports, notesStorage);
     setAllSupportsFilter(filtered);
   };
 

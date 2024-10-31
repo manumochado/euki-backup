@@ -70,32 +70,46 @@ export async function FetchAllSupports(): Promise<SupportsFormatedList> {
       const localStorageJson = JSON.parse(
         localStorage as string,
       ) as StorageSchema;
+      try {
+        if (localStorageJson && localStorageJson.supports) {
+          return localStorageJson.supports;
+        }
 
-      if (localStorageJson && localStorageJson.supports) {
-        return localStorageJson.supports;
-      }
+        const response = await fetch(url, {
+          method: 'GET',
+          headers: HEADERS,
+        });
 
-      const response = await fetch(url, {
-        method: 'GET',
-        headers: HEADERS,
-      });
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
 
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
+        const data: SupportResponse = await response.json();
 
-      const data: SupportResponse = await response.json();
+        accumulatedData.supportOrgs = accumulatedData.supportOrgs.concat(
+          data.supportOrgs,
+        );
+        accumulatedData.next = data.next;
 
-      accumulatedData.supportOrgs = accumulatedData.supportOrgs.concat(
-        data.supportOrgs,
-      );
-      accumulatedData.next = data.next;
+        if (data.next) {
+          return fetchAllData(data.next, accumulatedData);
+        } else {
+          const formatedData = await formatSupports(accumulatedData);
+          // Save data to local storage
+          const newStorageData = {
+            ...localStorageJson,
+            supports: formatedData,
+          };
+          await AsyncStorage.setItem(
+            'euky-storage',
+            JSON.stringify(newStorageData),
+          );
 
-      if (data.next) {
-        return fetchAllData(data.next, accumulatedData);
-      } else {
+          return formatedData;
+        }
+      } catch (error) {
+        console.error('Error fetching supports:', error);
         const formatedData = await formatSupports(accumulatedData);
-        // Save data to local storage
         const newStorageData = {
           ...localStorageJson,
           supports: formatedData,
@@ -104,13 +118,11 @@ export async function FetchAllSupports(): Promise<SupportsFormatedList> {
           'euky-storage',
           JSON.stringify(newStorageData),
         );
-
         return formatedData;
       }
     } catch (error) {
       console.error('Error fetching supports:', error);
-      const formatedData = await formatSupports(accumulatedData);
-      return formatedData;
+      return { supportOrgs: [], next: null };
     }
   };
 
