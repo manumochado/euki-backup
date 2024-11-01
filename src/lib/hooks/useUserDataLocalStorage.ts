@@ -5,6 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 type StorageKey = 'euky-user-data-storage';
 
 export type UserDataLocalStorage = {
+  prevRoute?: string;
   userActions?: {
     onBoardingEnd?: boolean;
   };
@@ -45,6 +46,7 @@ const useUserDataLocalStorage = (
         : '{}';
       const jsonValue = JSON.parse(currentValueString) as UserDataLocalStorage;
       setUserDataStorage(jsonValue);
+      return jsonValue;
     } catch (e) {
       console.error('Error retrieving data', e);
     }

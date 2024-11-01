@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, useCallback } from 'react';
 import {
   GestureResponderEvent,
   Pressable,
@@ -7,11 +7,12 @@ import {
   ViewProps,
   NativeModules,
 } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 
 import { Text } from '@/components/ui/CustomText';
 import Colors from '@/lib/constants/Colors';
 import Icon from '@/components/ui/Icon';
+import useUserDataLocalStorage from '@/lib/hooks/useUserDataLocalStorage';
 
 type AppHeaderProps = ViewProps & {
   title: string;
@@ -28,23 +29,40 @@ const AppHeader: FC<AppHeaderProps> = ({
   ...rest
 }) => {
   const navigation = useNavigation<any>();
+  const { dataUserDataStorage, saveUserDataStorage, getUserDataStoredData } =
+    useUserDataLocalStorage();
 
   const handleOnClick = (event: GestureResponderEvent) => {
     console.log(event);
   };
 
-  const goBack = () => {
+  useFocusEffect(
+    useCallback(() => {
+      getUserDataStoredData();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []),
+  );
+
+  const savePrevRoute = async (route: string) => {
+    await saveUserDataStorage({
+      ...dataUserDataStorage,
+      prevRoute: route,
+    });
+  };
+
+  const goBack = async () => {
+    const currentRoute =
+      navigation.getState().routes[navigation.getState().routes.length - 1]
+        .name;
+    await savePrevRoute(currentRoute);
     if (navLink) {
       if (navLink === 'backToNative') {
         NativeModules.EukiNavigation.dismiss();
       } else {
-        const currentRoute =
-          navigation.getState().routes[navigation.getState().routes.length - 1]
-            .name;
         navigation.navigate(navLink, { from: currentRoute });
       }
     } else {
-      navigation.goBack();
+      navigation.pop();
     }
   };
 

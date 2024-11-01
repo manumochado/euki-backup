@@ -200,7 +200,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
           onOverlayClose={handleOnOverlayClose}
         />
       )}
-      <AppHeader navLink="providers" title={translations.nav_bar_providers} />
+      <AppHeader title={translations.nav_bar_providers} />
       <ScrollView>
         <View style={styles.content}>
           <View style={[styles.header]}>

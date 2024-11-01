@@ -1,4 +1,4 @@
-import { memo, useCallback, useContext, useEffect, useState } from 'react';
+import { memo, useCallback, useContext, useState } from 'react';
 import { SectionList, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { NavigationProp, useFocusEffect } from '@react-navigation/native';
 
@@ -40,7 +40,7 @@ type ProvidersPageProps = {
   };
 };
 
-const ProvidersPage = ({ navigation, route }: ProvidersPageProps) => {
+const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
   const { translations } = useContext(LocalizationContext);
 
   const { dataUserDataStorage, saveUserDataStorage, getUserDataStoredData } =
@@ -74,14 +74,26 @@ const ProvidersPage = ({ navigation, route }: ProvidersPageProps) => {
     isLoading: isFetchingProviders,
   } = useFetchProvidersAndTeleProviders();
 
-  useEffect(() => {
-    if (dataProvidersAndTeleProviders) {
+  useFocusEffect(
+    useCallback(() => {
       (async () => {
-        await orderAndFilterInitialData(dataProvidersAndTeleProviders);
+        const userData = await getUserDataStoredData();
+        const prevRoute = userData?.prevRoute;
+
+        if (dataProvidersAndTeleProviders) {
+          if (prevRoute === 'providerDetail') {
+            saveUserDataStorage({
+              ...userData,
+              prevRoute: undefined,
+            });
+          } else {
+            await orderAndFilterInitialData(dataProvidersAndTeleProviders);
+          }
+        }
       })();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dataProvidersAndTeleProviders]);
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [dataProvidersAndTeleProviders]),
+  );
 
   const groupByStateAndDistance = async (
     allClinicsByState: ClinicsGroupByState[],
@@ -116,6 +128,7 @@ const ProvidersPage = ({ navigation, route }: ProvidersPageProps) => {
     howFarCanTravel?: string,
     weeksPregnant?: string,
   ): Promise<ClinicsGroupByState[]> => {
+    setIsLoading(true);
     let shouldShowAll = true;
     setShowAllResults(true);
     const groupedByStateAndDistanceResult = howFarCanTravel
@@ -158,6 +171,7 @@ const ProvidersPage = ({ navigation, route }: ProvidersPageProps) => {
     );
 
     setSeparatedLists(separated);
+    setIsLoading(false);
     return shouldShowAll
       ? [...separated.inRange, ...separated.outOfRange]
       : separated.inRange;
@@ -187,7 +201,6 @@ const ProvidersPage = ({ navigation, route }: ProvidersPageProps) => {
     distance?: number,
     stateName?: string,
   ): void => {
-    console.log('provider----------', stateName);
     navigation.navigate('providerDetail', {
       urlSlug,
       providerType,
