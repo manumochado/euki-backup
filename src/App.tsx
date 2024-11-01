@@ -34,6 +34,7 @@ import {
   getPolicyMinors,
   getGestationalLimits,
 } from '@/adapters/policyAdapters';
+import { Platform } from 'react-native';
 
 const Stack = createNativeStackNavigator<AppRootShema>();
 
@@ -109,8 +110,22 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
         <LocalizationProvider>
           <SafeAreaView style={styles.container}>
             <StatusBar
-              barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-              backgroundColor={Colors.white}
+              barStyle="dark-content"
+              backgroundColor={
+                Platform.OS === 'android' ? Colors.black : Colors.white
+              }
+            />
+            <StatusBar
+              barStyle={
+                Platform.OS === 'ios'
+                  ? isDarkMode
+                    ? 'light-content'
+                    : 'dark-content'
+                  : 'light-content'
+              }
+              backgroundColor={
+                Platform.OS === 'ios' ? Colors.white : Colors.black
+              }
             />
             <NavigationContainer>
               <Stack.Navigator>
