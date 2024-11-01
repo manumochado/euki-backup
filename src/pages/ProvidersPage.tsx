@@ -33,9 +33,14 @@ import useLocalStorage, { FiltersSchema } from '@/lib/hooks/useLocalStorage';
 
 type ProvidersPageProps = {
   navigation: NavigationProp<any>;
+  route: {
+    params?: {
+      from?: string;
+    };
+  };
 };
 
-const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
+const ProvidersPage = ({ navigation, route }: ProvidersPageProps) => {
   const { translations } = useContext(LocalizationContext);
 
   const { dataUserDataStorage, saveUserDataStorage, getUserDataStoredData } =
@@ -68,19 +73,6 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     data: dataProvidersAndTeleProviders,
     isLoading: isFetchingProviders,
   } = useFetchProvidersAndTeleProviders();
-
-  useFocusEffect(
-    useCallback(() => {
-      (async () => {
-        const storedData = await getStoredData();
-        const apiCacheData = storedData?.providers;
-        if (apiCacheData) {
-          orderAndFilterInitialData(apiCacheData);
-        }
-      })();
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []),
-  );
 
   useEffect(() => {
     if (dataProvidersAndTeleProviders) {
@@ -124,12 +116,15 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     howFarCanTravel?: string,
     weeksPregnant?: string,
   ): Promise<ClinicsGroupByState[]> => {
+    let shouldShowAll = true;
+    setShowAllResults(true);
     const groupedByStateAndDistanceResult = howFarCanTravel
       ? await groupByStateAndDistance(allClinicsByState, howFarCanTravel)
       : allClinicsByState;
 
     if (filters?.providerDistance) {
       setShowAllResults(false);
+      shouldShowAll = false;
     }
 
     const filteredClinics = filters
@@ -163,7 +158,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     );
 
     setSeparatedLists(separated);
-    return showAllResults
+    return shouldShowAll
       ? [...separated.inRange, ...separated.outOfRange]
       : separated.inRange;
   };
