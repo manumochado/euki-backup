@@ -45,16 +45,35 @@ export const filterProvidersClinics = async (
 
   const filterByWeeksPregnant = filterByState.map(clinicGroup => {
     if (weeksPregnant) {
-      const filteredClinic = clinicGroup.data.filter(clinic => {
-        const weeksPregnantNumber = Number(weeksPregnant);
-        const clinicOverallLmpNumber = Number(clinic.services.overallLmp);
-        const isTeleProvider = clinic.providerType === 'teleProvider';
-        if (isTeleProvider) {
-          return true;
-        }
+      const filteredClinic = clinicGroup.data
+        .filter(clinic => {
+          const weeksPregnantNumber = Number(weeksPregnant);
+          const clinicOverallLmpNumber = Number(clinic.services.overallLmp);
+          const medLmpNumber = Number(clinic.services.medLmp);
 
-        return weeksPregnantNumber <= clinicOverallLmpNumber;
-      });
+          return (
+            (!isNaN(clinicOverallLmpNumber) &&
+              weeksPregnantNumber <= clinicOverallLmpNumber) ||
+            (!isNaN(medLmpNumber) && weeksPregnantNumber <= medLmpNumber)
+          );
+        })
+        .sort((a, b) => {
+          // Ordena primero los teleproviders
+          if (
+            a.providerType === 'teleProvider' &&
+            b.providerType !== 'teleProvider'
+          ) {
+            return -1;
+          }
+          if (
+            a.providerType !== 'teleProvider' &&
+            b.providerType === 'teleProvider'
+          ) {
+            return 1;
+          }
+          // Si ambos son del mismo tipo, ordena por distancia de menor a mayor
+          return (a.distance || Infinity) - (b.distance || Infinity);
+        });
 
       return {
         ...clinicGroup,
