@@ -204,7 +204,6 @@ const LawsBox: FC<LawsBoxProps> = ({
             <Text>{translations.some_legal_risks_shield_laws_copy}</Text>
           </View>
         )}
-
         {((telemedicine && telemedicine.legal && limit?.week !== undefined) ||
           (!telemedicine && limit?.week !== undefined)) && (
           <View style={styles.warningItem}>
@@ -218,11 +217,11 @@ const LawsBox: FC<LawsBoxProps> = ({
             <Text>{gestationalLimitText()}</Text>
           </View>
         )}
-
         {((telemedicine && telemedicine.legal && limit?.week !== undefined) ||
           (!telemedicine && limit?.week !== undefined)) &&
           limit?.week !== 0 &&
-          waitingPeriod && (
+          limit?.day !== 0 &&
+          waitingPeriod !== null && (
             <View style={styles.warningItem}>
               <View style={styles.warningIcon}>
                 <Icon
@@ -236,13 +235,12 @@ const LawsBox: FC<LawsBoxProps> = ({
                 value={`<p>${translations.formatString(
                   translations.some_legal_risks_waiting_copy,
                   {
-                    hours: waitingPeriod || 0,
+                    hours: waitingPeriod ? waitingPeriod.toString() : '0',
                   },
                 )}</p>`}
               />
             </View>
           )}
-
         {((telemedicine && telemedicine.legal) || !telemedicine) &&
           limit?.week === undefined && (
             <View style={styles.warningItem}>
@@ -263,7 +261,6 @@ const LawsBox: FC<LawsBoxProps> = ({
               </View>
             </View>
           )}
-
         {parentConsentRequired && limit?.week !== 0 && (
           <View style={styles.warningItem}>
             <View style={styles.warningIcon}>
@@ -306,7 +303,6 @@ const LawsBox: FC<LawsBoxProps> = ({
             </TouchableOpacity>
           </View>
         </View>
-
         <View style={styles.updateText}>
           <Text>
             {dateUpdated != null
