@@ -76,6 +76,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
 
   useFocusEffect(
     useCallback(() => {
+      setIsLoading(true);
       (async () => {
         const userData = await getUserDataStoredData();
         const prevRoute = userData?.prevRoute;
@@ -90,6 +91,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
             await orderAndFilterInitialData(dataProvidersAndTeleProviders);
           }
         }
+        setIsLoading(false);
       })();
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [dataProvidersAndTeleProviders]),
@@ -128,7 +130,6 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     howFarCanTravel?: string,
     weeksPregnant?: string,
   ): Promise<ClinicsGroupByState[]> => {
-    setIsLoading(true);
     let shouldShowAll = true;
     setShowAllResults(true);
     const groupedByStateAndDistanceResult = howFarCanTravel
@@ -171,7 +172,6 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     );
 
     setSeparatedLists(separated);
-    setIsLoading(false);
     return shouldShowAll
       ? [...separated.inRange, ...separated.outOfRange]
       : separated.inRange;
@@ -265,10 +265,6 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     }
   };
 
-  if (isLoading) {
-    return <LoadingScreen />;
-  }
-
   const MemoizedBoxProviderItem = memo(BoxProviderItem);
 
   // const renderItem = ({
@@ -328,7 +324,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
           <OverlayOnboarding onFinished={handleFinishOnboarding} />
         )}
 
-      {isFetchingProviders && <LoadingScreen />}
+      {isFetchingProviders || (isLoading && <LoadingScreen />)}
 
       <AppHeader navLink="welcome" title={translations.findcare_button} />
       <HeaderProviders onFilter={handleOnFilter} />

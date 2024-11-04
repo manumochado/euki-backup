@@ -81,6 +81,7 @@ export function useFetchProvidersAndTeleProviders() {
     staleTime: 0,
     retry: 3,
     retryDelay: attemptIndex => Math.min(1000 * 2 ** attemptIndex, 30000),
+    placeholderData: undefined,
   });
 }
 
@@ -90,67 +91,60 @@ export async function FetchProvidersAndTeleProviders(): Promise<ProvidersFormate
     isTelehealth: boolean,
     accumulatedData: ProvidersFormatedList = { clinics: [], next: null },
   ): Promise<ProvidersFormatedList> => {
+    const localStorage = await AsyncStorage.getItem('euky-storage');
+    const localStorageJson = JSON.parse(
+      localStorage as string,
+    ) as StorageSchema;
+
+    if (localStorageJson?.providers) {
+      return localStorageJson.providers;
+    }
+
     try {
-      const localStorage = await AsyncStorage.getItem('euky-storage');
-      const localStorageJson = JSON.parse(
-        localStorage as string,
-      ) as StorageSchema;
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: HEADERS,
+      });
 
-      try {
-        if (localStorageJson && localStorageJson.providers) {
-          return localStorageJson.providers;
-        }
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
 
-        const response = await fetch(url, {
-          method: 'GET',
-          headers: HEADERS,
-        });
+      const data = await response.json();
+      const formattedData = isTelehealth
+        ? await formatTeleProviders(data as TelehealthSchemaResponse)
+        : await formatProviders(data as ProvidersSchemaResponse);
 
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
+      accumulatedData.clinics = accumulatedData.clinics.concat(
+        formattedData.clinics,
+      );
+      accumulatedData.next = data.next;
 
-        const data = await response.json();
-        const formattedData = isTelehealth
-          ? await formatTeleProviders(data as TelehealthSchemaResponse)
-          : await formatProviders(data as ProvidersSchemaResponse);
-
-        accumulatedData.clinics = accumulatedData.clinics.concat(
-          formattedData.clinics,
+      if (data.next) {
+        return fetchAllData(data.next, isTelehealth, accumulatedData);
+      } else if (isTelehealth) {
+        return fetchAllData(
+          `${API_URL}/providers?locale=en-US`,
+          false,
+          accumulatedData,
         );
-        accumulatedData.next = data.next;
-
-        if (data.next) {
-          return fetchAllData(data.next, isTelehealth, accumulatedData);
-        } else if (isTelehealth) {
-          // Switch to fetching regular providers
-          return fetchAllData(
-            `${API_URL}/providers?locale=en-US`,
-            false,
-            accumulatedData,
-          );
-        } else {
-          // Save data to local storage
-          const newStorageData = {
-            ...localStorageJson,
-            providers: accumulatedData,
-          };
-          AsyncStorage.setItem('euky-storage', JSON.stringify(newStorageData));
-
-          return accumulatedData;
-        }
-      } catch (error) {
-        console.error('Error fetching providers:', error);
+      } else {
         const newStorageData = {
           ...localStorageJson,
           providers: accumulatedData,
         };
         AsyncStorage.setItem('euky-storage', JSON.stringify(newStorageData));
+
         return accumulatedData;
       }
     } catch (error) {
       console.error('Error fetching providers:', error);
-      return { clinics: [], next: null };
+      const newStorageData = {
+        ...localStorageJson,
+        providers: accumulatedData,
+      };
+      AsyncStorage.setItem('euky-storage', JSON.stringify(newStorageData));
+      return accumulatedData;
     }
   };
 
