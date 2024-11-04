@@ -252,7 +252,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
               </Text>
               <View className="mt-3">
                 <CreateServices
-                  services={storedClinic?.services ?? data?.services}
+                  services={data?.services ?? {}}
                   providerType={providerType}
                 />
               </View>
@@ -454,14 +454,12 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                 </View>
               )}
 
-              {(storedClinic?.services.additionalInfo || data?.about) && (
+              {data?.about && (
                 <View className="mt-4">
                   <Text size={14} color={Colors.Gray2}>
                     {translations.about_provider_header}
                   </Text>
-                  <Text>
-                    {storedClinic?.services.additionalInfo ?? data?.about}
-                  </Text>
+                  <Text>{data?.about}</Text>
                 </View>
               )}
             </View>

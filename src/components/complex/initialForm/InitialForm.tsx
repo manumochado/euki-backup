@@ -1,6 +1,7 @@
 import {
   FC,
   ReactElement,
+  useCallback,
   useContext,
   useEffect,
   useRef,
@@ -10,7 +11,7 @@ import {
 import { StyleSheet, Dimensions, View, Pressable } from 'react-native';
 import { SwiperFlatList } from 'react-native-swiper-flatlist';
 
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 
 import Colors from '@/lib/constants/Colors';
 import { KeyValueType } from '@/schemas/commonShemas';
@@ -45,6 +46,12 @@ const InitialForm: FC<InitialFormProps> = ({
   const [formResponses, setFormResponses] = useState<
     StorageSchema['userResponse']
   >({});
+
+  useFocusEffect(
+    useCallback(() => {
+      setCurrentPosition(0);
+    }, []),
+  );
 
   const scrollRef = useRef<SwiperFlatList>(null);
   const navigation = useNavigation<any>();
