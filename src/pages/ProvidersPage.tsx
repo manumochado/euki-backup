@@ -1,4 +1,4 @@
-import { memo, useCallback, useContext, useState } from 'react';
+import { memo, useCallback, useContext, useState, useRef } from 'react';
 import { SectionList, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { NavigationProp, useFocusEffect } from '@react-navigation/native';
 
@@ -53,12 +53,14 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
   const [allAPIClinicsByState, setAllAPIClinicsByState] = useState<
     ClinicsGroupByState[]
   >([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
   const [separatedLists, setSeparatedLists] = useState<{
     inRange: ClinicsGroupByState[];
     outOfRange: ClinicsGroupByState[];
   }>({ inRange: [], outOfRange: [] });
+
+  const isInitialDataProcessed = useRef(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -76,12 +78,11 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
 
   useFocusEffect(
     useCallback(() => {
-      setIsLoading(true);
       (async () => {
         const userData = await getUserDataStoredData();
         const prevRoute = userData?.prevRoute;
 
-        if (dataProvidersAndTeleProviders) {
+        if (dataProvidersAndTeleProviders && !isInitialDataProcessed.current) {
           if (prevRoute === 'providerDetail') {
             saveUserDataStorage({
               ...userData,
@@ -89,10 +90,14 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
             });
           } else {
             await orderAndFilterInitialData(dataProvidersAndTeleProviders);
+            isInitialDataProcessed.current = true;
           }
         }
-        setIsLoading(false);
       })();
+
+      return () => {
+        isInitialDataProcessed.current = false;
+      };
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [dataProvidersAndTeleProviders]),
   );
@@ -192,6 +197,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
       howFarCanTravel,
       weeksPregnant,
     );
+    setIsLoading(false);
   };
 
   const handleOnPressProvider = (
@@ -324,7 +330,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
           <OverlayOnboarding onFinished={handleFinishOnboarding} />
         )}
 
-      {isFetchingProviders || (isLoading && <LoadingScreen />)}
+      {(isFetchingProviders || isLoading) && <LoadingScreen />}
 
       <AppHeader navLink="welcome" title={translations.findcare_button} />
       <HeaderProviders onFilter={handleOnFilter} />
