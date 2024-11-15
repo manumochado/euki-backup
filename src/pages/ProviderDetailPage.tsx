@@ -129,26 +129,18 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
       if (providerType === 'teleProvider') {
         if (stateFullName) {
           setStateNameText(stateFullName);
-          return; // Evita continuar si `stateFullName` ya está definido
+          return;
         }
         if (stateName) {
           const userLocation = await getByKey('userLocation');
-
           const stateMatched = stateName.find(
             state =>
               state.toLowerCase() === userLocation.state_name.toLowerCase(),
           );
-
-          if (stateMatched) {
-            setStateNameText(stateMatched);
-          } else {
-            setStateNameText(stateName[0]);
-          }
-          return; // Evita la llamada final si `stateMatched` o `stateName[0]` ya se estableció
+          setStateNameText(stateMatched || stateName[0]);
+          return;
         }
       }
-
-      // Este ajuste solo se aplicará si el `providerType` no es 'teleProvider'
       setStateNameText(
         USA_STATES[data?.state as keyof typeof USA_STATES] || '',
       );

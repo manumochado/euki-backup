@@ -78,7 +78,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
 
   useFocusEffect(
     useCallback(() => {
-      (async () => {
+      const processData = async () => {
         const userData = await getUserDataStoredData();
         const prevRoute = userData?.prevRoute;
 
@@ -93,7 +93,9 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
             isInitialDataProcessed.current = true;
           }
         }
-      })();
+      };
+
+      processData();
 
       return () => {
         isInitialDataProcessed.current = false;
