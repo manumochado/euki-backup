@@ -43,7 +43,7 @@ const BoxProviderItem: FC<BoxProviderItemProps> = (
   const { provider, onPress, note, state, stateName } = props;
 
   const handleOnpress = (): void => {
-    console.log('provider', provider);
+    console.log('providerxxx', provider.services.medLmp);
     onPress &&
       onPress(
         provider.urlSlug,
@@ -51,6 +51,7 @@ const BoxProviderItem: FC<BoxProviderItemProps> = (
         state,
         provider.distance,
         stateName,
+        provider.services.medLmp,
       );
   };
 

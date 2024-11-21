@@ -91,7 +91,8 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
 
   const { translations } = useContext(LocalizationContext);
   const { params } = route;
-  const { providerType, urlSlug, state, distance, stateName } = params;
+  const { providerType, urlSlug, state, distance, stateName, medLmpOverride } =
+    params;
 
   const [showNotes, setShowNotes] = useState<boolean>(false);
   const [stateNameText, setStateNameText] = useState('');
@@ -246,6 +247,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                 <CreateServices
                   services={data?.services ?? {}}
                   providerType={providerType}
+                  medLmpOverride={medLmpOverride}
                 />
               </View>
             </View>
@@ -487,6 +489,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
 const CreateServices = (props: {
   services: KeyValueType;
   providerType: string;
+  medLmpOverride?: number;
 }) => {
   const { translations } = useContext(LocalizationContext);
   const { services, providerType } = props;
@@ -494,7 +497,7 @@ const CreateServices = (props: {
   const navigation = useNavigation<any>();
   const RenderNodeSize16 = HtmlRenderBySizeFN(16, navigation);
 
-  const { medical, medLmp, surgical, surgicalLmp, medicalByMail, legalstatus } =
+  const { medical, surgical, surgicalLmp, medicalByMail, legalstatus, medLmp } =
     services;
 
   const [isModalVisible, setIsModalVisible] = useState(false);
@@ -538,7 +541,7 @@ const CreateServices = (props: {
                 value={`<p>${translations.formatString(
                   translations['medication_abortion_GA_limit_[x] wk'],
                   {
-                    weeks: medLmp,
+                    weeks: medLmp ?? props.medLmpOverride,
                   },
                 )}</p>`}
               />

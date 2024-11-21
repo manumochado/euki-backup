@@ -208,6 +208,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     state?: string,
     distance?: number,
     stateName?: string,
+    medLmp?: number,
   ): void => {
     navigation.navigate('providerDetail', {
       urlSlug,
@@ -215,6 +216,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
       state,
       distance,
       stateName,
+      medLmpOverride: medLmp,
     });
   };
 

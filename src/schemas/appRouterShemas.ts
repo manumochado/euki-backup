@@ -11,6 +11,7 @@ export type AppRootShema = {
     state?: string;
     distance?: number;
     stateName?: string[];
+    medLmpOverride?: number;
   };
   supportDetail: {
     urlSlug: string;
