@@ -304,6 +304,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
   }: {
     section: ClinicsGroupByState;
   }) => {
+    console.log('state---', state);
     return (
       <View>
         {data.length > 0 && (

@@ -44,6 +44,7 @@ export const filterProvidersClinics = async (
   });
 
   const filterByWeeksPregnant = filterByState.map(clinicGroup => {
+    console.log('provedores', clinicGroup);
     if (weeksPregnant) {
       const filteredClinic = clinicGroup.data
         .filter(clinic => {
@@ -143,6 +144,7 @@ export const filterProvidersClinics = async (
       // No visit required
       let isNoVisitRequired = false;
       if (modelOfCareOptions && modelOfCareOptions?.length > 0) {
+        console.log('modelOfCareOptions', modelOfCareOptions);
         if (modelOfCareOptions.includes('no-visit-required')) {
           isNoVisitRequired = clinic.providerType === 'teleProvider';
         }
