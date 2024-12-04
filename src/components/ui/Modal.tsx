@@ -15,6 +15,7 @@ const ModalComponent: FC<ModalProps> = ({
   onClose,
 }) => {
   const handleOnClose = (): void => {
+    console.log('handleOnClose');
     if (onClose) {
       onClose();
     }
@@ -61,8 +62,8 @@ const styles = StyleSheet.create({
   closeButton: {
     padding: 5,
     position: 'absolute',
-    right: 0,
-    top: 0,
+    right: 5,
+    top: 5,
   },
 });
 
