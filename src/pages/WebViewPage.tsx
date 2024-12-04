@@ -21,6 +21,7 @@ const WebViewPage = ({ route }: WebViewPageProps) => {
   const { url } = route.params;
   const navigation = useNavigation();
 
+  console.log('WebViewPage');
   console.log(url);
 
   const handleGoBack = () => {

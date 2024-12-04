@@ -1,5 +1,6 @@
 import { useCallback, useContext, useState, useEffect } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View, Linking } from 'react-native';
+import OverlayCare from '@/components/ui/OverlayCare';
 import {
   RouteProp,
   NavigationProp,
@@ -38,6 +39,8 @@ import { USA_STATES } from '@/lib/constants/usaStates';
 import ModalComponent from '@/components/ui/Modal';
 import { customRound } from '@/lib/utils/helper';
 import useLocalStorage from '@/lib/hooks/useLocalStorage';
+import OverlayReadMore from '@/components/ui/OverlayReadMore';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export type ProviderDetailPageSchema = {
   name: string;
@@ -96,6 +99,11 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
 
   const [showNotes, setShowNotes] = useState<boolean>(false);
   const [stateNameText, setStateNameText] = useState('');
+  const [isOverlayMapVisible, setIsOverlayMapVisible] = useState(false);
+  const [isOverlayCallVisible, setIsOverlayCallVisible] = useState(false);
+  const [isOverlayBrowserVisible, setIsOverlayBrowserVisible] = useState(false);
+  const [isOverlayReadMoreVisible, setIsOverlayReadMoreVisible] =
+    useState(false);
 
   const getProviderFn =
     providerType === 'provider'
@@ -166,6 +174,97 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
     handleToggleModal();
     setModalTitle(titleKey);
     setModalLabel(titleLabel);
+  };
+
+  const handleToggleOverlay = async (
+    overlayType: 'map' | 'call' | 'browse' | 'readMore',
+  ) => {
+    switch (overlayType) {
+      case 'map': {
+        const dontShowMap = await getByKey('dontShowOverlay:map');
+        if (dontShowMap) {
+          navigation.navigate('WebViewPage', {
+            url: data?.addressLink,
+          });
+          return;
+        }
+        setIsOverlayMapVisible(prev => !prev);
+        break;
+      }
+      case 'call': {
+        const dontShowCall = await getByKey('dontShowOverlay:call');
+        if (dontShowCall) {
+          Linking.openURL(
+            transformToPhoneNumber(data?.providerInfo.phone as string),
+          );
+          return;
+        }
+        setIsOverlayCallVisible(prev => !prev);
+        break;
+      }
+      case 'browse': {
+        const dontShowBrowse = await getByKey('dontShowOverlay:browse');
+        if (dontShowBrowse) {
+          navigation.navigate('WebViewPage', {
+            url: data?.providerInfo.website as string,
+          });
+          return;
+        }
+        setIsOverlayBrowserVisible(prev => !prev);
+        break;
+      }
+      case 'readMore': {
+        setIsOverlayBrowserVisible(false);
+        if (isOverlayReadMoreVisible) {
+          setIsOverlayBrowserVisible(true);
+        }
+        setIsOverlayReadMoreVisible(prev => !prev);
+        break;
+      }
+      default:
+        break;
+    }
+  };
+
+  const handleDontShowAgain = async (
+    overlayType: 'map' | 'call' | 'browse',
+    checked: boolean,
+  ) => {
+    try {
+      console.log('handleDontShowAgain', overlayType, checked);
+      if (checked) {
+        await AsyncStorage.setItem(`dontShowOverlay:${overlayType}`, 'true');
+      } else {
+        await AsyncStorage.removeItem(`dontShowOverlay:${overlayType}`);
+      }
+    } catch (error) {
+      console.error('Error saving overlay preference:', error);
+    }
+  };
+
+  const handleGoToOverlayAction = (overlayType: 'map' | 'call' | 'browse') => {
+    switch (overlayType) {
+      case 'map':
+        navigation.navigate('WebViewPage', {
+          url: data?.addressLink,
+        });
+        handleToggleOverlay(overlayType);
+        break;
+      case 'call':
+        Linking.openURL(
+          transformToPhoneNumber(data?.providerInfo.phone as string),
+        );
+        break;
+      case 'browse':
+        navigation.navigate('WebViewPage', {
+          url: data?.providerInfo.website as string,
+        });
+        setIsOverlayBrowserVisible(false);
+        setIsOverlayReadMoreVisible(false);
+        break;
+      default:
+        console.warn('Tipo de overlay no reconocido');
+    }
   };
 
   const RenderNodeSize16 = HtmlRenderBySizeFN(
@@ -354,7 +453,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                 {data?.providerInfo.website && (
                   <Button
                     style={styles.button}
-                    linkingUrl={data?.providerInfo.website}
+                    onPress={() => handleToggleOverlay('browse')}
                     color="primaryInverse">
                     <Text color={Colors.light.primary}>
                       {translations.visit_website_button}
@@ -365,7 +464,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                 {data?.providerInfo.phone && (
                   <Button
                     style={styles.button}
-                    linkingUrl={transformToPhoneNumber(data.providerInfo.phone)}
+                    onPress={() => handleToggleOverlay('call')}
                     color="primaryInverse">
                     <Text color={Colors.light.primary}>
                       {translations.call_provider_button}
@@ -379,12 +478,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
                   <Text size={14} color={Colors.Gray2}>
                     {translations.provider_info_address}
                   </Text>
-                  <Pressable
-                    onPress={() => {
-                      navigation.navigate('WebViewPage', {
-                        url: data.addressLink,
-                      });
-                    }}>
+                  <Pressable onPress={() => handleToggleOverlay('map')}>
                     <Text color={Colors.light.primary} className="underline">
                       {data?.address}
                     </Text>
@@ -482,6 +576,90 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
           </Text>
         </Button>
       </View>
+      <OverlayCare
+        isVisible={isOverlayMapVisible}
+        onClose={() => {
+          setIsOverlayMapVisible(false);
+        }}
+        modalType={'MAP'}
+        message={translations.overlay_map}
+        subMessage=""
+        iconName="lock"
+        primaryAction={{
+          label: 'OPEN INCOGNITO MAP',
+
+          onPress: () => {
+            handleGoToOverlayAction('map');
+          },
+        }}
+        showCheckbox={true}
+        onCheckboxToggle={checked => handleDontShowAgain('map', checked)}
+      />
+
+      <OverlayCare
+        isVisible={isOverlayBrowserVisible}
+        onClose={() => {
+          setIsOverlayBrowserVisible(false);
+        }}
+        modalType={'BROWSE'}
+        message={translations.overlay_secure_browser}
+        subMessage=""
+        iconName="lock"
+        primaryAction={{
+          label: 'GOT IT',
+
+          onPress: () => {
+            handleGoToOverlayAction('browse');
+          },
+        }}
+        secondaryAction={{
+          label: 'READ MORE',
+          onPress: () => {
+            console.log('Read More clicked');
+            handleToggleOverlay('readMore');
+          },
+        }}
+        showCheckbox={true}
+        onCheckboxToggle={checked => handleDontShowAgain('browse', checked)}
+      />
+
+      <OverlayCare
+        isVisible={isOverlayCallVisible}
+        onClose={() => {
+          setIsOverlayCallVisible(false);
+        }}
+        modalType={'CALL'}
+        message={translations.overlay_call}
+        subMessage=""
+        iconName="lock"
+        primaryAction={{
+          label: 'MAKE A CALL',
+
+          onPress: () => {
+            handleGoToOverlayAction('call');
+          },
+        }}
+        secondaryAction={{
+          label: 'CANCEL',
+          onPress: () => setIsOverlayCallVisible(false),
+        }}
+        showCheckbox={true}
+        onCheckboxToggle={checked => handleDontShowAgain('call', checked)}
+      />
+
+      <OverlayReadMore
+        isVisible={isOverlayReadMoreVisible}
+        onClose={() => handleToggleOverlay('readMore')}
+        htmlContent={translations.overlay_map_read_more}
+        showCheckbox={true}
+        onCheckboxToggle={checked => console.log('Checkbox state:', checked)}
+        primaryAction={{
+          label: 'GOT IT',
+          onPress: () => {
+            handleGoToOverlayAction('browse');
+          },
+        }}
+      />
     </View>
   );
 };
