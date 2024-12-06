@@ -215,9 +215,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
       }
       case 'readMore': {
         setIsOverlayBrowserVisible(false);
-        if (isOverlayReadMoreVisible) {
-          setIsOverlayBrowserVisible(true);
-        }
+
         setIsOverlayReadMoreVisible(prev => !prev);
         break;
       }
@@ -652,7 +650,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
         onClose={() => handleToggleOverlay('readMore')}
         htmlContent={translations.overlay_map_read_more}
         showCheckbox={true}
-        onCheckboxToggle={checked => console.log('Checkbox state:', checked)}
+        onCheckboxToggle={checked => handleDontShowAgain('browse', checked)}
         primaryAction={{
           label: 'GOT IT',
           onPress: () => {
