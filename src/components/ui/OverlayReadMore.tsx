@@ -6,9 +6,11 @@ import {
   Pressable,
   Linking,
   Alert,
+  ScrollView,
 } from 'react-native';
 import ModalComponent from '@/components/ui/Modal';
 import Colors from '@/lib/constants/Colors';
+import Icon from '@/components/ui/Icon';
 
 type AdviceOverlayProps = {
   isVisible: boolean;
@@ -59,6 +61,29 @@ const OverlayReadMore: FC<AdviceOverlayProps> = ({
     return { headerText, titleText, links };
   };
 
+  const renderLinkText = (text: string) => {
+    const parts = text.split(/(Use|Usa)/);
+
+    return (
+      <Text>
+        {parts.map((part, index) => {
+          if (part === 'Use' || part === 'Usa') {
+            return (
+              <Text key={index} style={styles.useLinkText}>
+                {part + ' '}
+              </Text>
+            );
+          }
+          return (
+            <Text key={index} style={styles.linkText}>
+              {part.trim()}
+            </Text>
+          );
+        })}
+      </Text>
+    );
+  };
+
   const { headerText, titleText, links } = processHtmlContent(htmlContent);
 
   const openLink = (url: string) => {
@@ -70,30 +95,55 @@ const OverlayReadMore: FC<AdviceOverlayProps> = ({
 
   return (
     <ModalComponent onClose={onClose} isVisible={isVisible}>
-      <View style={styles.container}>
-        {/* Header Text */}
-        <Text style={styles.headerText}>{headerText}</Text>
+      <View style={styles.modalContent}>
+        <ScrollView
+          contentContainerStyle={styles.scrollContainer}
+          showsVerticalScrollIndicator={false}
+          horizontal={false} // Desactiva el scroll horizontal
+        >
+          {/* Header Text */}
+          <Text style={styles.headerText}>{headerText}</Text>
 
-        {/* Title Text */}
-        <Text style={styles.titleText}>{titleText}</Text>
+          {/* Title Text */}
+          <Text style={styles.titleText}>{titleText}</Text>
 
-        {/* Render Links */}
-        <View style={styles.linksContainer}>
-          {links.map((link, index) => (
-            <View key={index} style={styles.linkItem}>
-              <Text style={styles.bullet}>{'\u2022'}</Text>
-              <Text style={styles.normalText}>
-                <Text
-                  style={styles.linkText}
-                  onPress={() => openLink(link.href)} // Abrir enlace en el navegador
-                >
-                  {link.linkText}
-                </Text>{' '}
-                {link.remainingText}
-              </Text>
+          {/* Render Links */}
+          <View style={styles.linksContainer}>
+            {links.map((link, index) => (
+              <View key={index} style={styles.linkItem}>
+                <Text style={styles.bullet}>{'\u2022'}</Text>
+                <Text style={styles.normalText}>
+                  <Text
+                    style={[styles.linkText, { textDecorationLine: 'none' }]}
+                    onPress={() => openLink(link.href)}>
+                    {renderLinkText(link.linkText)}
+                  </Text>{' '}
+                  {link.remainingText}
+                </Text>
+              </View>
+            ))}
+          </View>
+        </ScrollView>
+
+        {/* Checkbox */}
+        {showCheckbox && (
+          <Pressable
+            onPress={handleCheckboxToggle}
+            style={styles.checkboxContainer}>
+            <View
+              style={[styles.checkbox, isChecked && styles.checkboxChecked]}>
+              {isChecked && (
+                <Icon
+                  name="checkmark"
+                  size={16}
+                  color="white"
+                  style={styles.checkmark}
+                />
+              )}
             </View>
-          ))}
-        </View>
+            <Text style={styles.checkboxLabel}>Don’t show again</Text>
+          </Pressable>
+        )}
 
         {/* Single Centered Action */}
         <View style={styles.singleActionContainer}>
@@ -107,10 +157,17 @@ const OverlayReadMore: FC<AdviceOverlayProps> = ({
 };
 
 const styles = StyleSheet.create({
-  container: {
-    padding: 20,
-    alignItems: 'flex-start',
-    position: 'relative',
+  modalContent: {
+    maxHeight: '100%',
+    width: '100%',
+    paddingVertical: 0,
+    backgroundColor: 'white',
+    borderRadius: 10,
+    padding: 0,
+  },
+  scrollContainer: {
+    flexGrow: 1,
+    paddingBottom: 10,
   },
   headerText: {
     fontSize: 16,
@@ -137,6 +194,11 @@ const styles = StyleSheet.create({
   linkText: {
     color: Colors.Gray2,
     textDecorationLine: 'underline',
+    textDecorationStyle: 'solid', // Asegura subrayado uniforme
+  },
+  noUnderline: {
+    color: Colors.Gray2,
+    textDecorationLine: 'none',
   },
   linkItem: {
     flexDirection: 'row',
@@ -148,10 +210,34 @@ const styles = StyleSheet.create({
     color: Colors.Gray2,
     marginRight: 8,
   },
+  checkboxContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginVertical: 10,
+  },
+  checkbox: {
+    width: 20,
+    height: 20,
+    borderWidth: 2,
+    borderColor: Colors.light.primary,
+    borderRadius: 3,
+    marginRight: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  checkboxChecked: {
+    backgroundColor: Colors.light.primary,
+  },
+  checkmark: {
+    alignSelf: 'center',
+  },
+  checkboxLabel: {
+    fontSize: 14,
+    color: Colors.Gray2,
+  },
   singleActionContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    width: '100%',
     marginTop: 15,
   },
   textButton: {
@@ -159,6 +245,10 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '500',
     paddingHorizontal: 20,
+  },
+  useLinkText: {
+    color: Colors.Gray2,
+    textDecorationLine: 'none',
   },
 });
 

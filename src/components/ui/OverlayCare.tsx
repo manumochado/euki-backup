@@ -112,7 +112,7 @@ const OverlayCare: FC<OverlayProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    padding: 20,
+    padding: 0,
     alignItems: 'flex-start',
     position: 'relative',
   },
@@ -166,17 +166,17 @@ const styles = StyleSheet.create({
   },
   textButtonsContainer: {
     flexDirection: 'row',
-    justifyContent: 'space-around', // Alineación predeterminada
+    justifyContent: 'space-around',
     width: '100%',
     marginTop: 15,
   },
   singleActionContainer: {
-    justifyContent: 'center', // Centrar botón único
+    justifyContent: 'center',
   },
   textButton: {
     color: Colors.light.primary,
     fontSize: 16,
-    fontWeight: '500', // Menos negrita
+    fontWeight: '500',
     paddingHorizontal: 20,
   },
 });

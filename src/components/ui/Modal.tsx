@@ -41,6 +41,9 @@ const ModalComponent: FC<ModalProps> = ({
 
 const styles = StyleSheet.create({
   centeredView: {
+    paddingHorizontal: 45,
+    paddingVertical: 100,
+
     position: 'relative',
     flex: 1,
     justifyContent: 'center',
