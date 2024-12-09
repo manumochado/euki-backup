@@ -182,6 +182,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
     switch (overlayType) {
       case 'map': {
         const dontShowMap = await getByKey('dontShowOverlay:map');
+        await AsyncStorage.removeItem('dontShowOverlay:map');
         if (dontShowMap) {
           navigation.navigate('WebViewPage', {
             url: data?.addressLink,
@@ -243,15 +244,16 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
   const handleGoToOverlayAction = (overlayType: 'map' | 'call' | 'browse') => {
     switch (overlayType) {
       case 'map':
+        setIsOverlayMapVisible(false);
         navigation.navigate('WebViewPage', {
           url: data?.addressLink,
         });
-        handleToggleOverlay(overlayType);
         break;
       case 'call':
         Linking.openURL(
           transformToPhoneNumber(data?.providerInfo.phone as string),
         );
+        setIsOverlayCallVisible(false);
         break;
       case 'browse':
         navigation.navigate('WebViewPage', {
@@ -604,14 +606,14 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
         subMessage=""
         iconName="lock"
         primaryAction={{
-          label: 'GOT IT',
+          label: translations.got_it_button,
 
           onPress: () => {
             handleGoToOverlayAction('browse');
           },
         }}
         secondaryAction={{
-          label: 'READ MORE',
+          label: translations.read_more_button,
           onPress: () => {
             console.log('Read More clicked');
             handleToggleOverlay('readMore');
@@ -631,14 +633,14 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
         subMessage=""
         iconName="lock"
         primaryAction={{
-          label: 'MAKE A CALL',
+          label: translations.makecall_button,
 
           onPress: () => {
             handleGoToOverlayAction('call');
           },
         }}
         secondaryAction={{
-          label: 'CANCEL',
+          label: translations.cancel,
           onPress: () => setIsOverlayCallVisible(false),
         }}
         showCheckbox={true}
@@ -652,7 +654,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
         showCheckbox={true}
         onCheckboxToggle={checked => handleDontShowAgain('browse', checked)}
         primaryAction={{
-          label: 'GOT IT',
+          label: translations.got_it_button,
           onPress: () => {
             handleGoToOverlayAction('browse');
           },
