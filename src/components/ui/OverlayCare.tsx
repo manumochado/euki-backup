@@ -1,9 +1,10 @@
-import React, { FC, useState } from 'react';
+import { FC, useContext, useState } from 'react';
 import { View, StyleSheet, Pressable, Image } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
 import ModalComponent from '@/components/ui/Modal';
 import Colors from '@/lib/constants/Colors';
 import Icon from '@/components/ui/Icon';
+import { LocalizationContext } from '@/components/ui/Translations';
 
 const ModalType = {
   MAP: 'MAP',
@@ -43,7 +44,7 @@ const OverlayCare: FC<OverlayProps> = ({
   onCheckboxToggle,
 }) => {
   const [isChecked, setIsChecked] = useState(false);
-
+  const { translations } = useContext(LocalizationContext);
   const handleCheckboxToggle = () => {
     const newCheckedState = !isChecked;
     setIsChecked(newCheckedState);
@@ -87,7 +88,9 @@ const OverlayCare: FC<OverlayProps> = ({
                 />
               )}
             </View>
-            <Text style={styles.checkboxLabel}>Don’t show again</Text>
+            <Text style={styles.checkboxLabel}>
+              {translations.dont_show_button}
+            </Text>
           </Pressable>
         )}
 
