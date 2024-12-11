@@ -1,4 +1,4 @@
-import React, { FC, useState } from 'react';
+import React, { FC, useContext, useState } from 'react';
 import {
   View,
   StyleSheet,
@@ -11,6 +11,7 @@ import {
 import ModalComponent from '@/components/ui/Modal';
 import Colors from '@/lib/constants/Colors';
 import Icon from '@/components/ui/Icon';
+import { LocalizationContext } from './Translations';
 
 type AdviceOverlayProps = {
   isVisible: boolean;
@@ -64,6 +65,8 @@ const OverlayReadMore: FC<AdviceOverlayProps> = ({
   const renderLinkText = (text: string) => {
     const parts = text.split(/(Use|Usa)/);
 
+    console.log('parts', parts);
+
     return (
       <Text>
         {parts.map((part, index) => {
@@ -92,6 +95,7 @@ const OverlayReadMore: FC<AdviceOverlayProps> = ({
       Alert.alert('Error', 'Unable to open the link.');
     });
   };
+  const { translations } = useContext(LocalizationContext);
 
   return (
     <ModalComponent onClose={onClose} isVisible={isVisible}>
@@ -141,7 +145,9 @@ const OverlayReadMore: FC<AdviceOverlayProps> = ({
                 />
               )}
             </View>
-            <Text style={styles.checkboxLabel}>Don’t show again</Text>
+            <Text style={styles.checkboxLabel}>
+              {translations.dont_show_button}
+            </Text>
           </Pressable>
         )}
 

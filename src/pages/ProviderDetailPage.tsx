@@ -586,7 +586,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
         subMessage=""
         iconName="lock"
         primaryAction={{
-          label: 'OPEN INCOGNITO MAP',
+          label: translations.open_map_button.toLocaleUpperCase(),
 
           onPress: () => {
             handleGoToOverlayAction('map');
@@ -606,16 +606,15 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
         subMessage=""
         iconName="lock"
         primaryAction={{
-          label: translations.got_it_button,
+          label: translations.got_it_button.toLocaleUpperCase(),
 
           onPress: () => {
             handleGoToOverlayAction('browse');
           },
         }}
         secondaryAction={{
-          label: translations.read_more_button,
+          label: translations.read_more_button.toLocaleUpperCase(),
           onPress: () => {
-            console.log('Read More clicked');
             handleToggleOverlay('readMore');
           },
         }}
@@ -633,14 +632,14 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
         subMessage=""
         iconName="lock"
         primaryAction={{
-          label: translations.makecall_button,
+          label: translations.makecall_button.toLocaleUpperCase(),
 
           onPress: () => {
             handleGoToOverlayAction('call');
           },
         }}
         secondaryAction={{
-          label: translations.cancel,
+          label: translations.cancel.toLocaleUpperCase(),
           onPress: () => setIsOverlayCallVisible(false),
         }}
         showCheckbox={true}
@@ -654,7 +653,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
         showCheckbox={true}
         onCheckboxToggle={checked => handleDontShowAgain('browse', checked)}
         primaryAction={{
-          label: translations.got_it_button,
+          label: translations.got_it_button.toLocaleUpperCase(),
           onPress: () => {
             handleGoToOverlayAction('browse');
           },
