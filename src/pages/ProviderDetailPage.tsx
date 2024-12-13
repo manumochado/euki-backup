@@ -1,5 +1,13 @@
 import { useCallback, useContext, useState, useEffect } from 'react';
-import { Pressable, ScrollView, StyleSheet, View, Linking } from 'react-native';
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+  Linking,
+  AppState,
+  Platform,
+} from 'react-native';
 import OverlayCare from '@/components/ui/OverlayCare';
 import {
   RouteProp,
@@ -125,6 +133,35 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [modalTitle, setModalTitle] = useState('');
   const [modalLabel, setModalLabel] = useState('');
+  const [appState, setAppState] = useState(AppState.currentState);
+
+  useEffect(() => {
+    const handleAppStateChange = (nextAppState: any) => {
+      if (appState.match(/inactive|background/) && nextAppState === 'active') {
+      }
+
+      if (appState === 'active' && nextAppState.match(/inactive|background/)) {
+        console.log('La app pasó al segundo plano');
+        if (Platform.OS === 'ios') {
+          console.log('handleAppStateChange yeah');
+          setIsOverlayMapVisible(false);
+          setIsOverlayCallVisible(false);
+          setIsOverlayBrowserVisible(false);
+          setIsOverlayReadMoreVisible(false);
+        }
+      }
+      setAppState(nextAppState);
+    };
+
+    const subscription = AppState.addEventListener(
+      'change',
+      handleAppStateChange,
+    );
+
+    return () => {
+      subscription.remove();
+    };
+  }, [appState]);
 
   useFocusEffect(
     useCallback(() => {
@@ -182,7 +219,7 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
     switch (overlayType) {
       case 'map': {
         const dontShowMap = await getByKey('dontShowOverlay:map');
-        await AsyncStorage.removeItem('dontShowOverlay:map');
+        //await AsyncStorage.removeItem('dontShowOverlay:map');
         if (dontShowMap) {
           navigation.navigate('WebViewPage', {
             url: data?.addressLink,
@@ -250,17 +287,17 @@ const ProviderDetailPage = ({ route }: ProviderDetailPageProps) => {
         });
         break;
       case 'call':
+        setIsOverlayCallVisible(false);
         Linking.openURL(
           transformToPhoneNumber(data?.providerInfo.phone as string),
         );
-        setIsOverlayCallVisible(false);
         break;
       case 'browse':
+        setIsOverlayBrowserVisible(false);
+        setIsOverlayReadMoreVisible(false);
         navigation.navigate('WebViewPage', {
           url: data?.providerInfo.website as string,
         });
-        setIsOverlayBrowserVisible(false);
-        setIsOverlayReadMoreVisible(false);
         break;
       default:
         console.warn('Tipo de overlay no reconocido');
