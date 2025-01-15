@@ -1,0 +1,253 @@
+import { FC, useEffect, useContext } from 'react';
+import {
+  Dimensions,
+  Pressable,
+  StyleSheet,
+  View,
+  ScrollView,
+  Image,
+  NativeModules,
+  Platform,
+} from 'react-native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { AppRootShema } from '@/schemas/appRouterShemas';
+import useLocalStorage from '@/lib/hooks/useLocalStorage';
+import { LocalizationContext } from '@/components/ui/Translations';
+
+import { Text } from '@/components/ui/CustomText';
+import { Button } from '@/components/ui/Button';
+import Colors from '@/lib/constants/Colors';
+import React from 'react';
+
+export type InfoSectionPageProps = {
+  onFinished: () => void;
+};
+
+const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
+  const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
+  const { dataStorage } = useLocalStorage();
+  const { translations } = useContext(LocalizationContext);
+  const MARGIN = 12;
+  const CARDS_PER_ROW = 2;
+  const screenWidth = Dimensions.get('window').width;
+  const cardWidth = (screenWidth - MARGIN * (CARDS_PER_ROW + 1)) / CARDS_PER_ROW;
+
+  
+
+// En el componente donde quieras mostrar la NavBar
+
+// En tu componente
+useFocusEffect(
+  React.useCallback(() => {
+    if (Platform.OS === 'android' && NativeModules.EukiNavigation) {
+      NativeModules.EukiNavigation.setNavBarVisible(true);
+
+      return () => {
+        NativeModules.EukiNavigation.setNavBarVisible(false);
+      };
+    }
+    return undefined;
+  }, [])
+);
+
+  const menuItems = [
+    {
+      id: 1,
+      title: translations.info_section_menstruation,
+      imageUrl: require('@/assets/images/menstruacionIcon.png'),
+      color: '#FF6347',
+    },
+    {
+      id: 2,
+      title: translations.info_section_abortion,
+      imageUrl: require('@/assets/images/abortionIcon.png'),
+      color: '#90EE90',
+    },
+    {
+      id: 3,
+      title: translations.info_section_contraceptives,
+      imageUrl: require('@/assets/images/contraceptionIcon.png'),
+      color: '#4682B4',
+    },
+    {
+      id: 4,
+      title: translations.info_section_stis,
+      imageUrl: require('@/assets/images/stisIcon.png'),
+      color: '#32CD32',
+    },
+    {
+      id: 5,
+      title: translations.info_section_sexuality,
+      imageUrl: require('@/assets/images/sexualityIcon.png'),
+      color: '#FFD700',
+    },
+    {
+      id: 6,
+      title: translations.info_section_pregnancy,
+      imageUrl: require('@/assets/images/pregnancyIcon.png'),
+      color: '#1E90FF',
+    },
+    {
+      id: 7,
+      title: translations.info_section_miscarriage,
+      imageUrl: require('@/assets/images/miscarriageIcon.png'),
+      color: '#32CD32',
+    },
+  ];
+
+  const handleCardPress = (itemId: number) => {
+    if (itemId === 2) { // ID para la tarjeta de Aborto
+      if (dataStorage) {
+        navigation.navigate('providers');
+      } else {
+        navigation.navigate('welcomeForm');
+      }
+    }
+  };
+
+  return (
+    <View style={styles.mainContainer}>
+      <View style={styles.appBar}>
+        {/* <Image source={require('@/assets/images/eukiIcon.png')} style={styles.logo} /> */}
+        <View style={styles.logo}></View>
+        <Image source={require('@/assets/images/searchIcon.png')} style={styles.searchIcon} />
+      </View>
+      <ScrollView>
+        <View style={[styles.gridContainer, { padding: MARGIN }]}>
+          {menuItems.map(item => (
+            <Pressable
+              key={item.id}
+              style={[
+                styles.gridItem,
+                {
+                  backgroundColor: 'white',
+                  width: cardWidth,
+                },
+              ]}
+              onPress={() => handleCardPress(item.id)}
+            >
+              <Image source={item.imageUrl} style={styles.icon} />
+              <Text style={styles.itemTitle}>{item.title}</Text>
+            </Pressable>
+          ))}
+        </View>
+        <View style={styles.favoritesContainer}>
+          <Image
+            source={require('@/assets/images/bookmarkIcon.png')}
+            style={styles.favoritesIcon}
+          />
+          <Text style={styles.favoritesText}>{translations.info_section_favorites}</Text>
+      </View>
+
+      <View style={styles.buttonContainer}>
+        <Button
+          style={styles.button}
+          onPress={() => {}}
+          color="primaryInverse">
+          <Text color={Colors.light.primary}>
+            {translations.info_section_edit_page}
+          </Text>
+        </Button>
+      </View>
+      </ScrollView>
+      
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  mainContainer: {
+    flex: 1,
+    backgroundColor: '#f3f5f6',
+  },
+  appBar: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: 10,
+    backgroundColor: '#f3f5f6',
+    elevation: 8,
+    borderBottomWidth: 2,
+    borderBottomColor: '#e0e0e0',
+  },
+  logo: {
+    width: 80,
+    height: 40,
+    resizeMode: 'contain',
+  },
+  searchIcon: {
+    width: 24,
+    height: 24,
+    marginRight: 5,
+  },
+  gridContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+  },
+  gridItem: {
+    height: 220,
+    marginBottom: 12,
+    borderRadius: 5,
+    padding: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    elevation: 3,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
+  },
+  icon: {
+    width: 100,
+    height: 120,
+    resizeMode: 'cover',
+    borderRadius: 50,
+    marginBottom: 12,
+  },
+  itemTitle: {
+    fontSize: 16,
+    textAlign: 'center',
+    marginTop: 10,
+    color: '#4B0082',
+  },
+  favoritesContainer: {
+    height: 80,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    backgroundColor: '#ffffff',
+    elevation: 3,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
+    marginHorizontal: 12,
+    paddingLeft: 16,
+  },
+  favoritesIcon: {
+    width: 34,
+    height: 34,
+    marginRight: 8,
+  },
+  favoritesText: {
+    fontSize: 16,
+    color: '#4B0082',
+  },
+  buttonContainer: {
+    width: '100%',
+    alignItems: 'center',
+    marginTop: 50,
+    marginBottom: 100,
+  },
+  button: {
+    width: '50%',
+    height: 50,
+    backgroundColor: '#f3f5f6',
+    flex: 1,
+  },
+  
+});
+
+export default InfoSectionPage;

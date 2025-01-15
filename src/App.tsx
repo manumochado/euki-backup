@@ -18,6 +18,7 @@ import HomeScreen from '@/pages/WelcomePage';
 import WelcomeFormPage from '@/pages/WelcomeFormPage';
 import ProvidersPage from '@/pages/ProvidersPage';
 import ProviderDetailPage from '@/pages/ProviderDetailPage';
+import InfoSectionPage from '@/pages/InfoSectionPage';
 import SupportPage from '@/pages/SupportPage';
 import SupportDetailPage from '@/pages/SupportDetailPage';
 import WebViewPage from '@/pages/WebViewPage';
@@ -130,6 +131,11 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
             <NavigationContainer>
               <Stack.Navigator>
                 <Stack.Screen
+                  name="InfoSection"
+                  component={InfoSectionPage}
+                  options={{ ...pagesOption, title: 'Info Section' }}
+                />
+                <Stack.Screen
                   name="welcome"
                   component={HomeScreen}
                   options={{ ...pagesOption, title: 'Find care' }}
@@ -184,7 +190,7 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.white,
+    backgroundColor: '#f3f5f6',
   },
 });
 

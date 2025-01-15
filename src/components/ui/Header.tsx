@@ -57,7 +57,7 @@ const AppHeader: FC<AppHeaderProps> = ({
     await savePrevRoute(currentRoute);
     if (navLink) {
       if (navLink === 'backToNative') {
-        NativeModules.EukiNavigation.dismiss();
+        navigation.navigate('InfoSection');
       } else {
         navigation.navigate(navLink, { from: currentRoute });
       }
