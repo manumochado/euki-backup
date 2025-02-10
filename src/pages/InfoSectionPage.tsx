@@ -40,7 +40,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
 // En tu componente
 useFocusEffect(
   React.useCallback(() => {
-    if (Platform.OS === 'android' && NativeModules.EukiNavigation) {
+    if (NativeModules.EukiNavigation) {
       NativeModules.EukiNavigation.setNavBarVisible(true);
 
       return () => {
