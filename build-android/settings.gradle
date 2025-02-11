@@ -1,0 +1,31 @@
+include ':app'
+include ':reactnative'  // Nombre del módulo que estás utilizando
+project(':reactnative').projectDir = new File('/Users/usuario/Documents/job/NewCombin/euki-47432/android')
+
+include ':@react-native-async-storage_async-storage'
+project(':@react-native-async-storage_async-storage').projectDir = new File(
+    '/Users/usuario/Documents/job/NewCombin/euki-47432/node_modules/@react-native-async-storage/async-storage/android')
+
+include ':react-native-localization'
+project(':react-native-localization').projectDir = new File('/Users/usuario/Documents/job/NewCombin/euki-47432/node_modules/react-native-localization/android')    
+
+include ':react-native-screens'
+project(':react-native-screens').projectDir = new File('/Users/usuario/Documents/job/NewCombin/euki-47432/node_modules/react-native-screens/android')
+
+include ':react-native-safe-area-context'
+project(':react-native-safe-area-context').projectDir = new File('/Users/usuario/Documents/job/NewCombin/euki-47432/node_modules/react-native-safe-area-context/android')
+
+include ':react-native-localize'
+project(':react-native-localize').projectDir = new File('/Users/usuario/Documents/job/NewCombin/euki-47432/node_modules/react-native-localize/android')
+
+include ':react-native-fs'
+project(':react-native-fs').projectDir = new File('/Users/usuario/Documents/job/NewCombin/euki-47432/node_modules/react-native-fs/android')
+
+include ':react-native-svg'
+project(':react-native-svg').projectDir = new File('/Users/usuario/Documents/job/NewCombin/euki-47432/node_modules/react-native-svg/android')
+
+include ':react-native-sqlite-storage'
+project(':react-native-sqlite-storage').projectDir = new File('/Users/usuario/Documents/job/NewCombin/euki-47432/node_modules/react-native-sqlite-storage/platforms/android')
+
+include ':react-native-webview'
+project(':react-native-webview').projectDir = new File('/Users/usuario/Documents/job/NewCombin/euki-47432/node_modules/react-native-webview/android')
