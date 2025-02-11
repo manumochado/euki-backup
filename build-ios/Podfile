@@ -1,0 +1,59 @@
+require_relative '../node_modules/react-native/scripts/react_native_pods'
+require_relative '../node_modules/@react-native-community/cli-platform-ios/native_modules'
+
+# Resolve react_native_pods.rb with node to allow for hoisting
+require Pod::Executable.execute_command('node', ['-p',
+  'require.resolve(
+    "react-native/scripts/react_native_pods.rb",
+    {paths: [process.argv[1]]},
+  )', __dir__]).strip
+
+platform :ios, '15.0'
+inhibit_all_warnings!
+
+use_frameworks! :linkage => :static
+target 'Euki' do
+
+  config = use_native_modules!
+
+  use_react_native!(
+    :path => config[:reactNativePath],
+    :hermes_enabled => true,
+    # An absolute path to your application root.
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+
+
+  pod 'IQKeyboardManagerSwift'
+  pod 'SwiftyJSON'
+  pod 'UICollectionViewLeftAlignedLayout'
+  pod 'MGSwipeTableCell'
+  pod 'FAPaginationLayout'
+  pod 'TTTAttributedLabel'
+  pod 'RangeSeekSlider'
+  pod 'MaterialShowcase'
+  pod 'CryptoSwift'
+  pod "UPCarouselFlowLayout"
+end
+
+post_install do |installer|
+   config = use_native_modules!
+   # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
+   react_native_post_install(
+       installer,
+       config[:reactNativePath],
+       :mac_catalyst_enabled => false,
+       # :ccache_enabled => true
+   )
+
+   installer.pods_project.targets.each do |target|
+        if target.respond_to?(:product_type) and target.product_type == "com.apple.product-type.bundle"
+            target.build_configurations.each do |config|
+                config.build_settings['CODE_SIGNING_ALLOWED'] = 'NO'
+            end
+      target.build_configurations.each do |config|
+       config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+      end
+        end
+    end
+end
