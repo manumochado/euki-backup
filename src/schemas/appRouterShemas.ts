@@ -21,4 +21,5 @@ export type AppRootShema = {
   WebViewPage: {
     url: string;
   };
+  InfoSection: {};
 };

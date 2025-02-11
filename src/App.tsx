@@ -1,31 +1,28 @@
-import { NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer, createNavigationContainerRef } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { LocalizationProvider } from '@/components/ui/Translations';
-const queryClient = new QueryClient();
-
 import {
   SafeAreaView,
   StatusBar,
   useColorScheme,
   StyleSheet,
+  Platform,
 } from 'react-native';
 import '../global.css';
 
 import { AppRootShema } from '@/schemas/appRouterShemas';
-
 import HomeScreen from '@/pages/WelcomePage';
 import WelcomeFormPage from '@/pages/WelcomeFormPage';
 import ProvidersPage from '@/pages/ProvidersPage';
 import ProviderDetailPage from '@/pages/ProviderDetailPage';
+import InfoSectionPage from '@/pages/InfoSectionPage';
 import SupportPage from '@/pages/SupportPage';
 import SupportDetailPage from '@/pages/SupportDetailPage';
 import WebViewPage from '@/pages/WebViewPage';
-
 import Colors from '@/lib/constants/Colors';
 import { RootContext } from '@/lib/context/rootContext';
-
-import { useEffect } from 'react';
+import { useEffect, useCallback, useState } from 'react';
 import useLocalStorage from '@/lib/hooks/useLocalStorage';
 import dayjs from 'dayjs';
 import { copyDatabaseFile } from '../src/lib/data/dbConfig';
@@ -34,13 +31,15 @@ import {
   getPolicyMinors,
   getGestationalLimits,
 } from '@/adapters/policyAdapters';
-import { Platform } from 'react-native';
 
 const Stack = createNativeStackNavigator<AppRootShema>();
+const queryClient = new QueryClient();
+const navigationRef = createNavigationContainerRef();
 
 const pagesOption = {
   headerShown: false,
 };
+
 type AppProps = {
   latestBleedingTracking: number;
 };
@@ -48,11 +47,11 @@ type AppProps = {
 const App: React.FC<AppProps> = (props): React.JSX.Element => {
   const { latestBleedingTracking = 0 } = props;
   const isDarkMode = useColorScheme() === 'dark';
+  const [currentScreen, setCurrentScreen] = useState<string>('');
 
-  const { dataStorage, removeStorage, saveWithKey, getByKey } =
-    useLocalStorage();
+  const { dataStorage, removeStorage, saveWithKey, getByKey } = useLocalStorage();
 
-  useEffect((): void => {
+  useEffect(() => {
     (async () => {
       if (dataStorage) {
         const deleteDataOn = dataStorage?.userResponse?.deleteDataOn;
@@ -60,8 +59,6 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
         if (deleteDataOn === todayDate) {
           await removeStorage();
         }
-
-        dayjs;
       }
     })();
   }, [dataStorage, removeStorage]);
@@ -103,32 +100,59 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
     loadInitialData();
   }, [getByKey, saveWithKey]);
 
+  useEffect(() => {
+    console.log('isOnSpecificScreen--->', navigationRef.getCurrentRoute()?.name);
+  }, [navigationRef]);
+
+  const getStatusBarStyle = useCallback(() => {
+    if (Platform.OS === 'ios') {
+      return isDarkMode ? 'light-content' : 'dark-content';
+    }
+    return 'light-content';
+  }, [isDarkMode]);
+
+  const getStatusBarBackgroundColor = useCallback(() => {
+    if (Platform.OS === 'ios') {
+      return Colors.white;
+    }
+    return currentScreen === 'InfoSection' ? '#f3f5f6' : Colors.black;
+  }, [currentScreen]);
+
+  useEffect(() => {
+    if (navigationRef.isReady()) {
+      const route = navigationRef.getCurrentRoute();
+      setCurrentScreen(route?.name || '');
+    }
+  }, [navigationRef.isReady()]);
+
   return (
     <QueryClientProvider client={queryClient}>
-      <RootContext.Provider
-        value={{ latestBleedingTracking: latestBleedingTracking }}>
+      <RootContext.Provider value={{ latestBleedingTracking }}>
         <LocalizationProvider>
-          <SafeAreaView style={styles.container}>
+          <SafeAreaView style={{ 
+            flex: 1, 
+            backgroundColor: currentScreen === 'InfoSection' ? '#f3f5f6' : 'white' 
+          }}>
             <StatusBar
-              barStyle="dark-content"
-              backgroundColor={
-                Platform.OS === 'android' ? Colors.black : Colors.white
-              }
+              barStyle={getStatusBarStyle()}
+              backgroundColor={getStatusBarBackgroundColor()}
             />
-            <StatusBar
-              barStyle={
-                Platform.OS === 'ios'
-                  ? isDarkMode
-                    ? 'light-content'
-                    : 'dark-content'
-                  : 'light-content'
-              }
-              backgroundColor={
-                Platform.OS === 'ios' ? Colors.white : Colors.black
-              }
-            />
-            <NavigationContainer>
+            <NavigationContainer
+              ref={navigationRef}
+              onStateChange={() => {
+                if (navigationRef.isReady()) {
+                  const route = navigationRef.getCurrentRoute();
+                  setCurrentScreen(route?.name || '');
+                  console.log('Current Screen:', route?.name);
+                }
+              }}
+            >
               <Stack.Navigator>
+                <Stack.Screen
+                  name="InfoSection"
+                  component={InfoSectionPage}
+                  options={{ ...pagesOption, title: 'Info Section' }}
+                />
                 <Stack.Screen
                   name="welcome"
                   component={HomeScreen}
@@ -142,11 +166,7 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                 <Stack.Screen
                   name="providers"
                   component={ProvidersPage}
-                  options={{
-                    ...pagesOption,
-                    title: 'Providers',
-                    animation: 'fade',
-                  }}
+                  options={{ ...pagesOption, title: 'Providers', animation: 'fade' }}
                 />
                 <Stack.Screen
                   name="providerDetail"
@@ -156,11 +176,7 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                 <Stack.Screen
                   name="support"
                   component={SupportPage}
-                  options={{
-                    ...pagesOption,
-                    title: 'Support',
-                    animation: 'fade',
-                  }}
+                  options={{ ...pagesOption, title: 'Support', animation: 'fade' }}
                 />
                 <Stack.Screen
                   name="supportDetail"
@@ -181,11 +197,5 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: Colors.white,
-  },
-});
 
 export default App;

@@ -197,5 +197,14 @@
     "some_legal_risks_viability": "El aborto está permitido hasta la viabilidad fetal, que es aproximadamente entre 24 y 26 semanas",
     "some_legal_risks_norestrictions": "La atención del aborto no tiene restricciones de edad gestacional",
     "dont_show_button": "No mostrar de nuevo",
-    "open_map_button": "Abre mapa incógnito"
+    "open_map_button": "Abre mapa incógnito",
+    "info_section_menstruation": "Menstruación",
+    "info_section_abortion": "Aborto",
+    "info_section_contraceptives": "Anticonceptivos",
+    "info_section_stis": "ITS",
+    "info_section_sexuality": "Sexualidad",
+    "info_section_pregnancy": "Embarazo",
+    "info_section_miscarriage": "Aborto Espontáneo",
+    "info_section_favorites": "Favoritos",
+    "info_section_edit_page": "EDITAR PÁGINA"
 }

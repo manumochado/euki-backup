@@ -197,5 +197,14 @@
     "some_legal_risks_viability": "Abortion is allowed until fetal viability, which is about 24-26 weeks",
     "some_legal_risks_norestrictions": "Abortion care has no gestational age restrictions",
     "dont_show_button": "Don’t show again",
-    "open_map_button": "Open incognito map"
+    "open_map_button": "Open incognito map",
+    "info_section_menstruation": "Menstruation",
+    "info_section_abortion": "Abortion",
+    "info_section_contraceptives": "Contraception",
+    "info_section_stis": "STIs",
+    "info_section_sexuality": "Sexuality",
+    "info_section_pregnancy": "Pregnancy",
+    "info_section_miscarriage": "Miscarriage",
+    "info_section_favorites": "Favorites",
+    "info_section_edit_page": "EDIT PAGE"
 }
