@@ -15,6 +15,12 @@ interface ExpandableSectionProps {
   };
 }
 
+const images = [
+  require('@/assets/images/reproductive_organs.png'),
+  require('@/assets/images/reproductive_organs2.png'),
+  require('@/assets/images/reproductive_organs3.png'),
+];
+
 const ExpandableSection = ({ title, content, image }: ExpandableSectionProps) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [currentPage, setCurrentPage] = useState(0);
@@ -52,11 +58,11 @@ const ExpandableSection = ({ title, content, image }: ExpandableSectionProps) =>
                 onScroll={onScroll}
                 scrollEventThrottle={16}
               >
-                {[0, 1, 2].map((index) => (
+                {images.map((img, index) => (
                   <View key={index} style={styles.imageContainer}>
                     <View style={styles.card}>
                       <Image 
-                        source={image.source}
+                        source={img}
                         style={styles.image}
                         resizeMode="contain"
                       />
@@ -66,7 +72,7 @@ const ExpandableSection = ({ title, content, image }: ExpandableSectionProps) =>
                 ))}
               </ScrollView>
               <View style={styles.paginationDots}>
-                {[0, 1, 2].map((index) => (
+                {images.map((_, index) => (
                   <View
                     key={index}
                     style={[
