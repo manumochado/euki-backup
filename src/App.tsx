@@ -1,3 +1,4 @@
+import React from 'react';
 import { NavigationContainer, createNavigationContainerRef } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -31,6 +32,8 @@ import {
   getPolicyMinors,
   getGestationalLimits,
 } from '@/adapters/policyAdapters';
+import MenstruationPage from '@/pages/MenstruationPage';
+import MenstrualCyclePage from '@/pages/MenstrualCyclePage';
 
 const Stack = createNativeStackNavigator<AppRootShema>();
 const queryClient = new QueryClient();
@@ -126,76 +129,92 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
   }, [navigationRef.isReady()]);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <RootContext.Provider value={{ latestBleedingTracking }}>
-        <LocalizationProvider>
-          <SafeAreaView style={{ 
-            flex: 1, 
-            backgroundColor: currentScreen === 'InfoSection' ? '#f3f5f6' : 'white' 
-          }}>
-            <StatusBar
-              barStyle={getStatusBarStyle()}
-              backgroundColor={getStatusBarBackgroundColor()}
-            />
-            <NavigationContainer
-              ref={navigationRef}
-              onStateChange={() => {
-                if (navigationRef.isReady()) {
-                  const route = navigationRef.getCurrentRoute();
-                  setCurrentScreen(route?.name || '');
-                  console.log('Current Screen:', route?.name);
-                }
-              }}
-            >
-              <Stack.Navigator>
-                <Stack.Screen
-                  name="InfoSection"
-                  component={InfoSectionPage}
-                  options={{ ...pagesOption, title: 'Info Section' }}
-                />
-                <Stack.Screen
-                  name="welcome"
-                  component={HomeScreen}
-                  options={{ ...pagesOption, title: 'Find care' }}
-                />
-                <Stack.Screen
-                  name="welcomeForm"
-                  component={WelcomeFormPage}
-                  options={{ ...pagesOption, title: 'Form' }}
-                />
-                <Stack.Screen
-                  name="providers"
-                  component={ProvidersPage}
-                  options={{ ...pagesOption, title: 'Providers', animation: 'fade' }}
-                />
-                <Stack.Screen
-                  name="providerDetail"
-                  component={ProviderDetailPage}
-                  options={{ ...pagesOption, title: 'Provider' }}
-                />
-                <Stack.Screen
-                  name="support"
-                  component={SupportPage}
-                  options={{ ...pagesOption, title: 'Support', animation: 'fade' }}
-                />
-                <Stack.Screen
-                  name="supportDetail"
-                  component={SupportDetailPage}
-                  options={{ ...pagesOption, title: 'Support Detail' }}
-                />
-                <Stack.Screen
-                  name="WebViewPage"
-                  component={WebViewPage}
-                  options={{ ...pagesOption, title: 'WebViewPage' }}
-                />
-              </Stack.Navigator>
-            </NavigationContainer>
-          </SafeAreaView>
-        </LocalizationProvider>
-      </RootContext.Provider>
-    </QueryClientProvider>
+    <>
+      <StatusBar
+        translucent
+        backgroundColor="transparent"
+        barStyle="dark-content"
+      />
+      <QueryClientProvider client={queryClient}>
+        <RootContext.Provider value={{ latestBleedingTracking }}>
+          <LocalizationProvider>
+            <SafeAreaView style={{ 
+              flex: 1, 
+              backgroundColor: currentScreen === 'InfoSection' ? '#f3f5f6' : 'white' 
+            }}>
+              <StatusBar
+                barStyle={getStatusBarStyle()}
+                backgroundColor={getStatusBarBackgroundColor()}
+              />
+              <NavigationContainer
+                ref={navigationRef}
+                onStateChange={() => {
+                  if (navigationRef.isReady()) {
+                    const route = navigationRef.getCurrentRoute();
+                    setCurrentScreen(route?.name || '');
+                    console.log('Current Screen:', route?.name);
+                  }
+                }}
+              >
+                <Stack.Navigator>
+                  <Stack.Screen
+                    name="InfoSection"
+                    component={InfoSectionPage}
+                    options={{ ...pagesOption, title: 'Info Section' }}
+                  />
+                  <Stack.Screen
+                    name="welcome"
+                    component={HomeScreen}
+                    options={{ ...pagesOption, title: 'Find care' }}
+                  />
+                  <Stack.Screen
+                    name="welcomeForm"
+                    component={WelcomeFormPage}
+                    options={{ ...pagesOption, title: 'Form' }}
+                  />
+                  <Stack.Screen
+                    name="providers"
+                    component={ProvidersPage}
+                    options={{ ...pagesOption, title: 'Providers', animation: 'fade' }}
+                  />
+                  <Stack.Screen
+                    name="providerDetail"
+                    component={ProviderDetailPage}
+                    options={{ ...pagesOption, title: 'Provider' }}
+                  />
+                  <Stack.Screen
+                    name="support"
+                    component={SupportPage}
+                    options={{ ...pagesOption, title: 'Support', animation: 'fade' }}
+                  />
+                  <Stack.Screen
+                    name="supportDetail"
+                    component={SupportDetailPage}
+                    options={{ ...pagesOption, title: 'Support Detail' }}
+                  />
+                  <Stack.Screen
+                    name="WebViewPage"
+                    component={WebViewPage}
+                    options={{ ...pagesOption, title: 'WebViewPage' }}
+                  />
+                  <Stack.Screen
+                    name="Menstruation"
+                    component={MenstruationPage}
+                    options={{ ...pagesOption, title: 'Menstruación' }}
+                  />
+                  <Stack.Screen
+                    name="MenstrualCycle"
+                    component={MenstrualCyclePage}
+                    options={{ headerShown: false }}
+                  />
+                </Stack.Navigator>
+              </NavigationContainer>
+            </SafeAreaView>
+          </LocalizationProvider>
+        </RootContext.Provider>
+      </QueryClientProvider>
+    </>
   );
 };
-
 
 export default App;

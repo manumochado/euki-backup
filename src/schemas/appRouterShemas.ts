@@ -21,5 +21,12 @@ export type AppRootShema = {
   WebViewPage: {
     url: string;
   };
-  InfoSection: {};
+  InfoSection: {
+    onFinished?: () => void;
+  };
+  Menstruation: undefined;
+  MenstruationDetail: {
+    sectionId: number;
+  };
+  MenstrualCycle: undefined;
 };

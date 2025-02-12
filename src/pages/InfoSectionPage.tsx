@@ -20,9 +20,9 @@ import { Button } from '@/components/ui/Button';
 import Colors from '@/lib/constants/Colors';
 import React from 'react';
 
-export type InfoSectionPageProps = {
-  onFinished: () => void;
-};
+interface InfoSectionPageProps {
+  onFinished?: () => void;
+}
 
 const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
   const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
@@ -97,7 +97,9 @@ useFocusEffect(
   ];
 
   const handleCardPress = (itemId: number) => {
-    if (itemId === 2) { // ID para la tarjeta de Aborto
+    if (itemId === 1) { // ID para la tarjeta de Menstruación
+      navigation.navigate('Menstruation');
+    } else if (itemId === 2) { // ID para la tarjeta de Aborto
       if (dataStorage) {
         navigation.navigate('providers');
       } else {
