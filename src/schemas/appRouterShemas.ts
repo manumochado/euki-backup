@@ -29,4 +29,11 @@ export type AppRootShema = {
     sectionId: number;
   };
   MenstrualCycle: undefined;
+  MenstruationPeriods: undefined;
+  Menarquia: undefined;
+  ComingSoon: undefined;
+  MenstrualProducts: undefined;
+  MenstrualProductDetail: {
+    productId: number;
+  };
 };

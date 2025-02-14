@@ -33,7 +33,11 @@ import {
   getGestationalLimits,
 } from '@/adapters/policyAdapters';
 import MenstruationPage from '@/pages/MenstruationPage';
-import MenstrualCyclePage from '@/pages/MenstrualCyclePage';
+import MenstruationPeriodsPage from '@/pages/MenstruationPeriodsPage';
+import MenstruationSectionPage from '@/pages/MenstruationSectionPage';
+import ComingSoonPage from '@/pages/ComingSoonPage';
+import MenstrualProductsPage from '@/pages/MenstrualProductsPage';
+import MenstrualProductDetailPage from '@/pages/MenstrualProductDetailPage';
 
 const Stack = createNativeStackNavigator<AppRootShema>();
 const queryClient = new QueryClient();
@@ -46,6 +50,10 @@ const pagesOption = {
 type AppProps = {
   latestBleedingTracking: number;
 };
+
+const MenstrualCycleScreen = () => <MenstruationSectionPage type="menstrual_cycle" />;
+const MenarquiaScreen = () => <MenstruationSectionPage type="menarquia" />;
+const MenopausiaScreen = () => <MenstruationSectionPage type="menopausia" />;
 
 const App: React.FC<AppProps> = (props): React.JSX.Element => {
   const { latestBleedingTracking = 0 } = props;
@@ -204,7 +212,37 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                   />
                   <Stack.Screen
                     name="MenstrualCycle"
-                    component={MenstrualCyclePage}
+                    component={MenstrualCycleScreen}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="MenstruationPeriods"
+                    component={MenstruationPeriodsPage}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="Menarquia"
+                    component={MenarquiaScreen}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="Menopausia"
+                    component={MenopausiaScreen}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="ComingSoon"
+                    component={ComingSoonPage}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="MenstrualProducts"
+                    component={MenstrualProductsPage}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="MenstrualProductDetail"
+                    component={MenstrualProductDetailPage}
                     options={{ headerShown: false }}
                   />
                 </Stack.Navigator>

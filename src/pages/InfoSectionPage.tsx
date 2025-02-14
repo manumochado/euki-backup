@@ -19,6 +19,8 @@ import { Text } from '@/components/ui/CustomText';
 import { Button } from '@/components/ui/Button';
 import Colors from '@/lib/constants/Colors';
 import React from 'react';
+import ShapeIcon from '@/assets/images/svg/shapeIcon.svg';
+import BookmarkIcon from '@/assets/images/svg/BookmarkIcon.svg';
 
 interface InfoSectionPageProps {
   onFinished?: () => void;
@@ -33,11 +35,8 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
   const screenWidth = Dimensions.get('window').width;
   const cardWidth = (screenWidth - MARGIN * (CARDS_PER_ROW + 1)) / CARDS_PER_ROW;
 
-  
 
-// En el componente donde quieras mostrar la NavBar
 
-// En tu componente
 useFocusEffect(
   React.useCallback(() => {
     if (NativeModules.EukiNavigation) {
@@ -111,9 +110,8 @@ useFocusEffect(
   return (
     <View style={styles.mainContainer}>
       <View style={styles.appBar}>
-        {/* <Image source={require('@/assets/images/eukiIcon.png')} style={styles.logo} /> */}
         <View style={styles.logo}></View>
-        <Image source={require('@/assets/images/searchIcon.png')} style={styles.searchIcon} />
+        <ShapeIcon width={24} height={24} color="#4A3880" />
       </View>
       <ScrollView>
         <View style={[styles.gridContainer, { padding: MARGIN }]}>
@@ -135,23 +133,20 @@ useFocusEffect(
           ))}
         </View>
         <View style={styles.favoritesContainer}>
-          <Image
-            source={require('@/assets/images/bookmarkIcon.png')}
-            style={styles.favoritesIcon}
-          />
+          <BookmarkIcon width={34} height={34} color="#4A3880" />
           <Text style={styles.favoritesText}>{translations.info_section_favorites}</Text>
-      </View>
+        </View>
 
-      <View style={styles.buttonContainer}>
-        <Button
-          style={styles.button}
-          onPress={() => {}}
-          color="primaryInverse">
-          <Text color={Colors.light.primary}>
-            {translations.info_section_edit_page}
-          </Text>
-        </Button>
-      </View>
+        <View style={styles.buttonContainer}>
+          <Button
+            style={styles.button}
+            onPress={() => {}}
+            color="primaryInverse">
+            <Text color={Colors.light.primary}>
+              {translations.info_section_edit_page}
+            </Text>
+          </Button>
+        </View>
       </ScrollView>
       
     </View>

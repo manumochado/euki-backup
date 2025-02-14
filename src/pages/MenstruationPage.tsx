@@ -17,6 +17,7 @@ import { Icon } from '@/components/icons/Icon';
 import { IconPaths } from '@/constants/iconPaths';
 import { menstruationData } from '@/data/menstruation/menstruationData';
 import { LocalizationContext } from '@/components/ui/Translations';
+import { getTranslation } from '@/utils/translations';
 
 const BACKGROUND_COLOR = '#ffffff';
 
@@ -24,14 +25,17 @@ const MenstruationPage: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
   const { translations } = useContext(LocalizationContext);
 
-  const handleSectionPress = (sectionId: number) => {
-    if (sectionId === 1) {
+  const handleSectionPress = (section: Section) => {
+    if (section.title === 'menstrual_cycle_101') {
       navigation.navigate('MenstrualCycle');
+    } else if (section.title === 'first_period_to_last_period') {
+      navigation.navigate('MenstruationPeriods');
+    } else if (section.title === 'product_quiz') {
+      navigation.navigate('ComingSoon');
+    } else if (section.title === 'menstrual_products') {
+      navigation.navigate('MenstrualProducts');
     } else {
-      navigation.navigate('InfoSection', {
-        sectionId,
-        title: translations[menstruationData.sections[sectionId - 1].title],
-      });
+      navigation.navigate('InfoSection', { section });
     }
   };
 
@@ -55,7 +59,7 @@ const MenstruationPage: React.FC = () => {
             />
           </Pressable>
           <Text style={styles.headerTitle}>
-            {translations[menstruationData.headerTitle]}
+            {getTranslation(translations, menstruationData.headerTitle)}
           </Text>
         </View>
         <Pressable 
@@ -73,7 +77,7 @@ const MenstruationPage: React.FC = () => {
       <ScrollView style={styles.scrollContainer}>
         <View style={styles.contentContainer}>
           <Text style={styles.title}>
-            {translations[menstruationData.title]}
+            {getTranslation(translations, menstruationData.title)}
           </Text>
           
           <Image 
@@ -82,10 +86,10 @@ const MenstruationPage: React.FC = () => {
           />
           
           <Text style={styles.introText}>
-            {translations[menstruationData.introduction.text]}
+            {getTranslation(translations, menstruationData.introduction.text)}
           </Text>
           <Text style={styles.subheader}>
-            {translations[menstruationData.subheader]}
+            {getTranslation(translations, menstruationData.subheader)}
           </Text>
 
           <View style={styles.sectionsContainer}>
@@ -93,10 +97,10 @@ const MenstruationPage: React.FC = () => {
               <Pressable
                 key={section.id}
                 style={styles.sectionButton}
-                onPress={() => handleSectionPress(section.id)}
+                onPress={() => handleSectionPress(section)}
               >
                 <Text style={styles.sectionTitle}>
-                  {translations[section.title]}
+                  {getTranslation(translations, section.title)}
                 </Text>
                 <Icon 
                   path={IconPaths.next}
@@ -134,6 +138,7 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontSize: 17,
+    fontFamily: 'System',
     color: '#000000',
   },
   backButton: {
@@ -157,7 +162,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 20,
-    fontWeight: 400,
+    fontFamily: 'System',
     color: '#000',
     marginBottom: 16,
   },
@@ -170,12 +175,14 @@ const styles = StyleSheet.create({
   },
   introText: {
     fontSize: 15,
+    fontFamily: 'System',
     lineHeight: 20,
     color: '#333',
     marginBottom: 16,
   },
   subheader: {
     fontSize: 15,
+    fontFamily: 'System',
     lineHeight: 20,
     color: '#333',
     marginBottom: 24,

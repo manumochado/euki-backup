@@ -1,0 +1,88 @@
+import React, { useContext, useRef, useState } from 'react';
+import { View, ScrollView } from 'react-native';
+import { LocalizationContext } from '@/components/ui/Translations';
+import MenstruationLayout from '@/layouts/MenstruationLayout';
+import ExpandableSection from '@/components/ui/ExpandableSection';
+import { MenstruationKeys } from '@/types/MenstruationKeys';
+
+interface ExpandableSectionsLayoutProps {
+  title: string;
+  sectionTitle: string;
+  mainImage: any;
+  description: string;
+  sections: Array<{
+    id: number;
+    title: string;
+    content: string;
+    image?: {
+      source: any;
+      caption: string;
+    };
+  }>;
+  backTitle?: MenstruationKeys;
+}
+
+const ExpandableSectionsLayout = ({
+  title,
+  sectionTitle,
+  mainImage,
+  description,
+  sections,
+  backTitle,
+}: ExpandableSectionsLayoutProps) => {
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+  const scrollViewRef = useRef<ScrollView>(null);
+  const sectionRefs = useRef<View[]>([]);
+
+  const handleExpand = (index: number) => {
+    if (expandedIndex === index) {
+      setExpandedIndex(null);
+      return;
+    }
+
+    setExpandedIndex(index);
+    
+    setTimeout(() => {
+      sectionRefs.current[index]?.measureLayout(
+        scrollViewRef.current as any,
+        (x, y) => {
+          scrollViewRef.current?.scrollTo({
+            y: y,
+            animated: true
+          });
+        },
+        () => console.log('measurement failed')
+      );
+    }, 50);
+  };
+
+  return (
+    <MenstruationLayout
+      title={title}
+      sectionTitle={sectionTitle}
+      mainImage={mainImage}
+      description={description}
+      scrollViewRef={scrollViewRef}
+      backTitle={backTitle}
+    >
+      <View>
+        {sections.map((section, index) => (
+          <View
+            key={section.id}
+            ref={ref => (sectionRefs.current[index] = ref as View)}
+          >
+            <ExpandableSection
+              title={section.title}
+              content={section.content}
+              image={section.image}
+              isExpanded={expandedIndex === index}
+              onExpand={() => handleExpand(index)}
+            />
+          </View>
+        ))}
+      </View>
+    </MenstruationLayout>
+  );
+};
+
+export default ExpandableSectionsLayout; 

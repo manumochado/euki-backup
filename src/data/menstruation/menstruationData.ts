@@ -26,7 +26,116 @@ export type MenstruationKeys =
   | 'product_quiz'
   | 'menstrual_products'
   | 'symptom_management'
-  | 'menstruation_related_disorders';
+  | 'menstruation_related_disorders'
+  | 'menarche'
+  | 'menarche_content'
+  | 'menopause'
+  | 'menopause_content'
+  | 'como_prepararte'
+  | 'como_prepararte_content'
+  | 'que_significa'
+  | 'que_significa_content'
+  | 'malentendidos_comunes'
+  | 'malentendidos_comunes_content'
+  | 'como_encontrar_apoyo'
+  | 'como_encontrar_apoyo_content'
+  | 'historias_primer_periodo'
+  | 'historias_primer_periodo_content'
+  | 'first_period_to_last_period_content'
+  | 'how_to_prepare'
+  | 'how_to_prepare_content'
+  | 'what_it_means'
+  | 'what_it_means_content'
+  | 'common_misconceptions'
+  | 'common_misconceptions_content'
+  | 'finding_support'
+  | 'finding_support_content'
+  | 'first_period_stories'
+  | 'first_period_stories_content'
+  | 'whats_it_mean'
+  | 'menarche_content_2'
+  | 'menarche_content_4'
+  | 'how_to_find_support'
+  | 'menarche_content_1'
+  | 'menarche_content_3'
+  | 'menarche_content_5'
+  | 'what_is_menopause'
+  | 'menopause_symptoms'
+  | 'managing_symptoms'
+  | 'emotional_changes'
+  | 'seeking_support'
+  | 'menopause_content_1'
+  | 'menopause_content_2'
+  | 'menopause_content_3'
+  | 'menopause_content_4'
+  | 'menopause_content_5'
+  | 'what_is_it_p'
+  | 'symptoms_bold_1'
+  | 'mental_health_impacts'
+  | 'reusable_pad'
+  | 'disposable_pad'
+  | 'tampon'
+  | 'menstrual_cup'
+  | 'menstrual_disc'
+  | 'period_underwear'
+  | 'liner'
+  | 'what_is_it_reusable_pad_content_1'
+  | 'reusable_pad_content_2'
+  | 'reusable_pad_content_3'
+  | 'reusable_pad_content_4'
+  | 'reusable_pad_content_5'
+  | 'reusable_pad_content_6'
+  | 'reusable_pad_content_7'
+  | 'how_is_it_used_p'
+  | 'when_do_you_change_it_p'
+  | 'what_do_you_do_after_you_use_it_p'
+  | 'how_does_it_feel'
+  | 'where_can_you_get_it_p'
+  | 'how_much_does_it_cost'
+  | 'what_is_it_disposable_pad_content_1'
+  | 'disposable_pad_content_2'
+  | 'disposable_pad_content_3'
+  | 'disposable_pad_content_4'
+  | 'disposable_pad_content_5'
+  | 'disposable_pad_content_6'
+  | 'disposable_pad_content_7'
+  | 'what_is_it_tampon_content_1'
+  | 'tampon_content_2'
+  | 'tampon_content_3'
+  | 'tampon_content_4'
+  | 'tampon_content_5'
+  | 'tampon_content_6'
+  | 'tampon_content_7'
+  | 'disposable_pad_content_1'
+  | 'tampon_content_1'
+  | 'menstrual_cup_content_1'
+  | 'menstrual_cup_content_2'
+  | 'menstrual_cup_content_3'
+  | 'menstrual_cup_content_4'
+  | 'menstrual_cup_content_5'
+  | 'menstrual_cup_content_6'
+  | 'menstrual_cup_content_7'
+  | 'menstrual_disc_content_1'
+  | 'menstrual_disc_content_2'
+  | 'menstrual_disc_content_3'
+  | 'menstrual_disc_content_4'
+  | 'menstrual_disc_content_5'
+  | 'menstrual_disc_content_6'
+  | 'menstrual_disc_content_7'
+  | 'period_underwear_content_1'
+  | 'period_underwear_content_2'
+  | 'period_underwear_content_3'
+  | 'period_underwear_content_4'
+  | 'period_underwear_content_5'
+  | 'period_underwear_content_6'
+  | 'period_underwear_content_7'
+  | 'liner_content_1'
+  | 'liner_content_2'
+  | 'liner_content_3'
+  | 'liner_content_4'
+  | 'liner_content_5'
+  | 'liner_content_6'
+  | 'liner_content_7';
 
 interface SubSection {
   id: number;
@@ -37,6 +146,9 @@ interface SubSection {
     source: any;
     caption: MenstruationKeys;
   };
+  details?: {
+    subSections: SubSection[];
+  };
 }
 
 interface Section {
@@ -44,9 +156,20 @@ interface Section {
   title: MenstruationKeys;
   content: Array<Record<string, never>>;
   details?: {
-    image: any;
-    description: MenstruationKeys;
-    subSections: SubSection[];
+    title?: MenstruationKeys;
+    sectionTitle?: MenstruationKeys;
+    headerTitle?: MenstruationKeys;
+    image?: any;
+    description?: MenstruationKeys;
+    subSections?: SubSection[];
+    products?: Array<{
+      id: number;
+      image: any;
+      title: MenstruationKeys;
+      details?: {
+        subSections: SubSection[];
+      };
+    }>;
   };
 }
 
@@ -60,7 +183,7 @@ export const menstruationData: {
   subheader: MenstruationKeys;
   sections: Section[];
 } = {
-  headerTitle: 'information',
+  headerTitle: 'menstruation',
   title: 'menstruation_period',
   introduction: {
     text: 'menstruation_period_content',
@@ -82,7 +205,7 @@ export const menstruationData: {
             content: 'know_your_body_content',
             isExpandable: true,
             image: {
-              source: require('@/assets/images/reproductive_organs.png'),
+              source: require('@/assets/images/reproductive_organs_ES.png'),
               caption: 'know_your_body_image_caption'
             }
           },
@@ -95,7 +218,7 @@ export const menstruationData: {
           {
             id: 3,
             title: 'menstruation',
-            content: 'menstruation_content',
+            content: 'menstruation_period_content',
             isExpandable: true
           },
           {
@@ -128,7 +251,93 @@ export const menstruationData: {
     {
       id: 2,
       title: 'first_period_to_last_period',
-      content: [{}]
+      content: [{}],
+      details: {
+        image: require('@/assets/images/menstruacionIcon.png'),
+        description: 'first_period_to_last_period_content',
+        subSections: [
+          {
+            id: 1,
+            title: 'menarche',
+            content: 'menarche_content',
+            isExpandable: true,
+            details: {
+              subSections: [
+                {
+                  id: 1,
+                  title: 'how_to_prepare',
+                  content: 'menarche_content_1',
+                  isExpandable: true
+                },
+                {
+                  id: 2,
+                  title: 'whats_it_mean',
+                  content: 'menarche_content_2',
+                  isExpandable: true
+                },
+                {
+                  id: 3,
+                  title: 'common_misconceptions',
+                  content: 'menarche_content_3',
+                  isExpandable: true
+                },
+                {
+                  id: 4,
+                  title: 'how_to_find_support',
+                  content: 'menarche_content_4',
+                  isExpandable: true
+                },
+                {
+                  id: 5,
+                  title: 'first_period_stories',
+                  content: 'menarche_content_5',
+                  isExpandable: true
+                }
+              ]
+            }
+          },
+          {
+            id: 2,
+            title: 'menopause',
+            content: 'menopause_content',
+            isExpandable: true,
+            details: {
+              subSections: [
+                {
+                  id: 1,
+                  title: 'what_is_it_p',
+                  content: 'menopause_content_1',
+                  isExpandable: true
+                },
+                {
+                  id: 2,
+                  title: 'symptoms_bold_1',
+                  content: 'menopause_content_2',
+                  isExpandable: true
+                },
+                {
+                  id: 3,
+                  title: 'symptom_management',
+                  content: 'menopause_content_3',
+                  isExpandable: true
+                },
+                {
+                  id: 4,
+                  title: 'common_misconceptions',
+                  content: 'menopause_content_4',
+                  isExpandable: true
+                },
+                {
+                  id: 5,
+                  title: 'mental_health_impacts',
+                  content: 'menopause_content_5',
+                  isExpandable: true
+                }
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       id: 3,
@@ -138,7 +347,371 @@ export const menstruationData: {
     {
       id: 4,
       title: 'menstrual_products',
-      content: [{}]
+      content: [{}],
+      details: {
+        title: 'menstrual_products',
+        sectionTitle: 'menstrual_products',
+        headerTitle: 'menstruation',
+        products: [
+          {
+            id: 1,
+            image: require('@/assets/images/menstraution_product1.png'),
+            title: 'reusable_pad',
+            details: {
+              subSections: [
+                {
+                  id: 1,
+                  title: 'what_is_it_p',
+                  content: 'what_is_it_reusable_pad_content_1',
+                  isExpandable: true
+                },
+                {
+                  id: 2,
+                  title: 'how_is_it_used_p',
+                  content: 'reusable_pad_content_2',
+                  isExpandable: true
+                },
+                {
+                  id: 3,
+                  title: 'when_do_you_change_it_p',
+                  content: 'reusable_pad_content_3',
+                  isExpandable: true
+                },
+                {
+                  id: 4,
+                  title: 'what_do_you_do_after_you_use_it_p',
+                  content: 'reusable_pad_content_4',
+                  isExpandable: true
+                },
+                {
+                  id: 5,
+                  title: 'how_does_it_feel',
+                  content: 'reusable_pad_content_5',
+                  isExpandable: true
+                },
+                {
+                  id: 6,
+                  title: 'where_can_you_get_it_p',
+                  content: 'reusable_pad_content_6',
+                  isExpandable: true
+                },
+                {
+                  id: 7,
+                  title: 'how_much_does_it_cost',
+                  content: 'reusable_pad_content_7',
+                  isExpandable: true
+                }
+              ]
+            }
+          },
+          {
+            id: 2,
+            image: require('@/assets/images/menstraution_product2.png'),
+            title: 'disposable_pad',
+            details: {
+              subSections: [
+                {
+                  id: 1,
+                  title: 'what_is_it_p',
+                  content: 'disposable_pad_content_1',
+                  isExpandable: true
+                },
+                {
+                  id: 2,
+                  title: 'how_is_it_used_p',
+                  content: 'disposable_pad_content_2',
+                  isExpandable: true
+                },
+                {
+                  id: 3,
+                  title: 'when_do_you_change_it_p',
+                  content: 'disposable_pad_content_3',
+                  isExpandable: true
+                },
+                {
+                  id: 4,
+                  title: 'what_do_you_do_after_you_use_it_p',
+                  content: 'disposable_pad_content_4',
+                  isExpandable: true
+                },
+                {
+                  id: 5,
+                  title: 'how_does_it_feel',
+                  content: 'disposable_pad_content_5',
+                  isExpandable: true
+                },
+                {
+                  id: 6,
+                  title: 'where_can_you_get_it_p',
+                  content: 'disposable_pad_content_6',
+                  isExpandable: true
+                },
+                {
+                  id: 7,
+                  title: 'how_much_does_it_cost',
+                  content: 'disposable_pad_content_7',
+                  isExpandable: true
+                }
+              ]
+            }
+          },
+          {
+            id: 3,
+            image: require('@/assets/images/menstraution_product3.png'),
+            title: 'tampon',
+            details: {
+              subSections: [
+                {
+                  id: 1,
+                  title: 'what_is_it_p',
+                  content: 'tampon_content_1',
+                  isExpandable: true
+                },
+                {
+                  id: 2,
+                  title: 'how_is_it_used_p',
+                  content: 'tampon_content_2',
+                  isExpandable: true
+                },
+                {
+                  id: 3,
+                  title: 'when_do_you_change_it_p',
+                  content: 'tampon_content_3',
+                  isExpandable: true
+                },
+                {
+                  id: 4,
+                  title: 'what_do_you_do_after_you_use_it_p',
+                  content: 'tampon_content_4',
+                  isExpandable: true
+                },
+                {
+                  id: 5,
+                  title: 'how_does_it_feel',
+                  content: 'tampon_content_5',
+                  isExpandable: true
+                },
+                {
+                  id: 6,
+                  title: 'where_can_you_get_it_p',
+                  content: 'tampon_content_6',
+                  isExpandable: true
+                },
+                {
+                  id: 7,
+                  title: 'how_much_does_it_cost',
+                  content: 'tampon_content_7',
+                  isExpandable: true
+                }
+              ]
+            }
+          },
+          {
+            id: 4,
+            image: require('@/assets/images/menstraution_product4.png'),
+            title: 'menstrual_cup',
+            details: {
+              subSections: [
+                {
+                  id: 1,
+                  title: 'what_is_it_p',
+                  content: 'menstrual_cup_content_1',
+                  isExpandable: true
+                },
+                {
+                  id: 2,
+                  title: 'how_is_it_used_p',
+                  content: 'menstrual_cup_content_2',
+                  isExpandable: true
+                },
+                {
+                  id: 3,
+                  title: 'when_do_you_change_it_p',
+                  content: 'menstrual_cup_content_3',
+                  isExpandable: true
+                },
+                {
+                  id: 4,
+                  title: 'what_do_you_do_after_you_use_it_p',
+                  content: 'menstrual_cup_content_4',
+                  isExpandable: true
+                },
+                {
+                  id: 5,
+                  title: 'how_does_it_feel',
+                  content: 'menstrual_cup_content_5',
+                  isExpandable: true
+                },
+                {
+                  id: 6,
+                  title: 'where_can_you_get_it_p',
+                  content: 'menstrual_cup_content_6',
+                  isExpandable: true
+                },
+                {
+                  id: 7,
+                  title: 'how_much_does_it_cost',
+                  content: 'menstrual_cup_content_7',
+                  isExpandable: true
+                }
+              ]
+            }
+          },
+          {
+            id: 5,
+            image: require('@/assets/images/menstraution_product5.png'),
+            title: 'menstrual_disc',
+            details: {
+              subSections: [
+                {
+                  id: 1,
+                  title: 'what_is_it_p',
+                  content: 'menstrual_disc_content_1',
+                  isExpandable: true
+                },
+                {
+                  id: 2,
+                  title: 'how_is_it_used_p',
+                  content: 'menstrual_disc_content_2',
+                  isExpandable: true
+                },
+                {
+                  id: 3,
+                  title: 'when_do_you_change_it_p',
+                  content: 'menstrual_disc_content_3',
+                  isExpandable: true
+                },
+                {
+                  id: 4,
+                  title: 'what_do_you_do_after_you_use_it_p',
+                  content: 'menstrual_disc_content_4',
+                  isExpandable: true
+                },
+                {
+                  id: 5,
+                  title: 'how_does_it_feel',
+                  content: 'menstrual_disc_content_5',
+                  isExpandable: true
+                },
+                {
+                  id: 6,
+                  title: 'where_can_you_get_it_p',
+                  content: 'menstrual_disc_content_6',
+                  isExpandable: true
+                },
+                {
+                  id: 7,
+                  title: 'how_much_does_it_cost',
+                  content: 'menstrual_disc_content_7',
+                  isExpandable: true
+                }
+              ]
+            }
+          },
+          {
+            id: 6,
+            image: require('@/assets/images/menstraution_product6.png'),
+            title: 'period_underwear',
+            details: {
+              subSections: [
+                {
+                  id: 1,
+                  title: 'what_is_it_p',
+                  content: 'period_underwear_content_1',
+                  isExpandable: true
+                },
+                {
+                  id: 2,
+                  title: 'how_is_it_used_p',
+                  content: 'period_underwear_content_2',
+                  isExpandable: true
+                },
+                {
+                  id: 3,
+                  title: 'when_do_you_change_it_p',
+                  content: 'period_underwear_content_3',
+                  isExpandable: true
+                },
+                {
+                  id: 4,
+                  title: 'what_do_you_do_after_you_use_it_p',
+                  content: 'period_underwear_content_4',
+                  isExpandable: true
+                },
+                {
+                  id: 5,
+                  title: 'how_does_it_feel',
+                  content: 'period_underwear_content_5',
+                  isExpandable: true
+                },
+                {
+                  id: 6,
+                  title: 'where_can_you_get_it_p',
+                  content: 'period_underwear_content_6',
+                  isExpandable: true
+                },
+                {
+                  id: 7,
+                  title: 'how_much_does_it_cost',
+                  content: 'period_underwear_content_7',
+                  isExpandable: true
+                }
+              ]
+            }
+          },
+          {
+            id: 7,
+            image: require('@/assets/images/menstraution_product7.png'),
+            title: 'liner',
+            details: {
+              subSections: [
+                {
+                  id: 1,
+                  title: 'what_is_it_p',
+                  content: 'liner_content_1',
+                  isExpandable: true
+                },
+                {
+                  id: 2,
+                  title: 'how_is_it_used_p',
+                  content: 'liner_content_2',
+                  isExpandable: true
+                },
+                {
+                  id: 3,
+                  title: 'when_do_you_change_it_p',
+                  content: 'liner_content_3',
+                  isExpandable: true
+                },
+                {
+                  id: 4,
+                  title: 'what_do_you_do_after_you_use_it_p',
+                  content: 'liner_content_4',
+                  isExpandable: true
+                },
+                {
+                  id: 5,
+                  title: 'how_does_it_feel',
+                  content: 'liner_content_5',
+                  isExpandable: true
+                },
+                {
+                  id: 6,
+                  title: 'where_can_you_get_it_p',
+                  content: 'liner_content_6',
+                  isExpandable: true
+                },
+                {
+                  id: 7,
+                  title: 'how_much_does_it_cost',
+                  content: 'liner_content_7',
+                  isExpandable: true
+                }
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       id: 5,
@@ -161,4 +734,4 @@ export const menstruationData: {
       content: [{}]
     }
   ]
-}; 
+};
