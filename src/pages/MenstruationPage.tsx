@@ -25,17 +25,28 @@ const MenstruationPage: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
   const { translations } = useContext(LocalizationContext);
 
-  const handleSectionPress = (section: Section) => {
-    if (section.title === 'menstrual_cycle_101') {
-      navigation.navigate('MenstrualCycle');
-    } else if (section.title === 'first_period_to_last_period') {
-      navigation.navigate('MenstruationPeriods');
-    } else if (section.title === 'product_quiz') {
-      navigation.navigate('ComingSoon');
-    } else if (section.title === 'menstrual_products') {
-      navigation.navigate('MenstrualProducts');
-    } else {
-      navigation.navigate('InfoSection', { section });
+  const handleSectionPress = (sectionId: number) => {
+    switch (sectionId) {
+      case 1:
+        navigation.navigate('MenstrualCycle');
+        break;
+      case 2:
+        navigation.navigate('MenstruationPeriods');
+        break;
+      case 3:
+        navigation.navigate('ComingSoon');
+        break;
+      case 4:
+        navigation.navigate('MenstrualProducts');
+        break;
+      case 5:
+        navigation.navigate('SymptomManagement');
+        break;
+      case 6:
+        navigation.navigate('MenstruationRelatedDisorders');
+        break;
+      default:
+        navigation.navigate('ComingSoon');
     }
   };
 
@@ -97,7 +108,7 @@ const MenstruationPage: React.FC = () => {
               <Pressable
                 key={section.id}
                 style={styles.sectionButton}
-                onPress={() => handleSectionPress(section)}
+                onPress={() => handleSectionPress(section.id)}
               >
                 <Text style={styles.sectionTitle}>
                   {getTranslation(translations, section.title)}

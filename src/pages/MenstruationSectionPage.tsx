@@ -3,9 +3,18 @@ import { LocalizationContext } from '@/components/ui/Translations';
 import { menstruationData } from '@/data/menstruation/menstruationData';
 import ExpandableSectionsLayout from '@/components/layouts/ExpandableSectionsLayout';
 
-type SectionType = 'menstrual_cycle' | 'menarquia' | 'menopausia';
+type SectionType = 
+  | 'menstrual_cycle'
+  | 'menarquia'
+  | 'menopausia'
+  | 'symptom_management'
+  | 'menstruation_related_disorders';
 
-const MenstruationSectionPage = ({ type }: { type: SectionType }) => {
+interface Props {
+  type: SectionType;
+}
+
+const MenstruationSectionPage = ({ type }: Props) => {
   const { translations } = useContext(LocalizationContext);
   
   const getSectionData = () => {
@@ -36,6 +45,24 @@ const MenstruationSectionPage = ({ type }: { type: SectionType }) => {
           mainImage: require('@/assets/images/menopausia.png'),
           description: translations.menopause_content,
           sections: menopausiaData
+        };
+      case 'symptom_management':
+        const symptomData = menstruationData.sections[4].details!;
+        return {
+          title: translations.menstruation,
+          sectionTitle: translations[menstruationData.sections[4].title],
+          mainImage: symptomData.image,
+          description: translations.symptom_management_content,
+          sections: symptomData.subSections
+        };
+      case 'menstruation_related_disorders':
+        const disordersData = menstruationData.sections[5].details!;
+        return {
+          title: translations.menstruation,
+          sectionTitle: translations[menstruationData.sections[5].title],
+          mainImage: disordersData.image,
+          description: translations.menstruation_related_disorders_content,
+          sections: disordersData.subSections
         };
     }
   };

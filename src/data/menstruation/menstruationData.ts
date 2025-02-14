@@ -26,6 +26,7 @@ export type MenstruationKeys =
   | 'product_quiz'
   | 'menstrual_products'
   | 'symptom_management'
+  | 'symptom_management_content'
   | 'menstruation_related_disorders'
   | 'menarche'
   | 'menarche_content'
@@ -135,7 +136,48 @@ export type MenstruationKeys =
   | 'liner_content_4'
   | 'liner_content_5'
   | 'liner_content_6'
-  | 'liner_content_7';
+  | 'liner_content_7'
+  | 'menstrual_cramps'
+  | 'menstrual_cramps_content'
+  | 'headaches'
+  | 'headaches_content'
+  | 'breast_tenderness'
+  | 'breast_tenderness_content'
+  | 'mood_changes'
+  | 'mood_changes_content'
+  | 'fatigue'
+  | 'fatigue_content'
+  | 'bloating'
+  | 'bloating_content'
+  | 'acne'
+  | 'acne_content'
+  | 'bleeding_title'
+  | 'bleeding_title_content'
+  | 'social_stress_title'
+  | 'social_stress_content'
+  | 'cramps_title'
+  | 'cramps_content'
+  | 'other_pain_title'
+  | 'other_pain_content'
+  | 'bloating_and_other_gi_effects_title'
+  | 'bloating_and_other_gi_effects_content'
+  | 'nausea_and_fatigue_title'
+  | 'nausea_and_fatigue_content'
+  | 'mental_health_title'
+  | 'mental_health_content'
+  | 'dysphoria_title'
+  | 'dysphoria_content'
+  | 'menstruation_related_disorders_content'
+  | 'pcos_title'
+  | 'pcos_content'
+  | 'endometriosis_title'
+  | 'endometriosis_content'
+  | 'amenorrhea_title'
+  | 'amenorrhea_content'
+  | 'dysmenorrhea_title'
+  | 'dysmenorrhea_content'
+  | 'menorrhagia_title'
+  | 'menorrhagia_content';
 
 interface SubSection {
   id: number;
@@ -716,12 +758,102 @@ export const menstruationData: {
     {
       id: 5,
       title: 'symptom_management',
-      content: [{}]
+      content: [{}],
+      details: {
+        title: 'symptom_management',
+        sectionTitle: 'symptom_management',
+        headerTitle: 'menstruation',
+        image: require('@/assets/images/menstruacionIcon.png'),
+        subSections: [
+          {
+            id: 1,
+            title: 'bleeding_title',
+            content: 'bleeding_title_content',
+            isExpandable: true
+          },
+          {
+            id: 2,
+            title: 'social_stress_title',
+            content: 'social_stress_content',
+            isExpandable: true
+          },
+          {
+            id: 3,
+            title: 'cramps_title',
+            content: 'cramps_content',
+            isExpandable: true
+          },
+          {
+            id: 4,
+            title: 'other_pain_title',
+            content: 'other_pain_content',
+            isExpandable: true
+          },
+          {
+            id: 5,
+            title: 'bloating_and_other_gi_effects_title',
+            content: 'bloating_and_other_gi_effects_content',
+            isExpandable: true
+          },
+          {
+            id: 6,
+            title: 'nausea_and_fatigue_title',
+            content: 'nausea_and_fatigue_content',
+            isExpandable: true
+          },
+          {
+            id: 7,
+            title: 'mental_health_title',
+            content: 'mental_health_content',
+            isExpandable: true
+          },
+          {
+            id: 8,
+            title: 'dysphoria_title',
+            content: 'dysphoria_content',
+            isExpandable: true
+          }
+        ]
+      }
     },
     {
       id: 6,
       title: 'menstruation_related_disorders',
-      content: [{}]
+      content: [{}],
+      details: {
+        title: 'menstruation_related_disorders',
+        sectionTitle: 'menstruation_related_disorders',
+        headerTitle: 'menstruation',
+        image: require('@/assets/images/menstruacionIcon.png'),
+        description: 'menstruation_related_disorders_content',
+        subSections: [
+          {
+            id: 1,
+            title: 'polycystic_ovary_syndrome_pcos_title',
+            content: 'polycystic_ovary_syndrome_pcos_content',
+            isExpandable: true
+          },
+          
+          {
+            id: 2,
+            title: 'inherited_bleeding_disorders_title',
+            content: 'inherited_bleeding_disorders_content',
+            isExpandable: true
+          },
+          {
+            id: 3,
+            title: 'endometriosis_title',
+            content: 'endometriosis_content',
+            isExpandable: true
+          },
+          {
+            id: 4,
+            title: 'pelvic_inflammatory_disease_pid_title',
+            content: 'pelvic_inflammatory_disease_pid_content',
+            isExpandable: true
+          }
+        ]
+      }
     },
     {
       id: 7,

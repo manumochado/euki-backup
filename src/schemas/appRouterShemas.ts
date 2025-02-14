@@ -36,4 +36,6 @@ export type AppRootShema = {
   MenstrualProductDetail: {
     productId: number;
   };
+  SymptomManagement: undefined;
+  MenstruationRelatedDisorders: undefined;
 };

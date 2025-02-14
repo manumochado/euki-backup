@@ -55,6 +55,10 @@ const MenstrualCycleScreen = () => <MenstruationSectionPage type="menstrual_cycl
 const MenarquiaScreen = () => <MenstruationSectionPage type="menarquia" />;
 const MenopausiaScreen = () => <MenstruationSectionPage type="menopausia" />;
 
+const SymptomManagementScreen = () => <MenstruationSectionPage type="symptom_management" />;
+
+const MenstruationDisordersScreen = () => <MenstruationSectionPage type="menstruation_related_disorders" />;
+
 const App: React.FC<AppProps> = (props): React.JSX.Element => {
   const { latestBleedingTracking = 0 } = props;
   const isDarkMode = useColorScheme() === 'dark';
@@ -243,6 +247,16 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                   <Stack.Screen
                     name="MenstrualProductDetail"
                     component={MenstrualProductDetailPage}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="SymptomManagement"
+                    component={SymptomManagementScreen}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="MenstruationRelatedDisorders"
+                    component={MenstruationDisordersScreen}
                     options={{ headerShown: false }}
                   />
                 </Stack.Navigator>
