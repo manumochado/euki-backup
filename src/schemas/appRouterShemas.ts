@@ -38,4 +38,6 @@ export type AppRootShema = {
   };
   SymptomManagement: undefined;
   MenstruationRelatedDisorders: undefined;
+  MenstruationFAQs: undefined;
+  Resources: undefined;
 };

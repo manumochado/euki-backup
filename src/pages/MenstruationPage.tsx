@@ -45,6 +45,12 @@ const MenstruationPage: React.FC = () => {
       case 6:
         navigation.navigate('MenstruationRelatedDisorders');
         break;
+      case 7:
+        navigation.navigate('MenstruationFAQs');
+        break;
+      case 8:
+        navigation.navigate('Resources');
+        break;
       default:
         navigation.navigate('ComingSoon');
     }
@@ -56,7 +62,7 @@ const MenstruationPage: React.FC = () => {
         backgroundColor={BACKGROUND_COLOR}
         barStyle="dark-content"
       />
-      <View style={styles.header}>
+      <View style={Platform.OS === 'ios' ? styles.headerIos : styles.headerAndroid}>
         <View style={styles.headerLeft}>
           <Pressable 
             onPress={() => navigation.goBack()} 
@@ -132,12 +138,23 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: BACKGROUND_COLOR,
   },
-  header: {
+  headerAndroid: {
+    paddingTop: 35,
+    height: 80,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 16,
-    height: Platform.OS === 'ios' ? 44 : 56,
+    backgroundColor: BACKGROUND_COLOR,
+    borderBottomWidth: 1.5,
+    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
+  },
+  headerIos: {
+    height: 50,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 16,
     backgroundColor: BACKGROUND_COLOR,
     borderBottomWidth: 1.5,
     borderBottomColor: 'rgba(0, 0, 0, 0.15)',

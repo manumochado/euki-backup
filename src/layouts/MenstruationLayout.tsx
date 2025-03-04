@@ -6,6 +6,8 @@ import {
   Image,
   Pressable,
   StatusBar,
+  StyleProp,
+  TextStyle,
 } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
 import { Icon } from '@/components/icons/Icon';
@@ -17,9 +19,10 @@ import HTMLView from 'react-native-htmlview';
 interface MenstruationLayoutProps {
   title: string;
   sectionTitle: string;
-  mainImage: any;
-  description: string;
-  children: React.ReactNode;
+  mainImage?: any;
+  description?: React.ReactNode;
+  children?: React.ReactNode;
+  descriptionStyle?: StyleProp<TextStyle>;
   scrollViewRef?: React.RefObject<ScrollView>;
 }
 
@@ -29,6 +32,7 @@ const MenstruationLayout = ({
   mainImage,
   description,
   children,
+  descriptionStyle,
   scrollViewRef 
 }: MenstruationLayoutProps) => {
   const navigation = useNavigation();
@@ -76,33 +80,12 @@ const MenstruationLayout = ({
             source={mainImage}
             style={styles.mainImage}
           />
-          <HTMLView
-            value={`<div>${description}</div>`}
-            stylesheet={{
-              div: {
-                fontSize: 16,
-                lineHeight: 24,
-                color: '#333333',
-                paddingHorizontal: 16,
-                marginBottom: 24,
-              },
-              a: {
-                color: '#FF8140',
-                textDecorationLine: 'none',
-              },
-              u: {
-                color: '#FF8140',
-                textDecorationLine: 'none',
-                fontSize: 16,
-                lineHeight: 24,
-                fontFamily: 'System',
-                fontWeight: '400',
-              },
-              b: {
-                fontWeight: 'bold',
-              }
-            }}
-          />
+          <Text style={[styles.description, {
+            listStyleType: 'disc',
+            listStyleSize: '1.2em'
+          }]}>
+            {description}
+          </Text>
           {children}
         </View>
       </ScrollView>

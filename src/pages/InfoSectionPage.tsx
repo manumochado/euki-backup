@@ -109,7 +109,7 @@ useFocusEffect(
 
   return (
     <View style={styles.mainContainer}>
-      <View style={styles.appBar}>
+      <View style={Platform.OS === 'ios' ? styles.appBarIOS : styles.appBarAndroid}>
         <View style={styles.logo}></View>
         <ShapeIcon width={24} height={24} color="#4A3880" />
       </View>
@@ -158,7 +158,21 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#f3f5f6',
   },
-  appBar: {
+  appBarIOS: {
+    paddingTop: 5,
+    height: 30,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: 10,
+    backgroundColor: '#f3f5f6',
+    elevation: 8,
+    borderBottomWidth: 2,
+    borderBottomColor: '#e0e0e0',
+  },
+  appBarAndroid: {
+    paddingTop: 35,
+    height: 80,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',

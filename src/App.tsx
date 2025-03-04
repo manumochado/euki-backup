@@ -38,6 +38,7 @@ import MenstruationSectionPage from '@/pages/MenstruationSectionPage';
 import ComingSoonPage from '@/pages/ComingSoonPage';
 import MenstrualProductsPage from '@/pages/MenstrualProductsPage';
 import MenstrualProductDetailPage from '@/pages/MenstrualProductDetailPage';
+import { color } from 'react-native-elements/dist/helpers';
 
 const Stack = createNativeStackNavigator<AppRootShema>();
 const queryClient = new QueryClient();
@@ -58,6 +59,10 @@ const MenopausiaScreen = () => <MenstruationSectionPage type="menopausia" />;
 const SymptomManagementScreen = () => <MenstruationSectionPage type="symptom_management" />;
 
 const MenstruationDisordersScreen = () => <MenstruationSectionPage type="menstruation_related_disorders" />;
+
+const MenstruationFAQsScreen = () => <MenstruationSectionPage type="menstruation_faqs" />;
+
+const ResourcesScreen = () => <MenstruationSectionPage type="resources" />;
 
 const App: React.FC<AppProps> = (props): React.JSX.Element => {
   const { latestBleedingTracking = 0 } = props;
@@ -123,6 +128,9 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
     if (Platform.OS === 'ios') {
       return isDarkMode ? 'light-content' : 'dark-content';
     }
+    if (Platform.OS === 'android') {
+      return 'dark-content';
+    }
     return 'light-content';
   }, [isDarkMode]);
 
@@ -130,7 +138,7 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
     if (Platform.OS === 'ios') {
       return Colors.white;
     }
-    return currentScreen === 'InfoSection' ? '#f3f5f6' : Colors.black;
+    return 'transparent';
   }, [currentScreen]);
 
   useEffect(() => {
@@ -257,6 +265,16 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                   <Stack.Screen
                     name="MenstruationRelatedDisorders"
                     component={MenstruationDisordersScreen}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="MenstruationFAQs"
+                    component={MenstruationFAQsScreen}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="Resources"
+                    component={ResourcesScreen}
                     options={{ headerShown: false }}
                   />
                 </Stack.Navigator>

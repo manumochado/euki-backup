@@ -2,13 +2,16 @@ import React, { useContext } from 'react';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { menstruationData } from '@/data/menstruation/menstruationData';
 import ExpandableSectionsLayout from '@/components/layouts/ExpandableSectionsLayout';
+import ResourcesLayout from '@/components/layouts/ResourcesLayout';
 
 type SectionType = 
   | 'menstrual_cycle'
   | 'menarquia'
   | 'menopausia'
   | 'symptom_management'
-  | 'menstruation_related_disorders';
+  | 'menstruation_related_disorders'
+  | 'menstruation_faqs'
+  | 'resources';
 
 interface Props {
   type: SectionType;
@@ -64,8 +67,49 @@ const MenstruationSectionPage = ({ type }: Props) => {
           description: translations.menstruation_related_disorders_content,
           sections: disordersData.subSections
         };
+      case 'menstruation_faqs':
+        const faqsData = menstruationData.sections[6].details!;
+        return {
+          title: translations.menstruation,
+          sectionTitle: translations[menstruationData.sections[6].title],
+          mainImage: faqsData.image,
+          description: '',
+          sections: faqsData.subSections
+        };
+      case 'resources':
+        const resourcesData = menstruationData.sections[7].details!;
+        return (
+          <ResourcesLayout
+            title={translations.menstruation}
+            sectionTitle={translations[menstruationData.sections[7].title]}
+            mainImage={resourcesData.image}
+            description={translations.menstruation_resources_content}
+            sections={resourcesData.resources.map(resource => ({
+              id: resource.id,
+              title: translations[resource.title],
+              links: resource.links
+            }))}
+          />
+        );
     }
   };
+
+  if (type === 'resources') {
+    const resourcesData = menstruationData.sections[7].details!;
+    return (
+      <ResourcesLayout
+        title={translations.menstruation}
+        sectionTitle={translations[menstruationData.sections[7].title]}
+        mainImage={resourcesData.image}
+        description={translations.menstruation_resources_content}
+        sections={resourcesData.resources.map(resource => ({
+          id: resource.id,
+          title: translations[resource.title],
+          links: resource.links
+        }))}
+      />
+    );
+  }
 
   const data = getSectionData();
 

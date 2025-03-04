@@ -177,7 +177,40 @@ export type MenstruationKeys =
   | 'dysmenorrhea_title'
   | 'dysmenorrhea_content'
   | 'menorrhagia_title'
-  | 'menorrhagia_content';
+  | 'menorrhagia_content'
+  | 'polycystic_ovary_syndrome_pcos_title'
+  | 'polycystic_ovary_syndrome_pcos_content'
+  | 'inherited_bleeding_disorders_title'
+  | 'inherited_bleeding_disorders_content'
+  | 'pelvic_inflammatory_disease_pid_title'
+  | 'pelvic_inflammatory_disease_pid_content'
+  | 'menstruation_faqs_title'
+  | 'menstruation_faqs_content'
+  | 'menstruation_faqs_question_1'
+  | 'menstruation_faqs_answer_1'
+  | 'menstruation_faqs_question_2'
+  | 'menstruation_faqs_answer_2'
+  | 'menstruation_faqs_question_3'
+  | 'menstruation_faqs_answer_3'
+  | 'menstruation_faqs_question_4'
+  | 'menstruation_faqs_answer_4'
+  | 'menstruation_faqs_question_5'
+  | 'menstruation_faqs_answer_5'
+  | 'menstruation_faqs_question_6'
+  | 'menstruation_faqs_answer_6'
+  | 'menstruation_faqs_question_7'
+  | 'menstruation_faqs_answer_7'
+  | 'menstruation_faqs_question_8'
+  | 'menstruation_faqs_answer_8'
+  | 'menstruation_faqs_question_9'
+  | 'menstruation_faqs_answer_9'
+  | 'menstruation_resources_content'
+  | 'free_period_products_title'
+  | 'free_period_products_content'
+  | 'menstrual_products_info_title'
+  | 'menstrual_products_info_content'
+  | 'period_videos_title'
+  | 'period_videos_content';
 
 interface SubSection {
   id: number;
@@ -204,13 +237,13 @@ interface Section {
     image?: any;
     description?: MenstruationKeys;
     subSections?: SubSection[];
-    products?: Array<{
+    resources?: Array<{
       id: number;
-      image: any;
       title: MenstruationKeys;
-      details?: {
-        subSections: SubSection[];
-      };
+      links: Array<{
+        text: string;
+        url: string;
+      }>;
     }>;
   };
 }
@@ -857,13 +890,118 @@ export const menstruationData: {
     },
     {
       id: 7,
-      title: 'how_does_birth_control_affect_my_cycle',
-      content: [{}]
+      title: 'menstruation_faqs_title',
+      content: [{}],
+      details: {
+        title: 'menstruation_faqs_title',
+        sectionTitle: 'menstruation_faqs_title',
+        headerTitle: 'menstruation',
+        image: require('@/assets/images/menstruacionIcon.png'),
+        subSections: [
+          {
+            id: 1,
+            title: 'menstruation_faqs_question_1',
+            content: 'menstruation_faqs_answer_1',
+            isExpandable: true
+          },
+          {
+            id: 2,
+            title: 'menstruation_faqs_question_2',
+            content: 'menstruation_faqs_answer_2',
+            isExpandable: true
+          },
+          {
+            id: 3,
+            title: 'menstruation_faqs_question_3',
+            content: 'menstruation_faqs_answer_3',
+            isExpandable: true
+          },
+          {
+            id: 4,
+            title: 'menstruation_faqs_question_4',
+            content: 'menstruation_faqs_answer_4',
+            isExpandable: true
+          },
+          {
+            id: 5,
+            title: 'menstruation_faqs_question_5',
+            content: 'menstruation_faqs_answer_5',
+            isExpandable: true
+          },
+          {
+            id: 6,
+            title: 'menstruation_faqs_question_6',
+            content: 'menstruation_faqs_answer_6',
+            isExpandable: true
+          },
+          {
+            id: 7,
+            title: 'menstruation_faqs_question_7',
+            content: 'menstruation_faqs_answer_7',
+            isExpandable: true
+          },
+          {
+            id: 8,
+            title: 'menstruation_faqs_question_8',
+            content: 'menstruation_faqs_answer_8',
+            isExpandable: true
+          },
+          {
+            id: 9,
+            title: 'menstruation_faqs_question_9',
+            content: 'menstruation_faqs_answer_9',
+            isExpandable: true
+          }
+        ]
+      }
     },
     {
       id: 8,
       title: 'resources',
-      content: [{}]
+      content: [{}],
+      details: {
+        title: 'resources',
+        sectionTitle: 'resources',
+        headerTitle: 'menstruation',
+        image: require('@/assets/images/menstruacionIcon.png'),
+        description: 'menstruation_resources_content',
+        resources: [
+          {
+            id: 1,
+            title: 'free_period_products_title',
+            links: [
+              {
+                text: 'Alliance for Period Supplies',
+                url: 'https://allianceforperiodsupplies.org/'
+              },
+              {
+                text: 'Good Rx',
+                url: 'https://www.goodrx.com/'
+              }
+            ]
+          },
+          {
+            id: 2,
+            title: 'menstrual_products_info_title',
+            links: [
+              {
+                text: 'Planned Parenthood',
+                url: 'https://www.plannedparenthood.org/'
+              }
+            ]
+          },
+          {
+            id: 3,
+            title: 'period_videos_title',
+            links: [
+              {
+                text: 'AMAZE',
+                url: 'https://amaze.org/'
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 };
