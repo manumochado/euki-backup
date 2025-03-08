@@ -4,7 +4,7 @@ import { Text } from '@/components/ui/CustomText';
 import { Icon } from '@/components/icons/Icon';
 import { IconPaths } from '@/constants/iconPaths';
 import { LocalizationContext } from '@/components/ui/Translations';
-import HTMLView from 'react-native-htmlview';
+import BulletText from './BulletText';
 
 const { width } = Dimensions.get('window');
 
@@ -29,6 +29,11 @@ const ExpandableSection = ({
   const { translations } = useContext(LocalizationContext);
   const currentLanguage = translations.getLanguage();
   const [currentPage, setCurrentPage] = useState(0);
+
+  const items = content.split('\n')
+    .map(line => line.trim())
+    .filter(line => line.length > 0)
+    .map(line => line.replace(/^[-•]\s*/, ''));
 
   const carouselData = [
     {
@@ -57,34 +62,6 @@ const ExpandableSection = ({
     setCurrentPage(currentIndex);
   };
 
-  const formatContent = (text: string) => {
-    const formattedText = text.replace(/\n/g, ' ');
-    if (formattedText.includes('<') && formattedText.includes('>')) {
-      return formattedText;
-    }
-    return `<div>${formattedText}</div>`;
-  };
-
-  const renderNode = (node: any, index: number, siblings: any, parent: any, defaultRenderer: any) => {
-    if (node.name === 'u') {
-      return (
-        <Text 
-          key={index} 
-          style={{
-            fontSize: 16,
-            lineHeight: 24,
-            color: '#FF8140',
-            fontFamily: 'System',
-            fontWeight: '400',
-            textDecorationLine: 'none',
-          }}
-        >
-          {defaultRenderer(node.children, parent)}
-        </Text>
-      );
-    }
-  };
-
   return (
     <View style={styles.container}>
       <View style={styles.separator} />
@@ -109,30 +86,9 @@ const ExpandableSection = ({
       </Pressable>
       {isExpanded && (
         <View style={styles.expandedContent}>
-          <HTMLView
-            value={`<div>${content}</div>`}
-            stylesheet={{
-              div: {
-                fontSize: 16,
-                lineHeight: 24,
-                color: '#333333',
-              },
-              a: {
-                color: '#FF8140',
-                textDecorationLine: 'none',
-              },
-              u: {
-                color: '#FF8140',
-                textDecorationLine: 'none',
-                fontSize: 16,
-                lineHeight: 24,
-                fontFamily: 'System',
-                fontWeight: '400',
-              },
-              b: {
-                fontWeight: 'bold',
-              }
-            }}
+          <BulletText 
+            items={items} 
+            showBullets={title === "Efectos secundarios positivos y negativos"}
           />
           {image && (
             <View>
@@ -206,14 +162,7 @@ const styles = StyleSheet.create({
     marginRight: 16,
   },
   expandedContent: {
-    padding: 16,
-    paddingTop: 0,
-  },
-  content: {
-    fontSize: 14,
-    lineHeight: 20,
-    marginBottom: 16,
-    color: '#333333',
+    paddingVertical: 16,
   },
   carousel: {
     marginHorizontal: -16,
