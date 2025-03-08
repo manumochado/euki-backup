@@ -104,6 +104,8 @@ useFocusEffect(
       } else {
         navigation.navigate('welcomeForm');
       }
+    } else if (itemId === 3) { // ID para la tarjeta de Anticonceptivos
+      navigation.navigate('Contraception');
     }
   };
 

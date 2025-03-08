@@ -38,6 +38,8 @@ import MenstruationSectionPage from '@/pages/MenstruationSectionPage';
 import ComingSoonPage from '@/pages/ComingSoonPage';
 import MenstrualProductsPage from '@/pages/MenstrualProductsPage';
 import MenstrualProductDetailPage from '@/pages/MenstrualProductDetailPage';
+import ContraceptionPage from '@/pages/ContraceptionPage';
+import ContraceptionMethodsPage from '@/pages/ContraceptionMethodsPage';
 import { color } from 'react-native-elements/dist/helpers';
 
 const Stack = createNativeStackNavigator<AppRootShema>();
@@ -276,6 +278,16 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                     name="Resources"
                     component={ResourcesScreen}
                     options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="Contraception"
+                    component={ContraceptionPage}
+                    options={{ ...pagesOption, title: 'Anticonceptivos' }}
+                  />
+                  <Stack.Screen
+                    name="ContraceptionMethods"
+                    component={ContraceptionMethodsPage}
+                    options={{ ...pagesOption, title: 'Métodos Anticonceptivos' }}
                   />
                 </Stack.Navigator>
               </NavigationContainer>

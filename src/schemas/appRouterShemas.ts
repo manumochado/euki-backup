@@ -40,4 +40,6 @@ export type AppRootShema = {
   MenstruationRelatedDisorders: undefined;
   MenstruationFAQs: undefined;
   Resources: undefined;
+  Contraception: undefined;
+  ContraceptionMethods: undefined;
 };
