@@ -5,17 +5,19 @@ import ContraceptionLayout from '@/layouts/ContraceptionLayout';
 import { contraceptionData } from '@/data/contraception/contraceptionData';
 import { Text } from '@/components/ui/CustomText';
 import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { AppRootShema } from '@/schemas/appRouterShemas';
 import { Icon } from '@/components/icons/Icon';
 import { IconPaths } from '@/constants/iconPaths';
 import { getTranslation } from '@/utils/translations';
 
 const ContraceptionMethodsPage = () => {
   const { translations } = useContext(LocalizationContext);
-  const navigation = useNavigation();
+  const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
   const methodsData = contraceptionData.sections[0]; // Sección de comparación de métodos
 
   const handleMethodPress = (methodId: number) => {
-    navigation.navigate('ComingSoon');
+    navigation.navigate('ContraceptionComingSoon');
   };
 
   return (
@@ -23,7 +25,7 @@ const ContraceptionMethodsPage = () => {
       title={getTranslation(translations, contraceptionData.headerTitle)}
       sectionTitle={getTranslation(translations, methodsData.title)}
       mainImage={require('@/assets/images/contraceptionIcon.png')}
-      description={getTranslation(translations, methodsData.details?.description || '')}
+      description="Próximamente..."
     >
       <View style={styles.methodsContainer}>
         {methodsData.details?.products?.map((method) => (

@@ -42,4 +42,9 @@ export type AppRootShema = {
   Resources: undefined;
   Contraception: undefined;
   ContraceptionMethods: undefined;
+  ContraceptionComingSoon: undefined;
+  ContraceptionInfo: undefined;
+  ContraceptionMethodDetail: {
+    methodId: number;
+  };
 };

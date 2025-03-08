@@ -14,12 +14,15 @@ import { Icon } from '@/components/icons/Icon';
 import { IconPaths } from '@/constants/iconPaths';
 import Colors from '@/lib/constants/Colors';
 import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { AppRootShema } from '@/schemas/appRouterShemas';
 
 interface ContraceptionLayoutProps {
   title: string;
   sectionTitle: string;
   mainImage?: any;
   description?: React.ReactNode;
+  subheader?: string;
   children?: React.ReactNode;
   descriptionStyle?: StyleProp<TextStyle>;
   scrollViewRef?: React.RefObject<ScrollView>;
@@ -30,11 +33,12 @@ const ContraceptionLayout = ({
   sectionTitle,
   mainImage,
   description,
+  subheader,
   children,
   descriptionStyle,
   scrollViewRef 
 }: ContraceptionLayoutProps) => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
 
   return (
     <View style={styles.container}>
@@ -84,6 +88,11 @@ const ContraceptionLayout = ({
           {description && (
             <Text style={[styles.description, descriptionStyle]}>
               {description}
+            </Text>
+          )}
+          {subheader && (
+            <Text style={styles.subheader}>
+              {subheader}
             </Text>
           )}
           {children}
@@ -137,6 +146,14 @@ const styles = StyleSheet.create({
   description: {
     fontSize: 16,
     lineHeight: 24,
+    marginBottom: 24,
+    paddingHorizontal: 16,
+  },
+  subheader: {
+    fontSize: 15,
+    fontFamily: 'System',
+    lineHeight: 20,
+    color: '#333',
     marginBottom: 24,
     paddingHorizontal: 16,
   },

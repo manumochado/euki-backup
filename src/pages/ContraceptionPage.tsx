@@ -31,7 +31,7 @@ const ContraceptionPage: React.FC = () => {
         navigation.navigate('ContraceptionMethods');
         break;
       case 2:
-        navigation.navigate('ComingSoon'); // Información de métodos
+        navigation.navigate('ContraceptionInfo');
         break;
       case 3:
         navigation.navigate('ComingSoon'); // Tuve sexo sin protección
@@ -96,9 +96,11 @@ const ContraceptionPage: React.FC = () => {
           <Text style={styles.introText}>
             {getTranslation(translations, contraceptionData.introduction.text)}
           </Text>
-          <Text style={styles.subheader}>
-            {getTranslation(translations, contraceptionData.subheader)}
-          </Text>
+          {contraceptionData.subheader && (
+            <Text style={styles.subheader}>
+              {getTranslation(translations, contraceptionData.subheader)}
+            </Text>
+          )}
 
           <View style={styles.sectionsContainer}>
             {contraceptionData.sections.map((section) => (

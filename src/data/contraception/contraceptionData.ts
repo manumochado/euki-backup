@@ -332,7 +332,7 @@ export const contraceptionData: {
                   isExpandable: true
                 },
                 {
-                  id: 7,
+                  id: 6,
                   title: 'more_information',
                   content: 'copper_uid_content_7',
                   isExpandable: true
@@ -831,22 +831,17 @@ export const contraceptionData: {
                   content: 'rhythm_content_4',
                   isExpandable: true
                 },
+                
                 {
                   id: 5,
-                  title: 'how_where_get_it',
+                  title: 'who_shouldnt_use_it',
                   content: 'rhythm_content_5',
                   isExpandable: true
                 },
                 {
                   id: 6,
-                  title: 'who_shouldnt_use_it',
-                  content: 'rhythm_content_6',
-                  isExpandable: true
-                },
-                {
-                  id: 7,
                   title: 'more_information',
-                  content: 'rhythm_content_7',
+                  content: 'rhythm_content_6',
                   isExpandable: true
                 }
               ]
