@@ -804,7 +804,7 @@ export const contraceptionData: {
           {
             id: 12,
             title: 'rhythm',
-            image: require('@/assets/images/contraceptionIcon.png'),
+            image: require('@/assets/images/observation.png'),
             details: {
               subSections: [
                 {
@@ -850,7 +850,7 @@ export const contraceptionData: {
           {
             id: 13,
             title: 'practicing_abstinence',
-            image: require('@/assets/images/contraceptionIcon.png'),
+            image: require('@/assets/images/abstinence.png'),
             details: {
               description: 'practicing_abstinence_content'
             }
