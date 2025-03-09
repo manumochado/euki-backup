@@ -26,25 +26,52 @@ const ContraceptionPage: React.FC = () => {
   const { translations } = useContext(LocalizationContext);
 
   const handleSectionPress = (sectionId: number) => {
-    switch (sectionId) {
-      case 1:
+    const section = contraceptionData.sections.find(s => s.id === sectionId);
+    if (!section) return;
+
+    if (section.id === 3 && section.details?.subSections) {
+      navigation.navigate('SectionDetail', {
+        headerTitle: section.details.headerTitle || section.title,
+        backTitle: section.title,
+        mainImage: section.details.image,
+        description: section.details.description,
+        items: section.details.subSections.map(subsection => ({
+          id: subsection.id,
+          title: subsection.title,
+          isExpandable: subsection.isExpandable,
+          route: 'SectionDetail',
+          routeParams: {
+            headerTitle: subsection.details?.headerTitle,
+            backTitle: subsection.title,
+            mainImage: subsection.details?.image || section.details?.image,
+            description: subsection.details?.description,
+            items: subsection.details?.subSections?.map(sub => ({
+              id: sub.id,
+              title: sub.title,
+              content: sub.content,
+              isExpandable: sub.isExpandable
+            })) || []
+          }
+        }))
+      });
+      return;
+    }
+
+    switch (section.route) {
+      case 'ContraceptionMethods':
         navigation.navigate('ContraceptionMethods');
         break;
-      case 2:
+      case 'ContraceptionInfo':
         navigation.navigate('ContraceptionInfo');
         break;
-      case 3:
-        navigation.navigate('ComingSoon'); // Tuve sexo sin protección
-        break;
-      case 4:
-        navigation.navigate('ComingSoon'); // Preparándome para la clínica
-        break;
-      case 5:
-        navigation.navigate('ComingSoon'); // Hablando sobre anticonceptivos
-        break;
-      default:
+      case 'ComingSoon':
         navigation.navigate('ComingSoon');
+        break;
     }
+  };
+
+  const isValidRoute = (route: keyof AppRootShema): route is keyof AppRootShema => {
+    return Object.keys(navigation.getState().routeNames).includes(route);
   };
 
   return (

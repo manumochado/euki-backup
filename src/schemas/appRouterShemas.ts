@@ -47,4 +47,18 @@ export type AppRootShema = {
   ContraceptionMethodDetail: {
     methodId: number;
   };
+  SectionDetail: {
+    headerTitle: string;
+    backTitle: string;
+    mainImage: any;
+    description?: string;
+    items: Array<{
+      id: number;
+      title: string;
+      isExpandable: boolean;
+      content?: string;
+      route?: keyof AppRootShema;
+      routeParams?: Record<string, any>;
+    }>;
+  };
 };

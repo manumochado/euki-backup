@@ -44,6 +44,8 @@ import ContraceptionComingSoonPage from '@/pages/ContraceptionComingSoonPage';
 import ContraceptionInfoPage from '@/pages/ContraceptionInfoPage';
 import ContraceptionMethodDetailPage from '@/pages/ContraceptionMethodDetailPage';
 import { color } from 'react-native-elements/dist/helpers';
+import ExpandableSectionPage from '@/pages/ExpandableSectionPage';
+import SectionDetailPage from '@/pages/SectionDetailPage';
 
 const Stack = createNativeStackNavigator<AppRootShema>();
 const queryClient = new QueryClient();
@@ -306,6 +308,11 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                     name="ContraceptionMethodDetail"
                     component={ContraceptionMethodDetailPage}
                     options={{ ...pagesOption, title: 'Detalle del método' }}
+                  />
+                  <Stack.Screen
+                    name="SectionDetail"
+                    component={SectionDetailPage}
+                    options={{ ...pagesOption, title: 'Información' }}
                   />
                 </Stack.Navigator>
               </NavigationContainer>
