@@ -65,4 +65,10 @@ export type AppRootShema = {
     type: 'compare_methods' | 'methods_info' | 'unprotected_sex' | 'clinic_visit' | 'talk_about_contraception' | 'coercion' | 'no_method_works';
   };
   STIGrid: undefined;
+  STIDetail: {
+    title: string;
+    content: string;
+    mainImage: any;
+    items: any;
+  };
 };

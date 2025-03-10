@@ -11,9 +11,10 @@ interface ExpandableSection {
 interface ExpandableItemListProps {
   sections: ExpandableSection[];
   formatContent?: (text: string) => React.ReactNode;
+  onItemLayout?: (event: any) => void;
 }
 
-const ExpandableItemList = ({ sections, formatContent }: ExpandableItemListProps) => {
+const ExpandableItemList = ({ sections, formatContent, onItemLayout }: ExpandableItemListProps) => {
   const [expandedItemId, setExpandedItemId] = useState<number | null>(null);
 
   const handleItemPress = (itemId: number) => {
@@ -21,6 +22,9 @@ const ExpandableItemList = ({ sections, formatContent }: ExpandableItemListProps
   };
 
   const defaultFormatContent = (text: string) => text;
+
+  console.log('xxx---');
+  console.log(sections);
 
   return (
     <View style={styles.container}>
@@ -32,6 +36,7 @@ const ExpandableItemList = ({ sections, formatContent }: ExpandableItemListProps
           isExpanded={expandedItemId === section.id}
           onPress={() => handleItemPress(section.id)}
           formatContent={formatContent || defaultFormatContent}
+          onLayout={expandedItemId === section.id ? onItemLayout : undefined}
         />
       ))}
     </View>

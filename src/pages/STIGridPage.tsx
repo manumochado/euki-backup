@@ -23,14 +23,38 @@ const stiList = [
     route: 'SectionDetail',
     routeParams: {
       headerTitle: 'bacterial_vaginosis',
-      backTitle: 'bacterial_vaginosis',
-      mainImage: require('@/assets/images/stisIcon.png'),
+      backTitle: 'sti_short_info',
+      mainImage: require('@/assets/images/icon_bacterial_infection.png'),
       items: [
         {
           id: 1,
           title: 'what_is_it',
           isExpandable: true,
           content: 'bacterial_vaginosis_content_1'
+        },
+        {
+          id: 2,
+          title: 'how_do_you_get_it',
+          isExpandable: true,
+          content: 'bacterial_vaginosis_content_2'
+        },
+        {
+          id: 3,
+          title: 'what_are_the_symptoms',
+          isExpandable: true,
+          content: 'bacterial_vaginosis_content_3'
+        },
+        {
+          id: 4,
+          title: 'how_can_you_prevent_it',
+          isExpandable: true,
+          content: 'bacterial_vaginosis_content_4'
+        },
+        {
+          id: 5,
+          title: 'how_do_you_treat_it',
+          isExpandable: true,
+          content: 'bacterial_vaginosis_content_5'
         }
       ]
     }
@@ -42,14 +66,38 @@ const stiList = [
     route: 'SectionDetail',
     routeParams: {
       headerTitle: 'chlamydia',
-      backTitle: 'chlamydia',
-      mainImage: require('@/assets/images/stisIcon.png'),
+      backTitle: 'sti_short_info',
+      mainImage: require('@/assets/images/icon_chlamydia.png'),
       items: [
         {
           id: 1,
           title: 'what_is_it',
           isExpandable: true,
           content: 'chlamydia_content_1'
+        },
+        {
+          id: 2,
+          title: 'how_do_you_get_it',
+          isExpandable: true,
+          content: 'chlamydia_content_2'
+        },
+        {
+          id: 3,
+          title: 'what_are_the_symptoms',
+          isExpandable: true,
+          content: 'chlamydia_content_3'
+        },
+        {
+          id: 4,
+          title: 'how_can_you_prevent_it',
+          isExpandable: true,
+          content: 'chlamydia_content_4'
+        },
+        {
+          id: 5,
+          title: 'how_do_you_treat_it',
+          isExpandable: true,
+          content: 'chlamydia_content_5'
         }
       ]
     }
@@ -61,7 +109,7 @@ const stiList = [
     route: 'SectionDetail',
     routeParams: {
       headerTitle: 'herpes',
-      backTitle: 'herpes',
+      backTitle: 'sti_short_info',
       mainImage: require('@/assets/images/icon_herpes.png'),
       items: [
         {
@@ -69,6 +117,30 @@ const stiList = [
           title: 'what_is_it',
           isExpandable: true,
           content: 'herpes_content_1'
+        },
+        {
+          id: 2,
+          title: 'how_do_you_get_it',
+          isExpandable: true,
+          content: 'herpes_content_2'
+        },
+        {
+          id: 3,
+          title: 'what_are_the_symptoms',
+          isExpandable: true,
+          content: 'herpes_content_3'
+        },
+        {
+          id: 4,
+          title: 'how_can_you_prevent_it',
+          isExpandable: true,
+          content: 'herpes_content_4'
+        },
+        {
+          id: 5,
+          title: 'how_do_you_treat_it',
+          isExpandable: true,
+          content: 'herpes_content_5'
         }
       ]
     }
@@ -80,7 +152,7 @@ const stiList = [
     route: 'SectionDetail',
     routeParams: {
       headerTitle: 'gonorrhea',
-      backTitle: 'gonorrhea',
+      backTitle: 'sti_short_info',
       mainImage: require('@/assets/images/icon_gonorrhea.png'),
       items: [
         {
@@ -88,6 +160,30 @@ const stiList = [
           title: 'what_is_it',
           isExpandable: true,
           content: 'gonorrhea_content_1'
+        },
+        {
+          id: 2,
+          title: 'how_do_you_get_it',
+          isExpandable: true,
+          content: 'gonorrhea_content_2'
+        },
+        {
+          id: 3,
+          title: 'what_are_the_symptoms',
+          isExpandable: true,
+          content: 'gonorrhea_content_3'
+        },
+        {
+          id: 4,
+          title: 'how_can_you_prevent_it',
+          isExpandable: true,
+          content: 'gonorrhea_content_4'
+        },
+        {
+          id: 5,
+          title: 'how_do_you_treat_it',
+          isExpandable: true,
+          content: 'gonorrhea_content_5'
         }
       ]
     }
@@ -99,7 +195,7 @@ const stiList = [
     route: 'SectionDetail',
     routeParams: {
       headerTitle: 'hiv_aids',
-      backTitle: 'hiv_aids',
+      backTitle: 'sti_short_info',
       mainImage: require('@/assets/images/icon_hiv_aids.png'),
       items: [
         {
@@ -107,6 +203,30 @@ const stiList = [
           title: 'what_is_it',
           isExpandable: true,
           content: 'hiv_aids_content_1'
+        },
+        {
+          id: 2,
+          title: 'how_do_you_get_it',
+          isExpandable: true,
+          content: 'hiv_aids_content_2'
+        },
+        {
+          id: 3,
+          title: 'what_are_the_symptoms',
+          isExpandable: true,
+          content: 'hiv_aids_content_3'
+        },
+        {
+          id: 4,
+          title: 'how_can_you_prevent_it',
+          isExpandable: true,
+          content: 'hiv_aids_content_4'
+        },
+        {
+          id: 5,
+          title: 'how_do_you_treat_it',
+          isExpandable: true,
+          content: 'hiv_aids_content_5'
         }
       ]
     }
@@ -118,7 +238,7 @@ const stiList = [
     route: 'SectionDetail',
     routeParams: {
       headerTitle: 'hpv',
-      backTitle: 'hpv',
+      backTitle: 'sti_short_info',
       mainImage: require('@/assets/images/icon_hpv.png'),
       items: [
         {
@@ -126,6 +246,30 @@ const stiList = [
           title: 'what_is_it',
           isExpandable: true,
           content: 'hpv_content_1'
+        },
+        {
+          id: 2,
+          title: 'how_do_you_get_it',
+          isExpandable: true,
+          content: 'hpv_content_2'
+        },
+        {
+          id: 3,
+          title: 'what_are_the_symptoms',
+          isExpandable: true,
+          content: 'hpv_content_3'
+        },
+        {
+          id: 4,
+          title: 'how_can_you_prevent_it',
+          isExpandable: true,
+          content: 'hpv_content_4'
+        },
+        {
+          id: 5,
+          title: 'how_do_you_treat_it',
+          isExpandable: true,
+          content: 'hpv_content_5'
         }
       ]
     }
@@ -137,7 +281,7 @@ const stiList = [
     route: 'SectionDetail',
     routeParams: {
       headerTitle: 'syphilis',
-      backTitle: 'syphilis',
+      backTitle: 'sti_short_info',
       mainImage: require('@/assets/images/icon_syphilis.png'),
       items: [
         {
@@ -145,6 +289,30 @@ const stiList = [
           title: 'what_is_it',
           isExpandable: true,
           content: 'syphilis_content_1'
+        },
+        {
+          id: 2,
+          title: 'how_do_you_get_it',
+          isExpandable: true,
+          content: 'syphilis_content_2'
+        },
+        {
+          id: 3,
+          title: 'what_are_the_symptoms',
+          isExpandable: true,
+          content: 'syphilis_content_3'
+        },
+        {
+          id: 4,
+          title: 'how_can_you_prevent_it',
+          isExpandable: true,
+          content: 'syphilis_content_4'
+        },
+        {
+          id: 5,
+          title: 'how_do_you_treat_it',
+          isExpandable: true,
+          content: 'syphilis_content_5'
         }
       ]
     }
@@ -156,7 +324,7 @@ const stiList = [
     route: 'SectionDetail',
     routeParams: {
       headerTitle: 'trichomoniasis',
-      backTitle: 'trichomoniasis',
+      backTitle: 'sti_short_info',
       mainImage: require('@/assets/images/icon_trichomoniasis.png'),
       items: [
         {
@@ -164,6 +332,30 @@ const stiList = [
           title: 'what_is_it',
           isExpandable: true,
           content: 'trichomoniasis_content_1'
+        },
+        {
+          id: 2,
+          title: 'how_do_you_get_it',
+          isExpandable: true,
+          content: 'trichomoniasis_content_2'
+        },
+        {
+          id: 3,
+          title: 'what_are_the_symptoms',
+          isExpandable: true,
+          content: 'trichomoniasis_content_3'
+        },
+        {
+          id: 4,
+          title: 'how_can_you_prevent_it',
+          isExpandable: true,
+          content: 'trichomoniasis_content_4'
+        },
+        {
+          id: 5,
+          title: 'how_do_you_treat_it',
+          isExpandable: true,
+          content: 'trichomoniasis_content_5'
         }
       ]
     }
@@ -174,7 +366,16 @@ const STIGridPage: React.FC<Props> = ({ navigation }) => {
   const { translations } = useContext(LocalizationContext);
 
   const handleCardPress = (sti: typeof stiList[0]) => {
-    navigation.navigate('SectionDetail', sti.routeParams);
+    navigation.navigate('STIDetail', {
+      title: sti.title,
+      content: sti.routeParams.items[0].content,
+      mainImage: sti.routeParams.mainImage,
+      items: sti.routeParams.items.map((item: any) => ({
+        id: item.id,
+        title: item.title,
+        content: item.content
+      }))
+    });
   };
 
   return (

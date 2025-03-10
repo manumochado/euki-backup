@@ -9,7 +9,7 @@ interface NavigableSection {
   id: number;
   title: string;
   route: keyof AppRootShema;
-  params?: Record<string, any>;
+  params?: any;
 }
 
 interface NavigableItemListProps {
@@ -20,7 +20,9 @@ const NavigableItemList = ({ sections }: NavigableItemListProps) => {
   const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
 
   const handleItemPress = (section: NavigableSection) => {
-    navigation.navigate(section.route, section.params);
+    if (section.route) {
+      navigation.navigate(section.route as any, section.params);
+    }
   };
 
   return (

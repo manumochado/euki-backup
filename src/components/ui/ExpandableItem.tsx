@@ -1,8 +1,11 @@
-import React from 'react';
-import { View, Pressable, StyleSheet } from 'react-native';
+import React, { useContext, useRef, useEffect } from 'react';
+import { View, Pressable, StyleSheet, Animated, LayoutAnimation } from 'react-native';
 import { Text } from './CustomText';
 import { Icon } from '../icons/Icon';
 import { IconPaths } from '@/constants/iconPaths';
+import { LocalizationContext } from '@/components/ui/Translations';
+import { getTranslation } from '@/utils/translations';
+import Colors from '@/lib/constants/Colors';
 
 interface ExpandableItemProps {
   title: string;
@@ -10,6 +13,7 @@ interface ExpandableItemProps {
   isExpanded: boolean;
   onPress: () => void;
   formatContent: (text: string) => React.ReactNode;
+  onLayout?: (event: any) => void;
 }
 
 const ExpandableItem = ({ 
@@ -17,33 +21,77 @@ const ExpandableItem = ({
   content, 
   isExpanded, 
   onPress,
-  formatContent 
+  formatContent,
+  onLayout
 }: ExpandableItemProps) => {
+  const { translations } = useContext(LocalizationContext);
+  const animatedHeight = useRef(new Animated.Value(0)).current;
+  const viewRef = useRef<View>(null);
+
+  useEffect(() => {
+    Animated.timing(animatedHeight, {
+      toValue: isExpanded ? 1 : 0,
+      duration: 300,
+      useNativeDriver: true,
+    }).start();
+
+    if (isExpanded && viewRef.current) {
+      viewRef.current.measure((x: number, y: number, width: number, height: number, pageX: number, pageY: number) => {
+        onLayout?.({ nativeEvent: { layout: { x, y, width, height, pageX, pageY } } });
+      });
+    }
+  }, [isExpanded]);
+
   return (
-    <View>
+    <View ref={viewRef}>
       <Pressable
-        style={styles.item}
+        style={[
+          styles.item,
+          isExpanded && styles.itemExpanded
+        ]}
         onPress={onPress}
       >
         <View style={styles.itemContent}>
           <Text style={styles.itemTitle} numberOfLines={2}>
-            {title}
+            {getTranslation(translations, title)}
           </Text>
         </View>
-        <Icon 
-          path={IconPaths.down}
-          size={20} 
-          color="#4A3880"
-          style={[
-            styles.icon,
-            isExpanded && styles.iconExpanded
-          ]}
-        />
+        {isExpanded ? (
+          <Pressable 
+            style={styles.bookmarkButton}
+            hitSlop={8}
+          >
+            <Icon 
+              path={IconPaths.bookmark}
+              size={20}
+              color={Colors.light.primary}
+            />
+          </Pressable>
+        ) : (
+          <Icon 
+            path={IconPaths.down}
+            size={20} 
+            color="#4A3880"
+          />
+        )}
       </Pressable>
       {isExpanded && content && (
-        <View style={styles.expandedContent}>
-          {formatContent(content)}
-        </View>
+        <Animated.View 
+          style={[
+            styles.expandedContent,
+            {
+              opacity: animatedHeight,
+              transform: [{
+                translateY: animatedHeight.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [50, 0]
+                })
+              }]
+            }
+          ]}
+        >
+          {formatContent(getTranslation(translations, content))}
+        </Animated.View>
       )}
     </View>
   );
@@ -60,6 +108,9 @@ const styles = StyleSheet.create({
     borderBottomColor: 'rgba(0, 0, 0, 0.15)',
     backgroundColor: '#fff',
   },
+  itemExpanded: {
+    borderBottomWidth: 0,
+  },
   itemContent: {
     flex: 1,
     justifyContent: 'center',
@@ -70,11 +121,8 @@ const styles = StyleSheet.create({
     marginRight: 16,
     lineHeight: 20,
   },
-  icon: {
-    transform: [{ rotate: '0deg' }],
-  },
-  iconExpanded: {
-    transform: [{ rotate: '180deg' }],
+  bookmarkButton: {
+    padding: 4,
   },
   expandedContent: {
     padding: 16,
@@ -82,6 +130,12 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: 'rgba(0, 0, 0, 0.15)',
   },
+  paragraphText: {
+    fontSize: 15,
+    color: '#333333',
+    lineHeight: 24,
+    marginBottom: 8,
+  }
 });
 
 export default ExpandableItem; 

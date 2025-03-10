@@ -48,6 +48,7 @@ import ExpandableSectionPage from '@/pages/ExpandableSectionPage';
 import SectionDetailPage from '@/pages/SectionDetailPage';
 import ContraceptionSectionPage from '@/pages/ContraceptionSectionPage';
 import STIGridPage from '@/pages/STIGridPage';
+import STIDetailPage from '@/pages/STIDetailPage';
 
 const Stack = createNativeStackNavigator<AppRootShema>();
 const queryClient = new QueryClient();
@@ -326,6 +327,13 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                   <Stack.Screen
                     name="STIGrid"
                     component={STIGridPage}
+                    options={{
+                      headerShown: false
+                    }}
+                  />
+                  <Stack.Screen
+                    name="STIDetail"
+                    component={STIDetailPage}
                     options={{
                       headerShown: false
                     }}
