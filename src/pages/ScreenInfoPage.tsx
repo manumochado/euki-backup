@@ -1,21 +1,19 @@
 import React, { useState, useContext } from 'react';
-import { View, ScrollView, Image, StyleSheet, Pressable, Platform, StatusBar } from 'react-native';
+import { View, ScrollView, Image, StyleSheet, Platform } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AppRootShema } from '../schemas/appRouterShemas';
 import ExpandableItem from '../components/ui/ExpandableItem';
 import { Text } from '../components/ui/CustomText';
 import { LocalizationContext } from '../components/ui/Translations';
 import { getTranslation } from '../utils/translations';
-import { Icon } from '../components/icons/Icon';
-import { IconPaths } from '../constants/iconPaths';
-import Colors from '../lib/constants/Colors';
+import { HeaderWithBookmark } from '../components/ui/HeaderWithBookmark';
 
 const BACKGROUND_COLOR = '#ffffff';
 
 type Props = NativeStackScreenProps<AppRootShema, 'ScreenInfo'>;
 
 export const ScreenInfoPage = ({ route, navigation }: Props) => {
-  const { translations} = useContext(LocalizationContext);
+  const { translations } = useContext(LocalizationContext);
   const { headerTitle, backTitle, mainImage, description, items, source } = route.params;
   const [expandedItems, setExpandedItems] = useState<{[key: number]: boolean}>({});
   const currentLanguage = translations.getLanguage();
@@ -47,40 +45,16 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
     }));
   };
 
+  const handleBookmarkPress = () => {
+    // Implementar lógica de bookmark aquí
+  };
+
   return (
     <View style={styles.container}>
-      <StatusBar 
-        backgroundColor={BACKGROUND_COLOR}
-        barStyle="dark-content"
+      <HeaderWithBookmark 
+        title={getTranslation(translations, backTitle)}
+        onBookmarkPress={handleBookmarkPress}
       />
-      <View style={Platform.OS === 'ios' ? styles.headerIos : styles.headerAndroid}>
-        <View style={styles.headerLeft}>
-          <Pressable 
-            onPress={() => navigation.goBack()}
-            style={styles.backButton}
-            hitSlop={8}
-          >
-            <Icon 
-              path={IconPaths.back}
-              size={28}
-              color={Colors.light.primary}
-            />
-          </Pressable>
-          <Text style={styles.headerTitle} numberOfLines={1} ellipsizeMode="tail">
-            {getTranslation(translations, backTitle)}
-          </Text>
-        </View>
-        <Pressable 
-          style={styles.bookmarkButton}
-          hitSlop={8}
-        >
-          <Icon 
-            path={IconPaths.bookmark}
-            size={28}
-            color={Colors.light.primary}
-          />
-        </Pressable>
-      </View>
 
       <ScrollView>
         <View style={styles.content}>
@@ -91,7 +65,6 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
           {mainImage && (
             <View>
               <Image source={mainImage} style={styles.mainImage} />
-              
             </View>
           )}
 
@@ -127,51 +100,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: BACKGROUND_COLOR,
-  },
-  headerIos: {
-    height: 50,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: BACKGROUND_COLOR,
-    borderBottomWidth: 1.5,
-    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
-  },
-  headerAndroid: {
-    paddingTop: 35,
-    height: 80,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: BACKGROUND_COLOR,
-    borderBottomWidth: 1.5,
-    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
-  },
-  headerLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-    gap: 8,
-  },
-  headerTitle: {
-    fontSize: 17,
-    fontFamily: 'System',
-    color: '#000000',
-    flex: 1,
-    marginRight: 16,
-    marginLeft: -10,
-  },
-  backButton: {
-    width: 40,
-    height: 40,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  bookmarkButton: {
-    width: 40,
-    height: 40,
-    justifyContent: 'center',
-    alignItems: 'center',
   },
   content: {
     paddingVertical: 16

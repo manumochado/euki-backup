@@ -1,8 +1,6 @@
 import React, { useContext } from 'react';
-import { View, ScrollView, StyleSheet, Image, Pressable, Platform, StatusBar } from 'react-native';
+import { View, ScrollView, StyleSheet, Image, Platform, StatusBar } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
-import { Icon } from '@/components/icons/Icon';
-import { IconPaths } from '@/constants/iconPaths';
 import Colors from '@/lib/constants/Colors';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { contraceptionData } from '@/data/contraception/contraceptionData';
@@ -10,6 +8,7 @@ import { getTranslation } from '@/utils/translations';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import NavigableItemList from '@/components/ui/NavigableItemList';
+import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
 
 const BACKGROUND_COLOR = '#ffffff';
 
@@ -218,30 +217,16 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
   
   if (!data) return null;
 
+  const handleBookmarkPress = () => {
+    // Implementar lógica de bookmark aquí
+  };
+
   return (
     <View style={styles.container}>
-      <StatusBar 
-        backgroundColor={BACKGROUND_COLOR}
-        barStyle="dark-content"
+      <HeaderWithBookmark 
+        title={getTranslation(translations, 'back_button')}
+        onBookmarkPress={handleBookmarkPress}
       />
-      <View style={Platform.OS === 'ios' ? styles.headerIos : styles.headerAndroid}>
-        <View style={styles.headerLeft}>
-          <Pressable 
-            onPress={() => navigation.goBack()} 
-            style={styles.backButton}
-            hitSlop={8}
-          >
-            <Icon 
-              path={IconPaths.back}
-              size={28}
-              color={Colors.light.primary}
-            />
-          </Pressable>
-          <Text style={styles.headerTitle}>
-            {getTranslation(translations, data.headerTitle)}
-          </Text>
-        </View>
-      </View>
 
       <ScrollView>
         <View style={styles.content}>
@@ -270,43 +255,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: BACKGROUND_COLOR,
-  },
-  headerAndroid: {
-    paddingTop: 35,
-    height: 80,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    backgroundColor: BACKGROUND_COLOR,
-    borderBottomWidth: 1.5,
-    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
-  },
-  headerIos: {
-    height: 50,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    backgroundColor: BACKGROUND_COLOR,
-    borderBottomWidth: 1.5,
-    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
-  },
-  headerLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 2,
-  },
-  headerTitle: {
-    fontSize: 17,
-    fontFamily: 'System',
-    color: '#000000',
-  },
-  backButton: {
-    width: 40,
-    height: 40,
-    justifyContent: 'center',
-    alignItems: 'center',
   },
   content: {
     padding: 16

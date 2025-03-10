@@ -10,6 +10,7 @@ import Colors from '@/lib/constants/Colors';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { getTranslation } from '@/utils/translations';
 import ExpandableItemList from '@/components/ui/ExpandableItemList';
+import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
 
 const BACKGROUND_COLOR = '#ffffff';
 
@@ -67,37 +68,11 @@ const STIDetailPage: React.FC<STIDetailProps> = ({ route }) => {
         backgroundColor={BACKGROUND_COLOR}
         barStyle="dark-content"
       />
-      <View style={Platform.OS === 'ios' ? styles.headerIos : styles.headerAndroid}>
-        <View style={styles.headerLeft}>
-          <Pressable 
-            onPress={() => navigation.goBack()}
-            style={styles.backButton}
-            hitSlop={8}
-          >
-            <Icon 
-              path={IconPaths.back}
-              size={28}
-              color={Colors.light.primary}
-            />
-            <Text style={styles.backButtonText}>
-              {getTranslation(translations, backTitle)}
-            </Text>
-          </Pressable>
-          <Text style={styles.headerTitle} numberOfLines={1} ellipsizeMode="tail">
-            {getTranslation(translations, 'sti_information')}
-          </Text>
-        </View>
-        <Pressable 
-          style={styles.bookmarkButton}
-          hitSlop={8}
-        >
-          <Icon 
-            path={IconPaths.bookmark}
-            size={28}
-            color={Colors.light.primary}
-          />
-        </Pressable>
-      </View>
+
+      <HeaderWithBookmark 
+        title={getTranslation(translations, 'sti_information')}
+        onBookmarkPress={() => {}}
+      />
 
       <ScrollView ref={scrollViewRef}>
         <View style={styles.content}>

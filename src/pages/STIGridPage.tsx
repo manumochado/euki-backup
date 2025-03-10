@@ -8,6 +8,7 @@ import { LocalizationContext } from '@/components/ui/Translations';
 import { getTranslation } from '@/utils/translations';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AppRootShema } from '@/schemas/appRouterShemas';
+import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
 
 const BACKGROUND_COLOR = '#ffffff';
 const windowWidth = Dimensions.get('window').width;
@@ -384,34 +385,11 @@ const STIGridPage: React.FC<Props> = ({ navigation }) => {
         backgroundColor={BACKGROUND_COLOR}
         barStyle="dark-content"
       />
-      <View style={Platform.OS === 'ios' ? styles.headerIos : styles.headerAndroid}>
-        <View style={styles.headerLeft}>
-          <Pressable 
-            onPress={() => navigation.goBack()} 
-            style={styles.backButton}
-            hitSlop={8}
-          >
-            <Icon 
-              path={IconPaths.back}
-              size={28}
-              color={Colors.light.primary}
-            />
-          </Pressable>
-          <Text style={styles.headerTitle} numberOfLines={1} ellipsizeMode="tail">
-            {getTranslation(translations, 'back_button')}
-          </Text>
-        </View>
-        <Pressable 
-          style={styles.bookmarkButton}
-          hitSlop={8}
-        >
-          <Icon 
-            path={IconPaths.bookmark}
-            size={28}
-            color={Colors.light.primary}
-          />
-        </Pressable>
-      </View>
+
+      <HeaderWithBookmark 
+        title={getTranslation(translations, 'back_button')}
+        onBookmarkPress={() => {}}
+      />
 
       <ScrollView>
         <View style={styles.content}>
