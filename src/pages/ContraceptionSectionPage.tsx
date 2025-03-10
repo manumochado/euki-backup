@@ -130,19 +130,12 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               id: 3,
               title: 'getting_tested',
               isExpandable: false,
-              route: 'SectionDetail' as keyof AppRootShema,
+              route: 'ScreenInfo' as keyof AppRootShema,
               routeParams: {
                 headerTitle: 'getting_tested',
-                backTitle: 'getting_tested',
+                backTitle: 'back_button',
                 mainImage: require('@/assets/images/stisIcon.png'),
-                items: [
-                  {
-                    id: 1,
-                    title: 'getting_tested',
-                    isExpandable: true,
-                    content: 'getting_tested'
-                  }
-                ]
+                description: 'getting_tested_content'
               }
             },
             {
