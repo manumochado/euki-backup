@@ -9,6 +9,8 @@ import { Text } from '@/components/ui/CustomText';
 import { Icon } from '@/components/icons/Icon';
 import { IconPaths } from '@/constants/iconPaths';
 import Colors from '@/lib/constants/Colors';
+import ExpandableItem from '@/components/ui/ExpandableItem';
+import NavigableItem from '@/components/ui/NavigableItem';
 
 const BACKGROUND_COLOR = '#ffffff';
 
@@ -62,17 +64,54 @@ const SectionDetailPage = () => {
   };
 
   const handleItemPress = (item: SectionItem) => {
-    if (item.isExpandable) {
-      setExpandedItemId(expandedItemId === item.id ? null : item.id);
-    } else if (item.route === 'SectionDetail' && item.routeParams) {
+    if (data.headerTitle === 'concerned_sti_hiv') {
+      navigation.push('SectionDetail', {
+        headerTitle: data.headerTitle,
+        backTitle: item.title,
+        mainImage: data.mainImage,
+        description: item.content || '',
+        items: []
+      });
+    } else if (item.routeParams) {
       navigation.push('SectionDetail', {
         headerTitle: item.routeParams.headerTitle,
         backTitle: item.routeParams.backTitle,
         mainImage: item.routeParams.mainImage,
         description: item.routeParams.description,
-        items: item.routeParams.items
+        items: item.routeParams.items.map(subItem => ({
+          ...subItem,
+          isExpandable: true
+        }))
       });
+    } else if (item.isExpandable) {
+      setExpandedItemId(expandedItemId === item.id ? null : item.id);
     }
+  };
+
+  const renderItem = (item: SectionItem) => {
+    const isSTISection = data.headerTitle === 'concerned_sti_hiv';
+    const shouldBeNavigable = isSTISection || item.routeParams;
+
+    if (shouldBeNavigable) {
+      return (
+        <NavigableItem
+          key={item.id}
+          title={getTranslation(translations, item.title)}
+          onPress={() => handleItemPress(item)}
+        />
+      );
+    }
+
+    return (
+      <ExpandableItem
+        key={item.id}
+        title={getTranslation(translations, item.title)}
+        content={item.content || ''}
+        isExpanded={expandedItemId === item.id}
+        onPress={() => handleItemPress(item)}
+        formatContent={formatTextWithBullets}
+      />
+    );
   };
 
   console.log(data.headerTitle);
@@ -124,34 +163,7 @@ const SectionDetailPage = () => {
           )}
 
           <View style={styles.list}>
-            {data.items.map((item) => (
-              <View key={item.id}>
-                <Pressable
-                  style={styles.item}
-                  onPress={() => handleItemPress(item)}
-                >
-                  <View style={styles.itemContent}>
-                    <Text style={styles.itemTitle} numberOfLines={2}>
-                      {getTranslation(translations, item.title)}
-                    </Text>
-                  </View>
-                  <Icon 
-                    path={item.isExpandable ? IconPaths.down : IconPaths.next} 
-                    size={20} 
-                    color="#4A3880"
-                    style={[
-                      styles.icon,
-                      expandedItemId === item.id && styles.iconExpanded
-                    ]}
-                  />
-                </Pressable>
-                {item.isExpandable && expandedItemId === item.id && item.content && (
-                  <View style={styles.expandedContent}>
-                    {formatTextWithBullets(getTranslation(translations, item.content))}
-                  </View>
-                )}
-              </View>
-            ))}
+            {data.items.map(renderItem)}
           </View>
         </View>
       </ScrollView>
@@ -202,7 +214,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   content: {
-    padding: 16,
+    padding: 16
   },
   title: {
     fontSize: 18,
@@ -244,7 +256,7 @@ const styles = StyleSheet.create({
   },
   description: {
     marginBottom: 24,
-    paddingHorizontal: 16,
+    paddingHorizontal: 0
   },
   paragraphText: {
     fontSize: 15,
