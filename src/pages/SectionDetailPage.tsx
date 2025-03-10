@@ -194,7 +194,7 @@ const styles = StyleSheet.create({
     padding: 16
   },
   title: {
-    fontSize: 16,
+    fontSize: 18,
     fontFamily: 'System',
     color: '#000000',
     marginBottom: 16,

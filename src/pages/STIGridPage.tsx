@@ -398,7 +398,7 @@ const STIGridPage: React.FC<Props> = ({ navigation }) => {
             />
           </Pressable>
           <Text style={styles.headerTitle} numberOfLines={1} ellipsizeMode="tail">
-            {getTranslation(translations, 'sti_short_info')}
+            {getTranslation(translations, 'back_button')}
           </Text>
         </View>
         <Pressable 
@@ -506,7 +506,7 @@ const styles = StyleSheet.create({
     padding: 16
   },
   title: {
-    fontSize: 16,
+    fontSize: 18,
     fontFamily: 'System',
     color: '#000000',
     marginBottom: 16,
@@ -536,11 +536,12 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
-    alignItems: 'center',
-    justifyContent: 'center',
+    height: 160,
+    justifyContent: 'flex-start',
   },
   cardImageContainer: {
     width: '100%',
+    height: 80,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 12,

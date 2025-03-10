@@ -971,7 +971,7 @@ export const contraceptionData: {
           },
           {
             id: 2,
-            title: 'concerned_sti_hiv',
+            title: 'stis',
             content: 'sti_short_info',
             isExpandable: false,
             image: {
@@ -979,7 +979,7 @@ export const contraceptionData: {
               caption: 'concerned_sti_hiv'
             },
             details: {
-              headerTitle: 'contraception',
+              headerTitle: 'back_button',
               sectionTitle: 'concerned_sti_hiv',
               image: require('@/assets/images/stisIcon.png'),
               description: 'stis_description',
