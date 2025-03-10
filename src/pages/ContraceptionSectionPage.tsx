@@ -123,11 +123,74 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
                 mainImage: require('@/assets/images/stisIcon.png'),
                 description: 'preventing_sti_content',
                 source: 'Centers for Disease Control',
-                
               }
             },
             {
               id: 3,
+              title: 'concerned_pregnancy',
+              isExpandable: false,
+              route: 'ScreenInfo' as keyof AppRootShema,
+              routeParams: {
+                headerTitle: 'concerned_pregnancy',
+                backTitle: 'back_button',
+                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                description: 'pregnancy_options_content',
+                items: [
+                  {
+                    id: 1,
+                    title: 'pregnancy_test',
+                    route: 'SectionDetail',
+                    routeParams: {
+                      headerTitle: 'pregnancy_test',
+                      backTitle: 'back_button',
+                      description: 'pregnancy_test_content'
+                    }
+                  },
+                  {
+                    id: 2,
+                    title: 'pregnancy_options',
+                    route: 'SectionDetail',
+                    routeParams: {
+                      headerTitle: 'pregnancy_options',
+                      backTitle: 'back_button',
+                      description: 'pregnancy_options_content'
+                    }
+                  },
+                  {
+                    id: 3,
+                    title: 'find_clinic',
+                    route: 'SectionDetail',
+                    routeParams: {
+                      headerTitle: 'find_clinic',
+                      backTitle: 'back_button',
+                      description: 'find_clinic_content'
+                    }
+                  },
+                  {
+                    id: 4,
+                    title: 'talk_to_someone',
+                    route: 'SectionDetail',
+                    routeParams: {
+                      headerTitle: 'talk_to_someone',
+                      backTitle: 'back_button',
+                      description: 'talk_to_someone_content'
+                    }
+                  },
+                  {
+                    id: 5,
+                    title: 'pregnancy_resources',
+                    route: 'SectionDetail',
+                    routeParams: {
+                      headerTitle: 'pregnancy_resources',
+                      backTitle: 'back_button',
+                      description: 'pregnancy_resources_content'
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              id: 4,
               title: 'getting_tested',
               isExpandable: false,
               route: 'ScreenInfo' as keyof AppRootShema,
@@ -135,11 +198,30 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
                 headerTitle: 'getting_tested',
                 backTitle: 'back_button',
                 mainImage: require('@/assets/images/stisIcon.png'),
-                description: 'getting_tested_content'
+                description: 'getting_tested_content',
+                links: [
+                  {
+                    text: 'el sitio web de CDC',
+                    url: 'https://www.cdc.gov/std/healthcomm/fact_sheets.htm'
+                  },
+                  {
+                    text: 'Completa este simple test de Planned Parenthood',
+                    url: 'https://tools.plannedparenthood.org/std/intro'
+                  },
+                  {
+                    text: 'the CDC website',
+                    url: 'https://www.cdc.gov/std/healthcomm/fact_sheets.htm'
+                  },
+                  {
+                    text: 'Take this simple quiz from Planned Parenthood',
+                    url: 'https://www.aafp.org/afp/2004/0201/p1099.html'
+                  },
+                  
+                ]
               }
             },
             {
-              id: 4,
+              id: 5,
               title: 'talking_to_partner',
               isExpandable: false,
               route: 'ScreenInfo' as keyof AppRootShema,
@@ -152,7 +234,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               }
             },
             {
-              id: 5,
+              id: 6,
               title: 'stis_faqs',
               isExpandable: false,
               route: 'ScreenInfo' as keyof AppRootShema,
@@ -190,20 +272,27 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               }
             },
             {
-              id: 6,
+              id: 7,
               title: 'sexuality_resources',
               isExpandable: false,
-              route: 'SectionDetail' as keyof AppRootShema,
+              route: 'ScreenInfo' as keyof AppRootShema,
               routeParams: {
                 headerTitle: 'sexuality_resources',
-                backTitle: 'sexuality_resources',
+                backTitle: 'back_button',
                 mainImage: require('@/assets/images/stisIcon.png'),
-                items: [
+                description: 'resources_content',
+                links: [
                   {
-                    id: 1,
-                    title: 'sexuality_resources',
-                    isExpandable: true,
-                    content: 'sexuality_resources'
+                    text: 'Center for Disease Control',
+                    url: 'https://www.cdc.gov/std/healthcomm/fact_sheets.htm'
+                  },
+                  {
+                    text: 'Planned Parenthood',
+                    url: 'https://www.plannedparenthood.org/learn/stds-hiv-safer-sex'
+                  },
+                  {
+                    text: 'Before Play',
+                    url: 'https://vermilion.com/work/'
                   }
                 ]
               }

@@ -78,6 +78,10 @@ export type AppRootShema = {
     mainImage: any;
     description?: string;
     source?: string;
+    links?: Array<{
+      text: string;
+      url: string;
+    }>;
     items?: Array<{
       id: number;
       title: string;

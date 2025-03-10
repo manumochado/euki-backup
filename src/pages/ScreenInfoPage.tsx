@@ -10,20 +10,14 @@ import ExpandableItemList from '../components/ui/ExpandableItemList';
 
 const BACKGROUND_COLOR = '#ffffff';
 
-const LINKS_MAP = {
-  'the CDC website': 'https://www.cdc.gov/sti/index.html',
-  'el sitio web de CDC': 'https://www.cdc.gov/sti/index.html',
-  'Take this simple quiz from Planned Parenthood': 'https://tools.plannedparenthood.org/std/intro',
-  'Completa este simple test de Planned Parenthood': 'https://tools.plannedparenthood.org/std/intro'
-};
-
 type Props = NativeStackScreenProps<AppRootShema, 'ScreenInfo'>;
 
 export const ScreenInfoPage = ({ route, navigation }: Props) => {
   const { translations } = useContext(LocalizationContext);
-  const { headerTitle, backTitle, mainImage, description, items, source } = route.params;
+  const { headerTitle, backTitle, mainImage, description, items, source, links } = route.params;
   const currentLanguage = translations.getLanguage();
   const scrollViewRef = useRef<ScrollView>(null);
+  
   const handleLinkPress = (url: string) => {
     navigation.navigate('WebViewPage', { url });
   };
@@ -39,19 +33,22 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
   };
 
   const formatTextWithLinks = (text: string) => {
-    for (const [linkText, url] of Object.entries(LINKS_MAP)) {
-      if (text.includes(linkText)) {
+    if (!links) return <Text style={styles.paragraphText}>{text}</Text>;
+
+    let formattedText = text;
+    for (const link of links) {
+      if (text.includes(link.text)) {
         return (
-          <Text>
-            {text.split(linkText).map((part, index, array) => (
+          <Text style={styles.paragraphText}>
+            {text.split(link.text).map((part, index, array) => (
               <React.Fragment key={index}>
                 {part}
                 {index < array.length - 1 && (
                   <Text
                     style={styles.link}
-                    onPress={() => handleLinkPress(url)}
+                    onPress={() => handleLinkPress(link.url)}
                   >
-                    {linkText}
+                    {link.text}
                   </Text>
                 )}
               </React.Fragment>
@@ -60,7 +57,7 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
         );
       }
     }
-    return <Text style={styles.paragraphText}>{text}</Text>;
+    return <Text style={styles.paragraphText}>{formattedText}</Text>;
   };
 
   const formatTextWithBullets = (text: string) => {
