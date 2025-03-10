@@ -196,14 +196,31 @@ const STIGridPage: React.FC<Props> = ({ navigation }) => {
               color={Colors.light.primary}
             />
           </Pressable>
-          <Text style={styles.headerTitle}>
+          <Text style={styles.headerTitle} numberOfLines={1} ellipsizeMode="tail">
             {getTranslation(translations, 'sti_short_info')}
           </Text>
         </View>
+        <Pressable 
+          style={styles.bookmarkButton}
+          hitSlop={8}
+        >
+          <Icon 
+            path={IconPaths.bookmark}
+            size={28}
+            color={Colors.light.primary}
+          />
+        </Pressable>
       </View>
 
       <ScrollView>
         <View style={styles.content}>
+          <Text style={styles.title}>
+            {getTranslation(translations, 'sti_information')}
+          </Text>
+          <Image 
+            source={require('@/assets/images/stisIcon.png')}
+            style={styles.mainImage}
+          />
           <View style={styles.grid}>
             {stiList.map((sti) => (
               <Pressable
@@ -211,11 +228,17 @@ const STIGridPage: React.FC<Props> = ({ navigation }) => {
                 style={styles.card}
                 onPress={() => handleCardPress(sti)}
               >
-                <Image 
-                  source={sti.image}
-                  style={styles.cardImage}
-                />
-                <Text style={styles.cardTitle}>
+                <View style={styles.cardImageContainer}>
+                  <Image 
+                    source={sti.image}
+                    style={styles.cardImage}
+                  />
+                </View>
+                <Text 
+                  style={styles.cardTitle}
+                  numberOfLines={2}
+                  ellipsizeMode="tail"
+                >
                   {getTranslation(translations, sti.title)}
                 </Text>
               </Pressable>
@@ -256,12 +279,15 @@ const styles = StyleSheet.create({
   headerLeft: {
     flexDirection: 'row',
     alignItems: 'center',
+    flex: 1,
     gap: 2,
   },
   headerTitle: {
     fontSize: 17,
     fontFamily: 'System',
     color: '#000000',
+    flex: 1,
+    marginRight: 16,
   },
   backButton: {
     width: 40,
@@ -269,8 +295,26 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  bookmarkButton: {
+    width: 40,
+    height: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
   content: {
     padding: 16
+  },
+  title: {
+    fontSize: 16,
+    fontFamily: 'System',
+    color: '#000000',
+    marginBottom: 16,
+  },
+  mainImage: {
+    width: '100%',
+    height: 180,
+    resizeMode: 'contain',
+    marginBottom: 24,
   },
   grid: {
     flexDirection: 'row',
@@ -292,18 +336,25 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     elevation: 3,
     alignItems: 'center',
+    justifyContent: 'center',
+  },
+  cardImageContainer: {
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 12,
   },
   cardImage: {
-    width: cardWidth - 32,
-    height: cardWidth - 32,
+    width: (cardWidth - 32) * 0.5,
+    height: (cardWidth - 32) * 0.5,
     resizeMode: 'contain',
-    marginBottom: 12,
   },
   cardTitle: {
     fontSize: 16,
     color: Colors.light.primary,
     textAlign: 'center',
     fontFamily: 'System',
+    width: '100%',
   }
 });
 
