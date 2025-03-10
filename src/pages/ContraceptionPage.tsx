@@ -15,9 +15,74 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import { Icon } from '@/components/icons/Icon';
 import { IconPaths } from '@/constants/iconPaths';
-import { contraceptionData } from '@/data/contraception/contraceptionData';
+import { contraceptionData, ContraceptionKeys } from '@/data/contraception/contraceptionData';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { getTranslation } from '@/utils/translations';
+
+interface SubSection {
+  id: number;
+  title: ContraceptionKeys;
+  content: ContraceptionKeys;
+  isExpandable: boolean;
+  image?: {
+    source: any;
+    caption: ContraceptionKeys;
+  };
+  details?: {
+    headerTitle?: ContraceptionKeys;
+    sectionTitle?: ContraceptionKeys;
+    image?: any;
+    description?: ContraceptionKeys;
+    subSections?: SubSection[];
+    items?: Array<{
+      id: number;
+      title: ContraceptionKeys;
+      image: any;
+    }>;
+  };
+}
+
+interface Section {
+  id: number;
+  title: ContraceptionKeys;
+  content: Array<Record<string, never>>;
+  route?: keyof AppRootShema;
+  details?: {
+    title?: ContraceptionKeys;
+    sectionTitle?: ContraceptionKeys;
+    headerTitle?: ContraceptionKeys;
+    image?: any;
+    description?: ContraceptionKeys;
+    showDescription?: boolean;
+    source?: ContraceptionKeys;
+    route?: keyof AppRootShema;
+    subSections?: SubSection[];
+    links?: Array<{
+      id: number;
+      title: ContraceptionKeys;
+      route: string;
+    }>;
+    resources?: Array<{
+      id: number;
+      title: ContraceptionKeys;
+      links: Array<{
+        text: string;
+        url: string;
+      }>;
+    }>;
+    products?: Array<{
+      id: number;
+      title: ContraceptionKeys;
+      image: any;
+      details?: {
+        subSections?: SubSection[];
+        description?: ContraceptionKeys;
+        source?: ContraceptionKeys;
+        route?: string;
+      };
+    }>;
+  };
+}
 
 const BACKGROUND_COLOR = '#ffffff';
 
@@ -27,46 +92,44 @@ const ContraceptionPage: React.FC = () => {
 
   const handleSectionPress = (sectionId: number) => {
     const section = contraceptionData.sections.find(s => s.id === sectionId);
-    if (!section) return;
+    if (!section || !section.route) return;
 
-    if (section.id === 3 && section.details?.subSections) {
-      navigation.navigate('SectionDetail', {
-        headerTitle: section.details.headerTitle || section.title,
-        backTitle: section.title,
-        mainImage: section.details.image,
-        description: section.details.description,
-        items: section.details.subSections.map(subsection => ({
-          id: subsection.id,
-          title: subsection.title,
-          isExpandable: subsection.isExpandable,
-          route: 'SectionDetail',
-          routeParams: {
-            headerTitle: subsection.details?.headerTitle,
-            backTitle: subsection.title,
-            mainImage: subsection.details?.image || section.details?.image,
-            description: subsection.details?.description,
-            items: subsection.details?.subSections?.map(sub => ({
-              id: sub.id,
-              title: sub.title,
-              content: sub.content,
-              isExpandable: sub.isExpandable
-            })) || []
-          }
-        }))
+    if (sectionId === 3) { // Tuve relaciones sexuales sin protección
+      navigation.navigate('ContraceptionSection', {
+        type: 'unprotected_sex'
       });
       return;
     }
 
-    switch (section.route) {
-      case 'ContraceptionMethods':
-        navigation.navigate('ContraceptionMethods');
-        break;
-      case 'ContraceptionInfo':
-        navigation.navigate('ContraceptionInfo');
-        break;
-      case 'ComingSoon':
-        navigation.navigate('ComingSoon');
-        break;
+    if (section.details?.subSections) {
+      navigation.navigate('SectionDetail', {
+        headerTitle: section.details.headerTitle || section.title,
+        backTitle: section.title,
+        mainImage: section.details.image,
+        items: section.details.subSections.map(subsection => ({
+          id: subsection.id,
+          title: subsection.title,
+          isExpandable: subsection.isExpandable,
+          content: subsection.content,
+          ...(subsection.details && {
+            route: 'SectionDetail',
+            routeParams: {
+              headerTitle: subsection.details.headerTitle || subsection.title,
+              backTitle: subsection.title,
+              mainImage: subsection.details.image,
+              items: subsection.details.subSections?.map(sub => ({
+                id: sub.id,
+                title: sub.title,
+                isExpandable: sub.isExpandable,
+                content: sub.content
+              })) || []
+            }
+          })
+        }))
+      });
+    } else {
+      const route = section.route as keyof typeof navigation.navigate;
+      navigation.navigate(route);
     }
   };
 

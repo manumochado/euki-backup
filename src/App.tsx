@@ -46,6 +46,8 @@ import ContraceptionMethodDetailPage from '@/pages/ContraceptionMethodDetailPage
 import { color } from 'react-native-elements/dist/helpers';
 import ExpandableSectionPage from '@/pages/ExpandableSectionPage';
 import SectionDetailPage from '@/pages/SectionDetailPage';
+import ContraceptionSectionPage from '@/pages/ContraceptionSectionPage';
+import STIGridPage from '@/pages/STIGridPage';
 
 const Stack = createNativeStackNavigator<AppRootShema>();
 const queryClient = new QueryClient();
@@ -313,6 +315,20 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                     name="SectionDetail"
                     component={SectionDetailPage}
                     options={{ ...pagesOption, title: 'Información' }}
+                  />
+                  <Stack.Screen
+                    name="ContraceptionSection"
+                    component={ContraceptionSectionPage}
+                    options={{
+                      headerShown: false
+                    }}
+                  />
+                  <Stack.Screen
+                    name="STIGrid"
+                    component={STIGridPage}
+                    options={{
+                      headerShown: false
+                    }}
                   />
                 </Stack.Navigator>
               </NavigationContainer>

@@ -1,0 +1,50 @@
+import React, { useState } from 'react';
+import { View, StyleSheet } from 'react-native';
+import ExpandableItem from './ExpandableItem';
+
+interface ExpandableSection {
+  id: number;
+  title: string;
+  content: string;
+}
+
+interface ExpandableItemListProps {
+  sections: ExpandableSection[];
+  formatContent?: (text: string) => React.ReactNode;
+}
+
+const ExpandableItemList = ({ sections, formatContent }: ExpandableItemListProps) => {
+  const [expandedItemId, setExpandedItemId] = useState<number | null>(null);
+
+  const handleItemPress = (itemId: number) => {
+    setExpandedItemId(expandedItemId === itemId ? null : itemId);
+  };
+
+  const defaultFormatContent = (text: string) => text;
+
+  return (
+    <View style={styles.container}>
+      {sections.map((section) => (
+        <ExpandableItem
+          key={section.id}
+          title={section.title}
+          content={section.content}
+          isExpanded={expandedItemId === section.id}
+          onPress={() => handleItemPress(section.id)}
+          formatContent={formatContent || defaultFormatContent}
+        />
+      ))}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    marginHorizontal: -16,
+    borderTopWidth: 1,
+    borderTopColor: 'rgba(0, 0, 0, 0.15)',
+    backgroundColor: '#fff',
+  }
+});
+
+export default ExpandableItemList; 

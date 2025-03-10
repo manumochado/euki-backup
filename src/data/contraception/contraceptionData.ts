@@ -134,12 +134,7 @@ export type ContraceptionKeys =
   | 'concerned_sti_hiv'
   | 'concerned_pregnancy'
   | 'emergency_contraception_content_1'
-  | 'concerned_sti_hiv_content'
-  | 'concerned_sti_hiv_content_1'
   | 'sti_hiv_info'
-  | 'concerned_pregnancy_content'
-  | 'concerned_pregnancy_content_1'
-  | 'pregnancy_info'
   | 'what_kinds_are_there'
   | 'how_does_it_work'
   | 'are_they_safe'
@@ -902,7 +897,7 @@ export const contraceptionData: {
       id: 3,
       title: 'i_had_unprotected_sex',
       content: [{}],
-      route: 'EmergencyContraception',
+      route: 'SectionDetail',
       details: {
         headerTitle: 'i_had_unprotected_sex',
         sectionTitle: 'i_had_unprotected_sex',
@@ -925,7 +920,7 @@ export const contraceptionData: {
               subSections: [
                 {
                   id: 1,
-                  title: 'how_use_it',
+                  title: 'what_is_it',
                   content: 'learn_ec_content_1',
                   isExpandable: true
                 },
@@ -977,7 +972,7 @@ export const contraceptionData: {
           {
             id: 2,
             title: 'concerned_sti_hiv',
-            content: 'concerned_sti_hiv_content',
+            content: 'sti_short_info',
             isExpandable: false,
             image: {
               source: require('@/assets/images/stisIcon.png'),
@@ -992,31 +987,31 @@ export const contraceptionData: {
                 {
                   id: 1,
                   title: 'sti_short_info',
-                  content: 'concerned_sti_hiv_content_1',
+                  content: 'sti_short_info',
                   isExpandable: true
                 },
                 {
                   id: 2,
                   title: 'preventing_sti',
-                  content: 'concerned_sti_hiv_content_1',
+                  content: 'sti_short_info',
                   isExpandable: true
                 },
                 {
                   id: 3,
                   title: 'getting_tested',
-                  content: 'concerned_sti_hiv_content_1',
+                  content: 'sti_short_info',
                   isExpandable: true
                 },
                 {
                   id: 4,
                   title: 'talking_to_partner',
-                  content: 'concerned_sti_hiv_content_1',
+                  content: 'sti_short_info',
                   isExpandable: true
                 },
                 {
                   id: 5,
                   title: 'stis_faqs',
-                  content: 'concerned_sti_hiv_content_1',
+                  content: 'sti_short_info',
                   isExpandable: true
                 }
               ]
@@ -1025,7 +1020,7 @@ export const contraceptionData: {
           {
             id: 3,
             title: 'concerned_pregnancy',
-            content: 'concerned_pregnancy_content',
+            content: 'concerned_pregnancy',
             isExpandable: false,
             image: {
               source: require('@/assets/images/contraceptionIcon.png'),
@@ -1034,16 +1029,7 @@ export const contraceptionData: {
             details: {
               headerTitle: 'contraception',
               sectionTitle: 'concerned_pregnancy',
-              image: require('@/assets/images/contraceptionIcon.png'),
-              description: 'concerned_pregnancy_content',
-              subSections: [
-                {
-                  id: 1,
-                  title: 'pregnancy_info',
-                  content: 'concerned_pregnancy_content_1',
-                  isExpandable: true
-                }
-              ]
+              image: require('@/assets/images/contraceptionIcon.png')
             }
           }
         ]

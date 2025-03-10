@@ -4,5 +4,10 @@ export const getTranslation = (
   translations: LocalizedStrings<any>, 
   key: string
 ): string => {
-  return String(translations[key as keyof typeof translations]);
+  if (!key) return '';
+  if (!translations[key]) {
+    console.warn(`Translation missing for key: ${key}`);
+    return key;
+  }
+  return String(translations[key]);
 }; 
