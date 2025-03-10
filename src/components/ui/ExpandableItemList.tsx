@@ -23,8 +23,6 @@ const ExpandableItemList = ({ sections, formatContent, onItemLayout }: Expandabl
 
   const defaultFormatContent = (text: string) => text;
 
-  console.log('xxx---');
-  console.log(sections);
 
   return (
     <View style={styles.container}>

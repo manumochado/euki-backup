@@ -142,36 +142,49 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               id: 4,
               title: 'talking_to_partner',
               isExpandable: false,
-              route: 'SectionDetail' as keyof AppRootShema,
+              route: 'ScreenInfo' as keyof AppRootShema,
               routeParams: {
                 headerTitle: 'talking_to_partner',
-                backTitle: 'talking_to_partner',
+                backTitle: 'back_button',
                 mainImage: require('@/assets/images/stisIcon.png'),
-                items: [
-                  {
-                    id: 1,
-                    title: 'talking_to_partner',
-                    isExpandable: true,
-                    content: 'talking_to_partner'
-                  }
-                ]
+                description: 'talking_to_partner_content',
+                source: 'Get Yourself Tested Campaign'
               }
             },
             {
               id: 5,
               title: 'stis_faqs',
               isExpandable: false,
-              route: 'SectionDetail' as keyof AppRootShema,
+              route: 'ScreenInfo' as keyof AppRootShema,
               routeParams: {
                 headerTitle: 'stis_faqs',
-                backTitle: 'stis_faqs',
+                backTitle: 'back_button',
                 mainImage: require('@/assets/images/stisIcon.png'),
+                description: 'stis_faqs_content',
                 items: [
                   {
                     id: 1,
-                    title: 'stis_faqs',
-                    isExpandable: true,
-                    content: 'stis_faqs'
+                    title: 'stis_faq_question_1',
+                    content: 'stis_faq_answer_1',
+                    isExpandable: true
+                  },
+                  {
+                    id: 2,
+                    title: 'stis_faq_question_2',
+                    content: 'stis_faq_answer_2',
+                    isExpandable: true
+                  },
+                  {
+                    id: 3,
+                    title: 'stis_faq_question_3',
+                    content: 'stis_faq_answer_3',
+                    isExpandable: true
+                  },
+                  {
+                    id: 4,
+                    title: 'stis_faq_question_4',
+                    content: 'stis_faq_answer_4',
+                    isExpandable: true
                   }
                 ]
               }

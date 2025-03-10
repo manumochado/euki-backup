@@ -11,6 +11,7 @@ import Colors from '@/lib/constants/Colors';
 import NavigableItemList from '@/components/ui/NavigableItemList';
 import ExpandableItemList from '@/components/ui/ExpandableItemList';
 import { AppRootShema } from '@/schemas/appRouterShemas';
+import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
 
 const BACKGROUND_COLOR = '#ffffff';
 
@@ -71,8 +72,8 @@ const SectionDetailPage = () => {
     .filter(item => item.isExpandable)
     .map(item => ({
       id: item.id,
-      title: getTranslation(translations, item.title),
-      content: item.content ? getTranslation(translations, item.content) : ''
+      title: item.title,
+      content: item.content ? item.content : ''
     }));
 
   const navigableItems = data.items
@@ -94,34 +95,10 @@ const SectionDetailPage = () => {
         backgroundColor={BACKGROUND_COLOR}
         barStyle="dark-content"
       />
-      <View style={Platform.OS === 'ios' ? styles.headerIos : styles.headerAndroid}>
-        <View style={styles.headerLeft}>
-          <Pressable 
-            onPress={handleBackPress}
-            style={styles.backButton}
-            hitSlop={8}
-          >
-            <Icon 
-              path={IconPaths.back}
-              size={28}
-              color={Colors.light.primary}
-            />
-          </Pressable>
-          <Text style={styles.headerTitle} numberOfLines={1} ellipsizeMode="tail">
-            {getTranslation(translations, data.headerTitle)}
-          </Text>
-        </View>
-        <Pressable 
-          style={styles.bookmarkButton}
-          hitSlop={8}
-        >
-          <Icon 
-            path={IconPaths.bookmark}
-            size={28}
-            color={Colors.light.primary}
-          />
-        </Pressable>
-      </View>
+      <HeaderWithBookmark 
+        title={getTranslation(translations, data.headerTitle)}
+        onBookmarkPress={() => {}}
+      />
 
       <ScrollView>
         <View style={styles.content}>

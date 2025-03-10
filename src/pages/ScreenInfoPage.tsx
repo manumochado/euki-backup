@@ -1,12 +1,12 @@
-import React, { useState, useContext } from 'react';
-import { View, ScrollView, Image, StyleSheet, Platform, Pressable, Linking } from 'react-native';
+import React, { useContext, useRef } from 'react';
+import { View, ScrollView, Image, StyleSheet, Linking } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AppRootShema } from '../schemas/appRouterShemas';
-import ExpandableItem from '../components/ui/ExpandableItem';
 import { Text } from '../components/ui/CustomText';
 import { LocalizationContext } from '../components/ui/Translations';
 import { getTranslation } from '../utils/translations';
 import { HeaderWithBookmark } from '../components/ui/HeaderWithBookmark';
+import ExpandableItemList from '../components/ui/ExpandableItemList';
 
 const BACKGROUND_COLOR = '#ffffff';
 
@@ -22,11 +22,20 @@ type Props = NativeStackScreenProps<AppRootShema, 'ScreenInfo'>;
 export const ScreenInfoPage = ({ route, navigation }: Props) => {
   const { translations } = useContext(LocalizationContext);
   const { headerTitle, backTitle, mainImage, description, items, source } = route.params;
-  const [expandedItems, setExpandedItems] = useState<{[key: number]: boolean}>({});
   const currentLanguage = translations.getLanguage();
-
+  const scrollViewRef = useRef<ScrollView>(null);
   const handleLinkPress = (url: string) => {
     navigation.navigate('WebViewPage', { url });
+  };
+
+  const handleItemLayout = (event: any) => {
+    const { pageY } = event.nativeEvent.layout;
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollTo({
+        y: pageY - 100,
+        animated: true
+      });
+    }
   };
 
   const formatTextWithLinks = (text: string) => {
@@ -72,13 +81,6 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
     });
   };
 
-  const handleItemPress = (itemId: number) => {
-    setExpandedItems(prev => ({
-      ...prev,
-      [itemId]: !prev[itemId]
-    }));
-  };
-
   const handleBookmarkPress = () => {
     // Implementar lógica de bookmark aquí
   };
@@ -90,7 +92,7 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
         onBookmarkPress={handleBookmarkPress}
       />
 
-      <ScrollView>
+      <ScrollView ref={scrollViewRef}>
         <View style={styles.content}>
           <Text style={styles.title}>
             {getTranslation(translations, headerTitle)}
@@ -114,16 +116,17 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
             </Text>
           )}
 
-          {items?.map((item) => (
-            <ExpandableItem
-              key={item.id}
-              title={getTranslation(translations, item.title)}
-              content={getTranslation(translations, item.content)}
-              isExpanded={!!expandedItems[item.id]}
-              onPress={() => handleItemPress(item.id)}
+          {items && (
+            <ExpandableItemList 
+              sections={items.map(item => ({
+                id: item.id,
+                title: item.title,
+                content: item.content
+              }))}
               formatContent={formatTextWithBullets}
+              onItemLayout={handleItemLayout}
             />
-          ))}
+          )}
         </View>
       </ScrollView>
     </View>
@@ -136,14 +139,15 @@ const styles = StyleSheet.create({
     backgroundColor: BACKGROUND_COLOR,
   },
   content: {
-    paddingVertical: 16
+    paddingVertical: 16,
+    paddingHorizontal: 16
   },
   title: {
     fontSize: 18,
     fontFamily: 'System',
     color: '#000000',
     marginBottom: 16,
-    marginLeft: 14,
+    marginLeft: 0,
   },
   mainImage: {
     width: '100%',
@@ -157,12 +161,12 @@ const styles = StyleSheet.create({
     textAlign: 'left',
     fontStyle: 'italic',
     marginBottom: 24,
-    marginLeft: 16,
+    marginLeft: 0,
     marginTop: 10,
   },
   description: {
-    marginHorizontal: 16,
     marginBottom: 24,
+    marginHorizontal: 0,
   },
   bulletItem: {
     flexDirection: 'row',
