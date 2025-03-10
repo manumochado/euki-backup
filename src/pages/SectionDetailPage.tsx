@@ -111,6 +111,16 @@ const SectionDetailPage = () => {
             {getTranslation(translations, data.headerTitle)}
           </Text>
         </View>
+        <Pressable 
+          style={styles.bookmarkButton}
+          hitSlop={8}
+        >
+          <Icon 
+            path={IconPaths.bookmark}
+            size={28}
+            color={Colors.light.primary}
+          />
+        </Pressable>
       </View>
 
       <ScrollView>
@@ -155,7 +165,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 16,
     backgroundColor: BACKGROUND_COLOR,
     borderBottomWidth: 1.5,
     borderBottomColor: 'rgba(0, 0, 0, 0.15)',
@@ -166,7 +175,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 16,
     backgroundColor: BACKGROUND_COLOR,
     borderBottomWidth: 1.5,
     borderBottomColor: 'rgba(0, 0, 0, 0.15)',
@@ -175,7 +183,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     flex: 1,
-    gap: 2,
+    gap: 8,
   },
   headerTitle: {
     fontSize: 17,
@@ -183,6 +191,7 @@ const styles = StyleSheet.create({
     color: '#000000',
     flex: 1,
     marginRight: 16,
+    marginLeft: -10,
   },
   backButton: {
     width: 40,
@@ -237,7 +246,13 @@ const styles = StyleSheet.create({
     color: '#333333',
     lineHeight: 24,
     marginBottom: 12,
-  }
+  },
+  bookmarkButton: {
+    width: 40,
+    height: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
 });
 
 export default SectionDetailPage; 

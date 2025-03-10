@@ -117,19 +117,14 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               id: 2,
               title: 'preventing_sti',
               isExpandable: false,
-              route: 'SectionDetail' as keyof AppRootShema,
+              route: 'ScreenInfo' as keyof AppRootShema,
               routeParams: {
                 headerTitle: 'preventing_sti',
-                backTitle: 'preventing_sti',
+                backTitle: 'back_button',
                 mainImage: require('@/assets/images/stisIcon.png'),
-                items: [
-                  {
-                    id: 1,
-                    title: 'preventing_sti',
-                    isExpandable: true,
-                    content: 'preventing_sti'
-                  }
-                ]
+                description: 'preventing_sti_content',
+                source: 'Centers for Disease Control',
+                
               }
             },
             {

@@ -67,8 +67,22 @@ export type AppRootShema = {
   STIGrid: undefined;
   STIDetail: {
     title: string;
+    backTitle: string;
     content: string;
     mainImage: any;
     items: any;
+  };
+  ScreenInfo: {
+    headerTitle: string;
+    backTitle: string;
+    mainImage: any;
+    description?: string;
+    source?: string;
+    items?: Array<{
+      id: number;
+      title: string;
+      content: string;
+      isExpandable: boolean;
+    }>;
   };
 };
