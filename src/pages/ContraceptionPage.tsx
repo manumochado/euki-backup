@@ -131,6 +131,30 @@ const ContraceptionPage: React.FC = () => {
       return;
     }
 
+    if (sectionId === 5) { // Hablar sobre anticonceptivos
+      navigation.navigate('ScreenInfo', {
+        headerTitle: 'talking_contraception_title',
+        backTitle: 'info_section_contraceptives',
+        mainImage: require('@/assets/images/contraceptionIcon.png'),
+        description: 'talking_contraception_content',
+        links: [
+          {
+            text: 'Bedsider',
+            url: 'https://www.bedsider.org/features/311-not-awkward-5-tips-for-talking-to-anyone-about-sex-and-birth-control?show_locale_unavailable=true'
+          },
+          {
+            text: 'Your Life',
+            url: 'https://www.your-life.com/en/your-questions/lets-talk-about-it'
+          },
+          {
+            text: 'Planned Parenthood',
+            url: 'https://www.plannedparenthood.org/learn/teens/stds-birth-control-pregnancy/how-do-i-talk-my-parents-about-birth-control-and-stds'
+          }
+        ]
+      });
+      return;
+    }
+
     if (sectionId === 3) { // Tuve relaciones sexuales sin protección
       navigation.navigate('ContraceptionSection', {
         type: 'unprotected_sex'
