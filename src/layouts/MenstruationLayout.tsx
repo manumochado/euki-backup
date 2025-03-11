@@ -15,6 +15,7 @@ import { IconPaths } from '@/constants/iconPaths';
 import Colors from '@/lib/constants/Colors';
 import { useNavigation } from '@react-navigation/native';
 import HTMLView from 'react-native-htmlview';
+import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
 
 interface MenstruationLayoutProps {
   title: string;
@@ -43,32 +44,9 @@ const MenstruationLayout = ({
         backgroundColor="#ffffff"
         barStyle="dark-content"
       />
-      <View style={styles.header}>
-        <View style={styles.headerLeft}>
-          <Pressable 
-            onPress={() => navigation.goBack()} 
-            style={styles.backButton}
-            hitSlop={8}
-          >
-            <Icon 
-              path={IconPaths.back}
-              size={28}
-              color={Colors.light.primary}
-            />
-          </Pressable>
-          <Text style={styles.headerTitle}>{title}</Text>
-        </View>
-        <Pressable 
-          style={styles.bookmarkContainer}
-          hitSlop={8}
-        >
-          <Icon 
-            path={IconPaths.bookmark}
-            size={28}
-            color={Colors.light.primary}
-          />
-        </Pressable>
-      </View>
+      <HeaderWithBookmark
+        title={title}
+      />
 
       <ScrollView 
         ref={scrollViewRef}

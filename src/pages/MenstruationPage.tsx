@@ -18,6 +18,7 @@ import { IconPaths } from '@/constants/iconPaths';
 import { menstruationData } from '@/data/menstruation/menstruationData';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { getTranslation } from '@/utils/translations';
+import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
 
 const BACKGROUND_COLOR = '#ffffff';
 
@@ -62,34 +63,9 @@ const MenstruationPage: React.FC = () => {
         backgroundColor={BACKGROUND_COLOR}
         barStyle="dark-content"
       />
-      <View style={Platform.OS === 'ios' ? styles.headerIos : styles.headerAndroid}>
-        <View style={styles.headerLeft}>
-          <Pressable 
-            onPress={() => navigation.goBack()} 
-            style={styles.backButton}
-            hitSlop={8}
-          >
-            <Icon 
-              path={IconPaths.back}
-              size={28}
-              color={Colors.light.primary}
-            />
-          </Pressable>
-          <Text style={styles.headerTitle}>
-            {getTranslation(translations, menstruationData.headerTitle)}
-          </Text>
-        </View>
-        <Pressable 
-          style={styles.bookmarkContainer}
-          hitSlop={8}
-        >
-          <Icon 
-            path={IconPaths.bookmark}
-            size={28}
-            color={Colors.light.primary}
-          />
-        </Pressable>
-      </View>
+      <HeaderWithBookmark
+        title={getTranslation(translations, menstruationData.headerTitle)}
+      />
 
       <ScrollView style={styles.scrollContainer}>
         <View style={styles.contentContainer}>
