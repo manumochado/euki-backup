@@ -161,7 +161,45 @@ const ContraceptionPage: React.FC = () => {
         backTitle: 'info_section_contraceptives',
         mainImage: require('@/assets/images/contraceptionIcon.png'),
         description: 'coercion_content',
-        
+
+      });
+      return;
+    }
+
+    if (sectionId === 7) { // No funciona ningún método
+      navigation.navigate('ScreenInfo', {
+        headerTitle: 'what_if_no_method_works',
+        backTitle: 'info_section_contraceptives',
+        mainImage: require('@/assets/images/contraceptionIcon.png'),
+        description: 'what_if_no_method_works_content',
+      });
+      return;
+    }
+
+    if (sectionId === 8) { // Recursos sobre anticonceptivos
+      navigation.navigate('ScreenInfo', {
+        headerTitle: 'resources',
+        backTitle: 'info_section_contraceptives',
+        mainImage: require('@/assets/images/contraceptionIcon.png'),
+        description: 'contraception_resources_content',
+        links: [
+          {
+            text: 'Bedsider',
+            url: 'https://www.bedsider.org/es'
+          },
+          {
+            text: 'Planned Parenthood',
+            url: 'https://www.plannedparenthood.org/'
+          },
+          {
+            text: 'Scarleteen',
+            url: 'https://www.scarleteen.com/article/sexual_health/birth_control_bingo'
+          },
+          {
+            text: 'Free the Pill',
+            url: 'https://freethepill.org/resources/where-can-i-get-birth-control-pills-online'
+          }
+        ]
       });
       return;
     }
@@ -211,18 +249,18 @@ const ContraceptionPage: React.FC = () => {
 
   return (
     <View style={styles.container}>
-      <StatusBar 
+      <StatusBar
         backgroundColor={BACKGROUND_COLOR}
         barStyle="dark-content"
       />
       <View style={Platform.OS === 'ios' ? styles.headerIos : styles.headerAndroid}>
         <View style={styles.headerLeft}>
-          <Pressable 
-            onPress={() => navigation.goBack()} 
+          <Pressable
+            onPress={() => navigation.goBack()}
             style={styles.backButton}
             hitSlop={8}
           >
-            <Icon 
+            <Icon
               path={IconPaths.back}
               size={28}
               color={Colors.light.primary}
@@ -232,11 +270,11 @@ const ContraceptionPage: React.FC = () => {
             {getTranslation(translations, contraceptionData.headerTitle)}
           </Text>
         </View>
-        <Pressable 
+        <Pressable
           style={styles.bookmarkContainer}
           hitSlop={8}
         >
-          <Icon 
+          <Icon
             path={IconPaths.bookmark}
             size={28}
             color={Colors.light.primary}
@@ -249,12 +287,12 @@ const ContraceptionPage: React.FC = () => {
           <Text style={styles.title}>
             {getTranslation(translations, contraceptionData.title)}
           </Text>
-          
-          <Image 
-            source={contraceptionData.introduction.image} 
+
+          <Image
+            source={contraceptionData.introduction.image}
             style={styles.headerImage}
           />
-          
+
           <Text style={styles.introText}>
             {getTranslation(translations, contraceptionData.introduction.text)}
           </Text>
@@ -274,7 +312,7 @@ const ContraceptionPage: React.FC = () => {
                 <Text style={styles.sectionTitle}>
                   {getTranslation(translations, section.title)}
                 </Text>
-                <Icon 
+                <Icon
                   path={IconPaths.next}
                   size={20}
                   color="#4A3880"

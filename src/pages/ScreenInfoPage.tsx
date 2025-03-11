@@ -211,6 +211,8 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
     const expandableItems = items.filter(item => item.isExpandable);
     const navigableItems = items.filter(item => !item.isExpandable);
 
+    console.log('links---->xxxjojo', route.params.links);
+
     return (
       <>
         {expandableItems.length > 0 && (

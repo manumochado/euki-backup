@@ -106,6 +106,141 @@ useFocusEffect(
       }
     } else if (itemId === 3) { // ID para la tarjeta de Anticonceptivos
       navigation.navigate('Contraception');
+    } else if (itemId === 5) { // ID para la tarjeta de STIs
+      navigation.navigate('ScreenInfo', {
+        headerTitle: 'sexuality',
+        backTitle: 'nav_info',
+        mainImage: require('@/assets/images/sexualityIcon.png'),
+        description: 'sexuality_content',
+        items: [
+          {
+            id: 1,
+            title: 'sexuality_101',
+            content: 'sexuality_101_content',
+            isExpandable: false,
+            route: 'ScreenInfo',
+            routeParams: {
+              headerTitle: 'sexuality_101',
+              backTitle: 'sexuality',
+              mainImage: require('@/assets/images/sexualityIcon.png'),
+              description: 'sexuality_101_content',
+              links: [
+                {
+                  text: 'Scarleteen',
+                  url: 'https://www.scarleteen.com/read/sex-sexuality/whats-sex'
+                },
+                {
+                  text: 'mira esta lista de definiciones',
+                  url: 'https://www.scarleteen.com/read/sex-sexuality/whats-sex'
+                },
+                {
+                  text: 'see this list of definitions',
+                  url: 'https://www.scarleteen.com/read/sex-sexuality/whats-sex'
+                },
+                {
+                  text: 'glosario de Sex Etc',
+                  url: 'https://sexetc.org/sex-ed/sex-terms/'
+                },
+                {
+                  text: 'Check out Sex Etc’s glossary',
+                  url: 'https://sexetc.org/sex-ed/sex-terms/'
+                },
+              ],
+              items: [
+                {
+                  id: 1,
+                  title: 'sexuality_101_heading_1',
+                  content: 'sexuality_101_content_1',
+                  isExpandable: true,
+                },
+                {
+                  id: 2,
+                  title: 'sexuality_101_heading_2',
+                  content: 'sexuality_101_content_2',
+                  isExpandable: true,
+                },
+                {
+                  id: 3,
+                  title: 'sexuality_101_heading_3',
+                  content: 'sexuality_101_content_3',
+                  isExpandable: true,
+                },
+                {
+                  id: 4,
+                  title: 'sexuality_101_heading_4',
+                  content: 'sexuality_101_content_4',
+                  isExpandable: true,
+                },
+                {
+                  id: 5,
+                  title: 'sexuality_101_heading_5',
+                  content: 'sexuality_101_content_5',
+                  isExpandable: true,
+                },
+              ]
+            }
+          },
+          {
+            id: 2,
+            title: 'sexuality_consent',
+            content: 'sexuality_consent_content',
+            isExpandable: false,
+            route: 'ScreenInfo',
+            routeParams: {
+              headerTitle: 'sexuality_consent',
+              backTitle: 'sexuality',
+              mainImage: require('@/assets/images/sexualityIcon.png'),
+              description: 'sexuality_consent_content',
+            }
+          },
+          {
+            id: 3,
+            title: 'sexuality_practicing_abstinence',
+            content: 'sexuality_practicing_abstinence_content',
+            isExpandable: false,
+            route: 'ScreenInfo',
+            routeParams: {
+              headerTitle: 'sexuality_practicing_abstinence',
+              backTitle: 'sexuality',
+              mainImage: require('@/assets/images/sexualityIcon.png'),
+              description: 'sexuality_practicing_abstinence_content',
+            }
+          },
+          {
+            id: 4,
+            title: 'sexuality_improving_sex_life',
+            content: 'sexuality_improving_sex_life_content',
+            isExpandable: false,
+            route: 'ScreenInfo',
+            
+            routeParams: {
+              headerTitle: 'sexuality_improving_sex_life',
+              backTitle: 'sexuality',
+              mainImage: require('@/assets/images/sexualityIcon.png'),
+              description: 'sexuality_improving_sex_life_content',
+              links: [
+                {
+                  text: 'Scarleteen',
+                  url: 'https://www.scarleteen.com'
+                },
+                {
+                  text: 'Sex etc',
+                  url: 'https://sexetc.org/'
+                },
+                {
+                  text: 'Mira este vídeo',
+                  url: 'https://www.youtube.com/watch?v=xoYxd3E3UXU'
+                },
+                {
+                  text: 'Check out this video',
+                  url: 'https://www.youtube.com/watch?v=xoYxd3E3UXU'
+                },
+                
+              ],
+            }
+          }
+        ]
+      });
     }
   };
 
