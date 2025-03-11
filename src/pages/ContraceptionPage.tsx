@@ -155,6 +155,17 @@ const ContraceptionPage: React.FC = () => {
       return;
     }
 
+    if (sectionId === 6) { // Coerción
+      navigation.navigate('ScreenInfo', {
+        headerTitle: 'coercion_title',
+        backTitle: 'info_section_contraceptives',
+        mainImage: require('@/assets/images/contraceptionIcon.png'),
+        description: 'coercion_content',
+        
+      });
+      return;
+    }
+
     if (sectionId === 3) { // Tuve relaciones sexuales sin protección
       navigation.navigate('ContraceptionSection', {
         type: 'unprotected_sex'

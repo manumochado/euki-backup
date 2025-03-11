@@ -77,7 +77,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
                     url: 'http://www.nationalparenthelpline.org/cgi-sys/suspendedpage.cgi'
                   },
                   {
-                    text: 'Strong Fathers Families Network',
+                    text: 'Strong Families Network',
                     url: 'https://forwardtogether.org/programs/strong-families-network/'
                   },
                 ]

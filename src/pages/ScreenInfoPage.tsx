@@ -67,75 +67,43 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
     }
   };
 
-  const formatTextWithLinks = (text: string) => {
-    let parts = [text];
+  const formatPhoneNumbers = (text: string | React.ReactNode): React.ReactNode => {
+    if (typeof text !== 'string') return text;
+    
+    const phoneRegex = /1-[0-9]{3}-[0-9]{3}-[A-Z]+|\+?1?[-\s.]?\(?([0-9]{3})\)?[-\s.]?([0-9]{3})[-\s.]?([0-9]{4})/g;
+    const parts: (string | JSX.Element)[] = [];
+    let lastIndex = 0;
+    let match;
 
-    // Procesar enlaces si existen
-    if (links) {
-      for (const link of links) {
-        parts = parts.flatMap(part => {
-          if (typeof part === 'string' && part.includes(link.text)) {
-            return part.split(link.text).map((subPart, index, array) => {
-              if (index === array.length - 1) return subPart;
-              return [
-                subPart,
-                <Text
-                  key={`link-${index}`}
-                  style={styles.link}
-                  onPress={() => handleLinkPress(link.url)}
-                >
-                  {link.text}
-                </Text>
-              ];
-            }).flat();
-          }
-          return part;
-        });
+    while ((match = phoneRegex.exec(text)) !== null) {
+      if (match.index > lastIndex) {
+        parts.push(text.substring(lastIndex, match.index));
       }
+      const phoneNumber = match[0];
+      parts.push(
+        <Text
+          key={`phone-${match.index}`}
+          style={styles.link}
+          onPress={() => handlePhonePress(phoneNumber)}
+        >
+          {phoneNumber}
+        </Text>
+      );
+      lastIndex = match.index + phoneNumber.length;
     }
 
-    // Procesar números de teléfono
-    const phoneRegex = /(\d{1}[-\s])?(\d{3}[-\s]\d{3}[-\s](?:\d{4}|[A-Za-z]{4})|\d{3}[-\s](?:\d{4}|[A-Za-z]{4}))/g;
-    parts = parts.flatMap(part => {
-      if (typeof part === 'string') {
-        const segments = [];
-        let lastIndex = 0;
-        let match;
+    if (lastIndex < text.length) {
+      parts.push(text.substring(lastIndex));
+    }
 
-        while ((match = phoneRegex.exec(part)) !== null) {
-          if (match.index > lastIndex) {
-            segments.push(part.substring(lastIndex, match.index));
-          }
-          const phoneNumber = match[0];
-          segments.push(
-            <Text
-              key={`phone-${match.index}`}
-              style={styles.link}
-              onPress={() => handlePhonePress(phoneNumber)}
-            >
-              {phoneNumber}
-            </Text>
-          );
-          lastIndex = match.index + phoneNumber.length;
-        }
-
-        if (lastIndex < part.length) {
-          segments.push(part.substring(lastIndex));
-        }
-
-        return segments;
-      }
-      return part;
-    });
-
-    return <Text style={styles.paragraphText}>{parts}</Text>;
+    return parts.length > 0 ? parts : text;
   };
 
   const formatTextWithBullets = (text: string) => {
     if (!text) return null;
     
     const formatTextWithBold = (text: string) => {
-      let parts = [text];
+      let parts: (string | JSX.Element)[] = [text];
       
       // Procesar texto en negrita con etiquetas <b>
       const boldRegex = /<b>(.*?)<\/b>/g;
@@ -163,7 +131,7 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
 
           return segments;
         }
-        return part;
+        return [part];
       });
 
       // Procesar texto en negrita del array boldTexts
@@ -180,17 +148,9 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
               ];
             }).flat();
           }
-          return part;
+          return [part];
         });
       }
-
-      // Eliminar caracteres < y > restantes
-      parts = parts.map(part => {
-        if (typeof part === 'string') {
-          return part.replace(/[<>]/g, '');
-        }
-        return part;
-      });
 
       // Procesar enlaces si existen
       if (links) {
@@ -211,10 +171,13 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
                 ];
               }).flat();
             }
-            return part;
+            return [part];
           });
         }
       }
+
+      // Procesar números de teléfono al final
+      parts = parts.map(part => formatPhoneNumbers(part));
 
       return <Text style={styles.paragraphText}>{parts}</Text>;
     };
