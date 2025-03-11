@@ -6,7 +6,9 @@ import { IconPaths } from '@/constants/iconPaths';
 import { LocalizationContext } from '@/components/ui/Translations';
 import BulletText from './BulletText';
 
-const { width } = Dimensions.get('window');
+const { width: screenWidth } = Dimensions.get('window');
+const HORIZONTAL_PADDING = 16;
+const IMAGE_HEIGHT = 550;
 
 interface ExpandableSectionProps {
   title: string;
@@ -58,7 +60,7 @@ const ExpandableSection = ({
 
   const onScroll = (event: any) => {
     const contentOffset = event.nativeEvent.contentOffset.x;
-    const currentIndex = Math.round(contentOffset / width);
+    const currentIndex = Math.round(contentOffset / screenWidth);
     setCurrentPage(currentIndex);
   };
 
@@ -97,8 +99,13 @@ const ExpandableSection = ({
                 pagingEnabled
                 showsHorizontalScrollIndicator={false}
                 style={styles.carousel}
+                contentContainerStyle={styles.carouselContent}
                 onScroll={onScroll}
                 scrollEventThrottle={16}
+                snapToInterval={screenWidth}
+                decelerationRate="fast"
+                snapToAlignment="center"
+                contentOffset={{ x: currentPage * screenWidth, y: 0 }}
               >
                 {carouselData.map((item, index) => (
                   <View key={index} style={styles.imageContainer}>
@@ -107,6 +114,7 @@ const ExpandableSection = ({
                         <Image 
                           source={item.image}
                           style={styles.image}
+                          resizeMode="cover"
                         />
                       </View>
                       <View style={styles.captionContainer}>
@@ -165,29 +173,31 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
   },
   carousel: {
-    marginHorizontal: -16,
+    width: screenWidth,
+  },
+  carouselContent: {
+    alignItems: 'center',
   },
   imageContainer: {
-    width: width,
-    paddingHorizontal: 40,
+    width: screenWidth,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   card: {
-    width: '100%',
-    borderRadius: 2,
-    borderWidth: 1,
-    borderColor: 'rgba(0, 0, 0, 0.1)',
-    overflow: 'hidden',
+    width: screenWidth - (HORIZONTAL_PADDING * 2),
+    marginHorizontal: HORIZONTAL_PADDING,
   },
   imageWrapper: {
     width: '100%',
-    height: 350,
+    height: IMAGE_HEIGHT,
     backgroundColor: '#E6E0FF',
     justifyContent: 'center',
-    alignItems: 'stretch',
+    alignItems: 'center',
   },
   image: {
-    flex: 1,
     width: '100%',
+    height: '100%',
+    resizeMode: 'cover',
   },
   captionContainer: {
     backgroundColor: '#ffffff',
