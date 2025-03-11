@@ -41,6 +41,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
     });
 
     if (!section || !section.details) return null;
+    
 
     return {
       title: section.title,
@@ -49,10 +50,10 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
       items: section.details.subSections?.map(subsection => ({
         id: subsection.id,
         title: subsection.title,
-        route: subsection.id === 3 ? 'ScreenInfo' : 'SectionDetail' as keyof AppRootShema,
+        route: subsection.id === 3 || subsection.id === 4 ? 'ScreenInfo'  : 'SectionDetail' as keyof AppRootShema,
         params: subsection.id === 3 ? {
           headerTitle: 'info_section_pregnancy',
-          backTitle: 'info_section_pregnancy',
+          backTitle: 'back_button',
           mainImage: require('@/assets/images/pregnancyIcon.png'),
           description: 'pregnancy_options_content',
           items: [
@@ -168,6 +169,42 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
                 backTitle: 'info_section_pregnancy',
                 mainImage: require('@/assets/images/pregnancyIcon.png'),
                 description: 'pregnancy_more_info_content',
+              }
+            }
+          ]
+        } : subsection.id === 4 ? {
+          headerTitle: 'prepare_clinic_visit',
+          backTitle: 'prepare_clinic_visit',
+          mainImage: require('@/assets/images/contraceptionIcon.png'),
+          items: [
+            {
+              id: 1,
+              title: 'prepare_clinic_heading_1',
+              route: 'ScreenInfo',
+              params: {
+                headerTitle: 'prepare_clinic_heading_1',
+                backTitle: 'prepare_clinic_visit',
+                mainImage: require('@/assets/images/contraceptionIcon.png'),
+                items: [
+                  {
+                    id: 1,
+                    title: 'prepare_clinic_heading_1',
+                    isExpandable: true,
+                    content: 'prepare_clinic_content_1'
+                  },
+                  {
+                    id: 2,
+                    title: 'prepare_clinic_heading_2',
+                    isExpandable: true,
+                    content: 'prepare_clinic_content_2'
+                  },
+                  {
+                    id: 3,
+                    title: 'prepare_clinic_heading_3',
+                    isExpandable: true,
+                    content: 'prepare_clinic_content_3'
+                  }
+                ]
               }
             }
           ]

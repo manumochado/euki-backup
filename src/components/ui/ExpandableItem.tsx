@@ -9,10 +9,10 @@ import Colors from '@/lib/constants/Colors';
 
 interface ExpandableItemProps {
   title: string;
-  content: string;
+  content: string | string[];
   isExpanded: boolean;
   onPress: () => void;
-  formatContent: (text: string) => React.ReactNode;
+  formatContent: (text: string | string[]) => React.ReactNode;
   onLayout?: (event: any) => void;
 }
 
@@ -41,6 +41,13 @@ const ExpandableItem = ({
       });
     }
   }, [isExpanded]);
+
+  const getTranslatedContent = () => {
+    if (Array.isArray(content)) {
+      return content.map(key => getTranslation(translations, key)).join('\n\n');
+    }
+    return getTranslation(translations, content);
+  };
 
   return (
     <View ref={viewRef}>
@@ -90,7 +97,7 @@ const ExpandableItem = ({
             }
           ]}
         >
-          {formatContent(getTranslation(translations, content))}
+          {formatContent(getTranslatedContent())}
         </Animated.View>
       )}
     </View>

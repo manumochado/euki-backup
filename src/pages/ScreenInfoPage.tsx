@@ -27,6 +27,7 @@ interface ScreenInfoParams {
   description?: string;
   source?: string;
   links?: Array<{ text: string; url: string }>;
+  boldTexts?: Array<string>;
   items?: Array<ItemType>;
 }
 
@@ -34,7 +35,16 @@ type Props = NativeStackScreenProps<AppRootShema, 'ScreenInfo'>;
 
 export const ScreenInfoPage = ({ route, navigation }: Props) => {
   const { translations } = useContext(LocalizationContext);
-  const { headerTitle, backTitle, mainImage, description, source, links, items }: ScreenInfoParams = route.params;
+  const { 
+    headerTitle, 
+    backTitle, 
+    mainImage, 
+    description, 
+    source, 
+    links, 
+    boldTexts = [], 
+    items 
+  }: ScreenInfoParams = route.params;
   const currentLanguage = translations.getLanguage();
   const scrollViewRef = useRef<ScrollView>(null);
   
@@ -124,18 +134,103 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
   const formatTextWithBullets = (text: string) => {
     if (!text) return null;
     
+    const formatTextWithBold = (text: string) => {
+      let parts = [text];
+      
+      // Procesar texto en negrita con etiquetas <b>
+      const boldRegex = /<b>(.*?)<\/b>/g;
+      parts = parts.flatMap(part => {
+        if (typeof part === 'string') {
+          const segments = [];
+          let lastIndex = 0;
+          let match;
+
+          while ((match = boldRegex.exec(part)) !== null) {
+            if (match.index > lastIndex) {
+              segments.push(part.substring(lastIndex, match.index));
+            }
+            segments.push(
+              <Text key={`bold-tag-${match.index}`} style={styles.boldText}>
+                {match[1]}
+              </Text>
+            );
+            lastIndex = match.index + match[0].length;
+          }
+
+          if (lastIndex < part.length) {
+            segments.push(part.substring(lastIndex));
+          }
+
+          return segments;
+        }
+        return part;
+      });
+
+      // Procesar texto en negrita del array boldTexts
+      for (const boldText of boldTexts) {
+        parts = parts.flatMap(part => {
+          if (typeof part === 'string' && part.includes(boldText)) {
+            return part.split(boldText).map((subPart, index, array) => {
+              if (index === array.length - 1) return subPart;
+              return [
+                subPart,
+                <Text key={`bold-${index}`} style={styles.boldText}>
+                  {boldText}
+                </Text>
+              ];
+            }).flat();
+          }
+          return part;
+        });
+      }
+
+      // Eliminar caracteres < y > restantes
+      parts = parts.map(part => {
+        if (typeof part === 'string') {
+          return part.replace(/[<>]/g, '');
+        }
+        return part;
+      });
+
+      // Procesar enlaces si existen
+      if (links) {
+        for (const link of links) {
+          parts = parts.flatMap(part => {
+            if (typeof part === 'string' && part.includes(link.text)) {
+              return part.split(link.text).map((subPart, index, array) => {
+                if (index === array.length - 1) return subPart;
+                return [
+                  subPart,
+                  <Text
+                    key={`link-${index}`}
+                    style={styles.link}
+                    onPress={() => handleLinkPress(link.url)}
+                  >
+                    {link.text}
+                  </Text>
+                ];
+              }).flat();
+            }
+            return part;
+          });
+        }
+      }
+
+      return <Text style={styles.paragraphText}>{parts}</Text>;
+    };
+
     return text.split('\n').map((line, index) => {
       if (line.trim().startsWith('-')) {
         return (
           <View key={index} style={styles.bulletItem}>
             <Text style={styles.bullet}>•</Text>
             <Text style={styles.bulletText}>
-              {formatTextWithLinks(line.trim().substring(1).trim())}
+              {formatTextWithBold(line.trim().substring(1).trim())}
             </Text>
           </View>
         );
       }
-      return formatTextWithLinks(line);
+      return formatTextWithBold(line);
     });
   };
 
@@ -282,6 +377,12 @@ const styles = StyleSheet.create({
   link: {
     color: '#f18285',
     fontSize: 16,
+    lineHeight: 24,
+  },
+  boldText: {
+    fontWeight: 'bold',
+    fontSize: 16,
+    color: '#333333',
     lineHeight: 24,
   },
 }); 

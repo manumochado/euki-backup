@@ -89,4 +89,5 @@ export type AppRootShema = {
       isExpandable: boolean;
     }>;
   };
+  HelloWorld: undefined;
 };

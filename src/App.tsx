@@ -50,6 +50,7 @@ import ContraceptionSectionPage from '@/pages/ContraceptionSectionPage';
 import STIGridPage from '@/pages/STIGridPage';
 import STIDetailPage from '@/pages/STIDetailPage';
 import { ScreenInfoPage } from '@/pages/ScreenInfoPage';
+import HelloWorldPage from './pages/HelloWorldPage';
 
 const Stack = createNativeStackNavigator<AppRootShema>();
 const queryClient = new QueryClient();
@@ -342,6 +343,13 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                   <Stack.Screen
                     name="ScreenInfo"
                     component={ScreenInfoPage}
+                    options={{
+                      headerShown: false
+                    }}
+                  />
+                  <Stack.Screen
+                    name="HelloWorld"
+                    component={HelloWorldPage}
                     options={{
                       headerShown: false
                     }}

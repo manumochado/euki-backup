@@ -22,7 +22,7 @@ import { getTranslation } from '@/utils/translations';
 interface SubSection {
   id: number;
   title: ContraceptionKeys;
-  content: ContraceptionKeys;
+  content: ContraceptionKeys | ContraceptionKeys[];
   isExpandable: boolean;
   image?: {
     source: any;
@@ -93,6 +93,43 @@ const ContraceptionPage: React.FC = () => {
   const handleSectionPress = (sectionId: number) => {
     const section = contraceptionData.sections.find(s => s.id === sectionId);
     if (!section || !section.route) return;
+
+    if (sectionId === 4) { // Prepararse para visitar una clínica
+      navigation.navigate('ScreenInfo', {
+        headerTitle: 'preparing_for_clinic',
+        backTitle: 'info_section_contraceptives',
+        mainImage: require('@/assets/images/contraceptionIcon.png'),
+        boldTexts: [
+          'Si tienes seguro médico:',
+          'Si no tienes seguro médico:',
+          'If you have insurance:',
+          'If you do not have insurance:'
+        ],
+        items: [
+          {
+            id: 1,
+            title: 'prepare_clinic_heading_1',
+            content: 'prepare_clinic_content_1',
+            isExpandable: true
+          },
+          {
+            id: 2,
+            title: 'prepare_clinic_heading_2',
+            content: [
+              'prepare_clinic_content_2',
+            ],
+            isExpandable: true
+          },
+          {
+            id: 3,
+            title: 'prepare_clinic_heading_3',
+            content: ['prepare_clinic_content_3'],
+            isExpandable: true
+          }
+        ]
+      });
+      return;
+    }
 
     if (sectionId === 3) { // Tuve relaciones sexuales sin protección
       navigation.navigate('ContraceptionSection', {

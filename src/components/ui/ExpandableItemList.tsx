@@ -5,12 +5,12 @@ import ExpandableItem from './ExpandableItem';
 interface ExpandableSection {
   id: number;
   title: string;
-  content: string;
+  content: string | string[];
 }
 
 interface ExpandableItemListProps {
   sections: ExpandableSection[];
-  formatContent?: (text: string) => React.ReactNode;
+  formatContent?: (text: string | string[]) => React.ReactNode;
   onItemLayout?: (event: any) => void;
 }
 
@@ -21,8 +21,12 @@ const ExpandableItemList = ({ sections, formatContent, onItemLayout }: Expandabl
     setExpandedItemId(expandedItemId === itemId ? null : itemId);
   };
 
-  const defaultFormatContent = (text: string) => text;
-
+  const defaultFormatContent = (text: string | string[]) => {
+    if (Array.isArray(text)) {
+      return text.join('\n\n');
+    }
+    return text;
+  };
 
   return (
     <View style={styles.container}>
