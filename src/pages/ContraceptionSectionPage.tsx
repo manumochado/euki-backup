@@ -49,8 +49,129 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
       items: section.details.subSections?.map(subsection => ({
         id: subsection.id,
         title: subsection.title,
-        route: 'SectionDetail' as keyof AppRootShema,
-        params: {
+        route: subsection.id === 3 ? 'ScreenInfo' : 'SectionDetail' as keyof AppRootShema,
+        params: subsection.id === 3 ? {
+          headerTitle: 'info_section_pregnancy',
+          backTitle: 'info_section_pregnancy',
+          mainImage: require('@/assets/images/pregnancyIcon.png'),
+          description: 'pregnancy_options_content',
+          items: [
+            {
+              id: 1,
+              title: 'pregnancy_parenting',
+              isExpandable: false,
+              route: 'ScreenInfo',
+              routeParams: {
+                headerTitle: 'pregnancy_parenting',
+                backTitle: 'info_section_pregnancy',
+                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                description: 'pregnancy_parenting_content',
+                links: [
+                  {
+                    text: 'National Parenting Center',
+                    url: 'https://nationalparentingcenter.com/'
+                  },
+                  {
+                    text: 'National Parent Helpline',
+                    url: 'http://www.nationalparenthelpline.org/cgi-sys/suspendedpage.cgi'
+                  },
+                  {
+                    text: 'Strong Fathers Families Network',
+                    url: 'https://forwardtogether.org/programs/strong-families-network/'
+                  },
+                ]
+              }
+            },
+            {
+              id: 2,
+              title: 'pregnancy_adoption',
+              isExpandable: false,
+              route: 'ScreenInfo',
+              routeParams: {
+                headerTitle: 'pregnancy_adoption',
+                backTitle: 'info_section_pregnancy',
+                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                description: 'pregnancy_adoption_content',
+                links: [
+                  {
+                    text: 'Adoption Connection',
+                    url: 'https://adoptionconnection.jfcs.org/'
+                  },
+                  {
+                    text: 'Friends in Adoption',
+                    url: 'https://www.friendsinadoption.org/'
+                  },
+                  {
+                    text: 'Pact: An Adoption Alliance',
+                    url: 'https://pactadopt.org/'
+                  },
+                  {
+                    text: 'Open Adoption & Family Services',
+                    url: 'https://openadopt.org/'
+                  },
+                  {
+                    text: 'Adoptions Together',
+                    url: 'https://pathsforfamilies.org/'
+                  },
+                  {
+                    text: 'Choice Network',
+                    url: 'https://justchoice.org/'
+                  },
+                  {
+                    text: 'aquí',
+                    url: 'https://adoptionconnection.jfcs.org/adoption-stories/'
+                  },
+                ]
+              }
+            },
+            {
+              id: 3,
+              title: 'pregnancy_abortion',
+              isExpandable: false,
+              route: 'ScreenInfo',
+              routeParams: {
+                headerTitle: 'pregnancy_abortion',
+                backTitle: 'info_section_pregnancy',
+                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                description: 'pregnancy_abortion_content'
+              }
+            },
+            {
+              id: 4,
+              title: 'pregnancy_im_unsure',
+              isExpandable: false,
+              route: 'ScreenInfo',
+              routeParams: {
+                headerTitle: 'pregnancy_im_unsure',
+                backTitle: 'info_section_pregnancy',
+                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                description: 'pregnancy_im_unsure_content',
+                links: [
+                  {
+                    text: 'Pregnancy Options Workbook',
+                    url: 'https://www.pregnancyoptions.info/'
+                  },
+                  {
+                    text: 'A Guide to Making the Right Decision for You',
+                    url: 'https://5aa1b2xfmfh2e2mk03kk8rsx-wpengine.netdna-ssl.com/wp-content/uploads/pregnancy_guide_english.pdf'
+                  },
+                ]
+              }
+            },
+            {
+              id: 5,
+              title: 'pregnancy_more_info',
+              isExpandable: false,
+              route: 'ScreenInfo',
+              routeParams: {
+                headerTitle: 'pregnancy_more_info',
+                backTitle: 'info_section_pregnancy',
+                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                description: 'pregnancy_more_info_content',
+              }
+            }
+          ]
+        } : {
           headerTitle: subsection.details?.headerTitle || subsection.title,
           backTitle: subsection.title,
           mainImage: subsection.details?.image,
@@ -125,72 +246,9 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
                 source: 'Centers for Disease Control',
               }
             },
+            
             {
               id: 3,
-              title: 'concerned_pregnancy',
-              isExpandable: false,
-              route: 'ScreenInfo' as keyof AppRootShema,
-              routeParams: {
-                headerTitle: 'concerned_pregnancy',
-                backTitle: 'back_button',
-                mainImage: require('@/assets/images/pregnancyIcon.png'),
-                description: 'pregnancy_options_content',
-                items: [
-                  {
-                    id: 1,
-                    title: 'pregnancy_test',
-                    route: 'SectionDetail',
-                    routeParams: {
-                      headerTitle: 'pregnancy_test',
-                      backTitle: 'back_button',
-                      description: 'pregnancy_test_content'
-                    }
-                  },
-                  {
-                    id: 2,
-                    title: 'pregnancy_options',
-                    route: 'SectionDetail',
-                    routeParams: {
-                      headerTitle: 'pregnancy_options',
-                      backTitle: 'back_button',
-                      description: 'pregnancy_options_content'
-                    }
-                  },
-                  {
-                    id: 3,
-                    title: 'find_clinic',
-                    route: 'SectionDetail',
-                    routeParams: {
-                      headerTitle: 'find_clinic',
-                      backTitle: 'back_button',
-                      description: 'find_clinic_content'
-                    }
-                  },
-                  {
-                    id: 4,
-                    title: 'talk_to_someone',
-                    route: 'SectionDetail',
-                    routeParams: {
-                      headerTitle: 'talk_to_someone',
-                      backTitle: 'back_button',
-                      description: 'talk_to_someone_content'
-                    }
-                  },
-                  {
-                    id: 5,
-                    title: 'pregnancy_resources',
-                    route: 'SectionDetail',
-                    routeParams: {
-                      headerTitle: 'pregnancy_resources',
-                      backTitle: 'back_button',
-                      description: 'pregnancy_resources_content'
-                    }
-                  }
-                ]
-              }
-            },
-            {
-              id: 4,
               title: 'getting_tested',
               isExpandable: false,
               route: 'ScreenInfo' as keyof AppRootShema,
@@ -221,7 +279,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               }
             },
             {
-              id: 5,
+              id: 4,
               title: 'talking_to_partner',
               isExpandable: false,
               route: 'ScreenInfo' as keyof AppRootShema,
@@ -234,7 +292,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               }
             },
             {
-              id: 6,
+              id: 5,
               title: 'stis_faqs',
               isExpandable: false,
               route: 'ScreenInfo' as keyof AppRootShema,
@@ -272,7 +330,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               }
             },
             {
-              id: 7,
+              id: 6,
               title: 'sexuality_resources',
               isExpandable: false,
               route: 'ScreenInfo' as keyof AppRootShema,
@@ -321,6 +379,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
       <HeaderWithBookmark 
         title={getTranslation(translations, 'back_button')}
         onBookmarkPress={handleBookmarkPress}
+        onBackPress={() => navigation.navigate('Contraception')}
       />
 
       <ScrollView>

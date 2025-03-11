@@ -7,19 +7,44 @@ import { LocalizationContext } from '../components/ui/Translations';
 import { getTranslation } from '../utils/translations';
 import { HeaderWithBookmark } from '../components/ui/HeaderWithBookmark';
 import ExpandableItemList from '../components/ui/ExpandableItemList';
+import NavigableItemList from '../components/ui/NavigableItemList';
 
 const BACKGROUND_COLOR = '#ffffff';
+
+interface ItemType {
+  id: number;
+  title: string;
+  content?: string;
+  isExpandable: boolean;
+  route?: keyof AppRootShema;
+  routeParams?: Record<string, any>;
+}
+
+interface ScreenInfoParams {
+  headerTitle: string;
+  backTitle: string;
+  mainImage: any;
+  description?: string;
+  source?: string;
+  links?: Array<{ text: string; url: string }>;
+  items?: Array<ItemType>;
+}
 
 type Props = NativeStackScreenProps<AppRootShema, 'ScreenInfo'>;
 
 export const ScreenInfoPage = ({ route, navigation }: Props) => {
   const { translations } = useContext(LocalizationContext);
-  const { headerTitle, backTitle, mainImage, description, items, source, links } = route.params;
+  const { headerTitle, backTitle, mainImage, description, source, links, items }: ScreenInfoParams = route.params;
   const currentLanguage = translations.getLanguage();
   const scrollViewRef = useRef<ScrollView>(null);
   
   const handleLinkPress = (url: string) => {
     navigation.navigate('WebViewPage', { url });
+  };
+
+  const handlePhonePress = (phoneNumber: string) => {
+    const cleanNumber = phoneNumber.replace(/[-\s]/g, '');
+    Linking.openURL(`tel:${cleanNumber}`);
   };
 
   const handleItemLayout = (event: any) => {
@@ -33,31 +58,67 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
   };
 
   const formatTextWithLinks = (text: string) => {
-    if (!links) return <Text style={styles.paragraphText}>{text}</Text>;
+    let parts = [text];
 
-    let formattedText = text;
-    for (const link of links) {
-      if (text.includes(link.text)) {
-        return (
-          <Text style={styles.paragraphText}>
-            {text.split(link.text).map((part, index, array) => (
-              <React.Fragment key={index}>
-                {part}
-                {index < array.length - 1 && (
-                  <Text
-                    style={styles.link}
-                    onPress={() => handleLinkPress(link.url)}
-                  >
-                    {link.text}
-                  </Text>
-                )}
-              </React.Fragment>
-            ))}
-          </Text>
-        );
+    // Procesar enlaces si existen
+    if (links) {
+      for (const link of links) {
+        parts = parts.flatMap(part => {
+          if (typeof part === 'string' && part.includes(link.text)) {
+            return part.split(link.text).map((subPart, index, array) => {
+              if (index === array.length - 1) return subPart;
+              return [
+                subPart,
+                <Text
+                  key={`link-${index}`}
+                  style={styles.link}
+                  onPress={() => handleLinkPress(link.url)}
+                >
+                  {link.text}
+                </Text>
+              ];
+            }).flat();
+          }
+          return part;
+        });
       }
     }
-    return <Text style={styles.paragraphText}>{formattedText}</Text>;
+
+    // Procesar números de teléfono
+    const phoneRegex = /(\d{1}[-\s])?(\d{3}[-\s]\d{3}[-\s](?:\d{4}|[A-Za-z]{4})|\d{3}[-\s](?:\d{4}|[A-Za-z]{4}))/g;
+    parts = parts.flatMap(part => {
+      if (typeof part === 'string') {
+        const segments = [];
+        let lastIndex = 0;
+        let match;
+
+        while ((match = phoneRegex.exec(part)) !== null) {
+          if (match.index > lastIndex) {
+            segments.push(part.substring(lastIndex, match.index));
+          }
+          const phoneNumber = match[0];
+          segments.push(
+            <Text
+              key={`phone-${match.index}`}
+              style={styles.link}
+              onPress={() => handlePhonePress(phoneNumber)}
+            >
+              {phoneNumber}
+            </Text>
+          );
+          lastIndex = match.index + phoneNumber.length;
+        }
+
+        if (lastIndex < part.length) {
+          segments.push(part.substring(lastIndex));
+        }
+
+        return segments;
+      }
+      return part;
+    });
+
+    return <Text style={styles.paragraphText}>{parts}</Text>;
   };
 
   const formatTextWithBullets = (text: string) => {
@@ -80,6 +141,45 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
 
   const handleBookmarkPress = () => {
     // Implementar lógica de bookmark aquí
+  };
+
+  const handleBackPress = () => {
+    navigation.goBack();
+  };
+
+  const renderItems = () => {
+    if (!items) return null;
+
+    const expandableItems = items.filter(item => item.isExpandable);
+    const navigableItems = items.filter(item => !item.isExpandable);
+
+    return (
+      <>
+        {expandableItems.length > 0 && (
+          <ExpandableItemList 
+            sections={expandableItems.map(item => ({
+              id: item.id,
+              title: item.title,
+              content: item.content || ''
+            }))}
+            formatContent={formatTextWithBullets}
+            onItemLayout={handleItemLayout}
+          />
+        )}
+        {navigableItems.length > 0 && (
+          <NavigableItemList 
+            sections={navigableItems.map(item => ({
+              id: item.id,
+              title: getTranslation(translations, item.title),
+              route: item.route || 'ScreenInfo',
+              params: {
+                ...item.routeParams,
+              }
+            }))}
+          />
+        )}
+      </>
+    );
   };
 
   return (
@@ -113,17 +213,7 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
             </Text>
           )}
 
-          {items && (
-            <ExpandableItemList 
-              sections={items.map(item => ({
-                id: item.id,
-                title: item.title,
-                content: item.content
-              }))}
-              formatContent={formatTextWithBullets}
-              onItemLayout={handleItemLayout}
-            />
-          )}
+          {renderItems()}
         </View>
       </ScrollView>
     </View>

@@ -21,7 +21,7 @@ const NavigableItemList = ({ sections }: NavigableItemListProps) => {
 
   const handleItemPress = (section: NavigableSection) => {
     if (section.route) {
-      navigation.navigate(section.route as any, section.params);
+      navigation.push(section.route as any, section.params);
     }
   };
 
