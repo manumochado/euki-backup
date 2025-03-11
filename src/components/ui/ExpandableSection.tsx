@@ -79,7 +79,7 @@ const ExpandableSection = ({
         ) : (
           <Icon 
             path={IconPaths.bookmark}
-            size={28}
+            size={20}
             color="#4A3880"
           />
         )}

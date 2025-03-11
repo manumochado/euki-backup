@@ -416,7 +416,6 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
       <HeaderWithBookmark 
         title={getTranslation(translations, 'back_button')}
         onBookmarkPress={handleBookmarkPress}
-        onBackPress={() => navigation.navigate('Contraception')}
       />
 
       <ScrollView>

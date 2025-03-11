@@ -261,7 +261,7 @@ export const menstruationData: {
   headerTitle: 'menstruation',
   title: 'menstruation_period',
   introduction: {
-    text: 'menstruation_period_content',
+    text: 'menstruation_content',
     image: require('@/assets/images/menstruacionIcon.png')
   },
   subheader: 'menstrual_cycle_101_content',
