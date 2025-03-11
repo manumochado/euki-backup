@@ -106,7 +106,146 @@ useFocusEffect(
       }
     } else if (itemId === 3) { 
       navigation.navigate('Contraception');
-    } else if (itemId === 5) { 
+    }else if (itemId === 4) {
+      navigation.navigate('SectionDetail', {
+        headerTitle: 'stis',
+        backTitle: 'nav_info',
+        mainImage: require('@/assets/images/stisIcon.png'),
+        description: 'stis_description',
+        items: [
+          {
+            id: 1,
+            title: 'sti_short_info',
+            isExpandable: false,
+            route: 'STIGrid' as keyof AppRootShema,
+            routeParams: undefined
+          },
+          {
+            id: 2,
+            title: 'preventing_sti',
+            isExpandable: false,
+            route: 'ScreenInfo' as keyof AppRootShema,
+            routeParams: {
+              headerTitle: 'preventing_sti',
+              backTitle: 'back_button',
+              mainImage: require('@/assets/images/stisIcon.png'),
+              description: 'preventing_sti_content',
+              source: 'Centers for Disease Control',
+            }
+          },
+          
+          {
+            id: 3,
+            title: 'getting_tested',
+            isExpandable: false,
+            route: 'ScreenInfo' as keyof AppRootShema,
+            routeParams: {
+              headerTitle: 'getting_tested',
+              backTitle: 'back_button',
+              mainImage: require('@/assets/images/stisIcon.png'),
+              description: 'getting_tested_content',
+              links: [
+                {
+                  text: 'el sitio web de CDC',
+                  url: 'https://www.cdc.gov/std/healthcomm/fact_sheets.htm'
+                },
+                {
+                  text: 'Completa este simple test de Planned Parenthood',
+                  url: 'https://tools.plannedparenthood.org/std/intro'
+                },
+                {
+                  text: 'the CDC website',
+                  url: 'https://www.cdc.gov/std/healthcomm/fact_sheets.htm'
+                },
+                {
+                  text: 'Take this simple quiz from Planned Parenthood',
+                  url: 'https://www.aafp.org/afp/2004/0201/p1099.html'
+                },
+                
+              ]
+            }
+          },
+          {
+            id: 4,
+            title: 'talking_to_partner',
+            isExpandable: false,
+            route: 'ScreenInfo' as keyof AppRootShema,
+            routeParams: {
+              headerTitle: 'talking_to_partner',
+              backTitle: 'back_button',
+              mainImage: require('@/assets/images/stisIcon.png'),
+              description: 'talking_to_partner_content',
+              source: 'Get Yourself Tested Campaign'
+            }
+          },
+          {
+            id: 5,
+            title: 'stis_faqs',
+            isExpandable: false,
+            route: 'ScreenInfo' as keyof AppRootShema,
+            routeParams: {
+              headerTitle: 'stis_faqs',
+              backTitle: 'back_button',
+              mainImage: require('@/assets/images/stisIcon.png'),
+              description: 'stis_faqs_content',
+              items: [
+                {
+                  id: 1,
+                  title: 'stis_faq_question_1',
+                  content: 'stis_faq_answer_1',
+                  isExpandable: true
+                },
+                {
+                  id: 2,
+                  title: 'stis_faq_question_2',
+                  content: 'stis_faq_answer_2',
+                  isExpandable: true
+                },
+                {
+                  id: 3,
+                  title: 'stis_faq_question_3',
+                  content: 'stis_faq_answer_3',
+                  isExpandable: true
+                },
+                {
+                  id: 4,
+                  title: 'stis_faq_question_4',
+                  content: 'stis_faq_answer_4',
+                  isExpandable: true
+                }
+              ]
+            }
+          },
+          {
+            id: 6,
+            title: 'sexuality_resources',
+            isExpandable: false,
+            route: 'ScreenInfo' as keyof AppRootShema,
+            routeParams: {
+              headerTitle: 'sexuality_resources',
+              backTitle: 'back_button',
+              mainImage: require('@/assets/images/stisIcon.png'),
+              description: 'resources_content',
+              links: [
+                {
+                  text: 'Center for Disease Control',
+                  url: 'https://www.cdc.gov/std/healthcomm/fact_sheets.htm'
+                },
+                {
+                  text: 'Planned Parenthood',
+                  url: 'https://www.plannedparenthood.org/learn/stds-hiv-safer-sex'
+                },
+                {
+                  text: 'Before Play',
+                  url: 'https://vermilion.com/work/'
+                }
+              ]
+            }
+          }
+        ]
+      });
+    } 
+    else if (itemId === 5) { 
       navigation.navigate('ScreenInfo', {
         headerTitle: 'sexuality',
         backTitle: 'nav_info',
@@ -350,6 +489,130 @@ useFocusEffect(
             }
           }
         ]
+      });
+    }
+    else if (itemId === 6) {
+      navigation.navigate('ScreenInfo', {
+        headerTitle: 'info_section_pregnancy',
+          backTitle: 'back_button',
+          mainImage: require('@/assets/images/pregnancyIcon.png'),
+          description: 'pregnancy_options_content',
+          items: [
+            {
+              id: 1,
+              title: 'pregnancy_parenting',
+              isExpandable: false,
+              route: 'ScreenInfo',
+              routeParams: {
+                headerTitle: 'pregnancy_parenting',
+                backTitle: 'info_section_pregnancy',
+                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                description: 'pregnancy_parenting_content',
+                links: [
+                  {
+                    text: 'National Parenting Center',
+                    url: 'https://nationalparentingcenter.com/'
+                  },
+                  {
+                    text: 'National Parent Helpline',
+                    url: 'http://www.nationalparenthelpline.org/cgi-sys/suspendedpage.cgi'
+                  },
+                  {
+                    text: 'Strong Families Network',
+                    url: 'https://forwardtogether.org/programs/strong-families-network/'
+                  },
+                ]
+              }
+            },
+            {
+              id: 2,
+              title: 'pregnancy_adoption',
+              isExpandable: false,
+              route: 'ScreenInfo',
+              routeParams: {
+                headerTitle: 'pregnancy_adoption',
+                backTitle: 'info_section_pregnancy',
+                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                description: 'pregnancy_adoption_content',
+                links: [
+                  {
+                    text: 'Adoption Connection',
+                    url: 'https://adoptionconnection.jfcs.org/'
+                  },
+                  {
+                    text: 'Friends in Adoption',
+                    url: 'https://www.friendsinadoption.org/'
+                  },
+                  {
+                    text: 'Pact: An Adoption Alliance',
+                    url: 'https://pactadopt.org/'
+                  },
+                  {
+                    text: 'Open Adoption & Family Services',
+                    url: 'https://openadopt.org/'
+                  },
+                  {
+                    text: 'Adoptions Together',
+                    url: 'https://pathsforfamilies.org/'
+                  },
+                  {
+                    text: 'Choice Network',
+                    url: 'https://justchoice.org/'
+                  },
+                  {
+                    text: 'aquí',
+                    url: 'https://adoptionconnection.jfcs.org/adoption-stories/'
+                  },
+                ]
+              }
+            },
+            {
+              id: 3,
+              title: 'pregnancy_abortion',
+              isExpandable: false,
+              route: 'ScreenInfo',
+              routeParams: {
+                headerTitle: 'pregnancy_abortion',
+                backTitle: 'info_section_pregnancy',
+                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                description: 'pregnancy_abortion_content'
+              }
+            },
+            {
+              id: 4,
+              title: 'pregnancy_im_unsure',
+              isExpandable: false,
+              route: 'ScreenInfo',
+              routeParams: {
+                headerTitle: 'pregnancy_im_unsure',
+                backTitle: 'info_section_pregnancy',
+                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                description: 'pregnancy_im_unsure_content',
+                links: [
+                  {
+                    text: 'Pregnancy Options Workbook',
+                    url: 'https://www.pregnancyoptions.info/'
+                  },
+                  {
+                    text: 'A Guide to Making the Right Decision for You',
+                    url: 'https://5aa1b2xfmfh2e2mk03kk8rsx-wpengine.netdna-ssl.com/wp-content/uploads/pregnancy_guide_english.pdf'
+                  },
+                ]
+              }
+            },
+            {
+              id: 5,
+              title: 'pregnancy_more_info',
+              isExpandable: false,
+              route: 'ScreenInfo',
+              routeParams: {
+                headerTitle: 'pregnancy_more_info',
+                backTitle: 'info_section_pregnancy',
+                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                description: 'pregnancy_more_info_content',
+              }
+            }
+          ]
       });
     }
   };
