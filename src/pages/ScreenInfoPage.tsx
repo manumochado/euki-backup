@@ -114,73 +114,73 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
 
   const formatTextWithBullets = (text: string) => {
     if (!text) return null;
-    
-    const formatTextWithBold = (text: string) => {
+  
+    const formatTextWithBold = (text: string, lineIndex: number) => {
       let parts: (string | JSX.Element)[] = [text];
-      
+  
       // Procesar texto en negrita con etiquetas <b>
       const boldRegex = /<b>(.*?)<\/b>/g;
-      parts = parts.flatMap(part => {
-        if (typeof part === 'string') {
+      parts = parts.flatMap((part, partIndex) => {
+        if (typeof part === "string") {
           const segments = [];
           let lastIndex = 0;
           let match;
-
+  
           while ((match = boldRegex.exec(part)) !== null) {
             if (match.index > lastIndex) {
               segments.push(part.substring(lastIndex, match.index));
             }
             segments.push(
-              <Text key={`bold-tag-${match.index}`} style={styles.boldText}>
+              <Text key={`bold-tag-${lineIndex}-${partIndex}-${match.index}`} style={styles.boldText}>
                 {match[1]}
               </Text>
             );
             lastIndex = match.index + match[0].length;
           }
-
+  
           if (lastIndex < part.length) {
             segments.push(part.substring(lastIndex));
           }
-
+  
           return segments;
         }
         return [part];
       });
-
+  
       // Procesar texto en negrita del array boldTexts
-      for (const boldText of boldTexts) {
-        parts = parts.flatMap(part => {
-          if (typeof part === 'string' && part.includes(boldText)) {
-            return part.split(boldText).map((subPart, index, array) => {
-              if (index === array.length - 1) return subPart;
+      for (const [i, boldText] of boldTexts.entries()) {
+        parts = parts.flatMap((part, partIndex) => {
+          if (typeof part === "string" && part.includes(boldText)) {
+            return part.split(boldText).map((subPart, subIndex, array) => {
+              if (subIndex === array.length - 1) return subPart;
               return [
                 subPart,
-                <Text key={`bold-${index}`} style={styles.boldText}>
+                <Text key={`bold-${lineIndex}-${partIndex}-${i}-${subIndex}`} style={styles.boldText}>
                   {boldText}
-                </Text>
+                </Text>,
               ];
             }).flat();
           }
           return [part];
         });
       }
-
+  
       // Procesar enlaces si existen
       if (links) {
-        for (const link of links) {
-          parts = parts.flatMap(part => {
-            if (typeof part === 'string' && part.includes(link.text)) {
-              return part.split(link.text).map((subPart, index, array) => {
-                if (index === array.length - 1) return subPart;
+        for (const [i, link] of links.entries()) {
+          parts = parts.flatMap((part, partIndex) => {
+            if (typeof part === "string" && part.includes(link.text)) {
+              return part.split(link.text).map((subPart, subIndex, array) => {
+                if (subIndex === array.length - 1) return subPart;
                 return [
                   subPart,
                   <Text
-                    key={`link-${index}`}
+                    key={`link-${lineIndex}-${partIndex}-${i}-${subIndex}`}
                     style={styles.link}
                     onPress={() => handleLinkPress(link)}
                   >
                     {link.text}
-                  </Text>
+                  </Text>,
                 ];
               }).flat();
             }
@@ -188,27 +188,28 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
           });
         }
       }
-
+  
       // Procesar números de teléfono al final
       parts = parts.map(part => formatPhoneNumbers(part));
-
-      return <Text style={styles.paragraphText}>{parts}</Text>;
+  
+      return <Text key={`formatted-text-${lineIndex}`} style={styles.paragraphText}>{parts}</Text>;
     };
-
-    return text.split('\n').map((line, index) => {
-      if (line.trim().startsWith('-')) {
+  
+    return text.split("\n").map((line, index) => {
+      if (line.trim().startsWith("-")) {
         return (
-          <View key={index} style={styles.bulletItem}>
+          <View key={`bullet-${index}`} style={styles.bulletItem}>
             <Text style={styles.bullet}>•</Text>
             <Text style={styles.bulletText}>
-              {formatTextWithBold(line.trim().substring(1).trim())}
+              {formatTextWithBold(line.trim().substring(1).trim(), index)}
             </Text>
           </View>
         );
       }
-      return formatTextWithBold(line);
+      return formatTextWithBold(line, index);
     });
   };
+  
 
   const handleBookmarkPress = () => {
     // Implementar lógica de bookmark aquí
@@ -224,7 +225,6 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
     const expandableItems = items.filter(item => item.isExpandable);
     const navigableItems = items.filter(item => !item.isExpandable);
 
-    console.log('links---->xxxjojo', route.params.links);
 
     return (
       <>
