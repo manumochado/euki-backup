@@ -20,13 +20,22 @@ interface ItemType {
   routeParams?: Record<string, any>;
 }
 
+interface LinkType {
+  text: string;
+  url?: string;
+  internalRoute?: {
+    route: keyof AppRootShema;
+    params?: any;
+  };
+}
+
 interface ScreenInfoParams {
   headerTitle: string;
   backTitle: string;
   mainImage: any;
   description?: string;
   source?: string;
-  links?: Array<{ text: string; url: string }>;
+  links?: Array<LinkType>;
   boldTexts?: Array<string>;
   items?: Array<ItemType>;
 }
@@ -48,8 +57,12 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
   const currentLanguage = translations.getLanguage();
   const scrollViewRef = useRef<ScrollView>(null);
   
-  const handleLinkPress = (url: string) => {
-    navigation.navigate('WebViewPage', { url });
+  const handleLinkPress = (link: LinkType) => {
+    if (link.internalRoute) {
+      navigation.push(link.internalRoute.route, link.internalRoute.params);
+    } else if (link.url) {
+      navigation.navigate('WebViewPage', { url: link.url });
+    }
   };
 
   const handlePhonePress = (phoneNumber: string) => {
@@ -164,7 +177,7 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
                   <Text
                     key={`link-${index}`}
                     style={styles.link}
-                    onPress={() => handleLinkPress(link.url)}
+                    onPress={() => handleLinkPress(link)}
                   >
                     {link.text}
                   </Text>

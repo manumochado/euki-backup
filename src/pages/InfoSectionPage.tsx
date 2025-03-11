@@ -265,6 +265,224 @@ useFocusEffect(
               description: 'sexuality_101_content',
               links: [
                 {
+                  text: 'recursos',
+                  internalRoute: {
+                    route: 'ScreenInfo',
+                    params: {
+                      headerTitle: 'sexuality_resources',
+                      backTitle: 'back_button',
+                      mainImage: require('@/assets/images/sexualityIcon.png'),
+                      links: [
+                        {
+                          text: 'Pregúntale a Alicia',
+                          url: 'https://goaskalice.columbia.edu/'
+                        },
+                        {
+                          text: 'Go Ask Alice',
+                          url: 'https://goaskalice.columbia.edu/'
+                        },
+                        {
+                          text: 'Scarleteen',
+                          url: 'https://www.scarleteen.com'
+                        },
+                        {
+                          text: 'Sex, etc.',
+                          url: 'https://sexetc.org/'
+                        },
+                        {
+                          text: 'TeenSource',
+                          url: 'https://www.teensource.org/'
+                        },
+                        {
+                          text: 'Gender Spectrum',
+                          url: 'https://www.genderspectrum.org/'
+                        },
+                        {
+                          text: 'YouTube',
+                          url: 'https://www.youtube.com/channel/UCNJcf6GSphlzT8xIcNUqcwg'
+                        },
+                        {
+                          text: 'Ibis Reproductive Health',
+                          url: 'https://www.inclusivesrh.org/'
+                        },
+                        {
+                          text: 'Conoce Tus Derechos',
+                          url: 'https://www.aclu.org/files/assets/transstudent_kyr_20120508.pdf'
+                        },
+                        {
+                          text: 'Know Your Rights',
+                          url: 'https://www.aclu.org/files/assets/transstudent_kyr_20120508.pdf'
+                        },
+                        {
+                          text: 'Sylvia Rivera Law',
+                          url: 'https://srlp.org/'
+                        },
+                        {
+                          text: 'Transgender Law Center',
+                          url: 'https://transgenderlawcenter.org/'
+                        },
+                        {
+                          text: 'Centro Nacional para la Igualdad Transgénero',
+                          url: 'https://transequality.org/about-us'
+                        },
+                        {
+                          text: 'National Center for Transgender Equality',
+                          url: 'https://transequality.org/about-us'
+                        },
+                        {
+                          text: 'Transgender Legal Defense & Education Fund',
+                          url: 'https://transequality.org/about-us'
+                        },
+                        {
+                          text: 'Trans Life Line',
+                          url: 'https://translifeline.org/'
+                        },
+                        {
+                          text: 'Trans Student Educational Resources',
+                          url: 'https://transstudent.org/'
+                        },
+                        {
+                          text: 'Trans Women of Color Collective',
+                          url: 'https://www.twocc.us/'
+                        },
+                        {
+                          text: 'the Taskforce',
+                          url: 'https://www.thetaskforce.org/'
+                        },
+                      ],
+                      items: [
+                        {
+                          id: 1,
+                          title: 'sexuality_resources_heading_1',
+                          content: 'sexuality_resources_content_1',
+                          isExpandable: true,
+                        },
+                        {
+                          id: 2,
+                          title: 'sexuality_resources_heading_2',
+                          content: 'sexuality_resources_content_2',
+                          isExpandable: true,
+                        },
+                        {
+                          id: 3,
+                          title: 'sexuality_resources_heading_3',
+                          content: 'sexuality_resources_content_3',
+                          isExpandable: true,
+                        },
+                      ]
+                    }
+                  }
+                },
+                {
+                  text: 'resources',
+                  internalRoute: {
+                    route: 'ScreenInfo',
+                    params: {
+                      headerTitle: 'sexuality_resources',
+                      backTitle: 'back_button',
+                      mainImage: require('@/assets/images/sexualityIcon.png'),
+                      links: [
+                        {
+                          text: 'Pregúntale a Alicia',
+                          url: 'https://goaskalice.columbia.edu/'
+                        },
+                        {
+                          text: 'Go Ask Alice',
+                          url: 'https://goaskalice.columbia.edu/'
+                        },
+                        {
+                          text: 'Scarleteen',
+                          url: 'https://www.scarleteen.com'
+                        },
+                        {
+                          text: 'Sex, etc.',
+                          url: 'https://sexetc.org/'
+                        },
+                        {
+                          text: 'TeenSource',
+                          url: 'https://www.teensource.org/'
+                        },
+                        {
+                          text: 'Gender Spectrum',
+                          url: 'https://www.genderspectrum.org/'
+                        },
+                        {
+                          text: 'YouTube',
+                          url: 'https://www.youtube.com/channel/UCNJcf6GSphlzT8xIcNUqcwg'
+                        },
+                        {
+                          text: 'Ibis Reproductive Health',
+                          url: 'https://www.inclusivesrh.org/'
+                        },
+                        {
+                          text: 'Conoce Tus Derechos',
+                          url: 'https://www.aclu.org/files/assets/transstudent_kyr_20120508.pdf'
+                        },
+                        {
+                          text: 'Know Your Rights',
+                          url: 'https://www.aclu.org/files/assets/transstudent_kyr_20120508.pdf'
+                        },
+                        {
+                          text: 'Sylvia Rivera Law',
+                          url: 'https://srlp.org/'
+                        },
+                        {
+                          text: 'Transgender Law Center',
+                          url: 'https://transgenderlawcenter.org/'
+                        },
+                        {
+                          text: 'Centro Nacional para la Igualdad Transgénero',
+                          url: 'https://transequality.org/about-us'
+                        },
+                        {
+                          text: 'National Center for Transgender Equality',
+                          url: 'https://transequality.org/about-us'
+                        },
+                        {
+                          text: 'Transgender Legal Defense & Education Fund',
+                          url: 'https://transequality.org/about-us'
+                        },
+                        {
+                          text: 'Trans Life Line',
+                          url: 'https://translifeline.org/'
+                        },
+                        {
+                          text: 'Trans Student Educational Resources',
+                          url: 'https://transstudent.org/'
+                        },
+                        {
+                          text: 'Trans Women of Color Collective',
+                          url: 'https://www.twocc.us/'
+                        },
+                        {
+                          text: 'the Taskforce',
+                          url: 'https://www.thetaskforce.org/'
+                        },
+                      ],
+                      items: [
+                        {
+                          id: 1,
+                          title: 'sexuality_resources_heading_1',
+                          content: 'sexuality_resources_content_1',
+                          isExpandable: true,
+                        },
+                        {
+                          id: 2,
+                          title: 'sexuality_resources_heading_2',
+                          content: 'sexuality_resources_content_2',
+                          isExpandable: true,
+                        },
+                        {
+                          id: 3,
+                          title: 'sexuality_resources_heading_3',
+                          content: 'sexuality_resources_content_3',
+                          isExpandable: true,
+                        },
+                      ]
+                    }
+                  }
+                },
+                {
                   text: 'Scarleteen',
                   url: 'https://www.scarleteen.com/read/sex-sexuality/whats-sex'
                 },
