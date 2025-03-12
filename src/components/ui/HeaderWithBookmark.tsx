@@ -62,7 +62,7 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
 
 const styles = StyleSheet.create({
   headerIos: {
-    height: 50,
+    height: 40,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
   },
   headerAndroid: {
     paddingTop: 35,
-    height: 80,
+    height: 90,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
