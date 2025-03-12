@@ -105,6 +105,7 @@ const ExpandableSection = ({
                 snapToInterval={screenWidth}
                 decelerationRate="fast"
                 snapToAlignment="center"
+                bounces={false}
                 contentOffset={{ x: currentPage * screenWidth, y: 0 }}
               >
                 {carouselData.map((item, index) => (
@@ -186,13 +187,17 @@ const styles = StyleSheet.create({
   card: {
     width: screenWidth - (HORIZONTAL_PADDING * 2),
     marginHorizontal: HORIZONTAL_PADDING,
+    backgroundColor: '#ffffff',
+    borderRadius: 8,
+    overflow: 'hidden',
   },
   imageWrapper: {
     width: '100%',
     height: IMAGE_HEIGHT,
-    backgroundColor: '#E6E0FF',
+    backgroundColor: '#2B1B1C',
     justifyContent: 'center',
     alignItems: 'center',
+    overflow: 'hidden',
   },
   image: {
     width: '100%',

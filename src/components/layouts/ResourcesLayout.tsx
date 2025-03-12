@@ -2,6 +2,9 @@ import React from 'react';
 import { StyleSheet } from 'react-native';
 import HTMLView from 'react-native-htmlview';
 import MenstruationLayout from '@/layouts/MenstruationLayout';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { AppRootShema } from '@/schemas/appRouterShemas';
 
 interface ResourceLink {
   text: string;
@@ -27,11 +30,17 @@ const ResourcesLayout = ({
   mainImage,
   description,
 }: ResourcesLayoutProps) => {
+  const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
+
+  const handleLinkPress = (url: string) => {
+    navigation.navigate('WebViewPage', { url });
+  };
+
   const formattedDescription = description
-    .replace(/- Alliance for Period Supplies/g, '⚫︎ <a href="https://google.com">Alliance for Period Supplies</a>')
-    .replace(/- Good Rx/g, '⚫︎ <a href="https://google.com">Good Rx</a>')
-    .replace(/- Planned Parenthood/g, '⚫︎ <a href="https://google.com">Planned Parenthood</a>')
-    .replace(/- AMAZE/g, '⚫︎ <a href="https://google.com">AMAZE</a>');
+    .replace(/- Alliance for Period Supplies/g, '⚫︎ <a href="https://allianceforperiodsupplies.org/allied-programs/">Alliance for Period Supplies</a>')
+    .replace(/- Good Rx/g, '⚫︎ <a href="https://www.goodrx.com/health-topic/womens-health/free-tampons-and-period-menstrual-products">Good Rx</a>')
+    .replace(/- Planned Parenthood/g, '⚫︎ <a href="https://www.plannedparenthood.org/learn/health-and-wellness/menstruation/how-to-use-menstrual-hygiene-products#:~:text=Stick%20the%20pad%20in%20your,throw%20them%20in%20the%20trash">Planned Parenthood</a>')
+    .replace(/- AMAZE/g, '⚫︎ <a href="https://amaze.org/video/puberty-menstruation-what-to-expect/">AMAZE</a>');
 
   return (
     <MenstruationLayout
@@ -42,6 +51,7 @@ const ResourcesLayout = ({
         <HTMLView
           value={`<div>${formattedDescription}</div>`}
           stylesheet={styles}
+          onLinkPress={handleLinkPress}
         />
       }
     />

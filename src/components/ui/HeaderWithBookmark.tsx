@@ -38,9 +38,11 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
               color={Colors.light.primary}
             />
           </Pressable>
-          <Text style={styles.headerTitle} numberOfLines={1} ellipsizeMode="tail">
-            {title}
-          </Text>
+          <Pressable onPress={() => navigation.goBack()} style={styles.headerTitle}>
+            <Text numberOfLines={1} ellipsizeMode="tail">
+              {title === 'Menstruación' ? 'Info' : title}
+            </Text>
+          </Pressable>
         </View>
         <Pressable 
           style={styles.bookmarkButton}

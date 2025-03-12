@@ -271,7 +271,7 @@ export const menstruationData: {
       title: 'menstrual_cycle_101',
       content: [{}],
       details: {
-        image: require('@/assets/images/menstrualCycleImage.png'),
+        image: require('@/assets/images/mainImage_EN.png'),
         description: 'menstrual_cycle_101_content',
         subSections: [
           {

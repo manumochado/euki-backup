@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import {
   View,
   ScrollView,
@@ -16,6 +16,7 @@ import Colors from '@/lib/constants/Colors';
 import { useNavigation } from '@react-navigation/native';
 import HTMLView from 'react-native-htmlview';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
+import { LocalizationContext } from '../components/ui/Translations';
 
 interface MenstruationLayoutProps {
   title: string;
@@ -37,6 +38,8 @@ const MenstruationLayout = ({
   scrollViewRef 
 }: MenstruationLayoutProps) => {
   const navigation = useNavigation();
+  const { translations } = useContext(LocalizationContext);
+  const currentLanguage = translations.getLanguage();
 
   return (
     <View style={styles.container}>
@@ -55,7 +58,12 @@ const MenstruationLayout = ({
         <View style={styles.contentContainer}>
           <Text style={styles.sectionTitle}>{sectionTitle}</Text>
           <Image 
-            source={mainImage}
+            source={sectionTitle === 'Conceptos básicos del ciclo menstrual' || sectionTitle === 'Menstrual cycle 101'
+              ? currentLanguage === 'es'
+                ? require('@/assets/images/mainImage_ES.png')
+                : require('@/assets/images/mainImage_EN.png')
+              : mainImage
+            }
             style={styles.mainImage}
           />
           <Text style={[styles.description, {
