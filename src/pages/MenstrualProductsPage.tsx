@@ -8,6 +8,7 @@ import { useNavigation } from '@react-navigation/native';
 import { menstruationData } from '@/data/menstruation/menstruationData';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { getTranslation } from '@/utils/translations';
+import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
 
 const MenstrualProductsPage = () => {
   const navigation = useNavigation();
@@ -24,20 +25,13 @@ const MenstrualProductsPage = () => {
 
   return (
     <View style={styles.container}>
-      <StatusBar backgroundColor="#ffffff" barStyle="dark-content" />
       
       {/* Header */}
-      <View style={styles.header}>
-        <View style={styles.headerLeft}>
-          <Pressable onPress={() => navigation.goBack()} hitSlop={8}>
-            <Icon path={IconPaths.back} size={28} color={Colors.light.primary} />
-          </Pressable>
-          <Text style={styles.headerTitle}>{getTranslation(translations, sectionData.headerTitle)}</Text>
-        </View>
-        <Pressable style={styles.bookmarkContainer} hitSlop={8}>
-          <Icon path={IconPaths.bookmark} size={28} color={Colors.light.primary} />
-        </Pressable>
-      </View>
+      <HeaderWithBookmark
+        title={getTranslation(translations, sectionData.headerTitle)}
+        onBookmarkPress={() => {}}
+      />
+      
 
       {/* Content */}
       <ScrollView style={styles.content}>

@@ -66,7 +66,7 @@ const MenstruationLayout = ({
             }
             style={styles.mainImage}
           />
-          <Text style={[styles.description, {
+          <Text style={[sectionTitle === 'Resources' || sectionTitle === 'Recursos' ? styles.descriptionResourse : styles.description, {
             listStyleType: 'disc',
             listStyleSize: '1.2em'
           }]}>
@@ -122,6 +122,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   description: {
+    fontSize: 16,
+    lineHeight: 24,
+    marginBottom: 24,
+    paddingHorizontal: 16,
+  },
+  descriptionResourse: {
+    marginTop: 200,
     fontSize: 16,
     lineHeight: 24,
     marginBottom: 24,
