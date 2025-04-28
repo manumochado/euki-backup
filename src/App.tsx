@@ -1,3 +1,4 @@
+import React from 'react';
 import { NavigationContainer, createNavigationContainerRef } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -31,6 +32,27 @@ import {
   getPolicyMinors,
   getGestationalLimits,
 } from '@/adapters/policyAdapters';
+import MenstruationPage from '@/pages/MenstruationPage';
+import MenstruationPeriodsPage from '@/pages/MenstruationPeriodsPage';
+import MenstruationSectionPage from '@/pages/MenstruationSectionPage';
+import ComingSoonPage from '@/pages/ComingSoonPage';
+import MenstrualProductsPage from '@/pages/MenstrualProductsPage';
+import MenstrualProductDetailPage from '@/pages/MenstrualProductDetailPage';
+import ContraceptionPage from '@/pages/ContraceptionPage';
+import ContraceptionMethodsPage from '@/pages/ContraceptionMethodsPage';
+import ContraceptionComingSoonPage from '@/pages/ContraceptionComingSoonPage';
+import ContraceptionInfoPage from '@/pages/ContraceptionInfoPage';
+import ContraceptionMethodDetailPage from '@/pages/ContraceptionMethodDetailPage';
+import { color } from 'react-native-elements/dist/helpers';
+import ExpandableSectionPage from '@/pages/ExpandableSectionPage';
+import SectionDetailPage from '@/pages/SectionDetailPage';
+import ContraceptionSectionPage from '@/pages/ContraceptionSectionPage';
+import STIGridPage from '@/pages/STIGridPage';
+import STIDetailPage from '@/pages/STIDetailPage';
+import { ScreenInfoPage } from '@/pages/ScreenInfoPage';
+import HelloWorldPage from './pages/HelloWorldPage';
+import AbortionSectionPage from './pages/AbortionSectionPage';
+import AbortionTypesPage from './pages/AbortionTypesPage';
 
 const Stack = createNativeStackNavigator<AppRootShema>();
 const queryClient = new QueryClient();
@@ -43,6 +65,18 @@ const pagesOption = {
 type AppProps = {
   latestBleedingTracking: number;
 };
+
+const MenstrualCycleScreen = () => <MenstruationSectionPage type="menstrual_cycle" />;
+const MenarquiaScreen = () => <MenstruationSectionPage type="menarquia" />;
+const MenopausiaScreen = () => <MenstruationSectionPage type="menopausia" />;
+
+const SymptomManagementScreen = () => <MenstruationSectionPage type="symptom_management" />;
+
+const MenstruationDisordersScreen = () => <MenstruationSectionPage type="menstruation_related_disorders" />;
+
+const MenstruationFAQsScreen = () => <MenstruationSectionPage type="menstruation_faqs" />;
+
+const ResourcesScreen = () => <MenstruationSectionPage type="resources" />;
 
 const App: React.FC<AppProps> = (props): React.JSX.Element => {
   const { latestBleedingTracking = 0 } = props;
@@ -108,6 +142,9 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
     if (Platform.OS === 'ios') {
       return isDarkMode ? 'light-content' : 'dark-content';
     }
+    if (Platform.OS === 'android') {
+      return 'dark-content';
+    }
     return 'light-content';
   }, [isDarkMode]);
 
@@ -115,7 +152,7 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
     if (Platform.OS === 'ios') {
       return Colors.white;
     }
-    return currentScreen === 'InfoSection' ? '#f3f5f6' : Colors.black;
+    return 'transparent';
   }, [currentScreen]);
 
   useEffect(() => {
@@ -126,76 +163,219 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
   }, [navigationRef.isReady()]);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <RootContext.Provider value={{ latestBleedingTracking }}>
-        <LocalizationProvider>
-          <SafeAreaView style={{ 
-            flex: 1, 
-            backgroundColor: currentScreen === 'InfoSection' ? '#f3f5f6' : 'white' 
-          }}>
-            <StatusBar
-              barStyle={getStatusBarStyle()}
-              backgroundColor={getStatusBarBackgroundColor()}
-            />
-            <NavigationContainer
-              ref={navigationRef}
-              onStateChange={() => {
-                if (navigationRef.isReady()) {
-                  const route = navigationRef.getCurrentRoute();
-                  setCurrentScreen(route?.name || '');
-                  console.log('Current Screen:', route?.name);
-                }
-              }}
-            >
-              <Stack.Navigator>
-                <Stack.Screen
-                  name="InfoSection"
-                  component={InfoSectionPage}
-                  options={{ ...pagesOption, title: 'Info Section' }}
-                />
-                <Stack.Screen
-                  name="welcome"
-                  component={HomeScreen}
-                  options={{ ...pagesOption, title: 'Find care' }}
-                />
-                <Stack.Screen
-                  name="welcomeForm"
-                  component={WelcomeFormPage}
-                  options={{ ...pagesOption, title: 'Form' }}
-                />
-                <Stack.Screen
-                  name="providers"
-                  component={ProvidersPage}
-                  options={{ ...pagesOption, title: 'Providers', animation: 'fade' }}
-                />
-                <Stack.Screen
-                  name="providerDetail"
-                  component={ProviderDetailPage}
-                  options={{ ...pagesOption, title: 'Provider' }}
-                />
-                <Stack.Screen
-                  name="support"
-                  component={SupportPage}
-                  options={{ ...pagesOption, title: 'Support', animation: 'fade' }}
-                />
-                <Stack.Screen
-                  name="supportDetail"
-                  component={SupportDetailPage}
-                  options={{ ...pagesOption, title: 'Support Detail' }}
-                />
-                <Stack.Screen
-                  name="WebViewPage"
-                  component={WebViewPage}
-                  options={{ ...pagesOption, title: 'WebViewPage' }}
-                />
-              </Stack.Navigator>
-            </NavigationContainer>
-          </SafeAreaView>
-        </LocalizationProvider>
-      </RootContext.Provider>
-    </QueryClientProvider>
+    <>
+      <StatusBar
+        translucent
+        backgroundColor="transparent"
+        barStyle="dark-content"
+      />
+      <QueryClientProvider client={queryClient}>
+        <RootContext.Provider value={{ latestBleedingTracking }}>
+          <LocalizationProvider>
+            <SafeAreaView style={{ 
+              flex: 1, 
+              backgroundColor: currentScreen === 'InfoSection' ? '#f3f5f6' : 'white' 
+            }}>
+              <StatusBar
+                barStyle={getStatusBarStyle()}
+                backgroundColor={getStatusBarBackgroundColor()}
+              />
+              <NavigationContainer
+                ref={navigationRef}
+                onStateChange={() => {
+                  if (navigationRef.isReady()) {
+                    const route = navigationRef.getCurrentRoute();
+                    setCurrentScreen(route?.name || '');
+                    console.log('Current Screen:', route?.name);
+                  }
+                }}
+              >
+                <Stack.Navigator>
+                  <Stack.Screen
+                    name="InfoSection"
+                    component={InfoSectionPage}
+                    options={{ ...pagesOption, title: 'Info Section' }}
+                  />
+                  <Stack.Screen
+                    name="welcome"
+                    component={HomeScreen}
+                    options={{ ...pagesOption, title: 'Find care' }}
+                  />
+                  <Stack.Screen
+                    name="welcomeForm"
+                    component={WelcomeFormPage}
+                    options={{ ...pagesOption, title: 'Form' }}
+                  />
+                  <Stack.Screen
+                    name="providers"
+                    component={ProvidersPage}
+                    options={{ ...pagesOption, title: 'Providers', animation: 'fade' }}
+                  />
+                  <Stack.Screen
+                    name="AbortionSection"
+                    component={AbortionSectionPage}
+                    options={{ ...pagesOption, title: 'Abortion Section' }}
+                  />
+                  <Stack.Screen
+                    name="providerDetail"
+                    component={ProviderDetailPage}
+                    options={{ ...pagesOption, title: 'Provider' }}
+                  />
+                  <Stack.Screen
+                    name="support"
+                    component={SupportPage}
+                    options={{ ...pagesOption, title: 'Support', animation: 'fade' }}
+                  />
+                  <Stack.Screen
+                    name="supportDetail"
+                    component={SupportDetailPage}
+                    options={{ ...pagesOption, title: 'Support Detail' }}
+                  />
+                  <Stack.Screen
+                    name="WebViewPage"
+                    component={WebViewPage}
+                    options={{ ...pagesOption, title: 'WebViewPage' }}
+                  />
+                  <Stack.Screen
+                    name="Menstruation"
+                    component={MenstruationPage}
+                    options={{ ...pagesOption, title: 'Menstruación' }}
+                  />
+                  <Stack.Screen
+                    name="MenstrualCycle"
+                    component={MenstrualCycleScreen}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="MenstruationPeriods"
+                    component={MenstruationPeriodsPage}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="Menarquia"
+                    component={MenarquiaScreen}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="Menopausia"
+                    component={MenopausiaScreen}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="ComingSoon"
+                    component={ComingSoonPage}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="MenstrualProducts"
+                    component={MenstrualProductsPage}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="MenstrualProductDetail"
+                    component={MenstrualProductDetailPage}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="SymptomManagement"
+                    component={SymptomManagementScreen}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="MenstruationRelatedDisorders"
+                    component={MenstruationDisordersScreen}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="MenstruationFAQs"
+                    component={MenstruationFAQsScreen}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="Resources"
+                    component={ResourcesScreen}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="Contraception"
+                    component={ContraceptionPage}
+                    options={{ ...pagesOption, title: 'Anticonceptivos' }}
+                  />
+                  <Stack.Screen
+                    name="ContraceptionMethods"
+                    component={ContraceptionMethodsPage}
+                    options={{ ...pagesOption, title: 'Métodos Anticonceptivos' }}
+                  />
+                  <Stack.Screen
+                    name="ContraceptionComingSoon"
+                    component={ContraceptionComingSoonPage}
+                    options={{ ...pagesOption, title: 'Próximamente' }}
+                  />
+                  <Stack.Screen
+                    name="ContraceptionInfo"
+                    component={ContraceptionInfoPage}
+                    options={{ ...pagesOption, title: 'Información sobre métodos' }}
+                  />
+                  <Stack.Screen
+                    name="ContraceptionMethodDetail"
+                    component={ContraceptionMethodDetailPage}
+                    options={{ ...pagesOption, title: 'Detalle del método' }}
+                  />
+                  <Stack.Screen
+                    name="SectionDetail"
+                    component={SectionDetailPage}
+                    options={{ ...pagesOption, title: 'Información' }}
+                  />
+                  <Stack.Screen
+                    name="ContraceptionSection"
+                    component={ContraceptionSectionPage}
+                    options={{
+                      headerShown: false
+                    }}
+                  />
+                  <Stack.Screen
+                    name="STIGrid"
+                    component={STIGridPage}
+                    options={{
+                      headerShown: false
+                    }}
+                  />
+                  <Stack.Screen
+                    name="STIDetail"
+                    component={STIDetailPage}
+                    options={{
+                      headerShown: false
+                    }}
+                  />
+                  <Stack.Screen
+                    name="ScreenInfo"
+                    component={ScreenInfoPage}
+                    options={{
+                      headerShown: false
+                    }}
+                  />
+                  <Stack.Screen
+                    name="HelloWorld"
+                    component={HelloWorldPage}
+                    options={{
+                      headerShown: false
+                    }}
+                  />
+                  <Stack.Screen
+                    name="AbortionTypes"
+                    component={AbortionTypesPage}
+                    options={{
+                      headerShown: false
+                    }}
+                  />
+                </Stack.Navigator>
+              </NavigationContainer>
+            </SafeAreaView>
+          </LocalizationProvider>
+        </RootContext.Provider>
+      </QueryClientProvider>
+    </>
   );
 };
-
 
 export default App;

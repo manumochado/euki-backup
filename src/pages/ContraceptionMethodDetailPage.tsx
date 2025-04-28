@@ -1,0 +1,54 @@
+import React, { useContext } from 'react';
+import { useRoute } from '@react-navigation/native';
+import { contraceptionData } from '@/data/contraception/contraceptionData';
+import ExpandableSectionsLayout from '@/components/layouts/ExpandableSectionsLayout';
+import ContraceptionLayout from '@/layouts/ContraceptionLayout';
+import { LocalizationContext } from '@/components/ui/Translations';
+import { getTranslation } from '@/utils/translations';
+
+const ContraceptionMethodDetailPage = () => {
+  const route = useRoute();
+  const methodId = (route.params as { methodId: number }).methodId;
+  const { translations } = useContext(LocalizationContext);
+  
+  // Buscar el método en todas las secciones
+  let method;
+  for (const section of contraceptionData.sections) {
+    if (section.details?.products) {
+      method = section.details.products.find(p => p.id === methodId);
+      if (method) break;
+    }
+  }
+
+  if (!method) return null;
+
+  // Si el método tiene subsecciones, usar ExpandableSectionsLayout
+  if (method.details?.subSections) {
+    return (
+      <ExpandableSectionsLayout
+        title="Información"
+        sectionTitle={getTranslation(translations, method.title)}
+        mainImage={method.image}
+        description=""
+        sections={method.details.subSections.map(section => ({
+          ...section,
+          title: getTranslation(translations, section.title),
+          content: getTranslation(translations, section.content)
+        }))}
+        backTitle="contraception"
+      />
+    );
+  }
+
+  // Si el método solo tiene descripción, usar ContraceptionLayout
+  return (
+    <ContraceptionLayout
+      title="Información"
+      sectionTitle={getTranslation(translations, method.title)}
+      mainImage={method.image}
+      description={method.details?.description ? getTranslation(translations, method.details.description) : ''}
+    />
+  );
+};
+
+export default ContraceptionMethodDetailPage; 

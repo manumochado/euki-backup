@@ -169,6 +169,11 @@ const groupClinicsByStates = (
 
     // Iterate over all states associated with the clinic
     clinic.state.forEach(state => {
+      // Skip if state is null
+      if (!state) {
+        return;
+      }
+
       const stateName = state.length === 2 ? state : getRegionName(state);
       const stateNameFound = USA_STATES[stateName as keyof typeof USA_STATES];
 

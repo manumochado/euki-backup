@@ -1,10 +1,10 @@
-import { createContext, useState } from 'react';
+import { createContext, useState, useEffect } from 'react';
 import LocalizedStrings from 'react-native-localization';
 import * as RNLocalize from 'react-native-localize';
 import en from '@/lib/lang/en.json';
 import es from '@/lib/lang/es.json';
 
-const DEFAULT_LANGUAGE = 'en';
+const DEFAULT_LANGUAGE = 'es';
 
 const languages = { en, es };
 
@@ -43,6 +43,10 @@ export const LocalizationProvider = ({
     });
     setLanguage(localeCode);
   };
+
+  useEffect(() => {
+    initializeAppLanguage();
+  }, []);
 
   return (
     <LocalizationContext.Provider
