@@ -18,6 +18,7 @@ export type AppRootShema = {
   };
   welcome: undefined;
   welcomeForm: undefined;
+  AbortionSection: undefined;
   WebViewPage: {
     url: string;
   };
@@ -90,4 +91,5 @@ export type AppRootShema = {
     }>;
   };
   HelloWorld: undefined;
+  AbortionTypes: undefined;
 };

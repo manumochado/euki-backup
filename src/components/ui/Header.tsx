@@ -57,7 +57,7 @@ const AppHeader: FC<AppHeaderProps> = ({
     await savePrevRoute(currentRoute);
     if (navLink) {
       if (navLink === 'backToNative') {
-        navigation.navigate('InfoSection');
+        navigation.navigate('AbortionSection');
       } else {
         navigation.navigate(navLink, { from: currentRoute });
       }

@@ -99,11 +99,7 @@ useFocusEffect(
     if (itemId === 1) { 
       navigation.navigate('Menstruation');
     } else if (itemId === 2) { 
-      if (dataStorage) {
-        navigation.navigate('providers');
-      } else {
-        navigation.navigate('welcomeForm');
-      }
+      navigation.navigate('AbortionSection');
     } else if (itemId === 3) { 
       navigation.navigate('Contraception');
     }else if (itemId === 4) {

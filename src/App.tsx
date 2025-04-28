@@ -51,6 +51,8 @@ import STIGridPage from '@/pages/STIGridPage';
 import STIDetailPage from '@/pages/STIDetailPage';
 import { ScreenInfoPage } from '@/pages/ScreenInfoPage';
 import HelloWorldPage from './pages/HelloWorldPage';
+import AbortionSectionPage from './pages/AbortionSectionPage';
+import AbortionTypesPage from './pages/AbortionTypesPage';
 
 const Stack = createNativeStackNavigator<AppRootShema>();
 const queryClient = new QueryClient();
@@ -210,6 +212,11 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                     options={{ ...pagesOption, title: 'Providers', animation: 'fade' }}
                   />
                   <Stack.Screen
+                    name="AbortionSection"
+                    component={AbortionSectionPage}
+                    options={{ ...pagesOption, title: 'Abortion Section' }}
+                  />
+                  <Stack.Screen
                     name="providerDetail"
                     component={ProviderDetailPage}
                     options={{ ...pagesOption, title: 'Provider' }}
@@ -350,6 +357,13 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                   <Stack.Screen
                     name="HelloWorld"
                     component={HelloWorldPage}
+                    options={{
+                      headerShown: false
+                    }}
+                  />
+                  <Stack.Screen
+                    name="AbortionTypes"
+                    component={AbortionTypesPage}
                     options={{
                       headerShown: false
                     }}
