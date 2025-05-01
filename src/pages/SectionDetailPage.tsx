@@ -45,9 +45,6 @@ const SectionDetailPage = () => {
   const route = useRoute();
   const data = route.params as SectionData;
 
-  console.log('SectionDetailPage');
-  console.log(route.params);
-
   const formatTextWithBullets = (text: string) => {
     if (!text) return null;
     
@@ -96,14 +93,14 @@ const SectionDetailPage = () => {
         barStyle="dark-content"
       />
       <HeaderWithBookmark 
-        title={getTranslation(translations, data.headerTitle)}
+        title={getTranslation(translations, data.backTitle)}
         onBookmarkPress={() => {}}
       />
 
       <ScrollView>
         <View style={styles.content}>
           <Text style={styles.title}>
-            {getTranslation(translations, data.backTitle)}
+            {getTranslation(translations, data.headerTitle)}
           </Text>
 
           {data.mainImage && (
@@ -118,6 +115,8 @@ const SectionDetailPage = () => {
               <Text style={styles.descriptionText}>{getTranslation(translations, data.description)}</Text>
             </View>
           )}
+
+          
 
           {navigableItems.length > 0 ? (
             <NavigableItemList sections={navigableItems} />
@@ -230,6 +229,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  
 });
 
 export default SectionDetailPage; 

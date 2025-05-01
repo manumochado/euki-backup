@@ -3,41 +3,117 @@ import { View, Text, StyleSheet, Image, Pressable, ScrollView } from 'react-nati
 import { getTranslation } from '@/utils/translations';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { AppRootShema } from '@/schemas/appRouterShemas';
 
 const AbortionTypesPage = () => {
   const { translations } = useContext(LocalizationContext);
-
+  const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
   return (
     <View style={styles.container}>
       <HeaderWithBookmark
-        title={getTranslation(translations, 'abortion_types')}
+        title={getTranslation(translations, 'abortion')}
         onBookmarkPress={() => {}}
       />
-      <ScrollView contentContainerStyle={styles.scrollContent}>
+      <View style={styles.scrollContent}>
+      <Text style={styles.title}>{getTranslation(translations, 'abortion_types')}</Text>
         <Image
           source={require('@/assets/images/abortion_sec_1.png')}
           style={styles.mainImage}
         />
-        <Text style={styles.title}>{getTranslation(translations, 'abortion_types')}</Text>
-        <Text style={styles.description}>{getTranslation(translations, 'abortion_types_intro')}</Text>
-        <Text style={styles.description}>{getTranslation(translations, 'abortion_types_options')}</Text>
+        
+        <Text style={styles.description}>{getTranslation(translations, 'abortion_types_content')}</Text>
         <View style={styles.cardsContainer}>
-          <Pressable style={styles.card}>
+          <Pressable style={styles.card} onPress={() => {
+            navigation.push('ScreenInfo', {
+              headerTitle: 'medication_abortion_101_title',
+              backTitle: 'abortion_types',
+              mainImage: require('@/assets/images/medication_abortion.png'),
+              description: 'medication_abortion_101_content',
+              cards: true,
+              items: [
+                {
+                  id: 1,
+                  title: 'what_pills_look_like',
+                  isExpandable: true,
+                  content: 'what_pills_look_like_content'
+                },
+                {
+                  id: 2,
+                  title: 'what_will_be_like',
+                  isExpandable: true,
+                  content: 'what_to_expect_content'
+                },
+                {
+                  id: 3,
+                  title: 'when_seek_medical_help',
+                  isExpandable: true,
+                  content: 'when_seek_care_content'
+                }
+              ],
+              links: [
+                {
+                  text: 'Drugs.com',
+                  url: 'https://www.drugs.com/'
+                },
+                {
+                  text: 'Women Help Women',
+                  url: 'https://abortionpillinfo.org/'
+                },
+                {
+                  text: 'Women on Waves',
+                  url: 'https://www.womenonwaves.org/'
+                },
+                {
+                  text: 'Miscarriage and Abortion hotline',
+                  url: 'https://www.naf.org/'
+                },
+                {
+                  text: 'Repro Legal Hotline',
+                  url: 'https://www.naf.org/'
+                }
+              ]
+            });
+          }}>
             <Image
               source={require('@/assets/images/medication_abortion.png')}
               style={styles.cardImage}
             />
-            <Text style={styles.cardTitle}>{getTranslation(translations, 'medication_abortion')}</Text>
+            <Text style={styles.cardTitle}>{getTranslation(translations, 'medication_abortion_101_title')}</Text>
           </Pressable>
-          <Pressable style={styles.card}>
+          <Pressable style={styles.card} onPress={() => {
+            navigation.push('ScreenInfo', {
+              headerTitle: 'suction_abortion_title',
+              backTitle: 'abortion_types',
+              mainImage: require('@/assets/images/procedural_abortion.png'),
+              description: 'suction_abortion_content',
+              source: 'NATIONAL ABORTION FEDERATION',
+              cardsTwo: true,
+              items: [
+                {
+                  id: 1,
+                  title: 'what_will_be_like',
+                  isExpandable: true,
+                  content: 'what_pills_look_like_content'
+                },
+                {
+                  id: 2,
+                  title: 'suction_abortion_subheading_3',
+                  isExpandable: true,
+                  content: 'suction_abortion_content_3'
+                }
+              ]
+            });
+          }}>
             <Image
               source={require('@/assets/images/procedural_abortion.png')}
               style={styles.cardImage}
             />
-            <Text style={styles.cardTitle}>{getTranslation(translations, 'procedural_abortion')}</Text>
+            <Text style={styles.cardTitle}>{getTranslation(translations, 'suction_abortion_title')}</Text>
           </Pressable>
         </View>
-      </ScrollView>
+      </View>
     </View>
   );
 };
@@ -52,10 +128,9 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   mainImage: {
-    width: 180,
-    height: 120,
+    width: 320,
+    height: 320,
     resizeMode: 'contain',
-    marginVertical: 16,
   },
   title: {
     fontSize: 20,
@@ -65,38 +140,44 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   description: {
-    fontSize: 15,
-    color: '#222',
-    marginBottom: 8,
-    alignSelf: 'flex-start',
+    fontFamily: 'SF Pro Text',
+    fontWeight: '400',
+    fontSize: 16,
+    lineHeight: 24,
+    letterSpacing: 0,
+    color: '#000000',
   },
   cardsContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     width: '100%',
     marginTop: 24,
+    gap: 12,
   },
   card: {
     backgroundColor: '#fff',
     borderRadius: 8,
     padding: 12,
     alignItems: 'center',
+    justifyContent: 'center',
     flex: 1,
-    marginHorizontal: 6,
     elevation: 2,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
+    height: 200,
   },
   cardImage: {
-    width: 70,
-    height: 70,
+    width: 100,
+    height: 100,
     resizeMode: 'contain',
     marginBottom: 8,
+    alignSelf: 'center',
   },
   cardTitle: {
-    fontSize: 15,
+    fontSize: 14,
+    marginTop: 12,
     color: '#4a3993',
     fontWeight: 'bold',
     textAlign: 'center',

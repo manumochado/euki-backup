@@ -1,5 +1,5 @@
 import React, { useContext, useRef } from 'react';
-import { View, ScrollView, Image, StyleSheet, Linking } from 'react-native';
+import { View, ScrollView, Image, StyleSheet, Linking, Pressable } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AppRootShema } from '../schemas/appRouterShemas';
 import { Text } from '../components/ui/CustomText';
@@ -38,6 +38,8 @@ interface ScreenInfoParams {
   links?: Array<LinkType>;
   boldTexts?: Array<string>;
   items?: Array<ItemType>;
+  cards?: boolean;
+  cardsTwo?: boolean;
 }
 
 type Props = NativeStackScreenProps<AppRootShema, 'ScreenInfo'>;
@@ -52,7 +54,9 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
     source, 
     links, 
     boldTexts = [], 
-    items 
+    items,
+    cards = false,
+    cardsTwo = false
   }: ScreenInfoParams = route.params;
   const currentLanguage = translations.getLanguage();
   const scrollViewRef = useRef<ScrollView>(null);
@@ -286,6 +290,115 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
             </Text>
           )}
 
+          {cards && (
+            <View style={styles.cardsContainer}>
+            
+            <Pressable style={styles.card} onPress={() => {
+              navigation.push('Medinfo', {
+                title: getTranslation(translations, 'mife_miso_12_weeks'),
+                text1: getTranslation(translations, 'mife_miso_12_text_1'),
+                text2: getTranslation(translations, 'mife_miso_12_text_2'),
+                text3: getTranslation(translations, 'mife_miso_12_text_3'),
+                text4: getTranslation(translations, 'mife_miso_12_text_4'),
+                text5: getTranslation(translations, 'mife_miso_12_text_5'),
+                text6: getTranslation(translations, 'mife_miso_12_text_6'),
+                text7: getTranslation(translations, 'mife_miso_12_text_7'),
+                source: currentLanguage === 'en' ? 'Source: WHO' : 'Fuente: OMS',
+                image1: require('@/assets/images/miso1.png'),
+                image2: require('@/assets/images/miso2.png'),
+                image3: require('@/assets/images/miso3.png'),
+                image4: require('@/assets/images/miso4.png'),
+                image5: require('@/assets/images/miso5.png'),
+                image6: require('@/assets/images/miso6.png'),
+                buttonText: getTranslation(translations, 'set_reminders'),
+              });
+            }}>
+              <Image 
+                source={require('@/assets/images/two_pen.png')}
+                style={styles.cardImage}
+              />
+              <Text style={styles.cardTitle}>{getTranslation(translations, 'mife_miso')}</Text>
+            </Pressable>
+            <Pressable style={styles.card} onPress={() => {
+              navigation.push('MedinfoDetail', {
+                title: getTranslation(translations, 'misoprostol_12_weeks'),
+                text1: getTranslation(translations, 'misoprostol_12_text_1'),
+                text2: getTranslation(translations, 'misoprostol_12_text_2'),
+                text3: getTranslation(translations, 'misoprostol_12_text_3'),
+                text4: getTranslation(translations, 'misoprostol_12_text_4'),
+                text5: getTranslation(translations, 'misoprostol_12_text_5'),
+                text6: getTranslation(translations, 'misoprostol_12_text_6'),
+                source: currentLanguage === 'en' ? 'Source: WHO' : 'Fuente: OMS',
+                image1: require('@/assets/images/miso3.png'),
+                image2: require('@/assets/images/miso4.png'),
+                image3: require('@/assets/images/miso3.png'),
+                image4: require('@/assets/images/miso5.png'),
+                image5: require('@/assets/images/miso6.png'),
+                buttonText: getTranslation(translations, 'set_reminders'),
+              });
+            }}>
+              <Image 
+                source={require('@/assets/images/one_pen.png')}
+                style={styles.cardImageTwo}
+              />
+              <Text style={styles.cardTitle}>{getTranslation(translations, 'miso' )}</Text>
+            </Pressable>
+          </View>
+          )
+
+          }
+
+          {cardsTwo && (
+            <View style={styles.cardsContainer}>
+            
+            <Pressable style={styles.card} onPress={() => {
+              navigation.push('MediClinicPage', {
+                title: getTranslation(translations, 'suction_or_vacuum'),
+                text1: getTranslation(translations, 'suction_or_vacuum_text_1'),
+                text2: getTranslation(translations, 'suction_or_vacuum_text_2'),
+                text3: getTranslation(translations, 'suction_or_vacuum_text_3'),
+                text4: getTranslation(translations, 'suction_or_vacuum_text_4'),
+                source: currentLanguage === 'en' ? 'Source: WHO' : 'Fuente: OMS',
+                image1: require('@/assets/images/exam.png'),
+                image2: require('@/assets/images/speculum.png'),
+                image3: require('@/assets/images/2030Min.png'),
+                image4: require('@/assets/images/aftercare.png'),
+                buttonText: getTranslation(translations, 'set_reminders'),
+              });
+            }}>
+              <Image 
+                source={require('@/assets/images/speculum.png')}
+                style={styles.cardImage}
+              />
+              <Text style={styles.cardTitle}>{getTranslation(translations, 'suction_or_vacuum')}</Text>
+            </Pressable>
+            <Pressable style={styles.card} onPress={() => {
+              navigation.push('MediClinicPageDetail', {
+                title: getTranslation(translations, 'suction_abortion_subheading_2'),
+                text1: getTranslation(translations, 'dilation_evacuation_text_1'),
+                text2: getTranslation(translations, 'dilation_evacuation_text_2'),
+                text3: getTranslation(translations, 'dilation_evacuation_text_3'),
+                text4: getTranslation(translations, 'dilation_evacuation_text_4'),
+                source: currentLanguage === 'en' ? 'Source: WHO' : 'Fuente: OMS',
+                image1: require('@/assets/images/exam.png'),
+                image2: require('@/assets/images/speculum.png'),
+                image3: require('@/assets/images/2030Min.png'),
+                image4: require('@/assets/images/aftercare.png'),
+                buttonText: getTranslation(translations, 'set_reminders'),
+              });
+            }}>
+              <Image 
+                source={require('@/assets/images/rod.png')}
+                style={styles.cardImage}
+              />
+              <Text style={styles.cardTitle}>{getTranslation(translations, 'dilation_evacuation' )}</Text>
+            </Pressable>
+          </View>
+          )
+
+          }
+          
+
           {renderItems()}
         </View>
       </ScrollView>
@@ -362,5 +475,50 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#333333',
     lineHeight: 24,
+  },
+  cardsContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+    marginTop: 24,
+    marginBottom: 14,
+    gap: 12,
+  },
+  card: {
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    padding: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flex: 1,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    height: 200,
+    flexDirection: 'column',
+    display: 'flex',
+  },
+  cardImage: {
+    width: 100,
+    height: 100,
+    resizeMode: 'contain',
+    flex: 1,
+    alignSelf: 'center',
+  },
+  cardImageTwo: {
+    width: 50,
+    height: 50,
+    resizeMode: 'contain',
+    flex: 1,
+    alignSelf: 'center',
+  },
+  cardTitle: {
+    fontSize: 14,
+    color: '#4a3993',
+    fontWeight: 'bold',
+    textAlign: 'center',
+    marginTop: 'auto',
   },
 }); 

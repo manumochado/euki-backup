@@ -1,5 +1,5 @@
 import React, { useContext, useRef, useEffect } from 'react';
-import { View, Pressable, StyleSheet, Animated, LayoutAnimation } from 'react-native';
+import { View, Pressable, StyleSheet, Animated } from 'react-native';
 import { Text } from './CustomText';
 import { Icon } from '../icons/Icon';
 import { IconPaths } from '@/constants/iconPaths';
@@ -36,9 +36,14 @@ const ExpandableItem = ({
     }).start();
 
     if (isExpanded && viewRef.current) {
-      viewRef.current.measure((x: number, y: number, width: number, height: number, pageX: number, pageY: number) => {
-        onLayout?.({ nativeEvent: { layout: { x, y, width, height, pageX, pageY } } });
-      });
+      setTimeout(() => {
+        viewRef.current?.measure(
+          (x, y, width, height, pageX, pageY) => {
+            onLayout?.({ nativeEvent: { layout: { x: pageX, y: pageY, width, height } } });
+          }
+        );
+        
+      }, 50);
     }
   }, [isExpanded]);
 
@@ -52,10 +57,7 @@ const ExpandableItem = ({
   return (
     <View ref={viewRef}>
       <Pressable
-        style={[
-          styles.item,
-          isExpanded && styles.itemExpanded
-        ]}
+        style={[styles.item, isExpanded && styles.itemExpanded]}
         onPress={onPress}
       >
         <View style={styles.itemContent}>
@@ -64,22 +66,11 @@ const ExpandableItem = ({
           </Text>
         </View>
         {isExpanded ? (
-          <Pressable 
-            style={styles.bookmarkButton}
-            hitSlop={8}
-          >
-            <Icon 
-              path={IconPaths.bookmark}
-              size={20}
-              color={Colors.light.primary}
-            />
+          <Pressable style={styles.bookmarkButton} hitSlop={8}>
+            <Icon path={IconPaths.bookmark} size={20} color={Colors.light.primary} />
           </Pressable>
         ) : (
-          <Icon 
-            path={IconPaths.down}
-            size={20} 
-            color="#4A3880"
-          />
+          <Icon path={IconPaths.down} size={20} color="#4A3880" />
         )}
       </Pressable>
       {isExpanded && content && (
@@ -137,12 +128,6 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: 'rgba(0, 0, 0, 0.15)',
   },
-  paragraphText: {
-    fontSize: 15,
-    color: '#333333',
-    lineHeight: 24,
-    marginBottom: 8,
-  }
 });
 
-export default ExpandableItem; 
+export default ExpandableItem;

@@ -39,7 +39,7 @@ const AbortionSectionPage = () => {
           id: 1,
           title: 'abortion_types',
           isExpandable: false,
-          route: 'ScreenInfo' as keyof AppRootShema,
+          route: 'AbortionTypes' as keyof AppRootShema,
             routeParams: {
               headerTitle: 'abortion_types',
               backTitle: '',

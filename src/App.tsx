@@ -53,6 +53,10 @@ import { ScreenInfoPage } from '@/pages/ScreenInfoPage';
 import HelloWorldPage from './pages/HelloWorldPage';
 import AbortionSectionPage from './pages/AbortionSectionPage';
 import AbortionTypesPage from './pages/AbortionTypesPage';
+import MedinfoPage from './pages/MedinfoPage';
+import MedinfoDetail from './pages/MedinfoPageDeatil';
+import MediClinicPage from './pages/MediClinicPage';
+import MediClinicPageDetail from './pages/MediClinicPageDetatil';
 
 const Stack = createNativeStackNavigator<AppRootShema>();
 const queryClient = new QueryClient();
@@ -364,6 +368,34 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                   <Stack.Screen
                     name="AbortionTypes"
                     component={AbortionTypesPage}
+                    options={{
+                      headerShown: false
+                    }}
+                  />
+                  <Stack.Screen
+                    name="Medinfo"
+                    component={MedinfoPage}
+                    options={{
+                      headerShown: false
+                    }}
+                  />
+                  <Stack.Screen
+                    name="MedinfoDetail"
+                    component={MedinfoDetail}
+                    options={{
+                      headerShown: false
+                    }}
+                  />
+                  <Stack.Screen
+                    name="MediClinicPage"
+                    component={MediClinicPage}
+                    options={{
+                      headerShown: false
+                    }}
+                  />
+                  <Stack.Screen
+                    name="MediClinicPageDetail"
+                    component={MediClinicPageDetail}
                     options={{
                       headerShown: false
                     }}
