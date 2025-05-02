@@ -154,4 +154,5 @@ export type AppRootShema = {
     image4: any;
     buttonText: string;
   };
+  MenstruationSurvey: undefined;
 };

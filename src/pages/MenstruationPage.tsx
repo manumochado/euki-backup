@@ -35,7 +35,7 @@ const MenstruationPage: React.FC = () => {
         navigation.navigate('MenstruationPeriods');
         break;
       case 3:
-        navigation.navigate('ComingSoon');
+        navigation.navigate('MenstruationSurvey');
         break;
       case 4:
         navigation.navigate('MenstrualProducts');

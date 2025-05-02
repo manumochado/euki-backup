@@ -57,6 +57,7 @@ import MedinfoPage from './pages/MedinfoPage';
 import MedinfoDetail from './pages/MedinfoPageDeatil';
 import MediClinicPage from './pages/MediClinicPage';
 import MediClinicPageDetail from './pages/MediClinicPageDetatil';
+import MenstruationSurvey from './pages/menstruation_survey';
 
 const Stack = createNativeStackNavigator<AppRootShema>();
 const queryClient = new QueryClient();
@@ -396,6 +397,13 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                   <Stack.Screen
                     name="MediClinicPageDetail"
                     component={MediClinicPageDetail}
+                    options={{
+                      headerShown: false
+                    }}
+                  />
+                  <Stack.Screen
+                    name="MenstruationSurvey"
+                    component={MenstruationSurvey}
                     options={{
                       headerShown: false
                     }}
