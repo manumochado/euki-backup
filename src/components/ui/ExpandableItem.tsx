@@ -1,5 +1,5 @@
 import React, { useContext, useRef, useEffect } from 'react';
-import { View, Pressable, StyleSheet, Animated } from 'react-native';
+import { View, Pressable, StyleSheet, Animated, Dimensions, findNodeHandle } from 'react-native';
 import { Text } from './CustomText';
 import { Icon } from '../icons/Icon';
 import { IconPaths } from '@/constants/iconPaths';
@@ -27,6 +27,7 @@ const ExpandableItem = ({
   const { translations } = useContext(LocalizationContext);
   const animatedHeight = useRef(new Animated.Value(0)).current;
   const viewRef = useRef<View>(null);
+  const contentViewRef = useRef<View>(null);
 
   useEffect(() => {
     Animated.timing(animatedHeight, {
@@ -37,13 +38,18 @@ const ExpandableItem = ({
 
     if (isExpanded && viewRef.current) {
       setTimeout(() => {
-        viewRef.current?.measure(
-          (x, y, width, height, pageX, pageY) => {
-            onLayout?.({ nativeEvent: { layout: { x: pageX, y: pageY, width, height } } });
-          }
-        );
-        
-      }, 50);
+        if (viewRef.current) {
+          viewRef.current.measure((x, y, width, height, pageX, pageY) => {
+            if (onLayout) {
+              onLayout({ 
+                nativeEvent: { 
+                  layout: { pageY }
+                } 
+              });
+            }
+          });
+        }
+      }, 100);
     }
   }, [isExpanded]);
 
@@ -55,7 +61,7 @@ const ExpandableItem = ({
   };
 
   return (
-    <View ref={viewRef}>
+    <View ref={viewRef} style={styles.fullWidth}>
       <Pressable
         style={[styles.item, isExpanded && styles.itemExpanded]}
         onPress={onPress}
@@ -75,6 +81,7 @@ const ExpandableItem = ({
       </Pressable>
       {isExpanded && content && (
         <Animated.View 
+          ref={contentViewRef}
           style={[
             styles.expandedContent,
             {
@@ -96,6 +103,9 @@ const ExpandableItem = ({
 };
 
 const styles = StyleSheet.create({
+  fullWidth: {
+    width: '100%',
+  },
   item: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -105,6 +115,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: 'rgba(0, 0, 0, 0.15)',
     backgroundColor: '#fff',
+    width: '100%',
   },
   itemExpanded: {
     borderBottomWidth: 0,
@@ -127,6 +138,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderBottomWidth: 1,
     borderBottomColor: 'rgba(0, 0, 0, 0.15)',
+    width: '100%',
   },
 });
 

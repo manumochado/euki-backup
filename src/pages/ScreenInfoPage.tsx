@@ -75,11 +75,15 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
   };
 
   const handleItemLayout = (event: any) => {
-    const { pageY } = event.nativeEvent.layout;
     if (scrollViewRef.current) {
-      scrollViewRef.current.scrollTo({
-        y: pageY - 100,
-        animated: true
+      const { pageY } = event.nativeEvent.layout;
+      const offset = Math.max(0, pageY - 120);
+      
+      requestAnimationFrame(() => {
+        scrollViewRef.current?.scrollTo({
+          y: offset,
+          animated: true
+        });
       });
     }
   };
@@ -116,7 +120,12 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
     return parts.length > 0 ? parts : text;
   };
 
-  const formatTextWithBullets = (text: string) => {
+  const formatTextWithBullets = (text: string | string[]): React.ReactNode => {
+    if (Array.isArray(text)) {
+      // Si es un array, manejar cada elemento por separado
+      return text.map((item, idx) => formatTextWithBullets(item));
+    }
+    
     if (!text) return null;
   
     const formatTextWithBold = (text: string, lineIndex: number) => {
@@ -194,7 +203,9 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
       }
   
       // Procesar números de teléfono al final
-      parts = parts.map(part => formatPhoneNumbers(part));
+      parts = parts.map(part => 
+        typeof part === 'string' ? formatPhoneNumbers(part) : part
+      ) as (string | JSX.Element)[];
   
       return <Text key={`formatted-text-${lineIndex}`} style={styles.paragraphText}>{parts}</Text>;
     };
@@ -440,6 +451,12 @@ const styles = StyleSheet.create({
   description: {
     marginBottom: 24,
     marginHorizontal: 0,
+    fontFamily: 'SF Pro Text',
+    fontWeight: '400',
+    fontSize: 16,
+    lineHeight: 24,
+    letterSpacing: 0,
+    color: '#000000',
   },
   bulletItem: {
     flexDirection: 'row',
@@ -461,9 +478,12 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   paragraphText: {
+    fontFamily: 'SF Pro Text',
+    fontWeight: '400',
     fontSize: 16,
-    color: '#333333',
     lineHeight: 24,
+    letterSpacing: 0,
+    color: '#000000',
   },
   link: {
     color: '#f18285',

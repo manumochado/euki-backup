@@ -13,7 +13,7 @@ const AbortionTypesPage = () => {
   return (
     <View style={styles.container}>
       <HeaderWithBookmark
-        title={getTranslation(translations, 'abortion')}
+        title={getTranslation(translations, 'nav_info')}
         onBookmarkPress={() => {}}
       />
       <View style={styles.scrollContent}>
@@ -95,13 +95,51 @@ const AbortionTypesPage = () => {
                   id: 1,
                   title: 'what_will_be_like',
                   isExpandable: true,
-                  content: 'what_pills_look_like_content'
+                  content: 'procedural_abortion_what will it be like_new combined'
                 },
                 {
                   id: 2,
                   title: 'suction_abortion_subheading_3',
                   isExpandable: true,
                   content: 'suction_abortion_content_3'
+                }
+              ],
+              links: [
+                {
+                  text: 'There are many reasons people seek abortions',
+                  url: 'https://laterabortion.org/sites/default/files/lai_procedure_revised.pdf'
+                },
+                {
+                  text: 'muchas razones por las que algunas personas solicitan servicios de aborto',
+                  url: 'https://laterabortion.org/sites/default/files/lai_procedure_revised.pdf'
+                },
+                {
+                  text: 'Abortions after 12 weeks',
+                  url: 'https://laterabortion.org/sites/default/files/lai_procedure_revised.pdf'
+                },
+                {
+                  text: 'Los abortos después de la semana 12',
+                  url: 'https://laterabortion.org/sites/default/files/lai_procedure_revised.pdf'
+                },
+                {
+                  text: 'National Abortion Federation',
+                  url: 'https://prochoice.org/patients/find-a-provider/'
+                },
+                {
+                  text: 'Federación Nacional del Aborto',
+                  url: 'https://prochoice.org/patients/find-a-provider/'
+                },
+                {
+                  text: 'fondos para abortos',
+                  url: 'https://abortionfunds.org/'
+                },
+                {
+                  text: 'abortion funds',
+                  url: 'https://abortionfunds.org/'
+                },
+                {
+                  text: 'Later Abortion Initiative.',
+                  url: 'https://abortionfunds.org/'
                 }
               ]
             });

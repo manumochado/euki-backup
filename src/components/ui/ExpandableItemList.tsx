@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react';
-import { ScrollView, View, StyleSheet } from 'react-native';
+import React, { useRef, useState, useEffect } from 'react';
+import { ScrollView, View, StyleSheet, Dimensions } from 'react-native';
 import ExpandableItem from './ExpandableItem';
 
 interface ExpandableSection {
@@ -11,18 +11,39 @@ interface ExpandableSection {
 interface ExpandableItemListProps {
   sections: ExpandableSection[];
   formatContent?: (text: string | string[]) => React.ReactNode;
+  onItemLayout?: (event: any) => void;
 }
 
-const ExpandableItemList = ({ sections, formatContent }: ExpandableItemListProps) => {
+const ExpandableItemList = ({ sections, formatContent, onItemLayout }: ExpandableItemListProps) => {
   const [expandedItemId, setExpandedItemId] = useState<number | null>(null);
   const scrollRef = useRef<ScrollView>(null);
+  const expandedRef = useRef<number | null>(null);
 
   const handleItemPress = (itemId: number) => {
-    setExpandedItemId(expandedItemId === itemId ? null : itemId);
+    if (expandedItemId === itemId) {
+      setExpandedItemId(null);
+    } else {
+      setExpandedItemId(itemId);
+      expandedRef.current = itemId;
+    }
   };
 
-  const handleItemLayout = (y: number) => {
-    scrollRef.current?.scrollTo({ y, animated: true });
+  const handleItemLayout = (event: any) => {
+    if (onItemLayout) {
+      onItemLayout(event);
+    } else {
+      const { pageY } = event.nativeEvent.layout;
+      const offsetY = Math.max(0, pageY - 120);
+      
+      requestAnimationFrame(() => {
+        if (scrollRef.current) {
+          scrollRef.current.scrollTo({
+            y: offsetY,
+            animated: true
+          });
+        }
+      });
+    }
   };
 
   const defaultFormatContent = (text: string | string[]) => {
@@ -32,36 +53,46 @@ const ExpandableItemList = ({ sections, formatContent }: ExpandableItemListProps
     return text;
   };
 
+  const screenWidth = Dimensions.get('window').width;
+
   return (
-    <ScrollView ref={scrollRef} contentContainerStyle={styles.scrollContainer}>
-      <View style={styles.container}>
-        {sections.map((section) => (
-          <ExpandableItem
-            key={section.id}
-            title={section.title}
-            content={section.content}
-            isExpanded={expandedItemId === section.id}
-            onPress={() => handleItemPress(section.id)}
-            formatContent={formatContent || defaultFormatContent}
-            onLayout={(event: any) => {
-              const { y } = event.nativeEvent.layout;
-              if (expandedItemId === section.id) {
-                handleItemLayout(y);
-              }
-            }}
-          />
-        ))}
-      </View>
-    </ScrollView>
+    <View style={[styles.outerContainer, { width: screenWidth }]}>
+      <ScrollView 
+        ref={scrollRef} 
+        contentContainerStyle={styles.scrollContainer}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.container}>
+          {sections.map((section) => (
+            <ExpandableItem
+              key={section.id}
+              title={section.title}
+              content={section.content}
+              isExpanded={expandedItemId === section.id}
+              onPress={() => handleItemPress(section.id)}
+              formatContent={formatContent || defaultFormatContent}
+              onLayout={(event: any) => {
+                if (expandedItemId === section.id) {
+                  handleItemLayout(event);
+                }
+              }}
+            />
+          ))}
+        </View>
+      </ScrollView>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
+  outerContainer: {
+    marginHorizontal: -16,
+    alignSelf: 'center',
+  },
   scrollContainer: {
     paddingBottom: 32,
   },
   container: {
-    marginHorizontal: -16,
     borderTopWidth: 1,
     borderTopColor: 'rgba(0, 0, 0, 0.15)',
     backgroundColor: '#fff',
