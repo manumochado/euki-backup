@@ -20,6 +20,7 @@ const MenstrualProductsPage = () => {
   const products = sectionData.products;
 
   const handleProductPress = (productId: number) => {
+    console.log('productId', productId);
     navigation.navigate('MenstrualProductDetail', { productId });
   };
 

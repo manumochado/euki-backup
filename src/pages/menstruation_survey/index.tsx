@@ -426,7 +426,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
 
   const handleProductPress = (productId: string) => {
     // Aquí puedes navegar a la página de detalle del producto
-    navigation.navigate('MenstrualProductDetail', { productId: parseInt(productId) });
+    navigation.navigate('MenstrualProductDetail', { productId: 1 });
   };
 
   const handleBookmarkPress = () => {
@@ -527,7 +527,11 @@ const MenstruationSurvey = ({ navigation }: Props) => {
         
         <View style={styles.productsGrid}>
           {products.map((product) => (
-            <View key={product.id} style={styles.productItem}>
+            <TouchableOpacity
+              key={product.id}
+              style={styles.productItem}
+              onPress={() => handleProductPress(product.id)}
+            >
               <Image 
                 source={product.image} 
                 style={[
@@ -541,7 +545,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
               ]}>
                 {product.name}
               </Text>
-            </View>
+            </TouchableOpacity>
           ))}
         </View>
       </View>
