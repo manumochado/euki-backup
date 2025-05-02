@@ -44,6 +44,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
   const [allSlides, setAllSlides] = useState<any[]>([]);
   const [showResults, setShowResults] = useState(false);
   const { translations } = useContext(LocalizationContext);
+  const currentLanguage = translations.getLanguage();
   // Preguntas de la encuesta
   const [questions, setQuestions] = useState<QuestionType[]>([
     {
@@ -151,6 +152,9 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     },
   ]);
 
+  // Estado para guardar los productos activados para cada pregunta
+  const [questionProducts, setQuestionProducts] = useState<{[key: string]: ProductType[]}>({});
+
   // Preparar todas las diapositivas (intro + preguntas + resultados)
   useEffect(() => {
     // Primero la slide de introducción
@@ -178,91 +182,246 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     setAllSlides([introSlide, ...questionSlides, resultsSlide]);
   }, [questions, translations]);
 
+  // Efecto para asegurar que todos los productos estén desactivados en la introducción
+  useEffect(() => {
+    if (currentQuestionIndex === 0) {
+      // Si estamos en la introducción, desactivar todos los productos
+      const resetProducts = products.map(p => ({...p, isRecommended: false}));
+      setProducts(resetProducts);
+    } else if (currentQuestionIndex > 0 && currentQuestionIndex <= questions.length) {
+      // Si estamos en una pregunta, mostrar los productos guardados para esa pregunta
+      const currentQuestion = questions[currentQuestionIndex - 1];
+      if (currentQuestion && questionProducts[currentQuestion.id]) {
+        setProducts(questionProducts[currentQuestion.id]);
+      } else {
+        // Si no hay productos guardados para esta pregunta, desactivar todos
+        const resetProducts = products.map(p => ({...p, isRecommended: false}));
+        setProducts(resetProducts);
+      }
+    } else if (currentQuestionIndex === questions.length + 1) {
+      // Si estamos en la pantalla de resultados, actualizar los productos
+      updateResultsProducts();
+    }
+  }, [currentQuestionIndex, questionProducts]);
+
+  // Función para actualizar productos en la pantalla de resultados
+  const updateResultsProducts = () => {
+    // Calcular puntuaciones
+    const scores: {[key: string]: number} = {};
+    
+    // Iterar por todas las preguntas que tienen respuesta
+    questions.forEach(question => {
+      if (question.selectedOption) {
+        // Buscar los productos recomendados para esta pregunta
+        const productsForQuestion = questionProducts[question.id];
+        if (productsForQuestion) {
+          // Incrementar la puntuación de cada producto recomendado
+          productsForQuestion.forEach(product => {
+            if (product.isRecommended) {
+              scores[product.id] = (scores[product.id] || 0) + 1;
+            }
+          });
+        }
+      }
+    });
+    
+    // Obtener los IDs de los 3 productos con mayor puntuación
+    const topProductIds = Object.keys(scores)
+      .sort((a, b) => scores[b] - scores[a])
+      .slice(0, 3);
+    
+    // Actualizar los productos
+    const updatedProducts = products.map(p => ({
+      ...p,
+      isRecommended: topProductIds.includes(p.id)
+    }));
+    
+    setProducts(updatedProducts);
+  };
+
+  // Verificar si hay respuestas seleccionadas
+  const hasAnswers = () => {
+    return questions.some(q => q.selectedOption !== null);
+  };
+
+  // Efecto para actualizar productos basados en respuestas
+  useEffect(() => {
+    // Solo procesamos si no estamos en la introducción
+    if (currentQuestionIndex > 0 && currentQuestionIndex <= questions.length) {
+      const currentQuestion = questions[currentQuestionIndex - 1];
+      
+      // Solo actualizamos si hay una respuesta seleccionada
+      if (currentQuestion && currentQuestion.selectedOption) {
+        let updatedProducts: ProductType[] = products.map(p => ({...p, isRecommended: false}));
+        
+        // Lógica para la Pregunta 1
+        if (currentQuestion.id === 'q1') {
+          if (currentQuestion.selectedOption === 'q1_1') {
+            // En la farmacia
+            updatedProducts = updatedProducts.map(p => {
+              if (['disposable_pad', 'tampon', 'menstrual_cup', 'menstrual_disc', 'liner'].includes(p.id)) {
+                return {...p, isRecommended: true};
+              }
+              return {...p, isRecommended: false};
+            });
+          } else if (currentQuestion.selectedOption === 'q1_2') {
+            // En el supermercado
+            updatedProducts = updatedProducts.map(p => {
+              if (['reusable_pad', 'disposable_pad', 'tampon', 'liner'].includes(p.id)) {
+                return {...p, isRecommended: true};
+              }
+              return {...p, isRecommended: false};
+            });
+          } else if (currentQuestion.selectedOption === 'q1_3') {
+            // En la gasolinera
+            updatedProducts = updatedProducts.map(p => {
+              if (['disposable_pad', 'tampon', 'liner'].includes(p.id)) {
+                return {...p, isRecommended: true};
+              }
+              return {...p, isRecommended: false};
+            });
+          } else if (currentQuestion.selectedOption === 'q1_4') {
+            // En línea
+            updatedProducts = updatedProducts.map(p => ({...p, isRecommended: true}));
+          } else if (currentQuestion.selectedOption === 'q1_5') {
+            // Gratis en una clínica
+            updatedProducts = updatedProducts.map(p => {
+              if (['disposable_pad', 'tampon', 'liner'].includes(p.id)) {
+                return {...p, isRecommended: true};
+              }
+              return {...p, isRecommended: false};
+            });
+          }
+        }
+        
+        // Lógica para la Pregunta 2
+        else if (currentQuestion.id === 'q2') {
+          if (currentQuestion.selectedOption === 'q2_1') {
+            // About $5-10 per month
+            updatedProducts = updatedProducts.map(p => {
+              if (['disposable_pad', 'tampon', 'liner'].includes(p.id)) {
+                return {...p, isRecommended: true};
+              }
+              return {...p, isRecommended: false};
+            });
+          } else if (currentQuestion.selectedOption === 'q2_2') {
+            // About $15-20 per month
+            updatedProducts = updatedProducts.map(p => {
+              if (['menstrual_disc'].includes(p.id)) {
+                return {...p, isRecommended: true};
+              }
+              return {...p, isRecommended: false};
+            });
+          } else if (currentQuestion.selectedOption === 'q2_3') {
+            // About $20-50 one-time
+            updatedProducts = updatedProducts.map(p => {
+              if (['reusable_pad', 'menstrual_cup', 'period_underwear'].includes(p.id)) {
+                return {...p, isRecommended: true};
+              }
+              return {...p, isRecommended: false};
+            });
+          }
+        }
+        
+        // Lógica para la Pregunta 3
+        else if (currentQuestion.id === 'q3') {
+          if (currentQuestion.selectedOption === 'q3_1') {
+            // Respuesta "sí" - puede nadar con el producto
+            updatedProducts = updatedProducts.map(p => {
+              if (['tampon', 'menstrual_cup', 'menstrual_disc'].includes(p.id)) {
+                return {...p, isRecommended: true};
+              }
+              return {...p, isRecommended: false};
+            });
+          } else if (currentQuestion.selectedOption === 'q3_2') {
+            // Respuesta "no" - no es necesario nadar con el producto
+            updatedProducts = updatedProducts.map(p => {
+              if (['reusable_pad', 'disposable_pad', 'period_underwear', 'liner'].includes(p.id)) {
+                return {...p, isRecommended: true};
+              }
+              return {...p, isRecommended: false};
+            });
+          }
+        }
+        
+        // Lógica para la Pregunta 4
+        else if (currentQuestion.id === 'q4') {
+          if (currentQuestion.selectedOption === 'q4_1') {
+            // Two-four hours
+            updatedProducts = updatedProducts.map(p => {
+              if (['reusable_pad', 'disposable_pad', 'tampon', 'liner'].includes(p.id)) {
+                return {...p, isRecommended: true};
+              }
+              return {...p, isRecommended: false};
+            });
+          } else if (currentQuestion.selectedOption === 'q4_2') {
+            // Four-eight hours
+            updatedProducts = updatedProducts.map(p => {
+              if (['tampon', 'period_underwear'].includes(p.id)) {
+                return {...p, isRecommended: true};
+              }
+              return {...p, isRecommended: false};
+            });
+          } else if (currentQuestion.selectedOption === 'q4_3') {
+            // Up to 12 hours
+            updatedProducts = updatedProducts.map(p => {
+              if (['menstrual_cup', 'menstrual_disc', 'period_underwear'].includes(p.id)) {
+                return {...p, isRecommended: true};
+              }
+              return {...p, isRecommended: false};
+            });
+          }
+        }
+        
+        // Lógica para la Pregunta 5
+        else if (currentQuestion.id === 'q5') {
+          if (currentQuestion.selectedOption === 'q5_1') {
+            // Usar fuera del cuerpo
+            updatedProducts = updatedProducts.map(p => {
+              if (['reusable_pad', 'disposable_pad', 'period_underwear', 'liner'].includes(p.id)) {
+                return {...p, isRecommended: true};
+              }
+              return {...p, isRecommended: false};
+            });
+          } else if (currentQuestion.selectedOption === 'q5_2') {
+            // Insertar en el cuerpo
+            updatedProducts = updatedProducts.map(p => {
+              if (['tampon', 'menstrual_cup', 'menstrual_disc'].includes(p.id)) {
+                return {...p, isRecommended: true};
+              }
+              return {...p, isRecommended: false};
+            });
+          }
+        }
+        
+        // Actualizar los productos en la UI
+        setProducts(updatedProducts);
+        
+        // Guardar el estado de productos para esta pregunta específica
+        setQuestionProducts(prev => ({
+          ...prev,
+          [currentQuestion.id]: updatedProducts
+        }));
+      }
+    }
+  }, [currentQuestionIndex, questions]);
+
   // Seleccionar respuesta
   const handleSelectOption = (questionId: string, optionId: string) => {
     const updatedQuestions = questions.map(q => 
       q.id === questionId ? {...q, selectedOption: optionId} : q
     );
     setQuestions(updatedQuestions);
-    
-    // Determinar productos recomendados cuando se responden todas las preguntas
-    const allAnswered = updatedQuestions.every(q => q.selectedOption !== null);
-    if (allAnswered) {
-      determineRecommendedProducts();
-    }
   };
 
   // Evento cuando cambia la página del carrusel
   const handlePageChange = (event: any) => {
     // Calcular el índice de página basado en el desplazamiento
     const offset = event.nativeEvent.contentOffset.x;
-    const page = Math.round(offset / (windowWidth - 32));
+    const page = Math.round(offset / windowWidth);
     if (page !== currentQuestionIndex) {
       setCurrentQuestionIndex(page);
     }
-  };
-
-  // Determinar productos recomendados basados en las respuestas
-  const determineRecommendedProducts = () => {
-    // Crear una copia de los productos
-    let updatedProducts = [...products];
-    
-    // Reiniciar recomendaciones
-    updatedProducts = updatedProducts.map(p => ({...p, isRecommended: false}));
-    
-    // Algoritmo básico para determinar productos recomendados
-    // Pregunta 1: Preferencia sobre usar fuera o insertar
-    const q1Answer = questions[0].selectedOption;
-    if (q1Answer === 'q1_1') {
-      // Prefiere usar fuera: toallas, ropa interior
-      updatedProducts = updatedProducts.map(p => 
-        ['reusable_pad', 'disposable_pad', 'period_underwear', 'liner'].includes(p.id) 
-          ? {...p, isRecommended: true} 
-          : p
-      );
-    } else if (q1Answer === 'q1_2') {
-      // Prefiere insertar: tampones, copa, disco
-      updatedProducts = updatedProducts.map(p => 
-        ['tampon', 'menstrual_cup', 'menstrual_disc'].includes(p.id) 
-          ? {...p, isRecommended: true} 
-          : p
-      );
-    }
-    
-    // Pregunta 2: Frecuencia de cambio
-    const q2Answer = questions[1].selectedOption;
-    if (q2Answer === 'q2_3') { // Hasta 12 horas
-      // Incrementar recomendación para copa y disco
-      updatedProducts = updatedProducts.map(p => 
-        ['menstrual_cup', 'menstrual_disc'].includes(p.id) 
-          ? {...p, isRecommended: p.isRecommended || true} 
-          : p
-      );
-    }
-    
-    // Pregunta 3: Actividades acuáticas/especiales
-    const q3Answer = questions[2].selectedOption;
-    if (q3Answer === 'q3_1') { // Sí a natación, etc.
-      // Favorable para tampones, copa, disco
-      updatedProducts = updatedProducts.map(p => 
-        ['tampon', 'menstrual_cup', 'menstrual_disc'].includes(p.id) 
-          ? {...p, isRecommended: p.isRecommended || true} 
-          : p
-      );
-    }
-    
-    // Pregunta 4: Presupuesto
-    const q4Answer = questions[3].selectedOption;
-    if (q4Answer === 'q4_3') { // Productos de larga duración
-      // Favorable para productos reutilizables
-      updatedProducts = updatedProducts.map(p => 
-        ['reusable_pad', 'menstrual_cup', 'menstrual_disc', 'period_underwear'].includes(p.id) 
-          ? {...p, isRecommended: p.isRecommended || true} 
-          : p
-      );
-    }
-    
-    setProducts(updatedProducts);
   };
 
   const handleProductPress = (productId: string) => {
@@ -369,8 +528,19 @@ const MenstruationSurvey = ({ navigation }: Props) => {
         <View style={styles.productsGrid}>
           {products.map((product) => (
             <View key={product.id} style={styles.productItem}>
-              <Image source={product.image} style={styles.productImage} />
-              <Text style={styles.productText}>{product.name}</Text>
+              <Image 
+                source={product.image} 
+                style={[
+                  styles.productImage,
+                  !product.isRecommended && styles.disabledImage
+                ]} 
+              />
+              <Text style={[
+                styles.productText,
+                product.isRecommended ? styles.recommendedText : styles.disabledText
+              ]}>
+                {product.name}
+              </Text>
             </View>
           ))}
         </View>
@@ -497,19 +667,19 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   disabledImage: {
-    tintColor: '#ccc',
+    opacity: 0.4,
   },
   productText: {
     fontSize: 12,
     textAlign: 'center',
     color: '#666',
   },
+  disabledText: {
+    color: '#999',
+  },
   recommendedText: {
     color: '#4A3880',
     fontWeight: 'bold',
-  },
-  disabledText: {
-    color: '#999',
   },
   resetButton: {
     alignSelf: 'center',
@@ -555,6 +725,24 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     color: '#666',
   },
+  resultsCard: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  resultsTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#4A3880',
+    marginBottom: 20,
+    textAlign: 'center',
+  },
+  noResultsText: {
+    fontSize: 16,
+    color: '#666',
+    textAlign: 'center',
+    marginVertical: 20,
+  },
 });
 
 export default MenstruationSurvey;
+
