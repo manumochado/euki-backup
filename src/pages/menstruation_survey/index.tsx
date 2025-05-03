@@ -497,8 +497,10 @@ const MenstruationSurvey = ({ navigation }: Props) => {
   return (
     <SafeAreaView style={styles.container}>
       <HeaderWithBookmark 
-        title={currentQuestionIndex === 0 ? "DONE" : "QUIZ"}
-        onBookmarkPress={handleBookmarkPress}
+        title={currentQuestionIndex === 0 ? "QUIZ" : "QUIZ"}
+        hideBackButton={true}
+        showDoneInstead={true}
+        onDonePress={() => navigation.goBack()}
       />
       <View style={styles.content}>
         <View style={styles.carouselContainer}>

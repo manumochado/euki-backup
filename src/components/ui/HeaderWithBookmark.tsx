@@ -1,23 +1,38 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { View, StyleSheet, Pressable, Platform, StatusBar } from 'react-native';
 import { Text } from './CustomText';
 import { Icon } from '../icons/Icon';
 import { IconPaths } from '@/constants/iconPaths';
 import Colors from '@/lib/constants/Colors';
 import { useNavigation } from '@react-navigation/native';
-
+import { getTranslation } from '@/utils/translations';
+import { LocalizationContext } from './Translations';
 const BACKGROUND_COLOR = '#ffffff';
 
 interface HeaderWithBookmarkProps {
   title: string;
   onBookmarkPress?: () => void;
+  hideBackButton?: boolean;
+  showDoneInstead?: boolean;
+  onDonePress?: () => void;
 }
 
 export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
   title,
   onBookmarkPress,
+  hideBackButton = false,
+  showDoneInstead = false,
+  onDonePress,
 }) => {
   const navigation = useNavigation();
+  const { translations } = useContext(LocalizationContext);
+  const handleDonePress = () => {
+    if (onDonePress) {
+      onDonePress();
+    } else {
+      navigation.goBack();
+    }
+  };
 
   return (
     <>
@@ -27,34 +42,49 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
       />
       <View style={Platform.OS === 'ios' ? styles.headerIos : styles.headerAndroid}>
         <View style={styles.headerLeft}>
+          {!hideBackButton && (
+            <Pressable 
+              onPress={() => navigation.goBack()}
+              style={styles.backButton}
+              hitSlop={8}
+            >
+              <Icon 
+                path={IconPaths.back}
+                size={28}
+                color={Colors.light.primary}
+              />
+            </Pressable>
+          )}
           <Pressable 
-            onPress={() => navigation.goBack()}
-            style={styles.backButton}
-            hitSlop={8}
+            onPress={hideBackButton ? undefined : () => navigation.goBack()} 
+            style={[styles.headerTitle, hideBackButton && styles.headerTitleWithoutBack]}
           >
-            <Icon 
-              path={IconPaths.back}
-              size={28}
-              color={Colors.light.primary}
-            />
-          </Pressable>
-          <Pressable onPress={() => navigation.goBack()} style={styles.headerTitle}>
             <Text numberOfLines={1} ellipsizeMode="tail">
               {title === 'Menstruación' ? 'Info' : title}
             </Text>
           </Pressable>
         </View>
-        <Pressable 
-          style={styles.bookmarkButton}
-          hitSlop={8}
-          onPress={onBookmarkPress}
-        >
-          <Icon 
-            path={IconPaths.bookmark}
-            size={28}
-            color={Colors.light.primary}
-          />
-        </Pressable>
+        {showDoneInstead ? (
+          <Pressable 
+            style={styles.doneButton}
+            hitSlop={8}
+            onPress={handleDonePress}
+          >
+            <Text style={styles.doneText}>{getTranslation(translations, 'done').toUpperCase()}</Text>
+          </Pressable>
+        ) : (
+          <Pressable 
+            style={styles.bookmarkButton}
+            hitSlop={8}
+            onPress={onBookmarkPress}
+          >
+            <Icon 
+              path={IconPaths.bookmark}
+              size={28}
+              color={Colors.light.primary}
+            />
+          </Pressable>
+        )}
       </View>
     </>
   );
@@ -94,6 +124,9 @@ const styles = StyleSheet.create({
     marginRight: 16,
     marginLeft: -10,
   },
+  headerTitleWithoutBack: {
+    marginLeft: 16,
+  },
   backButton: {
     width: 40,
     height: 40,
@@ -105,5 +138,16 @@ const styles = StyleSheet.create({
     height: 40,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  doneButton: {
+    paddingHorizontal: 16,
+    height: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  doneText: {
+    color: Colors.light.primary,
+    fontSize: 14,
+    fontWeight: '500',
   },
 }); 
