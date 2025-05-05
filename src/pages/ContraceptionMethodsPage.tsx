@@ -21,6 +21,7 @@ type Props = NativeStackScreenProps<AppRootShema, 'MenstruationSurvey'>;
 
 interface ProductType {
   id: string;
+  id_number: number;
   name: string;
   image: any;
   isSelected: boolean;
@@ -117,6 +118,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
   const [products, setProducts] = useState<ProductType[]>([
     {
       id: 'iud',
+      id_number: 1,
       name: getTranslation(translations, 'iud'),
       image: require('@/assets/images/diu.png'),
       isSelected: false,
@@ -124,6 +126,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     },
     {
       id: 'copper_uid',
+      id_number: 2,
       name: getTranslation(translations, 'copper_uid'),
       image: require('@/assets/images/copper_diu.png'),
       isSelected: false,
@@ -131,6 +134,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     },
     {
       id: 'implant',
+      id_number: 3,
       name: getTranslation(translations, 'implant'),
       image: require('@/assets/images/implante.png'),
       isSelected: false,
@@ -138,6 +142,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     },
     {
       id: 'shot',
+      id_number: 4,
       name: getTranslation(translations, 'shot'),
       image: require('@/assets/images/shot.png'),
       isSelected: false,
@@ -145,6 +150,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     },
     {
       id: 'patch',
+      id_number: 5,
       name: getTranslation(translations, 'patch'),
       image: require('@/assets/images/path.png'),
       isSelected: false,
@@ -152,6 +158,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     },
     {
       id: 'pill',
+      id_number: 6,
       name: getTranslation(translations, 'pill'),
       image: require('@/assets/images/pill.png'),
       isSelected: false,
@@ -159,6 +166,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     },
     {
       id: 'ring',
+      id_number: 7,
       name: getTranslation(translations, 'ring'),
       image: require('@/assets/images/ring.png'),
       isSelected: false,
@@ -166,6 +174,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     },
     {
       id: 'other_barriers',
+      id_number: 8,
       name: getTranslation(translations, 'other_barriers'),
       image: require('@/assets/images/other_barriers.png'),
       isSelected: false,
@@ -173,6 +182,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     },
     {
       id: 'condom',
+      id_number: 9,
       name: getTranslation(translations, 'condom'),
       image: require('@/assets/images/condom.png'),
       isSelected: false,
@@ -180,6 +190,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     },
     {
       id: 'pull_out',
+      id_number: 10,
       name: getTranslation(translations, 'pull_out'),
       image: require('@/assets/images/pull_out.png'),
       isSelected: false,
@@ -187,6 +198,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     },
     {
       id: 'tubes_tied',
+      id_number: 11,
       name: getTranslation(translations, 'tubes_tied'),
       image: require('@/assets/images/trompes.png'),
       isSelected: false,
@@ -194,6 +206,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     },
     {
       id: 'fertility_awareness',
+      id_number: 12,
       name: getTranslation(translations, 'rhythm'),
       image: require('@/assets/images/observation.png'),
       isSelected: false,
@@ -220,11 +233,14 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
       question: q
     }));
     
-    // Añadir slide de resultados
+    // Añadir slide de resultados con el contenido adecuado según si hay respuestas
+    const hasUserAnswers = questions.some(q => q.selectedOption !== null);
     const resultsSlide = {
       id: 'results',
       type: 'results',
-      content: getTranslation(translations, 'recommended_methods_menstruation')
+      content: hasUserAnswers 
+        ? getTranslation(translations, 'recommended_methods_menstruation')
+        : getTranslation(translations, 'no_recommended_methods_menstruation')
     };
     
     // Combinamos todas las slides
@@ -527,6 +543,22 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
       q.id === questionId ? {...q, selectedOption: optionId} : q
     );
     setQuestions(updatedQuestions);
+    
+    // Actualizar el slide de resultados con el contenido correcto
+    const hasUserAnswers = updatedQuestions.some(q => q.selectedOption !== null);
+    
+    // Encontrar el índice del slide de resultados (último slide)
+    const resultsIndex = allSlides.findIndex(slide => slide.id === 'results');
+    if (resultsIndex !== -1) {
+      const updatedSlides = [...allSlides];
+      updatedSlides[resultsIndex] = {
+        ...updatedSlides[resultsIndex],
+        content: hasUserAnswers 
+          ? getTranslation(translations, 'recommended_methods_menstruation')
+          : getTranslation(translations, 'no_recommended_methods_menstruation')
+      };
+      setAllSlides(updatedSlides);
+    }
   };
 
   // Evento cuando cambia la página del carrusel
@@ -539,9 +571,9 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     }
   };
 
-  const handleProductPress = (productId: string) => {
-    // Aquí puedes navegar a la página de detalle del producto
-    navigation.navigate('MenstrualProductDetail', { productId: 1 });
+  const handleProductPress = (productId: number) => {
+    console.log('productId------', productId);
+    navigation.navigate('ContraceptionMethodDetail', { methodId: productId });
   };
 
   const handleBookmarkPress = () => {
@@ -647,7 +679,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
             <TouchableOpacity
               key={product.id}
               style={styles.productItem}
-              onPress={() => handleProductPress(product.id)}
+              onPress={() => handleProductPress(product.id_number)}
             >
               <Image 
                 source={product.image} 

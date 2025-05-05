@@ -21,6 +21,7 @@ type Props = NativeStackScreenProps<AppRootShema, 'MenstruationSurvey'>;
 
 interface ProductType {
   id: string;
+  id_number: number;
   name: string;
   image: any;
   isSelected: boolean;
@@ -103,6 +104,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
   const [products, setProducts] = useState<ProductType[]>([
     {
       id: 'reusable_pad',
+      id_number: 1,
       name: getTranslation(translations, 'reusable_pad'),
       image: require('@/assets/images/menstraution_product1.png'),
       isSelected: false,
@@ -110,6 +112,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     },
     {
       id: 'disposable_pad',
+      id_number: 2,
       name: getTranslation(translations, 'disposable_pad'),
       image: require('@/assets/images/menstraution_product2.png'),
       isSelected: false,
@@ -117,6 +120,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     },
     {
       id: 'tampon',
+      id_number: 3,
       name: getTranslation(translations, 'tampon'),
       image: require('@/assets/images/menstraution_product3.png'),
       isSelected: false,
@@ -124,6 +128,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     },
     {
       id: 'menstrual_cup',
+      id_number: 4,
       name: getTranslation(translations, 'menstrual_cup'),
       image: require('@/assets/images/menstraution_product4.png'),
       isSelected: false,
@@ -131,6 +136,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     },
     {
       id: 'menstrual_disc',
+      id_number: 5,
       name: getTranslation(translations, 'menstrual_disc'),
       image: require('@/assets/images/menstraution_product5.png'),
       isSelected: false,
@@ -138,6 +144,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     },
     {
       id: 'period_underwear',
+      id_number: 6,
       name: getTranslation(translations, 'period_underwear'),
       image: require('@/assets/images/menstraution_product6.png'),
       isSelected: false,
@@ -145,6 +152,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     },
     {
       id: 'liner',
+      id_number: 7,
       name: getTranslation(translations, 'liner'),
       image: require('@/assets/images/menstraution_product7.png'),
       isSelected: false,
@@ -424,9 +432,9 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     }
   };
 
-  const handleProductPress = (productId: string) => {
+  const handleProductPress = (productId: number) => {
     // Aquí puedes navegar a la página de detalle del producto
-    navigation.navigate('MenstrualProductDetail', { productId: 1 });
+    navigation.navigate('MenstrualProductDetail', { productId: productId });
   };
 
   const handleBookmarkPress = () => {
@@ -534,7 +542,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
             <TouchableOpacity
               key={product.id}
               style={styles.productItem}
-              onPress={() => handleProductPress(product.id)}
+              onPress={() => handleProductPress(product.id_number)}
             >
               <Image 
                 source={product.image} 
