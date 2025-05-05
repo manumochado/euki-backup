@@ -427,8 +427,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16
   },
   title: {
-    fontSize: 18,
-    fontFamily: 'System',
+    fontSize: 20,
+    fontFamily: 'SF Pro Text',
+    fontWeight: 'bold',
     color: '#000000',
     marginBottom: 16,
     marginLeft: 0,
@@ -437,7 +438,7 @@ const styles = StyleSheet.create({
     width: '100%',
     height: 180,
     resizeMode: 'contain',
-    marginBottom: 8,
+    marginBottom: 36,
   },
   sourceText: {
     fontSize: 14,

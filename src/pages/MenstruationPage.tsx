@@ -50,7 +50,32 @@ const MenstruationPage: React.FC = () => {
         navigation.navigate('MenstruationFAQs');
         break;
       case 8:
-        navigation.navigate('Resources');
+        navigation.navigate('ScreenInfo', {
+          headerTitle: 'resources',
+          backTitle: 'menstruation',
+          mainImage: require('@/assets/images/menstruacionIcon.png'),
+          description: 'menstruation_resources_content',
+          links: [
+            {
+              text: 'Alliance for Period Supplies',
+              url: 'https://www.allianceforperiodsupplies.org/'
+            },
+            {
+              text: 'Good Rx',
+              url: 'https://www.goodrx.com/'
+            },
+            {
+              text: 'Planned Parenthood',
+              url: 'https://www.plannedparenthood.org/'
+            },
+            {
+              text: 'AMAZE',
+              url: 'https://www.amaze.com/'
+            },
+            
+            
+          ]
+        });
         break;
       default:
         navigation.navigate('ComingSoon');

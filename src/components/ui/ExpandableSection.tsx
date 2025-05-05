@@ -58,9 +58,9 @@ const ExpandableSection = ({
     }
   ];
 
-  const onScroll = (event: any) => {
+  const onScrollEnd = (event: any) => {
     const contentOffset = event.nativeEvent.contentOffset.x;
-    const currentIndex = Math.round(contentOffset / screenWidth);
+    const currentIndex = Math.floor(contentOffset / screenWidth);
     setCurrentPage(currentIndex);
   };
 
@@ -93,23 +93,21 @@ const ExpandableSection = ({
             showBullets={title === "Efectos secundarios positivos y negativos"}
           />
           {image && (
-            <View>
+            <View style={styles.carouselWrapper}>
               <ScrollView 
                 horizontal 
                 pagingEnabled
                 showsHorizontalScrollIndicator={false}
                 style={styles.carousel}
-                contentContainerStyle={styles.carouselContent}
-                onScroll={onScroll}
+                onMomentumScrollEnd={onScrollEnd}
                 scrollEventThrottle={16}
                 snapToInterval={screenWidth}
                 decelerationRate="fast"
                 snapToAlignment="center"
                 bounces={false}
-                contentOffset={{ x: currentPage * screenWidth, y: 0 }}
               >
                 {carouselData.map((item, index) => (
-                  <View key={index} style={styles.imageContainer}>
+                  <View key={index} style={styles.slideContainer}>
                     <View style={styles.card}>
                       <View style={styles.imageWrapper}>
                         <Image 
@@ -173,36 +171,42 @@ const styles = StyleSheet.create({
   expandedContent: {
     paddingVertical: 16,
   },
+  carouselWrapper: {
+    width: '100%',
+    alignItems: 'center',
+    marginTop: 16,
+  },
   carousel: {
     width: screenWidth,
   },
-  carouselContent: {
-    alignItems: 'center',
-  },
-  imageContainer: {
+  slideContainer: {
     width: screenWidth,
     alignItems: 'center',
     justifyContent: 'center',
   },
   card: {
-    width: screenWidth - (HORIZONTAL_PADDING * 2),
-    marginHorizontal: HORIZONTAL_PADDING,
+    width: screenWidth - 8,
     backgroundColor: '#ffffff',
-    borderRadius: 8,
+    borderRadius: 12,
     overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 3,
+    elevation: 3,
   },
   imageWrapper: {
     width: '100%',
     height: IMAGE_HEIGHT,
-    backgroundColor: '#2B1B1C',
-    justifyContent: 'center',
-    alignItems: 'center',
+    backgroundColor: '#1F1F1F',
     overflow: 'hidden',
   },
   image: {
     width: '100%',
     height: '100%',
-    resizeMode: 'cover',
   },
   captionContainer: {
     backgroundColor: '#ffffff',
