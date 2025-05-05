@@ -175,7 +175,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     const resultsSlide = {
       id: 'results',
       type: 'results',
-      content: 'Según tus respuestas, estos productos podrían funcionar para ti. Si respondiste más de dos preguntas que corresponden a un método determinado, ese método aparece a continuación.'
+      content: getTranslation(translations, 'recommended_methods_menstruation')
     };
     
     // Combinamos todas las slides
@@ -485,7 +485,9 @@ const MenstruationSurvey = ({ navigation }: Props) => {
       return (
         <View style={[styles.slideItem, { width: windowWidth }]}>
           <View style={[styles.card, styles.introCard]}>
-            <Text style={styles.introText}>{item.content}</Text>
+            <Text style={styles.resultsText}>
+              {item.content}
+            </Text>
           </View>
         </View>
       );
@@ -747,6 +749,15 @@ const styles = StyleSheet.create({
     color: '#666',
     textAlign: 'center',
     marginVertical: 20,
+  },
+  resultsText: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    color: '#333',
+    lineHeight: 18,
+    paddingHorizontal: 10,
+    maxWidth: '95%',
   },
 });
 
