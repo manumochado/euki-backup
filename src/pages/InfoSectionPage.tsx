@@ -838,7 +838,7 @@ useFocusEffect(
         items: [
           {
             id: 1,
-            title: 'miscarriage',
+            title: 'treatment_options',
             content: 'sexuality_101_content',
             isExpandable: false,
             route: 'ScreenInfo',

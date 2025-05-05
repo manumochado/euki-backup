@@ -26,7 +26,7 @@ const ContraceptionMethodDetailPage = () => {
   if (method.details?.subSections) {
     return (
       <ExpandableSectionsLayout
-        title="Información"
+        title={getTranslation(translations, 'information')}
         sectionTitle={getTranslation(translations, method.title)}
         mainImage={method.image}
         description=""

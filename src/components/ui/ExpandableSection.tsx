@@ -4,6 +4,7 @@ import { Text } from '@/components/ui/CustomText';
 import { Icon } from '@/components/icons/Icon';
 import { IconPaths } from '@/constants/iconPaths';
 import { LocalizationContext } from '@/components/ui/Translations';
+import { getTranslation } from '@/utils/translations';
 import BulletText from './BulletText';
 
 const { width: screenWidth } = Dimensions.get('window');
@@ -90,7 +91,7 @@ const ExpandableSection = ({
         <View style={styles.expandedContent}>
           <BulletText 
             items={items} 
-            showBullets={title === "Efectos secundarios positivos y negativos"}
+            showBullets={title === getTranslation(translations, "positive_negative_effect")}
           />
           {image && (
             <View style={styles.carouselWrapper}>

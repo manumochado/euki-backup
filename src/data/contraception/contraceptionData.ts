@@ -762,18 +762,12 @@ export const contraceptionData: {
                 },
                 {
                   id: 5,
-                  title: 'how_where_get_it',
-                  content: 'pull_out_content_5',
-                  isExpandable: true
-                },
-                {
-                  id: 6,
                   title: 'who_shouldnt_use_it',
                   content: 'pull_out_content_6',
                   isExpandable: true
                 },
                 {
-                  id: 7,
+                  id: 6,
                   title: 'more_information',
                   content: 'pull_out_content_7',
                   isExpandable: true

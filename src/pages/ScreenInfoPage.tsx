@@ -429,7 +429,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 20,
     fontFamily: 'SF Pro Text',
-    fontWeight: 'bold',
+    fontWeight: '600',
     color: '#000000',
     marginBottom: 16,
     marginLeft: 0,
