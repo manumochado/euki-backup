@@ -1,4 +1,4 @@
-import { FC, useEffect, useContext } from 'react';
+import { FC, useEffect, useContext, useState, useRef } from 'react';
 import {
   Dimensions,
   Pressable,
@@ -8,11 +8,16 @@ import {
   Image,
   NativeModules,
   Platform,
+  Animated,
+  PanResponder,
+  GestureResponderEvent,
+  LayoutAnimation,
+  UIManager,
 } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AppRootShema } from '@/schemas/appRouterShemas';
-import useLocalStorage from '@/lib/hooks/useLocalStorage';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LocalizationContext } from '@/components/ui/Translations';
 
 import { Text } from '@/components/ui/CustomText';
@@ -26,74 +31,299 @@ interface InfoSectionPageProps {
   onFinished?: () => void;
 }
 
+interface MenuItem {
+  id: number;
+  title: string;
+  imageUrl: any;
+  color: string;
+  isVisible: boolean;
+  order: number;
+}
+
+const MENU_ITEMS_KEY = 'euky-menu-items';
+
+async function loadMenuItemsFromStorage() {
+  try {
+    const stored = await AsyncStorage.getItem(MENU_ITEMS_KEY);
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      if (Array.isArray(parsed)) {
+        console.log('CARGADO DE STORAGE:', parsed);
+        return parsed;
+      }
+    }
+  } catch (e) {
+    console.error('Error leyendo menuItems del storage', e);
+  }
+  return null;
+}
+
+async function saveMenuItemsToStorage(items) {
+  try {
+    await AsyncStorage.setItem(MENU_ITEMS_KEY, JSON.stringify(items));
+    console.log('GUARDADO EN STORAGE:', items);
+  } catch (e) {
+    console.error('Error guardando menuItems en storage', e);
+  }
+}
+
+function restoreImageUrl(item) {
+  switch (item.id) {
+    case 1:
+      return { ...item, imageUrl: require('@/assets/images/menstruacionIcon.png') };
+    case 2:
+      return { ...item, imageUrl: require('@/assets/images/abortionIcon.png') };
+    case 3:
+      return { ...item, imageUrl: require('@/assets/images/contraceptionIcon.png') };
+    case 4:
+      return { ...item, imageUrl: require('@/assets/images/stisIcon.png') };
+    case 5:
+      return { ...item, imageUrl: require('@/assets/images/sexualityIcon.png') };
+    case 6:
+      return { ...item, imageUrl: require('@/assets/images/pregnancyIcon.png') };
+    case 7:
+      return { ...item, imageUrl: require('@/assets/images/miscarriageIcon.png') };
+    default:
+      return item;
+  }
+}
+
 const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
   const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
-  const { dataStorage } = useLocalStorage();
   const { translations } = useContext(LocalizationContext);
+  const [isEditMode, setIsEditMode] = useState(false);
+  const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
+
+  // Cargar al montar
+  useEffect(() => {
+    (async () => {
+      const loaded = await loadMenuItemsFromStorage();
+      if (loaded) {
+        setMenuItems(loaded.map(restoreImageUrl));
+      } else {
+        // Si no hay nada en storage, usar los items por defecto
+        setMenuItems([
+          {
+            id: 1,
+            title: translations.info_section_menstruation,
+            imageUrl: require('@/assets/images/menstruacionIcon.png'),
+            color: '#FF6347',
+            isVisible: true,
+            order: 1,
+          },
+          {
+            id: 2,
+            title: translations.info_section_abortion,
+            imageUrl: require('@/assets/images/abortionIcon.png'),
+            color: '#90EE90',
+            isVisible: true,
+            order: 2,
+          },
+          {
+            id: 3,
+            title: translations.info_section_contraceptives,
+            imageUrl: require('@/assets/images/contraceptionIcon.png'),
+            color: '#4682B4',
+            isVisible: true,
+            order: 3,
+          },
+          {
+            id: 4,
+            title: translations.info_section_stis,
+            imageUrl: require('@/assets/images/stisIcon.png'),
+            color: '#32CD32',
+            isVisible: true,
+            order: 4,
+          },
+          {
+            id: 5,
+            title: translations.info_section_sexuality,
+            imageUrl: require('@/assets/images/sexualityIcon.png'),
+            color: '#FFD700',
+            isVisible: true,
+            order: 5,
+          },
+          {
+            id: 6,
+            title: translations.info_section_pregnancy,
+            imageUrl: require('@/assets/images/pregnancyIcon.png'),
+            color: '#1E90FF',
+            isVisible: true,
+            order: 6,
+          },
+          {
+            id: 7,
+            title: translations.info_section_miscarriage,
+            imageUrl: require('@/assets/images/miscarriageIcon.png'),
+            color: '#32CD32',
+            isVisible: true,
+            order: 7,
+          },
+        ]);
+      }
+    })();
+  }, []);
+
+  // Guardar cada vez que cambian
+  useEffect(() => {
+    if (menuItems.length > 0) {
+      saveMenuItemsToStorage(menuItems);
+    }
+  }, [menuItems]);
+
+  const [draggedItem, setDraggedItem] = useState<number | null>(null);
+  const [itemLayouts, setItemLayouts] = useState<{[key: number]: {x: number, y: number}}>({});
+  const itemRefs = useRef<{[key: number]: View}>({});
+
+  // Habilitar animaciones de layout en Android
+  if (Platform.OS === 'android') {
+    if (UIManager.setLayoutAnimationEnabledExperimental) {
+      UIManager.setLayoutAnimationEnabledExperimental(true);
+    }
+  }
+
+  const toggleItemVisibility = (itemId: number) => {
+    // Configurar la animación
+    LayoutAnimation.configureNext({
+      duration: 600,
+      create: {
+        type: LayoutAnimation.Types.easeInEaseOut,
+        property: LayoutAnimation.Properties.opacity,
+      },
+      update: {
+        type: LayoutAnimation.Types.easeInEaseOut,
+      },
+      delete: {
+        type: LayoutAnimation.Types.easeInEaseOut,
+        property: LayoutAnimation.Properties.opacity,
+      },
+    });
+
+    setMenuItems(prevItems => {
+      const items = [...prevItems];
+      const itemIndex = items.findIndex(item => item.id === itemId);
+      const item = items[itemIndex];
+      
+      if (item.isVisible) {
+        // Si se está ocultando (X), mover al final de la lista
+        const maxOrder = Math.max(...items.map(i => i.order));
+        items[itemIndex] = {
+          ...item,
+          isVisible: false,
+          order: maxOrder + 1
+        };
+      } else {
+        // Si se está mostrando (+), mover al final de los items visibles
+        const visibleItems = items.filter(i => i.isVisible);
+        const maxVisibleOrder = visibleItems.length > 0 
+          ? Math.max(...visibleItems.map(i => i.order))
+          : 0;
+        
+        items[itemIndex] = {
+          ...item,
+          isVisible: true,
+          order: maxVisibleOrder + 1
+        };
+      }
+      
+      return items.sort((a, b) => a.order - b.order);
+    });
+  };
+
+  const handleLongPress = (itemId: number) => {
+    setIsEditMode(true);
+  };
+
+  const handleEditButtonPress = () => {
+    if (isEditMode) {
+      // Animación suave al salir del modo edición
+      LayoutAnimation.configureNext({
+        duration: 600,
+        update: {
+          type: LayoutAnimation.Types.easeInEaseOut,
+        },
+        create: {
+          type: LayoutAnimation.Types.easeInEaseOut,
+          property: LayoutAnimation.Properties.opacity,
+        },
+        delete: {
+          type: LayoutAnimation.Types.easeInEaseOut,
+          property: LayoutAnimation.Properties.opacity,
+        },
+      });
+      // Guardar cambios al salir del modo edición
+      console.log('handleEditButtonPress: guardando menuItems:', menuItems);
+      saveMenuItemsToStorage(menuItems);
+    }
+    setIsEditMode(!isEditMode);
+  };
+
+  const panResponder = PanResponder.create({
+    onStartShouldSetPanResponder: () => isEditMode,
+    onPanResponderGrant: (event: GestureResponderEvent) => {
+      const target = event.target as string;
+      const itemId = parseInt(target);
+      setDraggedItem(itemId);
+    },
+    onPanResponderMove: (_, gestureState) => {
+      if (draggedItem === null) return;
+
+      const { moveX, moveY } = gestureState;
+      const draggedLayout = itemLayouts[draggedItem];
+      
+      // Calcular nueva posición
+      const newX = draggedLayout.x + gestureState.dx;
+      const newY = draggedLayout.y + gestureState.dy;
+
+      // Encontrar el item más cercano para intercambiar posiciones
+      const targetItem = Object.entries(itemLayouts).find(([id, layout]) => {
+        if (parseInt(id) === draggedItem) return false;
+        return Math.abs(layout.x - newX) < 50 && Math.abs(layout.y - newY) < 50;
+      });
+
+      if (targetItem) {
+        const [targetId] = targetItem;
+        // Intercambiar posiciones
+        setMenuItems(prevItems => {
+          const items = [...prevItems];
+          const draggedIndex = items.findIndex(item => item.id === draggedItem);
+          const targetIndex = items.findIndex(item => item.id === parseInt(targetId));
+          
+          [items[draggedIndex], items[targetIndex]] = [items[targetIndex], items[draggedIndex]];
+          return items;
+        });
+      }
+    },
+    onPanResponderRelease: () => {
+      setDraggedItem(null);
+    },
+  });
+
+  const handleItemLayout = (itemId: number, event: any) => {
+    const { x, y } = event.nativeEvent.layout;
+    setItemLayouts(prev => ({
+      ...prev,
+      [itemId]: { x, y }
+    }));
+  };
+
   const MARGIN = 12;
   const CARDS_PER_ROW = 2;
   const screenWidth = Dimensions.get('window').width;
   const cardWidth = (screenWidth - MARGIN * (CARDS_PER_ROW + 1)) / CARDS_PER_ROW;
 
+  useFocusEffect(
+    React.useCallback(() => {
+      if (NativeModules.EukiNavigation) {
+        NativeModules.EukiNavigation.setNavBarVisible(true);
 
-
-useFocusEffect(
-  React.useCallback(() => {
-    if (NativeModules.EukiNavigation) {
-      NativeModules.EukiNavigation.setNavBarVisible(true);
-
-      return () => {
-        NativeModules.EukiNavigation.setNavBarVisible(false);
-      };
-    }
-    return undefined;
-  }, [])
-);
-
-  const menuItems = [
-    {
-      id: 1,
-      title: translations.info_section_menstruation,
-      imageUrl: require('@/assets/images/menstruacionIcon.png'),
-      color: '#FF6347',
-    },
-    {
-      id: 2,
-      title: translations.info_section_abortion,
-      imageUrl: require('@/assets/images/abortionIcon.png'),
-      color: '#90EE90',
-    },
-    {
-      id: 3,
-      title: translations.info_section_contraceptives,
-      imageUrl: require('@/assets/images/contraceptionIcon.png'),
-      color: '#4682B4',
-    },
-    {
-      id: 4,
-      title: translations.info_section_stis,
-      imageUrl: require('@/assets/images/stisIcon.png'),
-      color: '#32CD32',
-    },
-    {
-      id: 5,
-      title: translations.info_section_sexuality,
-      imageUrl: require('@/assets/images/sexualityIcon.png'),
-      color: '#FFD700',
-    },
-    {
-      id: 6,
-      title: translations.info_section_pregnancy,
-      imageUrl: require('@/assets/images/pregnancyIcon.png'),
-      color: '#1E90FF',
-    },
-    {
-      id: 7,
-      title: translations.info_section_miscarriage,
-      imageUrl: require('@/assets/images/miscarriageIcon.png'),
-      color: '#32CD32',
-    },
-  ];
+        return () => {
+          NativeModules.EukiNavigation.setNavBarVisible(false);
+        };
+      }
+      return undefined;
+    }, [])
+  );
 
   const handleCardPress = (itemId: number) => {
     if (itemId === 1) { 
@@ -495,7 +725,7 @@ useFocusEffect(
                   url: 'https://sexetc.org/sex-ed/sex-terms/'
                 },
                 {
-                  text: 'Check out Sex Etc’s glossary',
+                  text: "Check out Sex Etc's glossary",
                   url: 'https://sexetc.org/sex-ed/sex-terms/'
                 },
               ],
@@ -1064,22 +1294,52 @@ useFocusEffect(
       </View>
       <ScrollView>
         <View style={[styles.gridContainer, { padding: MARGIN }]}>
-          {menuItems.map(item => (
-            <Pressable
-              key={item.id}
-              style={[
-                styles.gridItem,
-                {
-                  backgroundColor: 'white',
-                  width: cardWidth,
-                },
-              ]}
-              onPress={() => handleCardPress(item.id)}
-            >
-              <Image source={item.imageUrl} style={styles.icon} />
-              <Text style={styles.itemTitle}>{item.title}</Text>
-            </Pressable>
-          ))}
+          {menuItems
+            .filter(item => isEditMode || item.isVisible)
+            .sort((a, b) => a.order - b.order)
+            .map(item => (
+              <Animated.View
+                key={item.id}
+                style={[
+                  styles.gridItem,
+                  {
+                    backgroundColor: 'white',
+                    width: cardWidth,
+                    opacity: isEditMode ? 1 : (item.isVisible ? 1 : 0),
+                    transform: draggedItem === item.id ? [{ scale: 1.05 }] : [],
+                  },
+                ]}
+              >
+                <Pressable
+                  ref={ref => {
+                    if (ref) {
+                      itemRefs.current[item.id] = ref;
+                    }
+                  }}
+                  style={styles.pressableContent}
+                  onPress={() => !isEditMode && handleCardPress(item.id)}
+                  onLongPress={() => handleLongPress(item.id)}
+                  onLayout={(event) => handleItemLayout(item.id, event)}
+                  {...panResponder.panHandlers}
+                >
+                  {isEditMode && (
+                    <Pressable 
+                      style={[
+                        styles.visibilityToggle,
+                        { backgroundColor: item.isVisible ? '#4A3880' : '#32CD32' }
+                      ]}
+                      onPress={() => toggleItemVisibility(item.id)}
+                    >
+                      <Text style={styles.visibilityToggleText}>
+                        {item.isVisible ? 'X' : '+'}
+                      </Text>
+                    </Pressable>
+                  )}
+                  <Image source={item.imageUrl} style={styles.icon} />
+                  <Text style={styles.itemTitle}>{item.title}</Text>
+                </Pressable>
+              </Animated.View>
+            ))}
         </View>
         <View style={styles.favoritesContainer}>
           <BookmarkIcon width={34} height={34} color="#4A3880" />
@@ -1089,10 +1349,10 @@ useFocusEffect(
         <View style={styles.buttonContainer}>
           <Button
             style={styles.button}
-            onPress={() => {}}
+            onPress={handleEditButtonPress}
             color="primaryInverse">
             <Text color={Colors.light.primary}>
-              {translations.info_section_edit_page}
+              {isEditMode ? translations.done : translations.info_section_edit_page}
             </Text>
           </Button>
         </View>
@@ -1211,7 +1471,29 @@ const styles = StyleSheet.create({
     backgroundColor: '#f3f5f6',
     flex: 1,
   },
-  
+  visibilityToggle: {
+    position: 'absolute',
+    top: -18,
+    left: -18,
+    width: 30,
+    height: 30,
+    borderRadius: 50,
+    backgroundColor: '#4A3880',
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 1,
+  },
+  visibilityToggleText: {
+    color: 'white',
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  pressableContent: {
+    width: '100%',
+    height: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });
 
 export default InfoSectionPage;
