@@ -147,12 +147,12 @@ const styles = StyleSheet.create({
   container: {
     width: '100%',
     backgroundColor: '#ffffff',
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
+    borderBottomWidth: 0.4,
+    borderBottomColor: '#000000',
   },
   separator: {
-    height: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.15)',
+    height: 0.4,
+    backgroundColor: '#000000',
     width: '100%',
   },
   header: {
@@ -165,7 +165,10 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 16,
-    color: '#4A3880',
+    fontFamily: 'SF Pro',
+    fontWeight: '500',
+    lineHeight: 24,
+    color: '#45359D',
     flex: 1,
     marginRight: 16,
   },

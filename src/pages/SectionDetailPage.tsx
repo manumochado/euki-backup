@@ -104,10 +104,12 @@ const SectionDetailPage = () => {
           </Text>
 
           {data.mainImage && (
-            <Image 
-              source={data.mainImage}
-              style={styles.mainImage}
-            />
+            <View style={styles.imageContainer}>
+              <Image 
+                source={data.mainImage}
+                style={styles.mainImage}
+              />
+            </View>
           )}
           
           {data.description && (
@@ -134,27 +136,10 @@ const SectionDetailPage = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: BACKGROUND_COLOR,
+    backgroundColor: '#F3F6F6',
   },
-  headerIos: {
-    height: 50,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: BACKGROUND_COLOR,
-    borderBottomWidth: 1.5,
-    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
-  },
-  headerAndroid: {
-    paddingTop: 35,
-    height: 80,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: BACKGROUND_COLOR,
-    borderBottomWidth: 1.5,
-    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
-  },
+
+  
   headerLeft: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -166,8 +151,6 @@ const styles = StyleSheet.create({
     fontFamily: 'System',
     color: '#000000',
     flex: 1,
-    marginRight: 16,
-    marginLeft: -10,
   },
   backButton: {
     width: 40,
@@ -179,14 +162,16 @@ const styles = StyleSheet.create({
     padding: 16
   },
   title: {
-    fontSize: 18,
-    fontFamily: 'System',
+    fontFamily: 'SF Pro',
+    fontWeight: 'bold',
+    fontSize: 20,
+    lineHeight: 20,
     color: '#000000',
     marginBottom: 16,
   },
   mainImage: {
-    width: '100%',
-    height: 180,
+    width: 240,
+    height: 200,
     resizeMode: 'contain',
     marginBottom: 24,
   },
@@ -194,9 +179,11 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   descriptionText: {
-    fontSize: 15,
-    color: '#333333',
+    fontFamily: 'SF Pro',
+    fontWeight: '400',
+    fontSize: 16,
     lineHeight: 24,
+    color: '#333333',
   },
   bulletItem: {
     flexDirection: 'row',
@@ -218,10 +205,11 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   paragraphText: {
-    fontSize: 15,
-    color: '#333333',
+    fontFamily: 'SF Pro',
+    fontWeight: '400',
+    fontSize: 16,
     lineHeight: 24,
-    marginBottom: 12,
+    color: '#000000',
   },
   bookmarkButton: {
     width: 40,
@@ -229,7 +217,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  
+  imageContainer: {
+    alignItems: 'center',
+    marginBottom: 12,
+  },
 });
 
 export default SectionDetailPage; 

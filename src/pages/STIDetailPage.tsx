@@ -106,7 +106,7 @@ const STIDetailPage: React.FC<STIDetailProps> = ({ route }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: BACKGROUND_COLOR,
+    backgroundColor: '#F3F6F6',
   },
   headerIos: {
     height: 50,
@@ -197,9 +197,11 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   paragraphText: {
-    fontSize: 15,
-    color: '#333333',
+    fontFamily: 'SF Pro',
+    fontWeight: '400',
+    fontSize: 16,
     lineHeight: 24,
+    color: '#000000',
   },
   bookmarkButton: {
     width: 40,

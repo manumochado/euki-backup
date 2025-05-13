@@ -284,7 +284,7 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
           </Text>
 
           {mainImage && (
-            <View>
+            <View style={styles.imageContainer}>
               <Image source={mainImage} style={styles.mainImage} />
             </View>
           )}
@@ -420,7 +420,7 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: BACKGROUND_COLOR,
+    backgroundColor: '#F3F6F6',
   },
   content: {
     paddingVertical: 16,
@@ -435,16 +435,21 @@ const styles = StyleSheet.create({
     marginLeft: 0,
   },
   mainImage: {
-    width: '100%',
-    height: 180,
-    resizeMode: 'contain',
-    marginBottom: 36,
+    width: 240,
+    height: 200,
+    resizeMode: 'contain'
+  },
+  imageContainer: {
+    alignItems: 'center',
+    marginBottom: 28,
   },
   sourceText: {
-    fontSize: 14,
-    color: '#666666',
+    fontFamily: 'SF Pro Text',
+    fontSize: 16,
+    lineHeight: 24,
+    fontWeight: '400',
+    color: '#000000',
     textAlign: 'left',
-    fontStyle: 'italic',
     marginBottom: 24,
     marginLeft: 0,
     marginTop: 10,

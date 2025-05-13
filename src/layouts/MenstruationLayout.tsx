@@ -22,6 +22,7 @@ interface MenstruationLayoutProps {
   title: string;
   sectionTitle: string;
   mainImage?: any;
+  source?: string;
   description?: React.ReactNode;
   children?: React.ReactNode;
   descriptionStyle?: StyleProp<TextStyle>;
@@ -32,6 +33,7 @@ const MenstruationLayout = ({
   title,
   sectionTitle,
   mainImage,
+  source,
   description,
   children,
   descriptionStyle,
@@ -66,6 +68,11 @@ const MenstruationLayout = ({
             }
             style={styles.mainImage}
           />
+
+          {source && (
+            <Text style={styles.source}>{source}</Text>
+          )}
+          
           <Text style={[sectionTitle === 'Resources' || sectionTitle === 'Recursos' ? styles.descriptionResourse : styles.description, {
             listStyleType: 'disc',
             listStyleSize: '1.2em'
@@ -143,6 +150,18 @@ const styles = StyleSheet.create({
   },
   backButton: {
     padding: 4,
+  },
+  source: {
+    fontFamily: 'SF Pro Text',
+    fontSize: 16,
+    lineHeight: 24,
+    fontWeight: '400',
+    color: '#000000',
+    textAlign: 'left',
+    marginBottom: 24,
+    marginLeft: 16,
+    marginRight: 16,
+    marginTop: 10,
   },
 });
 

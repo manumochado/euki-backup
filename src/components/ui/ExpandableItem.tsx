@@ -67,7 +67,7 @@ const ExpandableItem = ({
         onPress={onPress}
       >
         <View style={styles.itemContent}>
-          <Text style={styles.itemTitle} numberOfLines={2}>
+          <Text style={styles.itemTitle} numberOfLines={3}>
             {getTranslation(translations, title)}
           </Text>
         </View>
@@ -112,8 +112,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     padding: 16,
     minHeight: 72,
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
+    borderBottomWidth: 0.4,
+    borderBottomColor: '#000000',
     backgroundColor: '#fff',
     width: '100%',
   },
@@ -125,10 +125,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   itemTitle: {
+    fontFamily: 'SF Pro',
+    fontWeight: '500',
     fontSize: 16,
-    color: '#4A3880',
+    lineHeight: 24,
+    color: '#45359D',
     marginRight: 16,
-    lineHeight: 20,
   },
   bookmarkButton: {
     padding: 4,
@@ -136,8 +138,8 @@ const styles = StyleSheet.create({
   expandedContent: {
     padding: 16,
     backgroundColor: '#fff',
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
+    borderBottomWidth: 0.4,
+    borderBottomColor: '#000000',
     width: '100%',
   },
 });

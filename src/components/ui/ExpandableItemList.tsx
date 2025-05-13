@@ -93,8 +93,8 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   container: {
-    borderTopWidth: 1,
-    borderTopColor: 'rgba(0, 0, 0, 0.15)',
+    borderTopWidth: 0.4,
+    borderTopColor: '#000000',
     backgroundColor: '#fff',
   },
 });

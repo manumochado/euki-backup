@@ -14,6 +14,7 @@ const MenstrualProductsPage = () => {
   const navigation = useNavigation();
   const { translations } = useContext(LocalizationContext);
   const sectionData = menstruationData.sections[3].details;
+  const currentLanguage = translations.getLanguage();
   
   if (!sectionData || !sectionData.headerTitle || !sectionData.sectionTitle || !sectionData.products) return null;
   
@@ -61,7 +62,7 @@ const MenstrualProductsPage = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#F3F6F6',
   },
   header: {
     flexDirection: 'row',
@@ -89,6 +90,9 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 20,
+    fontFamily: 'SF Pro',
+    fontWeight: '500',
+    lineHeight: 20,
     color: '#000',
     marginVertical: 16,
     paddingHorizontal: 16,
@@ -97,10 +101,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     paddingHorizontal: 16,
+    justifyContent: 'space-between',
   },
   productCard: {
-    width: '45%',
-    marginHorizontal: 8,
+    width: '48%',
+    height: 200,
     marginBottom: 16,
     alignItems: 'center',
     backgroundColor: '#ffffff',
@@ -118,15 +123,14 @@ const styles = StyleSheet.create({
   imageContainer: {
     width: 120,
     height: 120,
-    backgroundColor: '#E8E8E8',
     borderRadius: 60,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 6,
   },
   productImage: {
-    width: 70,
-    height: 70,
+    width: 100,
+    height: 100,
     resizeMode: 'contain',
   },
   productTitle: {

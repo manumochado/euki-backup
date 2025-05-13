@@ -258,7 +258,7 @@ export const menstruationData: {
   subheader: MenstruationKeys;
   sections: Section[];
 } = {
-  headerTitle: 'menstruation',
+  headerTitle: 'menstruation_period',
   title: 'menstruation_period',
   introduction: {
     text: 'menstruation_content',

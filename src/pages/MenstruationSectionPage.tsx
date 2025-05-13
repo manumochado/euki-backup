@@ -19,13 +19,17 @@ interface Props {
 
 const MenstruationSectionPage = ({ type }: Props) => {
   const { translations } = useContext(LocalizationContext);
+  const currentLanguage = translations.getLanguage();
+  
+  // Definir el título de menstruación según el idioma
+  const menstruationTitle = currentLanguage === 'es' ? 'Menstruación' : 'Menstruation';
   
   const getSectionData = () => {
     switch(type) {
       case 'menstrual_cycle':
         const cycleData = menstruationData.sections[0].details!;
         return {
-          title: translations.menstruation,
+          title: translations.menstruation_period,
           sectionTitle: translations[menstruationData.sections[0].title],
           mainImage: cycleData.image,
           description: translations[cycleData.description],

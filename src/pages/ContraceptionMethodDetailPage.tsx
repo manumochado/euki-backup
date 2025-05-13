@@ -22,6 +22,8 @@ const ContraceptionMethodDetailPage = () => {
 
   if (!method) return null;
 
+  console.log(method.details?.source);
+
   // Si el método tiene subsecciones, usar ExpandableSectionsLayout
   if (method.details?.subSections) {
     return (
@@ -29,6 +31,7 @@ const ContraceptionMethodDetailPage = () => {
         title={getTranslation(translations, 'information')}
         sectionTitle={getTranslation(translations, method.title)}
         mainImage={method.image}
+        source={getTranslation(translations, 'source_format') + getTranslation(translations, method.details?.source || '')}
         description=""
         sections={method.details.subSections.map(section => ({
           ...section,

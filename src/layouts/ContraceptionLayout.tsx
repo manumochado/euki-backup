@@ -84,7 +84,7 @@ const ContraceptionLayout = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#F3F6F6',
   },
   header: {
     flexDirection: 'row',
@@ -116,11 +116,12 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
   },
   mainImage: {
-    width: '100%',
+    width: 200,
     height: 200,
     resizeMode: 'contain',
     marginBottom: 16,
     paddingHorizontal: 16,
+    alignSelf: 'center',
   },
   description: {
     fontSize: 16,
@@ -138,7 +139,9 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 20,
-    fontFamily: 'System',
+    fontFamily: 'SF Pro',
+    fontWeight: '500',
+    lineHeight: 20,
     color: '#000',
     marginBottom: 16,
     paddingHorizontal: 16,

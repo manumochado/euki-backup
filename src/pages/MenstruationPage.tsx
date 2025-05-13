@@ -89,7 +89,7 @@ const MenstruationPage: React.FC = () => {
         barStyle="dark-content"
       />
       <HeaderWithBookmark
-        title={getTranslation(translations, menstruationData.headerTitle)}
+        title={getTranslation(translations, 'information')}
       />
 
       <ScrollView style={styles.scrollContainer}>
@@ -98,10 +98,12 @@ const MenstruationPage: React.FC = () => {
             {getTranslation(translations, menstruationData.title)}
           </Text>
           
-          <Image 
-            source={menstruationData.introduction.image} 
-            style={styles.headerImage}
-          />
+          <View style={styles.imageContainer}>
+            <Image 
+              source={menstruationData.introduction.image} 
+              style={styles.headerImage}
+            />
+          </View>
           
           <Text style={styles.introText}>
             {getTranslation(translations, menstruationData.introduction.text)}
@@ -187,25 +189,27 @@ const styles = StyleSheet.create({
     backgroundColor: BACKGROUND_COLOR,
   },
   contentContainer: {
+    backgroundColor: '#F3F6F6',
     padding: 16,
   },
   title: {
     fontSize: 20,
-    fontFamily: 'System',
-    color: '#000',
-    marginBottom: 16,
+    fontFamily: 'SF Pro',
+    fontWeight: 'bold',
+    lineHeight: 20,
+    color: '#000000',
   },
   headerImage: {
-    width: '100%',
-    height: 180,
+    width: 200,
+    height: 200,
     resizeMode: 'contain',
     marginTop: 25,
     marginBottom: 16,
   },
   introText: {
-    fontSize: 15,
-    fontFamily: 'System',
-    lineHeight: 20,
+    fontSize: 16,
+    fontFamily: 'SF Pro',
+    lineHeight: 24,
     color: '#333',
     marginBottom: 16,
   },
@@ -220,26 +224,30 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     borderRadius: 8,
     overflow: 'hidden',
-    marginHorizontal: -16,
-    borderTopWidth: 1.5,
-    borderTopColor: 'rgba(0, 0, 0, 0.15)',
+    marginHorizontal: -25,
+    borderTopWidth: 0.4,
+    borderTopColor: '#000000',
   },
   sectionButton: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingVertical: 24,
-    paddingHorizontal: 16,
+    paddingHorizontal: 24,
     backgroundColor: 'white',
-    borderBottomWidth: 1.5,
-    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
+    borderBottomWidth: 0.4,
+    borderBottomColor: '#000000',
   },
   sectionTitle: {
+    fontFamily: 'SF Pro',
+    fontWeight: '500',
     fontSize: 16,
-    fontFamily: 'System',
-    color: '#4A3880',
-    flex: 1,
-    letterSpacing: -0.3,
+    lineHeight: 24,
+    color: '#45359D',
+  },
+  imageContainer: {
+    alignItems: 'center',
+    marginBottom: 12,
   },
 });
 

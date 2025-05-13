@@ -59,8 +59,8 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
             onPress={hideBackButton ? undefined : () => navigation.goBack()} 
             style={[styles.headerTitle, hideBackButton && styles.headerTitleWithoutBack]}
           >
-            <Text numberOfLines={1} ellipsizeMode="tail">
-              {title === 'Menstruación' ? 'Info' : title}
+            <Text numberOfLines={1} ellipsizeMode="tail" style={{ fontFamily: 'SF Pro', fontWeight: '500', lineHeight: 24, fontSize: 16, color: '#000000' }}>
+              {title}
             </Text>
           </Pressable>
         </View>
@@ -97,8 +97,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     backgroundColor: BACKGROUND_COLOR,
-    borderBottomWidth: 1.5,
-    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
+    borderBottomWidth: 0.2,
+    borderBottomColor: '#000000',
   },
   headerAndroid: {
     paddingTop: 35,
@@ -107,8 +107,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     backgroundColor: BACKGROUND_COLOR,
-    borderBottomWidth: 1.5,
-    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
+    borderBottomWidth: 0.2,
+    borderBottomColor: '#000000',
   },
   headerLeft: {
     flexDirection: 'row',

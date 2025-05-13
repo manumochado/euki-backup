@@ -27,7 +27,6 @@ const ContraceptionInfoPage = () => {
     <ContraceptionLayout
       title={getTranslation(translations, contraceptionData.headerTitle)}
       sectionTitle={getTranslation(translations, methodsData.title)}
-      mainImage={require('@/assets/images/contraceptionIcon.png')}
     >
       <View style={[styles.gridContainer, { padding: MARGIN }]}>
         {methodsData.details?.products?.map((method) => (
@@ -76,13 +75,16 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   methodImage: {
-    width: 80,
-    height: 80,
+    width: 100,
+    height: 100,
     resizeMode: 'contain',
     marginBottom: 12,
   },
   methodTitle: {
-    fontSize: 14,
+    fontFamily: 'SF Pro',
+    fontSize: 16,
+    fontWeight: '500',
+    lineHeight: 20,
     textAlign: 'center',
     color: '#4A3880',
   },

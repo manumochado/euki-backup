@@ -9,6 +9,7 @@ interface ExpandableSectionsLayoutProps {
   title: string;
   sectionTitle: string;
   mainImage: any;
+  source: string;
   description: string;
   sections: Array<{
     id: number;
@@ -26,6 +27,7 @@ const ExpandableSectionsLayout = ({
   title,
   sectionTitle,
   mainImage,
+  source,
   description,
   sections,
   backTitle,
@@ -63,7 +65,7 @@ const ExpandableSectionsLayout = ({
       mainImage={mainImage}
       description={description}
       scrollViewRef={scrollViewRef}
-      backTitle={backTitle}
+      source={source}
     >
       <View>
         {sections.map((section, index) => (
