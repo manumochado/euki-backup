@@ -171,16 +171,103 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
     }
   }, [menuItems]);
 
-  const [draggedItem, setDraggedItem] = useState<number | null>(null);
-  const [itemLayouts, setItemLayouts] = useState<{[key: number]: {x: number, y: number}}>({});
-  const itemRefs = useRef<{[key: number]: View}>({});
+  // PanResponder global para drag and drop
+  const pan = useRef(new Animated.ValueXY()).current;
+  const [draggedCardLayout, setDraggedCardLayout] = useState<{ x: number; y: number } | null>(null);
+  const [draggedId, setDraggedId] = useState<number | null>(null);
+  const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const gridRefs = useRef<(View | null)[]>([]);
 
-  // Habilitar animaciones de layout en Android
-  if (Platform.OS === 'android') {
-    if (UIManager.setLayoutAnimationEnabledExperimental) {
-      UIManager.setLayoutAnimationEnabledExperimental(true);
-    }
-  }
+  const panResponder = useRef(
+    PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
+      onPanResponderGrant: (evt, gestureState) => {
+        console.log('🟣 onPanResponderGrant fired');
+        // Detecta qué tarjeta se está tocando
+        const { pageX, pageY } = evt.nativeEvent;
+        const idx = gridRefs.current.findIndex(ref => {
+          if (!ref) return false;
+          let found = false;
+          ref.measureInWindow((x, y, w, h) => {
+            if (
+              pageX > x &&
+              pageX < x + w &&
+              pageY > y &&
+              pageY < y + h
+            ) {
+              found = true;
+            }
+          });
+          return found;
+        });
+        if (idx !== -1) {
+          setDraggedIndex(idx);
+          setDraggedId(menuItems[idx].id);
+          setIsDragging(true);
+          gridRefs.current[idx]?.measureInWindow((x, y, width, height) => {
+            setDraggedCardLayout({ x, y });
+            pan.setValue({ x: 0, y: 0 });
+          });
+        }
+      },
+      onPanResponderMove: Animated.event([
+        null,
+        { dx: pan.x, dy: pan.y },
+      ], {
+        useNativeDriver: false,
+        listener: (evt, gestureState) => {
+          console.log('🟡 dragging', gestureState.dx, gestureState.dy);
+          // Detectar colisión
+          if (isDragging && draggedCardLayout && draggedIndex !== null) {
+            const draggedAbsX = (draggedCardLayout?.x ?? 0) + pan.x._value + cardWidth / 2;
+            const draggedAbsY = (draggedCardLayout?.y ?? 0) + pan.y._value + 100;
+            gridRefs.current.forEach((ref, idx) => {
+              if (ref && idx !== draggedIndex) {
+                ref.measureInWindow((rx, ry, rw, rh) => {
+                  if (
+                    draggedAbsX > rx &&
+                    draggedAbsX < rx + rw &&
+                    draggedAbsY > ry &&
+                    draggedAbsY < ry + rh
+                  ) {
+                    if (hoveredIndex !== idx) {
+                      setHoveredIndex(idx);
+                    }
+                  }
+                });
+              }
+            });
+          }
+        }
+      }),
+      onPanResponderRelease: () => {
+        if (
+          hoveredIndex !== null &&
+          draggedIndex !== null &&
+          hoveredIndex !== draggedIndex
+        ) {
+          LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+          setMenuItems(prev => {
+            const newArr = [...prev];
+            const [removed] = newArr.splice(draggedIndex, 1);
+            newArr.splice(hoveredIndex, 0, removed);
+            return newArr;
+          });
+        }
+        Animated.spring(pan, {
+          toValue: { x: 0, y: 0 },
+          useNativeDriver: false,
+        }).start();
+        setIsDragging(false);
+        setDraggedId(null);
+        setDraggedIndex(null);
+        setHoveredIndex(null);
+        setDraggedCardLayout(null);
+      },
+    })
+  ).current;
 
   const toggleItemVisibility = (itemId: number) => {
     // Configurar la animación
@@ -230,10 +317,6 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
     });
   };
 
-  const handleLongPress = (itemId: number) => {
-    setIsEditMode(true);
-  };
-
   const handleEditButtonPress = () => {
     if (isEditMode) {
       // Animación suave al salir del modo edición
@@ -258,55 +341,6 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
     setIsEditMode(!isEditMode);
   };
 
-  const panResponder = PanResponder.create({
-    onStartShouldSetPanResponder: () => isEditMode,
-    onPanResponderGrant: (event: GestureResponderEvent) => {
-      const target = event.target as string;
-      const itemId = parseInt(target);
-      setDraggedItem(itemId);
-    },
-    onPanResponderMove: (_, gestureState) => {
-      if (draggedItem === null) return;
-
-      const { moveX, moveY } = gestureState;
-      const draggedLayout = itemLayouts[draggedItem];
-      
-      // Calcular nueva posición
-      const newX = draggedLayout.x + gestureState.dx;
-      const newY = draggedLayout.y + gestureState.dy;
-
-      // Encontrar el item más cercano para intercambiar posiciones
-      const targetItem = Object.entries(itemLayouts).find(([id, layout]) => {
-        if (parseInt(id) === draggedItem) return false;
-        return Math.abs(layout.x - newX) < 50 && Math.abs(layout.y - newY) < 50;
-      });
-
-      if (targetItem) {
-        const [targetId] = targetItem;
-        // Intercambiar posiciones
-        setMenuItems(prevItems => {
-          const items = [...prevItems];
-          const draggedIndex = items.findIndex(item => item.id === draggedItem);
-          const targetIndex = items.findIndex(item => item.id === parseInt(targetId));
-          
-          [items[draggedIndex], items[targetIndex]] = [items[targetIndex], items[draggedIndex]];
-          return items;
-        });
-      }
-    },
-    onPanResponderRelease: () => {
-      setDraggedItem(null);
-    },
-  });
-
-  const handleItemLayout = (itemId: number, event: any) => {
-    const { x, y } = event.nativeEvent.layout;
-    setItemLayouts(prev => ({
-      ...prev,
-      [itemId]: { x, y }
-    }));
-  };
-
   const MARGIN = 12;
   const CARDS_PER_ROW = 2;
   const screenWidth = Dimensions.get('window').width;
@@ -324,6 +358,20 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
       return undefined;
     }, [])
   );
+
+  // Habilitar LayoutAnimation en Android
+  useEffect(() => {
+    if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
+      UIManager.setLayoutAnimationEnabledExperimental(true);
+    }
+  }, []);
+
+  // Fuerza offset inicial al empezar a arrastrar
+  useEffect(() => {
+    if (isDragging) {
+      pan.setValue({ x: 50, y: 50 }); // debug: mueve el clon al arrancar
+    }
+  }, [isDragging]);
 
   const handleCardPress = (itemId: number) => {
     if (itemId === 1) { 
@@ -1293,59 +1341,52 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
         <ShapeIcon width={24} height={24} color="#4A3880" />
       </View>
       <ScrollView>
-        <View style={[styles.gridContainer, { padding: MARGIN }]}>
+        <View style={[styles.gridContainer, { padding: MARGIN }]}> 
           {menuItems
             .filter(item => isEditMode || item.isVisible)
             .sort((a, b) => a.order - b.order)
-            .map(item => (
-              <Animated.View
-                key={item.id}
-                style={[
-                  styles.gridItem,
-                  {
-                    backgroundColor: 'white',
-                    width: cardWidth,
-                    opacity: isEditMode ? 1 : (item.isVisible ? 1 : 0),
-                    transform: draggedItem === item.id ? [{ scale: 1.05 }] : [],
-                  },
-                ]}
-              >
-                <Pressable
-                  ref={ref => {
-                    if (ref) {
-                      itemRefs.current[item.id] = ref;
-                    }
-                  }}
-                  style={styles.pressableContent}
-                  onPress={() => !isEditMode && handleCardPress(item.id)}
-                  onLongPress={() => handleLongPress(item.id)}
-                  onLayout={(event) => handleItemLayout(item.id, event)}
-                  {...panResponder.panHandlers}
+            .map((item, index) => {
+              const isDragged = draggedId === item.id && isDragging;
+              if (isDragged) return null;
+              return (
+                <View
+                  key={item.id}
+                  ref={el => (gridRefs.current[index] = el as View)}
+                  style={[
+                    styles.gridItem,
+                    { backgroundColor: 'white', width: cardWidth },
+                  ]}
                 >
-                  {isEditMode && (
-                    <Pressable 
-                      style={[
-                        styles.visibilityToggle,
-                        { backgroundColor: item.isVisible ? '#4A3880' : '#32CD32' }
-                      ]}
-                      onPress={() => toggleItemVisibility(item.id)}
-                    >
-                      <Text style={styles.visibilityToggleText}>
-                        {item.isVisible ? 'X' : '+'}
-                      </Text>
-                    </Pressable>
-                  )}
-                  <Image source={item.imageUrl} style={styles.icon} />
-                  <Text style={styles.itemTitle}>{item.title}</Text>
-                </Pressable>
-              </Animated.View>
-            ))}
+                  <Pressable
+                    style={styles.pressableContent}
+                    onPress={() => !isEditMode && handleCardPress(item.id)}
+                    onLongPress={() => setIsEditMode(true)}
+                    disabled={isDragging}
+                  >
+                    {isEditMode && (
+                      <Pressable
+                        style={[
+                          styles.visibilityToggle,
+                          { backgroundColor: item.isVisible ? '#4A3880' : '#32CD32' }
+                        ]}
+                        onPress={() => toggleItemVisibility(item.id)}
+                      >
+                        <Text style={styles.visibilityToggleText}>
+                          {item.isVisible ? 'X' : '+'}
+                        </Text>
+                      </Pressable>
+                    )}
+                    <Image source={item.imageUrl} style={styles.icon} />
+                    <Text style={styles.itemTitle}>{item.title}</Text>
+                  </Pressable>
+                </View>
+              );
+            })}
         </View>
         <View style={styles.favoritesContainer}>
           <BookmarkIcon width={34} height={34} color="#4A3880" />
           <Text style={styles.favoritesText}>{translations.info_section_favorites}</Text>
         </View>
-
         <View style={styles.buttonContainer}>
           <Button
             style={styles.button}
@@ -1357,7 +1398,60 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
           </Button>
         </View>
       </ScrollView>
-      
+      {/* Clon flotante SIEMPRE al final, fuera del ScrollView y de cualquier View que pueda taparlo */}
+      {isDragging && draggedIndex !== null && draggedCardLayout && (
+        (() => {
+          // Debug: log de valores de pan
+          // @ts-ignore
+          console.log('translateX:', pan.x._value, 'translateY:', pan.y._value);
+          return (
+            <Animated.View
+              style={[
+                styles.gridItem,
+                {
+                  backgroundColor: 'red', // debug visual fuerte
+                  borderWidth: 2,
+                  borderColor: 'blue',
+                  width: 200, // debug: tamaño fijo
+                  height: 200,
+                  position: 'absolute',
+                  left: draggedCardLayout.x,
+                  top: draggedCardLayout.y - 100,
+                  zIndex: 9999,
+                  elevation: 9999,
+                  opacity: 0.95,
+                  transform: [
+                    { translateX: pan.x },
+                    { translateY: pan.y },
+                  ],
+                },
+              ]}
+              onStartShouldSetResponder={() => {
+                console.log('🔥 El clon recibió un toque');
+                return true;
+              }}
+              {...panResponder.panHandlers}
+            >
+              <View style={styles.pressableContent}>
+                {isEditMode && (
+                  <View
+                    style={[
+                      styles.visibilityToggle,
+                      { backgroundColor: menuItems[draggedIndex].isVisible ? '#4A3880' : '#32CD32' }
+                    ]}
+                  >
+                    <Text style={styles.visibilityToggleText}>
+                      {menuItems[draggedIndex].isVisible ? 'X' : '+'}
+                    </Text>
+                  </View>
+                )}
+                <Image source={menuItems[draggedIndex].imageUrl} style={styles.icon} />
+                <Text style={styles.itemTitle}>{menuItems[draggedIndex].title}</Text>
+              </View>
+            </Animated.View>
+          );
+        })()
+      )}
     </View>
   );
 };
