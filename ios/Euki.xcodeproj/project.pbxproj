@@ -14,6 +14,8 @@
 		4E3F901E21CB46FDB01F4F5E /* selection.json in Resources */ = {isa = PBXBuildFile; fileRef = CB98F8E082D44D0A9931AB6F /* selection.json */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		842AFF2F2CB814CC005778A6 /* data.db in Resources */ = {isa = PBXBuildFile; fileRef = 842AFF2E2CB814CC005778A6 /* data.db */; };
+		8480E0F22DD55C990046CAAF /* SFProText-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8480E0F02DD55C990046CAAF /* SFProText-Medium.ttf */; };
+		8480E0F32DD55C990046CAAF /* SFProText-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8480E0F12DD55C990046CAAF /* SFProText-Regular.ttf */; };
 		93DFC070138F43A7892B0531 /* icomoon.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 39CDA2055EE64E5085FC2952 /* icomoon.ttf */; };
 		B65519447B548ABB492194A3 /* libPods-Euki-EukiTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 7DA3ED7138A85CA3DC259E68 /* libPods-Euki-EukiTests.a */; };
 		E9EA2FA72F12F61ABE90D77E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E9F15880A4725E7DC3C9DBFA /* PrivacyInfo.xcprivacy */; };
@@ -47,6 +49,8 @@
 		7DA3ED7138A85CA3DC259E68 /* libPods-Euki-EukiTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Euki-EukiTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = Euki/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		842AFF2E2CB814CC005778A6 /* data.db */ = {isa = PBXFileReference; lastKnownFileType = file; path = data.db; sourceTree = "<group>"; };
+		8480E0F02DD55C990046CAAF /* SFProText-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "SFProText-Medium.ttf"; path = "../src/assets/fonts/SFProText-Medium.ttf"; sourceTree = "<group>"; };
+		8480E0F12DD55C990046CAAF /* SFProText-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "SFProText-Regular.ttf"; path = "../src/assets/fonts/SFProText-Regular.ttf"; sourceTree = "<group>"; };
 		88344C39EF42EAA73649AD2E /* Pods-Euki-EukiTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Euki-EukiTests.release.xcconfig"; path = "Target Support Files/Pods-Euki-EukiTests/Pods-Euki-EukiTests.release.xcconfig"; sourceTree = "<group>"; };
 		A95D90C0855D5374870DCA4D /* Pods-Euki-EukiTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Euki-EukiTests.debug.xcconfig"; path = "Target Support Files/Pods-Euki-EukiTests/Pods-Euki-EukiTests.debug.xcconfig"; sourceTree = "<group>"; };
 		B6DCB60AB85ACB9811509D7D /* Pods-Euki.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Euki.debug.xcconfig"; path = "Target Support Files/Pods-Euki/Pods-Euki.debug.xcconfig"; sourceTree = "<group>"; };
@@ -127,6 +131,8 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				8480E0F02DD55C990046CAAF /* SFProText-Medium.ttf */,
+				8480E0F12DD55C990046CAAF /* SFProText-Regular.ttf */,
 				842AFF2E2CB814CC005778A6 /* data.db */,
 				13B07FAE1A68108700A75B9A /* Euki */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
@@ -263,6 +269,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8480E0F22DD55C990046CAAF /* SFProText-Medium.ttf in Resources */,
+				8480E0F32DD55C990046CAAF /* SFProText-Regular.ttf in Resources */,
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				93DFC070138F43A7892B0531 /* icomoon.ttf in Resources */,
@@ -610,10 +618,7 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
@@ -685,10 +690,7 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;

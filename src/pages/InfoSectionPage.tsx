@@ -1,4 +1,4 @@
-import { FC, useEffect, useContext, useState, useRef } from 'react';
+import { FC, useEffect, useContext, useState, useRef, useMemo } from 'react';
 import {
   Dimensions,
   Pressable,
@@ -13,6 +13,10 @@ import {
   GestureResponderEvent,
   LayoutAnimation,
   UIManager,
+  NativeSyntheticEvent,
+  NativeTouchEvent,
+  PanResponderGestureState,
+  NativeScrollEvent,
 } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -38,6 +42,10 @@ interface MenuItem {
   color: string;
   isVisible: boolean;
   order: number;
+  position?: Animated.ValueXY;
+  route?: string;
+  routeParams?: any;
+  content?: string;
 }
 
 const MENU_ITEMS_KEY = 'euky-menu-items';
@@ -58,7 +66,7 @@ async function loadMenuItemsFromStorage() {
   return null;
 }
 
-async function saveMenuItemsToStorage(items) {
+async function saveMenuItemsToStorage(items: MenuItem[]) {
   try {
     await AsyncStorage.setItem(MENU_ITEMS_KEY, JSON.stringify(items));
     console.log('GUARDADO EN STORAGE:', items);
@@ -67,7 +75,7 @@ async function saveMenuItemsToStorage(items) {
   }
 }
 
-function restoreImageUrl(item) {
+function restoreImageUrl(item: MenuItem): MenuItem {
   switch (item.id) {
     case 1:
       return { ...item, imageUrl: require('@/assets/images/menstruacionIcon.png') };
@@ -88,186 +96,436 @@ function restoreImageUrl(item) {
   }
 }
 
+interface GestureState {
+  dx: number;
+  dy: number;
+}
+
+interface Position {
+  x: number;
+  y: number;
+}
+
+interface Positions {
+  [key: number]: Position;
+}
+
 const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
   const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
   const { translations } = useContext(LocalizationContext);
   const [isEditMode, setIsEditMode] = useState(false);
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [draggingIndex, setDraggingIndex] = useState<number | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [draggedId, setDraggedId] = useState<number | null>(null);
+  const [draggedCardLayout, setDraggedCardLayout] = useState<Position | null>(null);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [positions, setPositions] = useState<Positions>({});
+  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollY = useRef(new Animated.Value(0)).current;
+  const itemRefs = useRef<View[]>([]);
+  const gridRefs = useRef<View[]>([]);
+  const pan = useRef(new Animated.ValueXY()).current;
+  const isInitializedRef = useRef(false);
+  const menuItemsRef = useRef<MenuItem[]>([]);
+  const isLoadingRef = useRef(true);
+  const scrollEnabled = useRef(true);
+  const [autoScrolling, setAutoScrolling] = useState(false);
+  const [scrollOffset, setScrollOffset] = useState(0);
+  const cardHeight = 205; // Altura de la tarjeta
+  const scrollThreshold = 60; // Zona de auto-scroll
 
-  // Cargar al montar
-  useEffect(() => {
-    (async () => {
-      const loaded = await loadMenuItemsFromStorage();
-      if (loaded) {
-        setMenuItems(loaded.map(restoreImageUrl));
-      } else {
-        // Si no hay nada en storage, usar los items por defecto
-        setMenuItems([
-          {
-            id: 1,
-            title: translations.info_section_menstruation,
-            imageUrl: require('@/assets/images/menstruacionIcon.png'),
-            color: '#FF6347',
-            isVisible: true,
-            order: 1,
-          },
-          {
-            id: 2,
-            title: translations.info_section_abortion,
-            imageUrl: require('@/assets/images/abortionIcon.png'),
-            color: '#90EE90',
-            isVisible: true,
-            order: 2,
-          },
-          {
-            id: 3,
-            title: translations.info_section_contraceptives,
-            imageUrl: require('@/assets/images/contraceptionIcon.png'),
-            color: '#4682B4',
-            isVisible: true,
-            order: 3,
-          },
-          {
-            id: 4,
-            title: translations.info_section_stis,
-            imageUrl: require('@/assets/images/stisIcon.png'),
-            color: '#32CD32',
-            isVisible: true,
-            order: 4,
-          },
-          {
-            id: 5,
-            title: translations.info_section_sexuality,
-            imageUrl: require('@/assets/images/sexualityIcon.png'),
-            color: '#FFD700',
-            isVisible: true,
-            order: 5,
-          },
-          {
-            id: 6,
-            title: translations.info_section_pregnancy,
-            imageUrl: require('@/assets/images/pregnancyIcon.png'),
-            color: '#1E90FF',
-            isVisible: true,
-            order: 6,
-          },
-          {
-            id: 7,
-            title: translations.info_section_miscarriage,
-            imageUrl: require('@/assets/images/miscarriageIcon.png'),
-            color: '#32CD32',
-            isVisible: true,
-            order: 7,
-          },
-        ]);
-      }
-    })();
+  // Calcular dimensiones de la cuadrícula
+  const layout = useMemo(() => {
+    const MARGIN = 12;
+    const CARDS_PER_ROW = 2;
+    const screenWidth = Dimensions.get('window').width;
+    const cardWidth = (screenWidth - MARGIN * (CARDS_PER_ROW + 1)) / CARDS_PER_ROW;
+    return { MARGIN, CARDS_PER_ROW, screenWidth, cardWidth };
   }, []);
 
-  // Guardar cada vez que cambian
+  // Mantener las refs actualizadas
   useEffect(() => {
-    if (menuItems.length > 0) {
-      saveMenuItemsToStorage(menuItems);
-    }
+    menuItemsRef.current = menuItems;
   }, [menuItems]);
 
-  // PanResponder global para drag and drop
-  const pan = useRef(new Animated.ValueXY()).current;
-  const [draggedCardLayout, setDraggedCardLayout] = useState<{ x: number; y: number } | null>(null);
-  const [draggedId, setDraggedId] = useState<number | null>(null);
-  const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [isDragging, setIsDragging] = useState(false);
-  const gridRefs = useRef<(View | null)[]>([]);
+  useEffect(() => {
+    isLoadingRef.current = isLoading;
+  }, [isLoading]);
 
-  const panResponder = useRef(
+  // Mantener el offset de scroll actualizado
+  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    setScrollOffset(event.nativeEvent.contentOffset.y);
+  };
+
+  const panResponder = useMemo(() => 
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
-      onPanResponderGrant: (evt, gestureState) => {
-        console.log('🟣 onPanResponderGrant fired');
-        // Detecta qué tarjeta se está tocando
+      onMoveShouldSetPanResponder: (_, gestureState) => {
+        return Math.abs(gestureState.dx) > 2 || Math.abs(gestureState.dy) > 2;
+      },
+      onPanResponderGrant: (evt) => {
+        if (isLoading || menuItems.length === 0) return;
+
         const { pageX, pageY } = evt.nativeEvent;
-        const idx = gridRefs.current.findIndex(ref => {
-          if (!ref) return false;
-          let found = false;
-          ref.measureInWindow((x, y, w, h) => {
-            if (
-              pageX > x &&
-              pageX < x + w &&
-              pageY > y &&
-              pageY < y + h
-            ) {
-              found = true;
+        console.log('🟢 Inicio drag:', { pageX, pageY, scrollOffset });
+        
+        gridRefs.current.forEach((ref, index) => {
+          if (!ref) return;
+          
+          ref.measureInWindow((x, y, width, height) => {
+            const isInBounds = 
+              pageX >= x && 
+              pageX <= x + width && 
+              pageY >= y && 
+              pageY <= y + height;
+
+            if (isInBounds) {
+              console.log('🎯 Tarjeta encontrada:', { index, x, y, width, height });
+              setDraggingIndex(index);
+              setIsDragging(true);
+              pan.setValue({ x: 0, y: 0 });
             }
           });
-          return found;
         });
-        if (idx !== -1) {
-          setDraggedIndex(idx);
-          setDraggedId(menuItems[idx].id);
-          setIsDragging(true);
-          gridRefs.current[idx]?.measureInWindow((x, y, width, height) => {
-            setDraggedCardLayout({ x, y });
-            pan.setValue({ x: 0, y: 0 });
-          });
-        }
       },
-      onPanResponderMove: Animated.event([
-        null,
-        { dx: pan.x, dy: pan.y },
-      ], {
-        useNativeDriver: false,
-        listener: (evt, gestureState) => {
-          console.log('🟡 dragging', gestureState.dx, gestureState.dy);
-          // Detectar colisión
-          if (isDragging && draggedCardLayout && draggedIndex !== null) {
-            const draggedAbsX = (draggedCardLayout?.x ?? 0) + pan.x._value + cardWidth / 2;
-            const draggedAbsY = (draggedCardLayout?.y ?? 0) + pan.y._value + 100;
-            gridRefs.current.forEach((ref, idx) => {
-              if (ref && idx !== draggedIndex) {
-                ref.measureInWindow((rx, ry, rw, rh) => {
-                  if (
-                    draggedAbsX > rx &&
-                    draggedAbsX < rx + rw &&
-                    draggedAbsY > ry &&
-                    draggedAbsY < ry + rh
-                  ) {
-                    if (hoveredIndex !== idx) {
-                      setHoveredIndex(idx);
-                    }
-                  }
-                });
-              }
+      onPanResponderMove: (evt, gestureState) => {
+        if (!isDragging || draggingIndex === null) return;
+
+        const { pageX, pageY } = evt.nativeEvent;
+        console.log('🔄 Moviendo:', { 
+          dx: gestureState.dx, 
+          dy: gestureState.dy,
+          pageX,
+          pageY,
+          scrollOffset
+        });
+
+        pan.setValue({
+          x: gestureState.dx,
+          y: gestureState.dy
+        });
+
+        const windowHeight = Dimensions.get('window').height;
+
+        // Manejo de auto-scroll mejorado
+        if (pageY < scrollThreshold) {
+          if (scrollViewRef.current && scrollOffset > 0) {
+            const newOffset = Math.max(0, scrollOffset - 5);
+            scrollViewRef.current.scrollTo({ y: newOffset, animated: false });
+            setScrollOffset(newOffset);
+            
+            // Ajustar la posición del pan para compensar el scroll
+            pan.setValue({
+              x: gestureState.dx,
+              y: gestureState.dy + (scrollOffset - newOffset)
+            });
+          }
+        } else if (pageY > windowHeight - scrollThreshold) {
+          if (scrollViewRef.current) {
+            const newOffset = scrollOffset + 5;
+            scrollViewRef.current.scrollTo({ y: newOffset, animated: false });
+            setScrollOffset(newOffset);
+            
+            // Ajustar la posición del pan para compensar el scroll
+            pan.setValue({
+              x: gestureState.dx,
+              y: gestureState.dy - (newOffset - scrollOffset)
             });
           }
         }
-      }),
-      onPanResponderRelease: () => {
-        if (
-          hoveredIndex !== null &&
-          draggedIndex !== null &&
-          hoveredIndex !== draggedIndex
-        ) {
-          LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-          setMenuItems(prev => {
-            const newArr = [...prev];
-            const [removed] = newArr.splice(draggedIndex, 1);
-            newArr.splice(hoveredIndex, 0, removed);
-            return newArr;
+
+        // Detección de colisiones mejorada
+        let closestCard = {
+          index: -1,
+          distance: Infinity
+        };
+
+        gridRefs.current.forEach((ref, index) => {
+          if (!ref || index === draggingIndex) return;
+
+          ref.measureInWindow((x, y, width, height) => {
+            const cardCenterX = x + width / 2;
+            const cardCenterY = y + height / 2;
+            const draggedCenterX = pageX;
+            const draggedCenterY = pageY;
+
+            // Calcular distancia entre centros
+            const distance = Math.sqrt(
+              Math.pow(cardCenterX - draggedCenterX, 2) +
+              Math.pow(cardCenterY - draggedCenterY, 2)
+            );
+
+            const isOverlapping = 
+              pageX >= x && 
+              pageX <= x + width && 
+              pageY >= y && 
+              pageY <= y + height;
+
+            if (isOverlapping && distance < closestCard.distance) {
+              closestCard = { index, distance };
+            }
           });
+        });
+
+        if (closestCard.index !== -1 && closestCard.index !== hoveredIndex) {
+          console.log('🎯 Nueva tarjeta más cercana:', closestCard);
+          setHoveredIndex(closestCard.index);
         }
+      },
+      onPanResponderTerminate: () => {
+        console.log('🛑 Drag interrumpido, restaurando posición');
+        // Restaurar a posición original con animación
         Animated.spring(pan, {
           toValue: { x: 0, y: 0 },
           useNativeDriver: false,
-        }).start();
-        setIsDragging(false);
-        setDraggedId(null);
-        setDraggedIndex(null);
-        setHoveredIndex(null);
-        setDraggedCardLayout(null);
+          friction: 7,
+          tension: 70
+        }).start(() => {
+          setIsDragging(false);
+          setDraggingIndex(null);
+          setHoveredIndex(null);
+        });
       },
-    })
-  ).current;
+      onPanResponderRelease: (evt, gestureState) => {
+        const { pageX, pageY } = evt.nativeEvent;
+        console.log('👆 Soltando tarjeta:', { 
+          draggingIndex, 
+          finalPosition: { pageX, pageY },
+          gestureState
+        });
+
+        if (draggingIndex === null) return;
+
+        // Encontrar la posición final más cercana
+        let closestIndex = draggingIndex;
+        let minDistance = Infinity;
+        let finalPosition = null;
+
+        const promises = gridRefs.current.map((ref, index) => {
+          return new Promise<void>(resolve => {
+            if (!ref || index === draggingIndex) {
+              resolve();
+              return;
+            }
+
+            ref.measureInWindow((x, y, width, height) => {
+              const cardCenterX = x + width / 2;
+              const cardCenterY = y + height / 2;
+              const distance = Math.sqrt(
+                Math.pow(cardCenterX - pageX, 2) +
+                Math.pow(cardCenterY - pageY, 2)
+              );
+
+              console.log('📏 Distancia a tarjeta:', { index, distance, x, y });
+
+              if (distance < minDistance) {
+                minDistance = distance;
+                closestIndex = index;
+                finalPosition = { x, y };
+              }
+              resolve();
+            });
+          });
+        });
+
+        Promise.all(promises).then(() => {
+          console.log('🎯 Posición final más cercana:', { closestIndex, minDistance, finalPosition });
+
+          if (finalPosition && closestIndex !== draggingIndex) {
+            // Actualizar el orden de los items
+            setMenuItems(prev => {
+              const newArr = [...prev];
+              const [removed] = newArr.splice(draggingIndex, 1);
+              newArr.splice(closestIndex, 0, removed);
+              
+              // Actualizar órdenes
+              const updated = newArr.map((item, index) => ({
+                ...item,
+                order: index + 1
+              }));
+
+              // Guardar en storage
+              saveMenuItemsToStorage(updated);
+              
+              return updated;
+            });
+
+            // Animar a la posición final
+            const startX = pageX - gestureState.dx;
+            const startY = pageY - gestureState.dy;
+            const dx = finalPosition.x - startX;
+            const dy = finalPosition.y - startY;
+
+            console.log('📍 Animando desde-hasta:', { 
+              start: { x: startX, y: startY },
+              end: finalPosition,
+              delta: { dx, dy }
+            });
+
+            Animated.spring(pan, {
+              toValue: { x: dx, y: dy },
+              useNativeDriver: false,
+              friction: 7,
+              tension: 70,
+              restSpeedThreshold: 2,
+              restDisplacementThreshold: 2
+            }).start(() => {
+              pan.setValue({ x: 0, y: 0 });
+              console.log('✅ Animación completada');
+            });
+          } else {
+            // Volver a la posición original con animación
+            Animated.spring(pan, {
+              toValue: { x: 0, y: 0 },
+              useNativeDriver: false,
+              friction: 7,
+              tension: 70
+            }).start();
+          }
+
+          // Resetear estados
+          setIsDragging(false);
+          setDraggingIndex(null);
+          setHoveredIndex(null);
+        });
+      }
+    }), [isDragging, draggingIndex, hoveredIndex, scrollOffset, isLoading, menuItems]);
+
+  // Cargar al montar
+  useEffect(() => {
+    const initializeItems = async () => {
+      if (isInitializedRef.current) return;
+      
+      try {
+        console.log('🔄 Iniciando carga de items...');
+        const loaded = await loadMenuItemsFromStorage();
+        
+        if (loaded) {
+          console.log('📥 Cargando items:', loaded.length);
+          const restoredItems = loaded.map(restoreImageUrl);
+          console.log('🔄 Items restaurados:', restoredItems.length);
+          setMenuItems(restoredItems);
+          setIsLoading(false);
+        } else {
+          console.log('⚠️ No hay items guardados, usando defaults');
+          const defaultItems = [
+            {
+              id: 1,
+              title: translations.info_section_menstruation,
+              imageUrl: require('@/assets/images/menstruacionIcon.png'),
+              color: '#FF6347',
+              isVisible: true,
+              order: 1,
+            },
+            {
+              id: 2,
+              title: translations.info_section_abortion,
+              imageUrl: require('@/assets/images/abortionIcon.png'),
+              color: '#90EE90',
+              isVisible: true,
+              order: 2,
+            },
+            {
+              id: 3,
+              title: translations.info_section_contraceptives,
+              imageUrl: require('@/assets/images/contraceptionIcon.png'),
+              color: '#4682B4',
+              isVisible: true,
+              order: 3,
+            },
+            {
+              id: 4,
+              title: translations.info_section_stis,
+              imageUrl: require('@/assets/images/stisIcon.png'),
+              color: '#32CD32',
+              isVisible: true,
+              order: 4,
+            },
+            {
+              id: 5,
+              title: translations.info_section_sexuality,
+              imageUrl: require('@/assets/images/sexualityIcon.png'),
+              color: '#FFD700',
+              isVisible: true,
+              order: 5,
+            },
+            {
+              id: 6,
+              title: translations.info_section_pregnancy,
+              imageUrl: require('@/assets/images/pregnancyIcon.png'),
+              color: '#1E90FF',
+              isVisible: true,
+              order: 6,
+            },
+            {
+              id: 7,
+              title: translations.info_section_miscarriage,
+              imageUrl: require('@/assets/images/miscarriageIcon.png'),
+              color: '#32CD32',
+              isVisible: true,
+              order: 7,
+            },
+          ];
+          setMenuItems(defaultItems);
+          setIsLoading(false);
+        }
+        
+        isInitializedRef.current = true;
+      } catch (error) {
+        console.error('❌ Error cargando items:', error);
+        setIsLoading(false);
+      }
+    };
+
+    initializeItems();
+  }, []);
+
+  // Efecto para monitorear cambios en el estado
+  useEffect(() => {
+    console.log('🔍 Estado actualizado:', {
+      itemsCount: menuItems.length,
+      isLoading,
+      isDragging,
+      draggingIndex,
+      isInitialized: isInitializedRef.current
+    });
+  }, [menuItems, isLoading, isDragging, draggingIndex]);
+
+  // Inicializar las posiciones cuando los items cambian
+  useEffect(() => {
+    if (menuItems.length > 0) {
+      // Inicializar posiciones vacías para cada item
+      const initialPositions: Positions = {};
+      menuItems.forEach((_, index) => {
+        initialPositions[index] = { x: 0, y: 0 };
+      });
+      setPositions(initialPositions);
+    }
+  }, [menuItems]);
+
+  const getIndexFromYPosition = (y: number): number => {
+    const itemHeight = 205; // Altura de tu tarjeta
+    const scrollOffset = (scrollY as any)._value;
+    const touchY = y - scrollOffset;
+    const index = Math.floor(touchY / itemHeight);
+    return index >= 0 && index < menuItems.length ? index : -1;
+  };
+
+  const swapItems = (fromIndex: number, toIndex: number) => {
+    const newItems = [...menuItems];
+    const item = newItems[fromIndex];
+    newItems.splice(fromIndex, 1);
+    newItems.splice(toIndex, 0, item);
+    
+    // Actualizar órdenes
+    newItems.forEach((item, index) => {
+      item.order = index + 1;
+    });
+    
+    setMenuItems(newItems);
+  };
 
   const toggleItemVisibility = (itemId: number) => {
     // Configurar la animación
@@ -341,11 +599,6 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
     setIsEditMode(!isEditMode);
   };
 
-  const MARGIN = 12;
-  const CARDS_PER_ROW = 2;
-  const screenWidth = Dimensions.get('window').width;
-  const cardWidth = (screenWidth - MARGIN * (CARDS_PER_ROW + 1)) / CARDS_PER_ROW;
-
   useFocusEffect(
     React.useCallback(() => {
       if (NativeModules.EukiNavigation) {
@@ -365,13 +618,6 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
       UIManager.setLayoutAnimationEnabledExperimental(true);
     }
   }, []);
-
-  // Fuerza offset inicial al empezar a arrastrar
-  useEffect(() => {
-    if (isDragging) {
-      pan.setValue({ x: 50, y: 50 }); // debug: mueve el clon al arrancar
-    }
-  }, [isDragging]);
 
   const handleCardPress = (itemId: number) => {
     if (itemId === 1) { 
@@ -1340,28 +1586,40 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
         <View style={styles.logo}></View>
         <ShapeIcon width={24} height={24} color="#4A3880" />
       </View>
-      <ScrollView>
-        <View style={[styles.gridContainer, { padding: MARGIN }]}> 
+      <ScrollView
+        ref={scrollViewRef}
+        scrollEventThrottle={16}
+        onScroll={handleScroll}
+        scrollEnabled={!isDragging}
+      >
+        <View style={[styles.gridContainer, { padding: layout.MARGIN }]}> 
           {menuItems
             .filter(item => isEditMode || item.isVisible)
-            .sort((a, b) => a.order - b.order)
             .map((item, index) => {
-              const isDragged = draggedId === item.id && isDragging;
-              if (isDragged) return null;
+              const isBeingDragged = index === draggingIndex;
+              
               return (
-                <View
+                <Animated.View
                   key={item.id}
-                  ref={el => (gridRefs.current[index] = el as View)}
+                  ref={ref => {
+                    gridRefs.current[index] = ref as View;
+                  }}
                   style={[
                     styles.gridItem,
-                    { backgroundColor: 'white', width: cardWidth },
+                    {
+                      backgroundColor: 'white',
+                      width: layout.cardWidth,
+                      transform: isBeingDragged ? pan.getTranslateTransform() : [],
+                      zIndex: isBeingDragged ? 999 : 1,
+                      elevation: isBeingDragged ? 5 : 1,
+                    }
                   ]}
+                  {...(isEditMode ? panResponder.panHandlers : {})}
                 >
                   <Pressable
                     style={styles.pressableContent}
                     onPress={() => !isEditMode && handleCardPress(item.id)}
                     onLongPress={() => setIsEditMode(true)}
-                    disabled={isDragging}
                   >
                     {isEditMode && (
                       <Pressable
@@ -1379,7 +1637,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
                     <Image source={item.imageUrl} style={styles.icon} />
                     <Text style={styles.itemTitle}>{item.title}</Text>
                   </Pressable>
-                </View>
+                </Animated.View>
               );
             })}
         </View>
@@ -1398,60 +1656,6 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
           </Button>
         </View>
       </ScrollView>
-      {/* Clon flotante SIEMPRE al final, fuera del ScrollView y de cualquier View que pueda taparlo */}
-      {isDragging && draggedIndex !== null && draggedCardLayout && (
-        (() => {
-          // Debug: log de valores de pan
-          // @ts-ignore
-          console.log('translateX:', pan.x._value, 'translateY:', pan.y._value);
-          return (
-            <Animated.View
-              style={[
-                styles.gridItem,
-                {
-                  backgroundColor: 'red', // debug visual fuerte
-                  borderWidth: 2,
-                  borderColor: 'blue',
-                  width: 200, // debug: tamaño fijo
-                  height: 200,
-                  position: 'absolute',
-                  left: draggedCardLayout.x,
-                  top: draggedCardLayout.y - 100,
-                  zIndex: 9999,
-                  elevation: 9999,
-                  opacity: 0.95,
-                  transform: [
-                    { translateX: pan.x },
-                    { translateY: pan.y },
-                  ],
-                },
-              ]}
-              onStartShouldSetResponder={() => {
-                console.log('🔥 El clon recibió un toque');
-                return true;
-              }}
-              {...panResponder.panHandlers}
-            >
-              <View style={styles.pressableContent}>
-                {isEditMode && (
-                  <View
-                    style={[
-                      styles.visibilityToggle,
-                      { backgroundColor: menuItems[draggedIndex].isVisible ? '#4A3880' : '#32CD32' }
-                    ]}
-                  >
-                    <Text style={styles.visibilityToggleText}>
-                      {menuItems[draggedIndex].isVisible ? 'X' : '+'}
-                    </Text>
-                  </View>
-                )}
-                <Image source={menuItems[draggedIndex].imageUrl} style={styles.icon} />
-                <Text style={styles.itemTitle}>{menuItems[draggedIndex].title}</Text>
-              </View>
-            </Animated.View>
-          );
-        })()
-      )}
     </View>
   );
 };
