@@ -56,12 +56,11 @@ async function loadMenuItemsFromStorage() {
     if (stored) {
       const parsed = JSON.parse(stored);
       if (Array.isArray(parsed)) {
-        console.log('CARGADO DE STORAGE:', parsed);
         return parsed;
       }
     }
   } catch (e) {
-    console.error('Error leyendo menuItems del storage', e);
+    // Mantener el error silencioso
   }
   return null;
 }
@@ -69,9 +68,8 @@ async function loadMenuItemsFromStorage() {
 async function saveMenuItemsToStorage(items: MenuItem[]) {
   try {
     await AsyncStorage.setItem(MENU_ITEMS_KEY, JSON.stringify(items));
-    console.log('GUARDADO EN STORAGE:', items);
   } catch (e) {
-    console.error('Error guardando menuItems en storage', e);
+    // Mantener el error silencioso
   }
 }
 
@@ -141,6 +139,12 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
   const autoScrollInterval = useRef<NodeJS.Timeout | null>(null);
   const lastCollisionCheck = useRef<number | null>(null);
   const [accumulatedOffset, setAccumulatedOffset] = useState({ x: 0, y: 0 });
+  const [clonedCard, setClonedCard] = useState<{
+    index: number;
+    position: { x: number; y: number };
+    size: { width: number; height: number };
+    touchOffset: { x: number; y: number };
+  } | null>(null);
 
   // Calcular dimensiones de la cuadrícula
   const layout = useMemo(() => {
@@ -237,11 +241,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
       onPanResponderGrant: (evt, gestureState) => {
         if (isLoading || menuItems.length === 0) return;
 
-        evt.persist();
         const { pageX, pageY } = evt.nativeEvent;
-        
-        // Resetear el offset acumulado al inicio del arrastre
-        setAccumulatedOffset({ x: 0, y: 0 });
         
         gridRefs.current.forEach((ref, index) => {
           if (!ref) return;
@@ -259,66 +259,47 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             if (isInBounds) {
               setDraggingIndex(index);
               setIsDragging(true);
-              pan.setValue({ x: 0, y: 0 });
-              pan.setOffset({ x: 0, y: 0 });
+              
+              // Calcular el offset desde el centro de la tarjeta
+              const centerOffsetX = pageX - (x + width / 2);
+              const centerOffsetY = pageY - (y + height / 2);
+              
+              setClonedCard({
+                index,
+                position: { x, y },
+                size: { width, height },
+                touchOffset: { x: centerOffsetX, y: centerOffsetY }
+              });
             }
           });
         });
       },
       onPanResponderMove: (evt, gestureState) => {
-        if (!isDragging || draggingIndex === null || !scrollViewRef.current) return;
+        if (!isDragging || draggingIndex === null || !scrollViewRef.current || !clonedCard) return;
 
-        const { dx, dy, moveX, moveY } = gestureState;
-        const windowHeight = Dimensions.get('window').height;
-        const EDGE_THRESHOLD = 120;
-        const SCROLL_STEP = 15; // Reducimos un poco la velocidad del scroll
-        const SCROLL_COMPENSATION = 0.5; // Factor de compensación para suavizar el movimiento
-
-        // Actualizar el offset acumulado con el movimiento del gesto
-        const newOffset = {
-          x: accumulatedOffset.x + dx,
-          y: accumulatedOffset.y + dy
+        const { moveX, moveY } = gestureState;
+        
+        // Calcular la nueva posición manteniendo el offset desde el centro
+        const newPosition = {
+          x: moveX - clonedCard.size.width / 2 - clonedCard.touchOffset.x,
+          y: (moveY - clonedCard.size.height / 2 - clonedCard.touchOffset.y) - 60
         };
+
+        setClonedCard(prev => ({
+          ...prev!,
+          position: newPosition
+        }));
 
         // Hacer scroll cuando la tarjeta se acerca a los bordes
-        if (moveY < EDGE_THRESHOLD) {
-          // Scroll hacia arriba
-          const newScrollOffset = Math.max(0, scrollOffset - SCROLL_STEP);
+        if (moveY < scrollThreshold) {
+          const newScrollOffset = Math.max(0, scrollOffset - 15);
           scrollViewRef.current.scrollTo({ y: newScrollOffset, animated: false });
-          
-          // Compensamos el scroll de forma más suave
-          const scrollDelta = (newScrollOffset - scrollOffset) * SCROLL_COMPENSATION;
-          newOffset.y = accumulatedOffset.y + dy + scrollDelta;
-          
           setScrollOffset(newScrollOffset);
-          setAccumulatedOffset(newOffset);
-        } else if (moveY > windowHeight - EDGE_THRESHOLD) {
-          // Scroll hacia abajo
-          const newScrollOffset = scrollOffset + SCROLL_STEP;
+        } else if (moveY > Dimensions.get('window').height - scrollThreshold) {
+          const newScrollOffset = scrollOffset + 15;
           scrollViewRef.current.scrollTo({ y: newScrollOffset, animated: false });
-          
-          // Compensamos el scroll de forma más suave
-          const scrollDelta = (newScrollOffset - scrollOffset) * SCROLL_COMPENSATION;
-          newOffset.y = accumulatedOffset.y + dy + scrollDelta;
-          
           setScrollOffset(newScrollOffset);
-          setAccumulatedOffset(newOffset);
-        } else {
-          // Fuera de las zonas de scroll, actualizamos normalmente
-          setAccumulatedOffset(newOffset);
         }
-
-        // Actualizar posición del pan usando el offset acumulado
-        pan.setValue({
-          x: newOffset.x,
-          y: newOffset.y
-        });
-
-        // Detección de colisiones optimizada
-        let closestCard = {
-          index: -1,
-          distance: Infinity
-        };
 
         // Solo detectar colisiones cada 100ms
         if (!lastCollisionCheck.current || Date.now() - lastCollisionCheck.current > 100) {
@@ -329,109 +310,53 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             if (!item?.isVisible) return;
 
             ref.measureInWindow((x, y, width, height) => {
-              const cardCenterX = x + width / 2;
-              const cardCenterY = y + height / 2;
-              const draggedCenterX = moveX;
-              const draggedCenterY = moveY;
-
-              const distance = Math.sqrt(
-                Math.pow(cardCenterX - draggedCenterX, 2) +
-                Math.pow(cardCenterY - draggedCenterY, 2)
-              );
-
+              const centerX = moveX;
+              const centerY = moveY;
+              
+              // Requerimos que el centro de la tarjeta arrastrada esté más adentro de la zona de la tarjeta objetivo
+              const OVERLAP_THRESHOLD = 0.15; // Reducimos a 15% para hacer más flexible el intercambio
+              const horizontalOverlap = Math.min(x + width - centerX, centerX - x) / width;
+              const verticalOverlap = Math.min(y + height - centerY, centerY - y) / height;
+              
               const isOverlapping = 
-                draggedCenterX >= x && 
-                draggedCenterX <= x + width && 
-                draggedCenterY >= y && 
-                draggedCenterY <= y + height;
+                centerX >= x + (width * OVERLAP_THRESHOLD) && 
+                centerX <= x + width - (width * OVERLAP_THRESHOLD) && 
+                centerY >= y + (height * OVERLAP_THRESHOLD) && 
+                centerY <= y + height - (height * OVERLAP_THRESHOLD);
 
-              if (isOverlapping && distance < closestCard.distance) {
-                closestCard = { index, distance };
+              if (isOverlapping && index !== draggingIndex) {
+                LayoutAnimation.configureNext({
+                  duration: 400,
+                  update: {
+                    type: LayoutAnimation.Types.easeInEaseOut,
+                    property: LayoutAnimation.Properties.scaleXY
+                  }
+                });
+
+                setMenuItems(prev => {
+                  const newArr = [...prev];
+                  const [removed] = newArr.splice(draggingIndex, 1);
+                  newArr.splice(index, 0, removed);
+                  return newArr.map((item, idx) => ({
+                    ...item,
+                    order: idx + 1
+                  }));
+                });
+
+                setDraggingIndex(index);
               }
             });
           });
-
-          if (closestCard.index !== -1 && closestCard.index !== hoveredIndex) {
-            setHoveredIndex(closestCard.index);
-          }
 
           lastCollisionCheck.current = Date.now();
         }
       },
-      onPanResponderRelease: (evt, gestureState) => {
-        if (!isDragging || draggingIndex === null) {
-          pan.setValue({ x: 0, y: 0 });
-          setIsDragging(false);
-          setDraggingIndex(null);
-          setHoveredIndex(null);
-          setAccumulatedOffset({ x: 0, y: 0 });
-          return;
-        }
-
-        const { moveX, moveY } = gestureState;
-
-        // Encontrar la posición final más cercana
-        let closestIndex = draggingIndex;
-        let minDistance = Infinity;
-
-        const promises = gridRefs.current.map((ref, index) => {
-          return new Promise<void>(resolve => {
-            if (!ref || index === draggingIndex) {
-              resolve();
-              return;
-            }
-
-            const item = menuItems[index];
-            if (!item?.isVisible) {
-              resolve();
-              return;
-            }
-
-            ref.measureInWindow((x, y, width, height) => {
-              const cardCenterX = x + width / 2;
-              const cardCenterY = y + height / 2;
-              
-              // Ajustar las coordenadas del punto de soltar por el scroll
-              const adjustedMoveY = moveY + scrollOffset;
-              
-              const distance = Math.sqrt(
-                Math.pow(cardCenterX - moveX, 2) +
-                Math.pow(cardCenterY - adjustedMoveY, 2)
-              );
-
-              if (distance < minDistance) {
-                minDistance = distance;
-                closestIndex = index;
-              }
-              resolve();
-            });
-          });
-        });
-
-        Promise.all(promises).then(() => {
-          if (closestIndex !== draggingIndex) {
-            setMenuItems(prev => {
-              const newArr = [...prev];
-              const [removed] = newArr.splice(draggingIndex, 1);
-              newArr.splice(closestIndex, 0, removed);
-              
-              const updated = newArr.map((item, index) => ({
-                ...item,
-                order: index + 1
-              }));
-
-              saveMenuItemsToStorage(updated);
-              return updated;
-            });
-          }
-
-          pan.setValue({ x: 0, y: 0 });
-          setIsDragging(false);
-          setDraggingIndex(null);
-          setHoveredIndex(null);
-        });
+      onPanResponderRelease: () => {
+        setIsDragging(false);
+        setDraggingIndex(null);
+        setClonedCard(null);
       }
-    }), [isDragging, draggingIndex, hoveredIndex, scrollOffset, isLoading, menuItems, accumulatedOffset]);
+    }), [isDragging, draggingIndex, menuItems, isLoading, clonedCard]);
 
   // Cargar al montar
   useEffect(() => {
@@ -439,17 +364,13 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
       if (isInitializedRef.current) return;
       
       try {
-        console.log('🔄 Iniciando carga de items...');
         const loaded = await loadMenuItemsFromStorage();
         
         if (loaded) {
-          console.log('📥 Cargando items:', loaded.length);
           const restoredItems = loaded.map(restoreImageUrl);
-          console.log('🔄 Items restaurados:', restoredItems.length);
           setMenuItems(restoredItems);
           setIsLoading(false);
         } else {
-          console.log('⚠️ No hay items guardados, usando defaults');
           const defaultItems = [
             {
               id: 1,
@@ -514,7 +435,6 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
         
         isInitializedRef.current = true;
       } catch (error) {
-        console.error('❌ Error cargando items:', error);
         setIsLoading(false);
       }
     };
@@ -524,13 +444,6 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
 
   // Efecto para monitorear cambios en el estado
   useEffect(() => {
-    console.log('🔍 Estado actualizado:', {
-      itemsCount: menuItems.length,
-      isLoading,
-      isDragging,
-      draggingIndex,
-      isInitialized: isInitializedRef.current
-    });
   }, [menuItems, isLoading, isDragging, draggingIndex]);
 
   // Inicializar las posiciones cuando los items cambian
@@ -633,7 +546,6 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
         },
       });
       // Guardar cambios al salir del modo edición
-      console.log('handleEditButtonPress: guardando menuItems:', menuItems);
       saveMenuItemsToStorage(menuItems);
     }
     setIsEditMode(!isEditMode);
@@ -1649,9 +1561,10 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
                     {
                       backgroundColor: 'white',
                       width: layout.cardWidth,
-                      transform: isBeingDragged ? pan.getTranslateTransform() : [],
-                      zIndex: isBeingDragged ? 999 : 1,
-                      elevation: isBeingDragged ? 5 : 1,
+                      opacity: isBeingDragged ? 0 : 1,
+                      transform: [],
+                      zIndex: 1,
+                      elevation: 3,
                     }
                   ]}
                   {...(isEditMode ? panResponder.panHandlers : {})}
@@ -1696,6 +1609,36 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
           </Button>
         </View>
       </ScrollView>
+
+      {/* Clon de la tarjeta arrastrada */}
+      {clonedCard && draggingIndex !== null && (
+        <Animated.View
+          style={[
+            styles.gridItem,
+            {
+              position: 'absolute',
+              left: clonedCard.position.x,
+              top: clonedCard.position.y,
+              width: clonedCard.size.width,
+              height: clonedCard.size.height,
+              backgroundColor: 'white',
+              zIndex: 1000,
+              elevation: 5,
+              shadowColor: '#000',
+              shadowOffset: { width: 0, height: 2 },
+              shadowOpacity: 0.25,
+              shadowRadius: 3.84,
+              margin: 0,
+              padding: 20,
+            }
+          ]}
+        >
+          <Pressable style={[styles.pressableContent, { width: '100%', height: '100%' }]}>
+            <Image source={menuItems[draggingIndex].imageUrl} style={styles.icon} />
+            <Text style={styles.itemTitle}>{menuItems[draggingIndex].title}</Text>
+          </Pressable>
+        </Animated.View>
+      )}
     </View>
   );
 };
