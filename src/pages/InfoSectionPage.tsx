@@ -17,6 +17,8 @@ import {
   NativeTouchEvent,
   PanResponderGestureState,
   NativeScrollEvent,
+  Modal,
+  TextInput,
 } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -145,6 +147,9 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
     size: { width: number; height: number };
     touchOffset: { x: number; y: number };
   } | null>(null);
+  const [isEditNameModalVisible, setIsEditNameModalVisible] = useState(false);
+  const [selectedCardForEdit, setSelectedCardForEdit] = useState<MenuItem | null>(null);
+  const [newCardName, setNewCardName] = useState('');
 
   // Calcular dimensiones de la cuadrícula
   const layout = useMemo(() => {
@@ -572,13 +577,32 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
   }, []);
 
   const handleCardPress = (itemId: number) => {
-    if (itemId === 1) { 
+    console.log('🎯 Card Press - Edit Mode:', isEditMode, 'Item ID:', itemId);
+    
+    if (isEditMode) {
+      const cardToEdit = menuItems.find(item => item.id === itemId);
+      console.log('📝 Card to Edit:', cardToEdit);
+      
+      if (cardToEdit) {
+        console.log('✨ Setting up modal with:', {
+          title: cardToEdit.title,
+          id: cardToEdit.id
+        });
+        setSelectedCardForEdit(cardToEdit);
+        setNewCardName(cardToEdit.title);
+        setIsEditNameModalVisible(true);
+        console.log('🔓 Modal should be visible now');
+      }
+      return;
+    }
+
+    if (itemId === 1) {
       navigation.navigate('Menstruation');
-    } else if (itemId === 2) { 
+    } else if (itemId === 2) {
       navigation.navigate('AbortionSection');
-    } else if (itemId === 3) { 
+    } else if (itemId === 3) {
       navigation.navigate('Contraception');
-    }else if (itemId === 4) {
+    } else if (itemId === 4) {
       navigation.navigate('SectionDetail', {
         headerTitle: 'stis',
         backTitle: 'nav_info',
@@ -716,8 +740,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
           }
         ]
       });
-    } 
-    else if (itemId === 5) { 
+    } else if (itemId === 5) {
       navigation.navigate('ScreenInfo', {
         headerTitle: 'sexuality',
         backTitle: 'nav_info',
@@ -1180,8 +1203,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
           }
         ]
       });
-    }
-    else if (itemId === 6) {
+    } else if (itemId === 6) {
       navigation.navigate('ScreenInfo', {
         headerTitle: 'info_section_pregnancy',
           backTitle: 'back_button',
@@ -1304,8 +1326,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             }
           ]
       });
-    }
-    else if (itemId === 7) {
+    } else if (itemId === 7) {
       navigation.navigate('ScreenInfo', {
         headerTitle: 'miscarriage',
         backTitle: 'nav_info',
@@ -1532,114 +1553,211 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
     }
   };
 
-  return (
-    <View style={styles.mainContainer}>
-      <View style={Platform.OS === 'ios' ? styles.appBarIOS : styles.appBarAndroid}>
-        <View style={styles.logo}></View>
-        <ShapeIcon width={24} height={24} color="#4A3880" />
-      </View>
-      <ScrollView
-        ref={scrollViewRef}
-        scrollEventThrottle={16}
-        onScroll={handleScroll}
-        scrollEnabled={!isDragging}
-      >
-        <View style={[styles.gridContainer, { padding: layout.MARGIN }]}> 
-          {menuItems
-            .filter(item => isEditMode || item.isVisible)
-            .map((item, index) => {
-              const isBeingDragged = index === draggingIndex;
-              
-              return (
-                <Animated.View
-                  key={item.id}
-                  ref={ref => {
-                    gridRefs.current[index] = ref as View;
-                  }}
-                  style={[
-                    styles.gridItem,
-                    {
-                      backgroundColor: 'white',
-                      width: layout.cardWidth,
-                      opacity: isBeingDragged ? 0 : 1,
-                      transform: [],
-                      zIndex: 1,
-                      elevation: 3,
-                    }
-                  ]}
-                  {...(isEditMode ? panResponder.panHandlers : {})}
-                >
-                  <Pressable
-                    style={styles.pressableContent}
-                    onPress={() => !isEditMode && handleCardPress(item.id)}
-                    onLongPress={() => setIsEditMode(true)}
-                  >
-                    {isEditMode && (
-                      <Pressable
-                        style={[
-                          styles.visibilityToggle,
-                          { backgroundColor: item.isVisible ? '#4A3880' : '#32CD32' }
-                        ]}
-                        onPress={() => toggleItemVisibility(item.id)}
-                      >
-                        <Text style={styles.visibilityToggleText}>
-                          {item.isVisible ? 'X' : '+'}
-                        </Text>
-                      </Pressable>
-                    )}
-                    <Image source={item.imageUrl} style={styles.icon} />
-                    <Text style={styles.itemTitle}>{item.title}</Text>
-                  </Pressable>
-                </Animated.View>
-              );
-            })}
-        </View>
-        <View style={styles.favoritesContainer}>
-          <BookmarkIcon width={34} height={34} color="#4A3880" />
-          <Text style={styles.favoritesText}>{translations.info_section_favorites}</Text>
-        </View>
-        <View style={styles.buttonContainer}>
-          <Button
-            style={styles.button}
-            onPress={handleEditButtonPress}
-            color="primaryInverse">
-            <Text color={Colors.light.primary}>
-              {isEditMode ? translations.done : translations.info_section_edit_page}
-            </Text>
-          </Button>
-        </View>
-      </ScrollView>
+  const handleSaveNewName = () => {
+    console.log('💾 Saving new name:', {
+      cardId: selectedCardForEdit?.id,
+      newName: newCardName
+    });
+    
+    if (selectedCardForEdit && newCardName.trim()) {
+      setMenuItems(prevItems => {
+        const updatedItems = prevItems.map(item => 
+          item.id === selectedCardForEdit.id 
+            ? { ...item, title: newCardName.trim() }
+            : item
+        );
+        
+        // Guardar en AsyncStorage
+        saveMenuItemsToStorage(updatedItems)
+          .then(() => console.log('✅ Cambios guardados en storage'))
+          .catch(error => console.error('❌ Error guardando en storage:', error));
+        
+        return updatedItems;
+      });
+      
+      setIsEditNameModalVisible(false);
+      setSelectedCardForEdit(null);
+      setNewCardName('');
+      console.log('✅ Name updated successfully');
+    }
+  };
 
-      {/* Clon de la tarjeta arrastrada */}
-      {clonedCard && draggingIndex !== null && (
-        <Animated.View
-          style={[
-            styles.gridItem,
-            {
-              position: 'absolute',
-              left: clonedCard.position.x,
-              top: clonedCard.position.y,
-              width: clonedCard.size.width,
-              height: clonedCard.size.height,
-              backgroundColor: 'white',
-              zIndex: 1000,
-              elevation: 5,
-              shadowColor: '#000',
-              shadowOffset: { width: 0, height: 2 },
-              shadowOpacity: 0.25,
-              shadowRadius: 3.84,
-              margin: 0,
-              padding: 20,
-            }
-          ]}
+  return (
+    <>
+      <View style={styles.mainContainer}>
+        <View style={Platform.OS === 'ios' ? styles.appBarIOS : styles.appBarAndroid}>
+          <View style={styles.logo}></View>
+          <ShapeIcon width={24} height={24} color="#4A3880" />
+        </View>
+        <ScrollView
+          ref={scrollViewRef}
+          scrollEventThrottle={16}
+          onScroll={handleScroll}
+          scrollEnabled={!isDragging}
         >
-          <Pressable style={[styles.pressableContent, { width: '100%', height: '100%' }]}>
-            <Image source={menuItems[draggingIndex].imageUrl} style={styles.icon} />
-            <Text style={styles.itemTitle}>{menuItems[draggingIndex].title}</Text>
-          </Pressable>
-        </Animated.View>
-      )}
-    </View>
+          <View style={[styles.gridContainer, { padding: layout.MARGIN }]}> 
+            {menuItems
+              .filter(item => isEditMode || item.isVisible)
+              .map((item, index) => {
+                const isBeingDragged = index === draggingIndex;
+                
+                return (
+                  <Animated.View
+                    key={item.id}
+                    ref={ref => {
+                      gridRefs.current[index] = ref as View;
+                    }}
+                    style={[
+                      styles.gridItem,
+                      {
+                        backgroundColor: 'white',
+                        width: layout.cardWidth,
+                        opacity: isBeingDragged ? 0 : 1,
+                        transform: [],
+                        zIndex: 1,
+                        elevation: 3,
+                      }
+                    ]}
+                    {...(isEditMode ? panResponder.panHandlers : {})}
+                  >
+                    <Pressable
+                      style={styles.pressableContent}
+                      onPress={() => {
+                        console.log('🔥 Pressable pressed', {
+                          isEditMode,
+                          itemId: item.id,
+                          title: item.title
+                        });
+                        if (isEditMode) {
+                          console.log('📝 Edit mode active, showing modal');
+                          const cardToEdit = menuItems.find(i => i.id === item.id);
+                          if (cardToEdit) {
+                            setSelectedCardForEdit(cardToEdit);
+                            setNewCardName(cardToEdit.title);
+                            setIsEditNameModalVisible(true);
+                          }
+                        } else {
+                          handleCardPress(item.id);
+                        }
+                      }}
+                      onLongPress={() => {
+                        console.log('⏱️ Long press detected');
+                        setIsEditMode(true);
+                      }}
+                      delayLongPress={500}
+                    >
+                      {isEditMode && (
+                        <Pressable
+                          style={[
+                            styles.visibilityToggle,
+                            { backgroundColor: item.isVisible ? '#4A3880' : '#32CD32' }
+                          ]}
+                          onPress={(e) => {
+                            e.stopPropagation();
+                            toggleItemVisibility(item.id);
+                          }}
+                        >
+                          <Text style={styles.visibilityToggleText}>
+                            {item.isVisible ? 'X' : '+'}
+                          </Text>
+                        </Pressable>
+                      )}
+                      <Image source={item.imageUrl} style={styles.icon} />
+                      <Text style={styles.itemTitle}>{item.title}</Text>
+                    </Pressable>
+                  </Animated.View>
+                );
+              })}
+          </View>
+          <View style={styles.favoritesContainer}>
+            <BookmarkIcon width={34} height={34} color="#4A3880" />
+            <Text style={styles.favoritesText}>{translations.info_section_favorites}</Text>
+          </View>
+          <View style={styles.buttonContainer}>
+            <Button
+              style={styles.button}
+              onPress={handleEditButtonPress}
+              color="primaryInverse">
+              <Text color={Colors.light.primary}>
+                {isEditMode ? translations.done : translations.info_section_edit_page}
+              </Text>
+            </Button>
+          </View>
+        </ScrollView>
+
+        {/* Clon de la tarjeta arrastrada */}
+        {clonedCard && draggingIndex !== null && (
+          <Animated.View
+            style={[
+              styles.gridItem,
+              {
+                position: 'absolute',
+                left: clonedCard.position.x,
+                top: clonedCard.position.y,
+                width: clonedCard.size.width,
+                height: clonedCard.size.height,
+                backgroundColor: 'white',
+                zIndex: 1000,
+                elevation: 5,
+                shadowColor: '#000',
+                shadowOffset: { width: 0, height: 2 },
+                shadowOpacity: 0.25,
+                shadowRadius: 3.84,
+                margin: 0,
+                padding: 20,
+              }
+            ]}
+          >
+            <Pressable style={[styles.pressableContent, { width: '100%', height: '100%' }]}>
+              <Image source={menuItems[draggingIndex].imageUrl} style={styles.icon} />
+              <Text style={styles.itemTitle}>{menuItems[draggingIndex].title}</Text>
+            </Pressable>
+          </Animated.View>
+        )}
+      </View>
+
+      {/* Modal para editar nombre */}
+      <Modal
+        visible={isEditNameModalVisible}
+        transparent
+        animationType="fade"
+        onRequestClose={() => {
+          setIsEditNameModalVisible(false);
+        }}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <Text style={styles.modalTitle}>
+              {translations.change_name}
+            </Text>
+            <TextInput
+              style={styles.input}
+              value={newCardName}
+              onChangeText={setNewCardName}
+              autoFocus
+            />
+            <View style={styles.modalButtons}>
+              <Pressable
+                style={[styles.modalButton, styles.cancelButton]}
+                onPress={() => {
+                  setIsEditNameModalVisible(false);
+                  setSelectedCardForEdit(null);
+                  setNewCardName('');
+                }}
+              >
+                <Text style={[styles.buttonText, styles.cancelButtonText]}>Cancel</Text>
+              </Pressable>
+              <Pressable
+                style={[styles.modalButton, styles.okButton]}
+                onPress={handleSaveNewName}
+              >
+                <Text style={[styles.buttonText, styles.okButtonText]}>OK</Text>
+              </Pressable>
+            </View>
+          </View>
+        </View>
+      </Modal>
+    </>
   );
 };
 
@@ -1774,6 +1892,67 @@ const styles = StyleSheet.create({
     height: '100%',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+  },
+  modalContent: {
+    backgroundColor: 'white',
+    borderRadius: 8,
+    width: '80%',
+    maxWidth: 328,
+    paddingTop: 24,
+    paddingHorizontal: 24,
+    paddingBottom: 16,
+  },
+  modalTitle: {
+    fontSize: 20,
+    color: '#000000',
+    marginBottom: 20,
+    textAlign: 'left',
+    fontWeight: '400',
+  },
+  input: {
+    borderBottomWidth: 1,
+    borderBottomColor: '#4A3880',
+    paddingBottom: 8,
+    fontSize: 16,
+    marginBottom: 24,
+    color: '#000000',
+  },
+  modalButtons: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+  },
+  modalButton: {
+    paddingVertical: 8,
+    paddingHorizontal: 0,
+  },
+  cancelButton: {
+    marginRight: 16,
+  },
+  okButton: {
+    marginRight: 0,
+  },
+  buttonText: {
+    fontSize: 14,
+    fontWeight: '500',
+    textTransform: 'uppercase',
+  },
+  cancelButtonText: {
+    color: '#4A3880',
+  },
+  okButtonText: {
+    color: '#4A3880',
   },
 });
 
