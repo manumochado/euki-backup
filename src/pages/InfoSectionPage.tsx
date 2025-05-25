@@ -1,4 +1,4 @@
-import { FC, useEffect, useContext, useState, useRef, useMemo } from 'react';
+import { FC, useEffect, useContext, useState, useRef, useMemo, useCallback } from 'react';
 import {
   Dimensions,
   Pressable,
@@ -132,9 +132,15 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
   const isLoadingRef = useRef(true);
   const scrollEnabled = useRef(true);
   const [autoScrolling, setAutoScrolling] = useState(false);
+  const autoScrollTimer = useRef<NodeJS.Timeout | null>(null);
   const [scrollOffset, setScrollOffset] = useState(0);
   const cardHeight = 205; // Altura de la tarjeta
   const scrollThreshold = 60; // Zona de auto-scroll
+  const [autoScrollSpeed, setAutoScrollSpeed] = useState(0);
+  const [autoScrollDirection, setAutoScrollDirection] = useState<'up' | 'down' | null>(null);
+  const autoScrollInterval = useRef<NodeJS.Timeout | null>(null);
+  const lastCollisionCheck = useRef<number | null>(null);
+  const [accumulatedOffset, setAccumulatedOffset] = useState({ x: 0, y: 0 });
 
   // Calcular dimensiones de la cuadrícula
   const layout = useMemo(() => {
@@ -159,20 +165,89 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
     setScrollOffset(event.nativeEvent.contentOffset.y);
   };
 
+  // Función para manejar el scroll automático
+  const handleAutoScroll = useCallback(() => {
+    if (!scrollViewRef.current || !isDragging || !autoScrollDirection) return;
+
+    const SCROLL_SPEED = 5;
+    const newOffset = autoScrollDirection === 'up' 
+      ? Math.max(0, scrollOffset - SCROLL_SPEED)
+      : scrollOffset + SCROLL_SPEED;
+
+    scrollViewRef.current.scrollTo({ y: newOffset, animated: false });
+    setScrollOffset(newOffset);
+  }, [isDragging, autoScrollDirection, scrollOffset]);
+
+  // Configurar/limpiar el intervalo de scroll
+  useEffect(() => {
+    if (autoScrollDirection) {
+      autoScrollInterval.current = setInterval(handleAutoScroll, 16);
+    } else if (autoScrollInterval.current) {
+      clearInterval(autoScrollInterval.current);
+    }
+
+    return () => {
+      if (autoScrollInterval.current) {
+        clearInterval(autoScrollInterval.current);
+      }
+    };
+  }, [autoScrollDirection, handleAutoScroll]);
+
+  // Función para manejar el scroll manual
+  const handleManualScroll = useCallback(() => {
+    if (!scrollViewRef.current || !isDragging || autoScrollSpeed === 0) return;
+
+    const newOffset = Math.max(0, scrollOffset + autoScrollSpeed);
+    scrollViewRef.current.scrollTo({ y: newOffset, animated: false });
+    setScrollOffset(newOffset);
+
+    // Obtener los valores actuales
+    const currentX = pan.x.__getValue();
+    const currentY = pan.y.__getValue();
+    
+    // Ajustar la posición del pan para mantener la tarjeta con el dedo
+    requestAnimationFrame(() => {
+      pan.setValue({
+        x: currentX,
+        y: currentY - autoScrollSpeed
+      });
+    });
+  }, [isDragging, autoScrollSpeed, scrollOffset, pan]);
+
+  // Configurar/limpiar el intervalo de scroll
+  useEffect(() => {
+    if (autoScrollSpeed !== 0) {
+      autoScrollInterval.current = setInterval(handleManualScroll, 16); // ~60fps
+    } else if (autoScrollInterval.current) {
+      clearInterval(autoScrollInterval.current);
+    }
+
+    return () => {
+      if (autoScrollInterval.current) {
+        clearInterval(autoScrollInterval.current);
+      }
+    };
+  }, [autoScrollSpeed, handleManualScroll]);
+
   const panResponder = useMemo(() => 
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
-      onMoveShouldSetPanResponder: (_, gestureState) => {
-        return Math.abs(gestureState.dx) > 2 || Math.abs(gestureState.dy) > 2;
-      },
-      onPanResponderGrant: (evt) => {
+      onMoveShouldSetPanResponder: () => true,
+      onPanResponderTerminationRequest: () => false,
+      onPanResponderGrant: (evt, gestureState) => {
         if (isLoading || menuItems.length === 0) return;
 
+        evt.persist();
         const { pageX, pageY } = evt.nativeEvent;
-        console.log('🟢 Inicio drag:', { pageX, pageY, scrollOffset });
+        
+        // Resetear el offset acumulado al inicio del arrastre
+        setAccumulatedOffset({ x: 0, y: 0 });
         
         gridRefs.current.forEach((ref, index) => {
           if (!ref) return;
+          
+          const item = menuItems[index];
+          if (!item?.isVisible) return;
           
           ref.measureInWindow((x, y, width, height) => {
             const isInBounds = 
@@ -182,126 +257,122 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
               pageY <= y + height;
 
             if (isInBounds) {
-              console.log('🎯 Tarjeta encontrada:', { index, x, y, width, height });
               setDraggingIndex(index);
               setIsDragging(true);
               pan.setValue({ x: 0, y: 0 });
+              pan.setOffset({ x: 0, y: 0 });
             }
           });
         });
       },
       onPanResponderMove: (evt, gestureState) => {
-        if (!isDragging || draggingIndex === null) return;
+        if (!isDragging || draggingIndex === null || !scrollViewRef.current) return;
 
-        const { pageX, pageY } = evt.nativeEvent;
-        console.log('🔄 Moviendo:', { 
-          dx: gestureState.dx, 
-          dy: gestureState.dy,
-          pageX,
-          pageY,
-          scrollOffset
-        });
-
-        pan.setValue({
-          x: gestureState.dx,
-          y: gestureState.dy
-        });
-
+        const { dx, dy, moveX, moveY } = gestureState;
         const windowHeight = Dimensions.get('window').height;
+        const EDGE_THRESHOLD = 120;
+        const SCROLL_STEP = 15; // Reducimos un poco la velocidad del scroll
+        const SCROLL_COMPENSATION = 0.5; // Factor de compensación para suavizar el movimiento
 
-        // Manejo de auto-scroll mejorado
-        if (pageY < scrollThreshold) {
-          if (scrollViewRef.current && scrollOffset > 0) {
-            const newOffset = Math.max(0, scrollOffset - 5);
-            scrollViewRef.current.scrollTo({ y: newOffset, animated: false });
-            setScrollOffset(newOffset);
-            
-            // Ajustar la posición del pan para compensar el scroll
-            pan.setValue({
-              x: gestureState.dx,
-              y: gestureState.dy + (scrollOffset - newOffset)
-            });
-          }
-        } else if (pageY > windowHeight - scrollThreshold) {
-          if (scrollViewRef.current) {
-            const newOffset = scrollOffset + 5;
-            scrollViewRef.current.scrollTo({ y: newOffset, animated: false });
-            setScrollOffset(newOffset);
-            
-            // Ajustar la posición del pan para compensar el scroll
-            pan.setValue({
-              x: gestureState.dx,
-              y: gestureState.dy - (newOffset - scrollOffset)
-            });
-          }
+        // Actualizar el offset acumulado con el movimiento del gesto
+        const newOffset = {
+          x: accumulatedOffset.x + dx,
+          y: accumulatedOffset.y + dy
+        };
+
+        // Hacer scroll cuando la tarjeta se acerca a los bordes
+        if (moveY < EDGE_THRESHOLD) {
+          // Scroll hacia arriba
+          const newScrollOffset = Math.max(0, scrollOffset - SCROLL_STEP);
+          scrollViewRef.current.scrollTo({ y: newScrollOffset, animated: false });
+          
+          // Compensamos el scroll de forma más suave
+          const scrollDelta = (newScrollOffset - scrollOffset) * SCROLL_COMPENSATION;
+          newOffset.y = accumulatedOffset.y + dy + scrollDelta;
+          
+          setScrollOffset(newScrollOffset);
+          setAccumulatedOffset(newOffset);
+        } else if (moveY > windowHeight - EDGE_THRESHOLD) {
+          // Scroll hacia abajo
+          const newScrollOffset = scrollOffset + SCROLL_STEP;
+          scrollViewRef.current.scrollTo({ y: newScrollOffset, animated: false });
+          
+          // Compensamos el scroll de forma más suave
+          const scrollDelta = (newScrollOffset - scrollOffset) * SCROLL_COMPENSATION;
+          newOffset.y = accumulatedOffset.y + dy + scrollDelta;
+          
+          setScrollOffset(newScrollOffset);
+          setAccumulatedOffset(newOffset);
+        } else {
+          // Fuera de las zonas de scroll, actualizamos normalmente
+          setAccumulatedOffset(newOffset);
         }
 
-        // Detección de colisiones mejorada
+        // Actualizar posición del pan usando el offset acumulado
+        pan.setValue({
+          x: newOffset.x,
+          y: newOffset.y
+        });
+
+        // Detección de colisiones optimizada
         let closestCard = {
           index: -1,
           distance: Infinity
         };
 
-        gridRefs.current.forEach((ref, index) => {
-          if (!ref || index === draggingIndex) return;
+        // Solo detectar colisiones cada 100ms
+        if (!lastCollisionCheck.current || Date.now() - lastCollisionCheck.current > 100) {
+          gridRefs.current.forEach((ref, index) => {
+            if (!ref || index === draggingIndex) return;
+            
+            const item = menuItems[index];
+            if (!item?.isVisible) return;
 
-          ref.measureInWindow((x, y, width, height) => {
-            const cardCenterX = x + width / 2;
-            const cardCenterY = y + height / 2;
-            const draggedCenterX = pageX;
-            const draggedCenterY = pageY;
+            ref.measureInWindow((x, y, width, height) => {
+              const cardCenterX = x + width / 2;
+              const cardCenterY = y + height / 2;
+              const draggedCenterX = moveX;
+              const draggedCenterY = moveY;
 
-            // Calcular distancia entre centros
-            const distance = Math.sqrt(
-              Math.pow(cardCenterX - draggedCenterX, 2) +
-              Math.pow(cardCenterY - draggedCenterY, 2)
-            );
+              const distance = Math.sqrt(
+                Math.pow(cardCenterX - draggedCenterX, 2) +
+                Math.pow(cardCenterY - draggedCenterY, 2)
+              );
 
-            const isOverlapping = 
-              pageX >= x && 
-              pageX <= x + width && 
-              pageY >= y && 
-              pageY <= y + height;
+              const isOverlapping = 
+                draggedCenterX >= x && 
+                draggedCenterX <= x + width && 
+                draggedCenterY >= y && 
+                draggedCenterY <= y + height;
 
-            if (isOverlapping && distance < closestCard.distance) {
-              closestCard = { index, distance };
-            }
+              if (isOverlapping && distance < closestCard.distance) {
+                closestCard = { index, distance };
+              }
+            });
           });
-        });
 
-        if (closestCard.index !== -1 && closestCard.index !== hoveredIndex) {
-          console.log('🎯 Nueva tarjeta más cercana:', closestCard);
-          setHoveredIndex(closestCard.index);
+          if (closestCard.index !== -1 && closestCard.index !== hoveredIndex) {
+            setHoveredIndex(closestCard.index);
+          }
+
+          lastCollisionCheck.current = Date.now();
         }
       },
-      onPanResponderTerminate: () => {
-        console.log('🛑 Drag interrumpido, restaurando posición');
-        // Restaurar a posición original con animación
-        Animated.spring(pan, {
-          toValue: { x: 0, y: 0 },
-          useNativeDriver: false,
-          friction: 7,
-          tension: 70
-        }).start(() => {
+      onPanResponderRelease: (evt, gestureState) => {
+        if (!isDragging || draggingIndex === null) {
+          pan.setValue({ x: 0, y: 0 });
           setIsDragging(false);
           setDraggingIndex(null);
           setHoveredIndex(null);
-        });
-      },
-      onPanResponderRelease: (evt, gestureState) => {
-        const { pageX, pageY } = evt.nativeEvent;
-        console.log('👆 Soltando tarjeta:', { 
-          draggingIndex, 
-          finalPosition: { pageX, pageY },
-          gestureState
-        });
+          setAccumulatedOffset({ x: 0, y: 0 });
+          return;
+        }
 
-        if (draggingIndex === null) return;
+        const { moveX, moveY } = gestureState;
 
         // Encontrar la posición final más cercana
         let closestIndex = draggingIndex;
         let minDistance = Infinity;
-        let finalPosition = null;
 
         const promises = gridRefs.current.map((ref, index) => {
           return new Promise<void>(resolve => {
@@ -310,20 +381,27 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
               return;
             }
 
+            const item = menuItems[index];
+            if (!item?.isVisible) {
+              resolve();
+              return;
+            }
+
             ref.measureInWindow((x, y, width, height) => {
               const cardCenterX = x + width / 2;
               const cardCenterY = y + height / 2;
+              
+              // Ajustar las coordenadas del punto de soltar por el scroll
+              const adjustedMoveY = moveY + scrollOffset;
+              
               const distance = Math.sqrt(
-                Math.pow(cardCenterX - pageX, 2) +
-                Math.pow(cardCenterY - pageY, 2)
+                Math.pow(cardCenterX - moveX, 2) +
+                Math.pow(cardCenterY - adjustedMoveY, 2)
               );
-
-              console.log('📏 Distancia a tarjeta:', { index, distance, x, y });
 
               if (distance < minDistance) {
                 minDistance = distance;
                 closestIndex = index;
-                finalPosition = { x, y };
               }
               resolve();
             });
@@ -331,67 +409,29 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
         });
 
         Promise.all(promises).then(() => {
-          console.log('🎯 Posición final más cercana:', { closestIndex, minDistance, finalPosition });
-
-          if (finalPosition && closestIndex !== draggingIndex) {
-            // Actualizar el orden de los items
+          if (closestIndex !== draggingIndex) {
             setMenuItems(prev => {
               const newArr = [...prev];
               const [removed] = newArr.splice(draggingIndex, 1);
               newArr.splice(closestIndex, 0, removed);
               
-              // Actualizar órdenes
               const updated = newArr.map((item, index) => ({
                 ...item,
                 order: index + 1
               }));
 
-              // Guardar en storage
               saveMenuItemsToStorage(updated);
-              
               return updated;
             });
-
-            // Animar a la posición final
-            const startX = pageX - gestureState.dx;
-            const startY = pageY - gestureState.dy;
-            const dx = finalPosition.x - startX;
-            const dy = finalPosition.y - startY;
-
-            console.log('📍 Animando desde-hasta:', { 
-              start: { x: startX, y: startY },
-              end: finalPosition,
-              delta: { dx, dy }
-            });
-
-            Animated.spring(pan, {
-              toValue: { x: dx, y: dy },
-              useNativeDriver: false,
-              friction: 7,
-              tension: 70,
-              restSpeedThreshold: 2,
-              restDisplacementThreshold: 2
-            }).start(() => {
-              pan.setValue({ x: 0, y: 0 });
-              console.log('✅ Animación completada');
-            });
-          } else {
-            // Volver a la posición original con animación
-            Animated.spring(pan, {
-              toValue: { x: 0, y: 0 },
-              useNativeDriver: false,
-              friction: 7,
-              tension: 70
-            }).start();
           }
 
-          // Resetear estados
+          pan.setValue({ x: 0, y: 0 });
           setIsDragging(false);
           setDraggingIndex(null);
           setHoveredIndex(null);
         });
       }
-    }), [isDragging, draggingIndex, hoveredIndex, scrollOffset, isLoading, menuItems]);
+    }), [isDragging, draggingIndex, hoveredIndex, scrollOffset, isLoading, menuItems, accumulatedOffset]);
 
   // Cargar al montar
   useEffect(() => {
