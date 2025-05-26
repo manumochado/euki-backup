@@ -18,6 +18,7 @@ interface ItemType {
   isExpandable: boolean;
   route?: keyof AppRootShema;
   routeParams?: Record<string, any>;
+  mainImage?: any;
 }
 
 interface LinkType {
@@ -226,8 +227,20 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
   };
   
 
-  const handleBookmarkPress = () => {
-    // Implementar lógica de bookmark aquí
+  const handleBookmarkPress = (isBookmarked: boolean) => {
+    console.log('🔖 Bookmark presionado:', { 
+      isBookmarked,
+      headerTitle: getTranslation(translations, headerTitle),
+      route: 'ScreenInfo',
+      params: {
+        headerTitle,
+        backTitle,
+        description
+      }
+    });
+    if (!isBookmarked) {
+      navigation.navigate('Bookmarks');
+    }
   };
 
   const handleBackPress = () => {
@@ -270,10 +283,45 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
     );
   };
 
+  const restoreImage = (imageString: string | undefined) => {
+    if (!imageString) return undefined;
+    try {
+      // Intentar parsear la ruta de la imagen
+      const parsedImage = JSON.parse(imageString);
+      // Aquí podríamos agregar más lógica para validar la ruta si es necesario
+      return parsedImage;
+    } catch (e) {
+      console.error('Error al restaurar la imagen:', e);
+      return undefined;
+    }
+  };
+
   return (
     <View style={styles.container}>
       <HeaderWithBookmark 
         title={getTranslation(translations, backTitle)}
+        bookmarkData={{
+          title: headerTitle,
+          description: description || '',
+          route: 'ScreenInfo',
+          params: {
+            headerTitle,
+            backTitle,
+            mainImage: mainImage ? JSON.stringify(mainImage) : undefined,
+            description,
+            source,
+            links,
+            boldTexts,
+            items: items?.map(item => ({
+              ...item,
+              title: item.title,
+              content: item.content,
+              mainImage: item.mainImage ? JSON.stringify(item.mainImage) : undefined
+            })),
+            cards,
+            cardsTwo
+          }
+        }}
         onBookmarkPress={handleBookmarkPress}
       />
 
@@ -285,12 +333,16 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
 
           {mainImage && (
             <View style={styles.imageContainer}>
-              <Image source={mainImage} style={styles.mainImage} />
+              <Image 
+                source={typeof mainImage === 'string' ? restoreImage(mainImage) : mainImage} 
+                style={styles.mainImage} 
+              />
             </View>
           )}
 
           {description && (
             <View style={styles.description}>
+              
               {formatTextWithBullets(getTranslation(translations, description))}
             </View>
           )}

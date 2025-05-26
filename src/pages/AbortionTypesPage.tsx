@@ -14,144 +14,156 @@ const AbortionTypesPage = () => {
     <View style={styles.container}>
       <HeaderWithBookmark
         title={getTranslation(translations, 'nav_info')}
-        onBookmarkPress={() => {}}
+        bookmarkData={{
+          title: 'abortion_types',
+          description: getTranslation(translations, 'abortion_types_content'),
+          route: 'AbortionTypes',
+          params: {
+            headerTitle: 'abortion_types',
+            backTitle: 'nav_info',
+            mainImage: JSON.stringify(require('@/assets/images/abortion_sec_1.png')),
+            description: 'abortion_types_content'
+          }
+        }}
       />
-      <View style={styles.scrollContent}>
-      <Text style={styles.title}>{getTranslation(translations, 'abortion_types')}</Text>
-        <Image
-          source={require('@/assets/images/abortion_sec_1.png')}
-          style={styles.mainImage}
-        />
-        
-        <Text style={styles.description}>{getTranslation(translations, 'abortion_types_content')}</Text>
-        <View style={styles.cardsContainer}>
-          <Pressable style={styles.card} onPress={() => {
-            navigation.push('ScreenInfo', {
-              headerTitle: 'medication_abortion_101_title',
-              backTitle: 'abortion_types',
-              mainImage: require('@/assets/images/medication_abortion.png'),
-              description: 'medication_abortion_101_content',
-              cards: true,
-              items: [
-                {
-                  id: 1,
-                  title: 'what_pills_look_like',
-                  isExpandable: true,
-                  content: 'what_pills_look_like_content'
-                },
-                {
-                  id: 2,
-                  title: 'what_will_be_like',
-                  isExpandable: true,
-                  content: 'what_to_expect_content'
-                },
-                {
-                  id: 3,
-                  title: 'when_seek_medical_help',
-                  isExpandable: true,
-                  content: 'when_seek_care_content'
-                }
-              ],
-              links: [
-                {
-                  text: 'Drugs.com',
-                  url: 'https://www.drugs.com/'
-                },
-                {
-                  text: 'Women Help Women',
-                  url: 'https://abortionpillinfo.org/'
-                },
-                {
-                  text: 'Women on Waves',
-                  url: 'https://www.womenonwaves.org/'
-                },
-                {
-                  text: 'Miscarriage and Abortion hotline',
-                  url: 'https://www.naf.org/'
-                },
-                {
-                  text: 'Repro Legal Hotline',
-                  url: 'https://www.naf.org/'
-                }
-              ]
-            });
-          }}>
-            <Image
-              source={require('@/assets/images/medication_abortion.png')}
-              style={styles.cardImage}
-            />
-            <Text style={styles.cardTitle}>{getTranslation(translations, 'medication_abortion_101_title')}</Text>
-          </Pressable>
-          <Pressable style={styles.card} onPress={() => {
-            navigation.push('ScreenInfo', {
-              headerTitle: 'suction_abortion_title',
-              backTitle: 'abortion_types',
-              mainImage: require('@/assets/images/procedural_abortion.png'),
-              description: 'suction_abortion_content',
-              source: 'NATIONAL ABORTION FEDERATION',
-              cardsTwo: true,
-              items: [
-                {
-                  id: 1,
-                  title: 'what_will_be_like',
-                  isExpandable: true,
-                  content: 'procedural_abortion_what will it be like_new combined'
-                },
-                {
-                  id: 2,
-                  title: 'suction_abortion_subheading_3',
-                  isExpandable: true,
-                  content: 'suction_abortion_content_3'
-                }
-              ],
-              links: [
-                {
-                  text: 'There are many reasons people seek abortions',
-                  url: 'https://laterabortion.org/sites/default/files/lai_procedure_revised.pdf'
-                },
-                {
-                  text: 'muchas razones por las que algunas personas solicitan servicios de aborto',
-                  url: 'https://laterabortion.org/sites/default/files/lai_procedure_revised.pdf'
-                },
-                {
-                  text: 'Abortions after 12 weeks',
-                  url: 'https://laterabortion.org/sites/default/files/lai_procedure_revised.pdf'
-                },
-                {
-                  text: 'Los abortos después de la semana 12',
-                  url: 'https://laterabortion.org/sites/default/files/lai_procedure_revised.pdf'
-                },
-                {
-                  text: 'National Abortion Federation',
-                  url: 'https://prochoice.org/patients/find-a-provider/'
-                },
-                {
-                  text: 'Federación Nacional del Aborto',
-                  url: 'https://prochoice.org/patients/find-a-provider/'
-                },
-                {
-                  text: 'fondos para abortos',
-                  url: 'https://abortionfunds.org/'
-                },
-                {
-                  text: 'abortion funds',
-                  url: 'https://abortionfunds.org/'
-                },
-                {
-                  text: 'Later Abortion Initiative.',
-                  url: 'https://abortionfunds.org/'
-                }
-              ]
-            });
-          }}>
-            <Image
-              source={require('@/assets/images/procedural_abortion.png')}
-              style={styles.cardImage}
-            />
-            <Text style={styles.cardTitle}>{getTranslation(translations, 'suction_abortion_title')}</Text>
-          </Pressable>
+      <ScrollView>
+        <View style={styles.scrollContent}>
+          <Text style={styles.title}>{getTranslation(translations, 'abortion_types')}</Text>
+          <Image
+            source={require('@/assets/images/abortion_sec_1.png')}
+            style={styles.mainImage}
+          />
+          
+          <Text style={styles.description}>{getTranslation(translations, 'abortion_types_content')}</Text>
+          <View style={styles.cardsContainer}>
+            <Pressable style={styles.card} onPress={() => {
+              navigation.push('ScreenInfo', {
+                headerTitle: 'medication_abortion_101_title',
+                backTitle: 'abortion_types',
+                mainImage: require('@/assets/images/medication_abortion.png'),
+                description: 'medication_abortion_101_content',
+                cards: true,
+                items: [
+                  {
+                    id: 1,
+                    title: 'what_pills_look_like',
+                    isExpandable: true,
+                    content: 'what_pills_look_like_content'
+                  },
+                  {
+                    id: 2,
+                    title: 'what_will_be_like',
+                    isExpandable: true,
+                    content: 'what_to_expect_content'
+                  },
+                  {
+                    id: 3,
+                    title: 'when_seek_medical_help',
+                    isExpandable: true,
+                    content: 'when_seek_care_content'
+                  }
+                ],
+                links: [
+                  {
+                    text: 'Drugs.com',
+                    url: 'https://www.drugs.com/'
+                  },
+                  {
+                    text: 'Women Help Women',
+                    url: 'https://abortionpillinfo.org/'
+                  },
+                  {
+                    text: 'Women on Waves',
+                    url: 'https://www.womenonwaves.org/'
+                  },
+                  {
+                    text: 'Miscarriage and Abortion hotline',
+                    url: 'https://www.naf.org/'
+                  },
+                  {
+                    text: 'Repro Legal Hotline',
+                    url: 'https://www.naf.org/'
+                  }
+                ]
+              });
+            }}>
+              <Image
+                source={require('@/assets/images/medication_abortion.png')}
+                style={styles.cardImage}
+              />
+              <Text style={styles.cardTitle}>{getTranslation(translations, 'medication_abortion_101_title')}</Text>
+            </Pressable>
+            <Pressable style={styles.card} onPress={() => {
+              navigation.push('ScreenInfo', {
+                headerTitle: 'suction_abortion_title',
+                backTitle: 'abortion_types',
+                mainImage: require('@/assets/images/procedural_abortion.png'),
+                description: 'suction_abortion_content',
+                source: 'NATIONAL ABORTION FEDERATION',
+                cardsTwo: true,
+                items: [
+                  {
+                    id: 1,
+                    title: 'what_will_be_like',
+                    isExpandable: true,
+                    content: 'procedural_abortion_what will it be like_new combined'
+                  },
+                  {
+                    id: 2,
+                    title: 'suction_abortion_subheading_3',
+                    isExpandable: true,
+                    content: 'suction_abortion_content_3'
+                  }
+                ],
+                links: [
+                  {
+                    text: 'There are many reasons people seek abortions',
+                    url: 'https://laterabortion.org/sites/default/files/lai_procedure_revised.pdf'
+                  },
+                  {
+                    text: 'muchas razones por las que algunas personas solicitan servicios de aborto',
+                    url: 'https://laterabortion.org/sites/default/files/lai_procedure_revised.pdf'
+                  },
+                  {
+                    text: 'Abortions after 12 weeks',
+                    url: 'https://laterabortion.org/sites/default/files/lai_procedure_revised.pdf'
+                  },
+                  {
+                    text: 'Los abortos después de la semana 12',
+                    url: 'https://laterabortion.org/sites/default/files/lai_procedure_revised.pdf'
+                  },
+                  {
+                    text: 'National Abortion Federation',
+                    url: 'https://prochoice.org/patients/find-a-provider/'
+                  },
+                  {
+                    text: 'Federación Nacional del Aborto',
+                    url: 'https://prochoice.org/patients/find-a-provider/'
+                  },
+                  {
+                    text: 'fondos para abortos',
+                    url: 'https://abortionfunds.org/'
+                  },
+                  {
+                    text: 'abortion funds',
+                    url: 'https://abortionfunds.org/'
+                  },
+                  {
+                    text: 'Later Abortion Initiative.',
+                    url: 'https://abortionfunds.org/'
+                  }
+                ]
+              });
+            }}>
+              <Image
+                source={require('@/assets/images/procedural_abortion.png')}
+                style={styles.cardImage}
+              />
+              <Text style={styles.cardTitle}>{getTranslation(translations, 'suction_abortion_title')}</Text>
+            </Pressable>
+          </View>
         </View>
-      </View>
+      </ScrollView>
     </View>
   );
 };

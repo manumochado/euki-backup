@@ -27,6 +27,15 @@ const ContraceptionInfoPage = () => {
     <ContraceptionLayout
       title={getTranslation(translations, contraceptionData.headerTitle)}
       sectionTitle={getTranslation(translations, methodsData.title)}
+      bookmarkData={{
+        title: getTranslation(translations, methodsData.title),
+        description: getTranslation(translations, methodsData.details?.description || ''),
+        route: 'ContraceptionInfo',
+        params: {
+          backTitle: 'contraception',
+          mainImage: require('@/assets/images/contraceptionIcon.png')
+        }
+      }}
     >
       <View style={[styles.gridContainer, { padding: MARGIN }]}>
         {methodsData.details?.products?.map((method) => (

@@ -407,15 +407,25 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
   
   if (!data) return null;
 
-  const handleBookmarkPress = () => {
-    // Implementar lógica de bookmark aquí
-  };
-
   return (
     <View style={styles.container}>
+      <StatusBar 
+        backgroundColor={BACKGROUND_COLOR}
+        barStyle="dark-content"
+      />
       <HeaderWithBookmark 
         title={getTranslation(translations, 'back_button')}
-        onBookmarkPress={handleBookmarkPress}
+        bookmarkData={{
+          title: data.title,
+          description: getTranslation(translations, data.title),
+          route: 'ContraceptionSection',
+          params: {
+            type,
+            headerTitle: data.headerTitle,
+            mainImage: data.mainImage,
+            items: data.items
+          }
+        }}
       />
 
       <ScrollView>
@@ -425,10 +435,12 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
           </Text>
 
           {data.mainImage && (
-            <Image 
-              source={data.mainImage}
-              style={styles.mainImage}
-            />
+            <View style={styles.imageContainer}>
+              <Image 
+                source={data.mainImage}
+                style={styles.mainImage}
+              />
+            </View>
           )}
 
           <NavigableItemList sections={data.items.map(item => ({
@@ -453,6 +465,10 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontFamily: 'System',
     color: '#000000',
+    marginBottom: 16,
+  },
+  imageContainer: {
+    alignItems: 'center',
     marginBottom: 16,
   },
   mainImage: {

@@ -22,6 +22,53 @@ import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
 
 const BACKGROUND_COLOR = '#ffffff';
 
+interface BookmarkParams {
+  headerTitle?: string;
+  backTitle?: string;
+  mainImage?: any;
+  source?: string;
+  description?: string;
+  sections?: Array<{
+    id: number;
+    title: string;
+    content?: any;
+  }>;
+  [key: string]: any;
+}
+
+interface BookmarkData {
+  title: string;
+  description: string;
+  route: keyof AppRootShema;
+  params: BookmarkParams;
+}
+
+const serializeImage = (img: any) => {
+  if (!img) return undefined;
+  try {
+    if (typeof img === 'string') {
+      return img;
+    }
+    return JSON.stringify(img);
+  } catch (e) {
+    console.error('Error serializando imagen:', e);
+    return undefined;
+  }
+};
+
+const deserializeImage = (img: any) => {
+  if (!img) return undefined;
+  try {
+    if (typeof img === 'string') {
+      return JSON.parse(img);
+    }
+    return img;
+  } catch (e) {
+    console.error('Error deserializando imagen:', e);
+    return img;
+  }
+};
+
 const MenstruationPage: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
   const { translations } = useContext(LocalizationContext);
@@ -41,13 +88,46 @@ const MenstruationPage: React.FC = () => {
         navigation.navigate('MenstrualProducts');
         break;
       case 5:
-        navigation.navigate('SymptomManagement');
+        navigation.navigate('SectionDetail', {
+          headerTitle: 'symptom_management',
+          backTitle: 'menstruation',
+          mainImage: require('@/assets/images/menstruacionIcon.png'),
+          description: 'symptom_management_content',
+          items: menstruationData.sections[4].details?.subSections?.map(section => ({
+            id: section.id,
+            title: section.title,
+            content: section.content,
+            isExpandable: section.isExpandable
+          })) || []
+        });
         break;
       case 6:
-        navigation.navigate('MenstruationRelatedDisorders');
+        navigation.navigate('SectionDetail', {
+          headerTitle: 'menstruation_related_disorders',
+          backTitle: 'menstruation',
+          mainImage: require('@/assets/images/menstruacionIcon.png'),
+          description: 'menstruation_related_disorders_content',
+          items: menstruationData.sections[5].details?.subSections?.map(section => ({
+            id: section.id,
+            title: section.title,
+            content: section.content,
+            isExpandable: section.isExpandable
+          })) || []
+        });
         break;
       case 7:
-        navigation.navigate('MenstruationFAQs');
+        navigation.navigate('SectionDetail', {
+          headerTitle: 'menstruation_faqs',
+          backTitle: 'menstruation',
+          mainImage: require('@/assets/images/menstruacionIcon.png'),
+          description: '',
+          items: menstruationData.sections[6].details?.subSections?.map(section => ({
+            id: section.id,
+            title: section.title,
+            content: section.content,
+            isExpandable: section.isExpandable
+          })) || []
+        });
         break;
       case 8:
         navigation.navigate('ScreenInfo', {
@@ -71,15 +151,37 @@ const MenstruationPage: React.FC = () => {
             {
               text: 'AMAZE',
               url: 'https://www.amaze.com/'
-            },
-            
-            
+            }
           ]
         });
         break;
       default:
         navigation.navigate('ComingSoon');
     }
+  };
+
+  const getBookmarkData = (): BookmarkData => {
+    const title = getTranslation(translations, menstruationData.title);
+    const description = getTranslation(translations, menstruationData.introduction.text);
+    
+    return {
+      title,
+      description,
+      route: 'Menstruation',
+      params: {
+        headerTitle: title,
+        backTitle: 'information',
+        mainImage: serializeImage(menstruationData.introduction.image),
+        description,
+        sections: menstruationData.sections.map(section => ({
+          id: section.id,
+          title: getTranslation(translations, section.title),
+          content: section.content,
+          route: section.id === 1 ? 'MenstrualCycle' : 
+                 section.id === 2 ? 'MenstruationPeriods' : undefined
+        }))
+      }
+    };
   };
 
   return (
@@ -90,6 +192,7 @@ const MenstruationPage: React.FC = () => {
       />
       <HeaderWithBookmark
         title={getTranslation(translations, 'information')}
+        bookmarkData={getBookmarkData()}
       />
 
       <ScrollView style={styles.scrollContainer}>
@@ -100,7 +203,7 @@ const MenstruationPage: React.FC = () => {
           
           <View style={styles.imageContainer}>
             <Image 
-              source={menstruationData.introduction.image} 
+              source={deserializeImage(menstruationData.introduction.image)} 
               style={styles.headerImage}
             />
           </View>

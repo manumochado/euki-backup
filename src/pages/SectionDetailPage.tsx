@@ -45,7 +45,11 @@ const SectionDetailPage = () => {
   const route = useRoute();
   const data = route.params as SectionData;
 
-  const formatTextWithBullets = (text: string) => {
+  const formatTextWithBullets = (text: string | string[]): React.ReactNode => {
+    if (Array.isArray(text)) {
+      return text.map((item, idx) => formatTextWithBullets(item));
+    }
+    
     if (!text) return null;
     
     return text.split('\n').map((line, index) => {
@@ -93,14 +97,25 @@ const SectionDetailPage = () => {
         barStyle="dark-content"
       />
       <HeaderWithBookmark 
-        title={getTranslation(translations, data.backTitle)}
-        onBookmarkPress={() => {}}
+        title={getTranslation(translations, data.headerTitle)}
+        bookmarkData={{
+          title: data.backTitle,
+          description: data.description || '',
+          route: 'SectionDetail',
+          params: {
+            headerTitle: data.headerTitle,
+            backTitle: data.backTitle,
+            mainImage: data.mainImage,
+            description: data.description,
+            items: data.items
+          }
+        }}
       />
 
       <ScrollView>
         <View style={styles.content}>
           <Text style={styles.title}>
-            {getTranslation(translations, data.headerTitle)}
+            {getTranslation(translations, data.backTitle)}
           </Text>
 
           {data.mainImage && (
@@ -114,17 +129,20 @@ const SectionDetailPage = () => {
           
           {data.description && (
             <View style={styles.description}>
-              <Text style={styles.descriptionText}>{getTranslation(translations, data.description)}</Text>
+              <Text style={styles.descriptionText}>
+                {getTranslation(translations, data.description)}
+              </Text>
             </View>
           )}
-
-          
 
           {navigableItems.length > 0 ? (
             <NavigableItemList sections={navigableItems} />
           ) : (
             sections.length > 0 && (
-              <ExpandableItemList sections={sections} formatContent={formatTextWithBullets} />
+              <ExpandableItemList 
+                sections={sections} 
+                formatContent={formatTextWithBullets}
+              />
             )
           )}
         </View>

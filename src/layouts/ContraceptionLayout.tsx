@@ -27,6 +27,12 @@ interface ContraceptionLayoutProps {
   children?: React.ReactNode;
   descriptionStyle?: StyleProp<TextStyle>;
   scrollViewRef?: React.RefObject<ScrollView>;
+  bookmarkData?: {
+    title: string;
+    description: string;
+    route: keyof AppRootShema;
+    params?: Record<string, any>;
+  };
 }
 
 const ContraceptionLayout = ({ 
@@ -37,7 +43,8 @@ const ContraceptionLayout = ({
   subheader,
   children,
   descriptionStyle,
-  scrollViewRef 
+  scrollViewRef,
+  bookmarkData
 }: ContraceptionLayoutProps) => {
   const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
 
@@ -49,9 +56,9 @@ const ContraceptionLayout = ({
       />
       <HeaderWithBookmark
         title={title}
+        bookmarkData={bookmarkData}
       />
       
-
       <ScrollView 
         ref={scrollViewRef}
         style={styles.scrollContainer}

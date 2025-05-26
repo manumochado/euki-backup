@@ -22,7 +22,7 @@ const AbortionSectionPage = () => {
 
   const handleFindCarePress = () => {
     if (dataStorage) {
-      navigation.navigate('providers');
+      navigation.navigate('providers', { from: 'AbortionSection' });
     } else {
       navigation.navigate('welcomeForm');
     }
@@ -776,11 +776,11 @@ const AbortionSectionPage = () => {
               url: 'https://www.iwrising.org/'
              },
              {
-              text: 'In Our Own Voice: National Black Women’s Reproductive Justice Agenda',
+              text: "In Our Own Voice: National Black Women's Reproductive Justice Agenda",
               url: 'https://www.blackrj.org/'
              },
              {
-              text: 'National Asian Pacific American Women’s Forum',
+              text: "National Asian Pacific American Women's Forum",
               url: 'https://www.nawapawf.org/'
              },
              {
@@ -910,7 +910,16 @@ const AbortionSectionPage = () => {
     <View style={styles.container}>
       <HeaderWithBookmark 
         title={getTranslation(translations, 'back_button')}
-        onBookmarkPress={() => {}}
+        bookmarkData={{
+          title: 'info_section_abortion',
+          description: getTranslation(translations, 'info_section_abortion'),
+          route: 'AbortionSection',
+          params: {
+            headerTitle: 'info_section_abortion',
+            mainImage: require('@/assets/images/abortion_sec_1.png'),
+            description: 'abortion_section_description'
+          }
+        }}
       />
 
       <View style={styles.content}>

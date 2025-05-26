@@ -32,6 +32,7 @@ export type AppRootShema = {
   MenstrualCycle: undefined;
   MenstruationPeriods: undefined;
   Menarquia: undefined;
+  Menopausia: undefined;
   ComingSoon: undefined;
   MenstrualProducts: undefined;
   MenstrualProductDetail: {
@@ -155,4 +156,5 @@ export type AppRootShema = {
     buttonText: string;
   };
   MenstruationSurvey: undefined;
+  Bookmarks: undefined;
 };

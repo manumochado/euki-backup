@@ -604,8 +604,8 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
       navigation.navigate('Contraception');
     } else if (itemId === 4) {
       navigation.navigate('SectionDetail', {
-        headerTitle: 'stis',
-        backTitle: 'nav_info',
+        headerTitle: 'info_section_stis',
+        backTitle: 'i_had_unprotected_sex',
         mainImage: require('@/assets/images/stisIcon.png'),
         description: 'stis_description',
         items: [
@@ -1582,6 +1582,10 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
     }
   };
 
+  const handleFavoritesPress = () => {
+    navigation.navigate('Bookmarks');
+  };
+
   return (
     <>
       <View style={styles.mainContainer}>
@@ -1669,10 +1673,13 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
                 );
               })}
           </View>
-          <View style={styles.favoritesContainer}>
+          <Pressable 
+            style={styles.favoritesContainer}
+            onPress={handleFavoritesPress}
+          >
             <BookmarkIcon width={34} height={34} color="#4A3880" />
             <Text style={styles.favoritesText}>{translations.info_section_favorites}</Text>
-          </View>
+          </Pressable>
           <View style={styles.buttonContainer}>
             <Button
               style={styles.button}
@@ -1745,7 +1752,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
                   setNewCardName('');
                 }}
               >
-                <Text style={[styles.buttonText, styles.cancelButtonText]}>Cancel</Text>
+                <Text style={[styles.buttonText, styles.cancelButtonText]}>{translations.cancel}</Text>
               </Pressable>
               <Pressable
                 style={[styles.modalButton, styles.okButton]}

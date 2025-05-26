@@ -9,6 +9,28 @@ import { menstruationData } from '@/data/menstruation/menstruationData';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { getTranslation } from '@/utils/translations';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
+import { AppRootShema } from '@/schemas/appRouterShemas';
+
+interface BookmarkParams {
+  headerTitle?: string;
+  backTitle?: string;
+  mainImage?: any;
+  source?: string;
+  description?: string;
+  sections?: Array<{
+    id: number;
+    title: string;
+    content?: any;
+  }>;
+  [key: string]: any;
+}
+
+interface BookmarkData {
+  title: string;
+  description: string;
+  route: keyof AppRootShema;
+  params: BookmarkParams;
+}
 
 const MenstrualProductsPage = () => {
   const navigation = useNavigation();
@@ -25,17 +47,32 @@ const MenstrualProductsPage = () => {
     navigation.navigate('MenstrualProductDetail', { productId });
   };
 
+  const getBookmarkData = (): BookmarkData => {
+    return {
+      title: translations.menstrual_products || 'Menstrual Products',
+      description: getTranslation(translations, sectionData.description || ''),
+      route: 'MenstrualProducts',
+      params: {
+        headerTitle: translations.menstrual_products || 'Menstrual Products',
+        backTitle: 'menstruation',
+        mainImage: sectionData.image,
+        description: getTranslation(translations, sectionData.description || ''),
+        sections: products.map(product => ({
+          id: product.id,
+          title: getTranslation(translations, product.title),
+          content: getTranslation(translations, product.description || '')
+        }))
+      }
+    };
+  };
+
   return (
     <View style={styles.container}>
-      
-      {/* Header */}
       <HeaderWithBookmark
         title={getTranslation(translations, sectionData.headerTitle)}
-        onBookmarkPress={() => {}}
+        bookmarkData={getBookmarkData()}
       />
-      
 
-      {/* Content */}
       <ScrollView style={styles.content}>
         <Text style={styles.sectionTitle}>{getTranslation(translations, sectionData.sectionTitle)}</Text>
         <View style={styles.grid}>

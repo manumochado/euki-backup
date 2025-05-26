@@ -4,19 +4,35 @@ import {
   ScrollView,
   StyleSheet,
   Image,
-  Pressable,
   StatusBar,
   StyleProp,
   TextStyle,
 } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
-import { Icon } from '@/components/icons/Icon';
-import { IconPaths } from '@/constants/iconPaths';
-import Colors from '@/lib/constants/Colors';
-import { useNavigation } from '@react-navigation/native';
-import HTMLView from 'react-native-htmlview';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
 import { LocalizationContext } from '../components/ui/Translations';
+import { AppRootShema } from '@/schemas/appRouterShemas';
+
+interface BookmarkParams {
+  headerTitle?: string;
+  backTitle?: string;
+  mainImage?: any;
+  source?: string;
+  description?: string;
+  sections?: Array<{
+    id: number;
+    title: string;
+    content?: any;
+  }>;
+  [key: string]: any; // Para parámetros adicionales específicos
+}
+
+interface BookmarkData {
+  title: string;
+  description: string;
+  route: keyof AppRootShema;
+  params: BookmarkParams;
+}
 
 interface MenstruationLayoutProps {
   title: string;
@@ -27,6 +43,8 @@ interface MenstruationLayoutProps {
   children?: React.ReactNode;
   descriptionStyle?: StyleProp<TextStyle>;
   scrollViewRef?: React.RefObject<ScrollView>;
+  bookmarkData?: BookmarkData;
+  customBookmarkParams?: BookmarkParams;
 }
 
 const MenstruationLayout = ({ 
@@ -37,11 +55,88 @@ const MenstruationLayout = ({
   description,
   children,
   descriptionStyle,
-  scrollViewRef 
+  scrollViewRef,
+  bookmarkData,
+  customBookmarkParams
 }: MenstruationLayoutProps) => {
-  const navigation = useNavigation();
   const { translations } = useContext(LocalizationContext);
   const currentLanguage = translations.getLanguage();
+
+  const serializeImage = (img: any) => {
+    if (!img) return undefined;
+    try {
+      if (typeof img === 'string') {
+        return img;
+      }
+      return JSON.stringify(img);
+    } catch (e) {
+      console.error('Error serializando imagen:', e);
+      return undefined;
+    }
+  };
+
+  const deserializeImage = (img: any) => {
+    if (!img) return undefined;
+    try {
+      if (typeof img === 'string') {
+        return JSON.parse(img);
+      }
+      return img;
+    } catch (e) {
+      console.error('Error deserializando imagen:', e);
+      return img;
+    }
+  };
+
+  const getMainImage = () => {
+    if (sectionTitle === 'Conceptos básicos del ciclo menstrual' || sectionTitle === 'Menstrual cycle 101') {
+      return currentLanguage === 'es'
+        ? require('@/assets/images/mainImage_ES.png')
+        : require('@/assets/images/mainImage_EN.png');
+    }
+    return mainImage;
+  };
+
+  const getBookmarkData = (): BookmarkData => {
+    if (bookmarkData) {
+      return {
+        ...bookmarkData,
+        params: {
+          ...bookmarkData.params,
+          mainImage: serializeImage(mainImage || getMainImage())
+        }
+      };
+    }
+
+    // Determinar la ruta basada en el título de la sección
+    let route: keyof AppRootShema;
+    
+    // Primero intentamos con el título exacto
+    if (sectionTitle === translations.menstrual_cycle_101) {
+      route = 'MenstrualCycle';
+    } else if (sectionTitle === translations.first_period_to_last_period) {
+      route = 'MenstruationPeriods';
+    } else {
+      // Si no coincide, usamos la ruta del customBookmarkParams o la ruta por defecto
+      route = customBookmarkParams?.route as keyof AppRootShema || 'MenstrualCycle';
+    }
+
+    const defaultParams: BookmarkParams = {
+      headerTitle: sectionTitle,
+      backTitle: customBookmarkParams?.backTitle || 'menstruation',
+      mainImage: serializeImage(mainImage || getMainImage()),
+      source,
+      description: description?.toString(),
+      ...customBookmarkParams
+    };
+
+    return {
+      title: sectionTitle,
+      description: description?.toString() || '',
+      route,
+      params: defaultParams
+    };
+  };
 
   return (
     <View style={styles.container}>
@@ -51,6 +146,7 @@ const MenstruationLayout = ({
       />
       <HeaderWithBookmark
         title={title}
+        bookmarkData={getBookmarkData()}
       />
 
       <ScrollView 
@@ -60,23 +156,22 @@ const MenstruationLayout = ({
         <View style={styles.contentContainer}>
           <Text style={styles.sectionTitle}>{sectionTitle}</Text>
           <Image 
-            source={sectionTitle === 'Conceptos básicos del ciclo menstrual' || sectionTitle === 'Menstrual cycle 101'
-              ? currentLanguage === 'es'
-                ? require('@/assets/images/mainImage_ES.png')
-                : require('@/assets/images/mainImage_EN.png')
-              : mainImage
-            }
+            source={deserializeImage(mainImage) || getMainImage()}
             style={styles.mainImage}
           />
 
           {source && (
-            <Text style={styles.source}>{source}</Text>
+            <Text style={styles.source}>
+              {currentLanguage === 'en' ? 'Source: ' : 'Fuente: '}{source}
+            </Text>
           )}
           
-          <Text style={[sectionTitle === 'Resources' || sectionTitle === 'Recursos' ? styles.descriptionResourse : styles.description, {
-            listStyleType: 'disc',
-            listStyleSize: '1.2em'
-          }]}>
+          <Text style={[
+            sectionTitle === 'Resources' || sectionTitle === 'Recursos' 
+              ? styles.descriptionResourse 
+              : styles.description,
+            descriptionStyle
+          ]}>
             {description}
           </Text>
           {children}
@@ -90,30 +185,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#ffffff',
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: 24,
-    paddingHorizontal: 16,
-    backgroundColor: 'white',
-    borderBottomWidth: 1.5,
-    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
-  },
-  headerLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-  },
-  
-  headerTitle: {
-    fontSize: 16,
-    fontFamily: 'System',
-    color: '#4A3880',
-  },
-  bookmarkContainer: {
-    padding: 0,
   },
   scrollContainer: {
     flex: 1,
@@ -147,9 +218,6 @@ const styles = StyleSheet.create({
     color: '#000',
     marginBottom: 16,
     paddingHorizontal: 16,
-  },
-  backButton: {
-    padding: 4,
   },
   source: {
     fontFamily: 'SF Pro Text',

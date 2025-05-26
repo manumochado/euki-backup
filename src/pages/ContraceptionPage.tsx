@@ -100,12 +100,6 @@ const ContraceptionPage: React.FC = () => {
         headerTitle: 'preparing_for_clinic',
         backTitle: 'info_section_contraceptives',
         mainImage: require('@/assets/images/contraceptionIcon.png'),
-        boldTexts: [
-          'Si tienes seguro médico:',
-          'Si no tienes seguro médico:',
-          'If you have insurance:',
-          'If you do not have insurance:'
-        ],
         items: [
           {
             id: 1,
@@ -116,15 +110,13 @@ const ContraceptionPage: React.FC = () => {
           {
             id: 2,
             title: 'prepare_clinic_heading_2',
-            content: [
-              'prepare_clinic_content_2',
-            ],
+            content: 'prepare_clinic_content_2',
             isExpandable: true
           },
           {
             id: 3,
             title: 'prepare_clinic_heading_3',
-            content: ['prepare_clinic_content_3'],
+            content: 'prepare_clinic_content_3',
             isExpandable: true
           }
         ]
@@ -256,6 +248,17 @@ const ContraceptionPage: React.FC = () => {
       />
       <HeaderWithBookmark
         title={getTranslation(translations, contraceptionData.headerTitle)}
+        bookmarkData={{
+          title: contraceptionData.headerTitle,
+          description: contraceptionData.introduction.text,
+          route: 'Contraception',
+          params: {
+            headerTitle: contraceptionData.headerTitle,
+            title: contraceptionData.title,
+            introduction: contraceptionData.introduction,
+            sections: contraceptionData.sections
+          }
+        }}
       />
       
 

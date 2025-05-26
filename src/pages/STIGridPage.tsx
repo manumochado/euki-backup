@@ -389,7 +389,15 @@ const STIGridPage: React.FC<Props> = ({ navigation }) => {
 
       <HeaderWithBookmark 
         title={getTranslation(translations, 'back_button')}
-        onBookmarkPress={() => {}}
+        bookmarkData={{
+          title: getTranslation(translations, 'sti_information'),
+          description: getTranslation(translations, 'sti_short_info'),
+          route: 'STIGrid',
+          params: {
+            backTitle: 'back_button',
+            mainImage: require('@/assets/images/stisIcon.png')
+          }
+        }}
       />
 
       <ScrollView>
