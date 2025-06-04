@@ -48,17 +48,36 @@ export const BookmarksPage = () => {
   };
 
   const handleBookmarkPress = (bookmark: BookmarkItem) => {
-    // Usamos el tipo any temporalmente para la navegación
-    // TODO: Mejorar el tipado cuando se refactorice el sistema de navegación
-    (navigation.navigate as any)(bookmark.route, bookmark.params);
+    // Log para debug
+    console.log('🔍 Navegando con bookmark:', {
+      route: bookmark.route,
+      params: bookmark.params,
+      originalTitle: bookmark.title,
+      originalDescription: bookmark.description
+    });
+    
+    (navigation.navigate as any)(bookmark.route, {
+      ...bookmark.params,
+      headerTitle: bookmark.params?.headerTitle || bookmark.title,
+      backTitle: bookmark.params?.backTitle || 'back_button'
+    });
   };
 
   return (
     <View style={styles.container}>
       <HeaderWithBookmark 
-        title="bookmarks"
+        title={getTranslation(translations, "bookmarks")}
         hideBackButton={false}
         hideBookmarkButton={true}
+        bookmarkData={{
+            title: '',
+            description: '',
+            route: 'Bookmarks',
+            params: {
+                headerTitle: '',
+                backTitle: ''
+            }
+        }}
       />
       
       <ScrollView style={styles.scrollView}>
@@ -70,7 +89,7 @@ export const BookmarksPage = () => {
           
           {Object.entries(bookmarks).length === 0 ? (
             <Text style={styles.emptyText}>
-              {getTranslation(translations, 'no_saved_bookmarks')}
+              {/* {getTranslation(translations, 'no_saved_bookmarks')} */}
             </Text>
           ) : (
             Object.entries(bookmarks).map(([key, bookmark]) => (

@@ -230,7 +230,7 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
   const handleBookmarkPress = (isBookmarked: boolean) => {
     console.log('🔖 Bookmark presionado:', { 
       isBookmarked,
-      headerTitle: getTranslation(translations, headerTitle),
+      headerTitle,
       route: 'ScreenInfo',
       params: {
         headerTitle,

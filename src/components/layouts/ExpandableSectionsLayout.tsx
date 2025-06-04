@@ -3,7 +3,19 @@ import { View, ScrollView } from 'react-native';
 import { LocalizationContext } from '@/components/ui/Translations';
 import MenstruationLayout from '@/layouts/MenstruationLayout';
 import ExpandableSection from '@/components/ui/ExpandableSection';
-import { MenstruationKeys } from '@/types/MenstruationKeys';
+import { AppRootShema } from '@/schemas/appRouterShemas';
+
+interface BookmarkData {
+  title: string;
+  description: string;
+  route: keyof AppRootShema;
+  params: {
+    headerTitle?: string;
+    backTitle?: string;
+    mainImage?: any;
+    [key: string]: any;
+  };
+}
 
 interface ExpandableSectionsLayoutProps {
   title: string;
@@ -20,7 +32,8 @@ interface ExpandableSectionsLayoutProps {
       caption: string;
     };
   }>;
-  backTitle?: MenstruationKeys;
+  backTitle?: string;
+  bookmarkData?: BookmarkData;
 }
 
 const ExpandableSectionsLayout = ({
@@ -31,6 +44,7 @@ const ExpandableSectionsLayout = ({
   description,
   sections,
   backTitle,
+  bookmarkData,
 }: ExpandableSectionsLayoutProps) => {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
   const scrollViewRef = useRef<ScrollView>(null);
@@ -66,6 +80,7 @@ const ExpandableSectionsLayout = ({
       description={description}
       scrollViewRef={scrollViewRef}
       source={source}
+      bookmarkData={bookmarkData}
     >
       <View>
         {sections.map((section, index) => (

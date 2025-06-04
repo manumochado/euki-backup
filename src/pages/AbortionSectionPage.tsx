@@ -912,12 +912,12 @@ const AbortionSectionPage = () => {
         title={getTranslation(translations, 'back_button')}
         bookmarkData={{
           title: 'info_section_abortion',
-          description: getTranslation(translations, 'info_section_abortion'),
+          description: '',
           route: 'AbortionSection',
           params: {
             headerTitle: 'info_section_abortion',
             mainImage: require('@/assets/images/abortion_sec_1.png'),
-            description: 'abortion_section_description'
+            description: ''
           }
         }}
       />

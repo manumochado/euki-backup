@@ -20,16 +20,31 @@ const ContraceptionInfoPage = () => {
   const methodsData = contraceptionData.sections[1]; // Sección de información de métodos
 
   const handleMethodPress = (methodId: number) => {
-    navigation.navigate('ContraceptionMethodDetail', { methodId });
+    const method = methodsData.details?.products?.find(p => p.id === methodId);
+    if (!method) return;
+    
+    navigation.navigate('ContraceptionMethodDetail', { 
+      methodId,
+      bookmarkData: {
+        title: method.title,
+        description: method.details?.description || '',
+        route: 'ContraceptionMethodDetail',
+        params: {
+          methodId,
+          backTitle: 'contraception',
+          mainImage: method.image
+        }
+      }
+    });
   };
 
   return (
     <ContraceptionLayout
       title={getTranslation(translations, contraceptionData.headerTitle)}
-      sectionTitle={getTranslation(translations, methodsData.title)}
+      sectionTitle={getTranslation(translations, 'method_information')}
       bookmarkData={{
-        title: getTranslation(translations, methodsData.title),
-        description: getTranslation(translations, methodsData.details?.description || ''),
+        title: 'method_information',
+        description: methodsData.details?.description || '',
         route: 'ContraceptionInfo',
         params: {
           backTitle: 'contraception',

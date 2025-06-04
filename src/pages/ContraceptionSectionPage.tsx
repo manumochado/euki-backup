@@ -417,7 +417,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
         title={getTranslation(translations, 'back_button')}
         bookmarkData={{
           title: data.title,
-          description: getTranslation(translations, data.title),
+          description: '',
           route: 'ContraceptionSection',
           params: {
             type,

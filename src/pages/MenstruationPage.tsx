@@ -161,8 +161,8 @@ const MenstruationPage: React.FC = () => {
   };
 
   const getBookmarkData = (): BookmarkData => {
-    const title = getTranslation(translations, menstruationData.title);
-    const description = getTranslation(translations, menstruationData.introduction.text);
+    const title = menstruationData.title;
+    const description = menstruationData.introduction.text;
     
     return {
       title,
@@ -175,7 +175,7 @@ const MenstruationPage: React.FC = () => {
         description,
         sections: menstruationData.sections.map(section => ({
           id: section.id,
-          title: getTranslation(translations, section.title),
+          title: section.title,
           content: section.content,
           route: section.id === 1 ? 'MenstrualCycle' : 
                  section.id === 2 ? 'MenstruationPeriods' : undefined

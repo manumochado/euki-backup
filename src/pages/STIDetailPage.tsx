@@ -32,10 +32,13 @@ const STIDetailPage: React.FC<STIDetailProps> = ({ route }) => {
   const { title, backTitle, content, mainImage, items } = route.params;
   const scrollViewRef = useRef<ScrollView>(null);
 
-  const formatTextWithBullets = (text: string) => {
+  const formatTextWithBullets = (text: string | string[]): React.ReactNode => {
     if (!text) return null;
     
-    return text.split('\n').map((line, index) => {
+    // Si text es un array, lo unimos con saltos de línea
+    const textContent = Array.isArray(text) ? text.join('\n') : text;
+    
+    return textContent.split('\n').map((line, index) => {
       if (line.trim().startsWith('-')) {
         return (
           <View key={index} style={styles.bulletItem}>
@@ -70,8 +73,19 @@ const STIDetailPage: React.FC<STIDetailProps> = ({ route }) => {
       />
 
       <HeaderWithBookmark 
-        title={getTranslation(translations, 'sti_information')}
-        onBookmarkPress={() => {}}
+        title={getTranslation(translations, backTitle)}
+        bookmarkData={{
+          title: title,
+          description: content,
+          route: 'STIDetail',
+          params: {
+            title,
+            backTitle,
+            content,
+            mainImage,
+            items
+          }
+        }}
       />
 
       <ScrollView ref={scrollViewRef}>

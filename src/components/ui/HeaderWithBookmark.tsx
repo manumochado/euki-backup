@@ -87,6 +87,18 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
       const key = `${String(bookmarkData.route)}-${JSON.stringify(bookmarkData.params || {})}`;
       
       if (newIsBookmarked) {
+        // Log detallado de los datos originales antes de guardar
+        console.log('🔍 Datos originales del bookmark:', {
+          key,
+          bookmarkData: {
+            title: bookmarkData.title,
+            description: bookmarkData.description,
+            route: bookmarkData.route,
+            params: bookmarkData.params
+          }
+        });
+        
+        // Guardamos las keys sin traducir
         bookmarksObj[key] = {
           title: bookmarkData.title,
           description: bookmarkData.description,
@@ -94,7 +106,8 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
           params: bookmarkData.params,
           timestamp: Date.now()
         };
-        console.log('📚 Bookmark agregado:', {
+
+        console.log('📚 Bookmark guardado:', {
           key,
           data: bookmarksObj[key]
         });
@@ -107,11 +120,6 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
       
       await AsyncStorage.setItem(BOOKMARKS_STORAGE_KEY, JSON.stringify(bookmarksObj));
       setIsBookmarked(newIsBookmarked);
-      
-      console.log('📖 Estado actual de bookmarks:', {
-        totalBookmarks: Object.keys(bookmarksObj).length,
-        bookmarks: bookmarksObj
-      });
       
       if (onBookmarkPress) {
         onBookmarkPress(newIsBookmarked);
