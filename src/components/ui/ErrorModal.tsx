@@ -70,15 +70,14 @@ const styles = StyleSheet.create({
     color: '#000000',
   },
   buttonContainer: {
-    width: 280,
-    paddingHorizontal: 10,
+    width: '100%',
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    paddingHorizontal: 10,
   },
   button: {
     display: 'flex',
-    padding: 8,
     flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'center',

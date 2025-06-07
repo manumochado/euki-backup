@@ -73,7 +73,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
     refetch
   } = useFetchProvidersAndTeleProviders();
 
-  const LOADING_TIMEOUT = 30000;
+  const LOADING_TIMEOUT = 5000;
 
   useEffect(() => {
     console.log('🔍 Estado del error:', {
