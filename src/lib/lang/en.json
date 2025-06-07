@@ -1353,5 +1353,8 @@
     "urethra": "Urethra",
     "vaginal__canal": "Vaginal \ncanal",
     "anus": "Anus",
-     "imageL": "@/assets/images/mainImage_En.png"
+    "imageL": "@/assets/images/mainImage_En.png",
+    "error_loading_results": "We are having trouble loading your results. Tap Retry to try again or Reset to clear your filters and start a new search.",
+    "retry": "Retry",
+    "reset": "Reset"
 }

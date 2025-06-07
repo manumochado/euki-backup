@@ -173,8 +173,6 @@ const LawsBox: FC<LawsBoxProps> = ({
   const gestationalLimitText = (): string => {
     const weeksParsedTonumber = Number(limit?.week || undefined);
 
-    console.log('weeksParsedTonumberXXXX', weeksParsedTonumber);
-
     if (weeksParsedTonumber !== 99) {
       return `${translations.some_legal_risks_state_GA_limit_viability
         .replace('{weeks}', limit?.week?.toString() || '0')

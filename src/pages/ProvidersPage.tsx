@@ -1,6 +1,7 @@
-import { memo, useCallback, useContext, useState, useRef } from 'react';
+import { memo, useCallback, useContext, useState, useRef, useEffect } from 'react';
 import { SectionList, StyleSheet, TouchableOpacity, View } from 'react-native';
-import { NavigationProp, useFocusEffect } from '@react-navigation/native';
+import { NavigationProp, useFocusEffect, useNavigation } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import Colors from '@/lib/constants/Colors';
 
@@ -15,6 +16,7 @@ import { AppHeader } from '@/components/ui/Header';
 import { AlertBox } from '@/components/ui/AlertBox';
 import OverlayOnboarding from '@/components/ui/svg/OverlayOnboarding';
 import { HeaderProviders } from '@/components/complex/HeaderProviders';
+import ErrorModal from '@/components/ui/ErrorModal';
 
 import { useFetchProvidersAndTeleProviders } from '@/adapters/providersAdapters';
 import {
@@ -42,6 +44,7 @@ type ProvidersPageProps = {
 
 const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
   const { translations } = useContext(LocalizationContext);
+  const nav = useNavigation();
 
   const { dataUserDataStorage, saveUserDataStorage, getUserDataStoredData } =
     useUserDataLocalStorage();
@@ -49,6 +52,7 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
   const { dataStorage, getStoredData, saveStorageData } = useLocalStorage();
 
   const [showAllResults, setShowAllResults] = useState(true);
+  const [isErrorModalVisible, setIsErrorModalVisible] = useState(false);
 
   const [allAPIClinicsByState, setAllAPIClinicsByState] = useState<
     ClinicsGroupByState[]
@@ -62,6 +66,90 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
 
   const isInitialDataProcessed = useRef(false);
 
+  const {
+    data: dataProvidersAndTeleProviders,
+    isLoading: isFetchingProviders,
+    error: fetchError,
+    refetch
+  } = useFetchProvidersAndTeleProviders();
+
+  const LOADING_TIMEOUT = 30000;
+
+  useEffect(() => {
+    console.log('🔍 Estado del error:', {
+      fetchError,
+      hayDatos: !!dataProvidersAndTeleProviders,
+      isFetching: isFetchingProviders,
+      isLoading,
+      modalVisible: isErrorModalVisible
+    });
+
+    if (fetchError && !dataProvidersAndTeleProviders) {
+      console.log('⚠️ Mostrando modal por error de fetch sin datos');
+      setIsErrorModalVisible(true);
+    }
+  }, [fetchError, dataProvidersAndTeleProviders, isLoading]);
+
+  useEffect(() => {
+    let timeoutId: NodeJS.Timeout;
+
+    console.log('⏱️ Estado del timeout:', {
+      isFetching: isFetchingProviders,
+      isLoading,
+      hayDatos: !!dataProvidersAndTeleProviders,
+      modalVisible: isErrorModalVisible
+    });
+
+    if ((isFetchingProviders || isLoading) && !dataProvidersAndTeleProviders) {
+      console.log('⏳ Iniciando timeout de', LOADING_TIMEOUT, 'ms');
+      timeoutId = setTimeout(() => {
+        console.log('⚠️ Timeout alcanzado - Mostrando modal');
+        setIsErrorModalVisible(true);
+      }, LOADING_TIMEOUT);
+    }
+
+    return () => {
+      if (timeoutId) {
+        console.log('🧹 Limpiando timeout porque:', {
+          isFetching: isFetchingProviders,
+          isLoading,
+          hayDatos: !!dataProvidersAndTeleProviders
+        });
+        clearTimeout(timeoutId);
+      }
+    };
+  }, [isFetchingProviders, isLoading, dataProvidersAndTeleProviders]);
+
+  const handleRetry = () => {
+    console.log('🔄 Intentando recargar datos');
+    setIsErrorModalVisible(false);
+    refetch();
+  };
+
+  const handleReset = async () => {
+    console.log('🗑️ Iniciando reset completo');
+    setIsErrorModalVisible(false);
+    try {
+      console.log('🔄 Iniciando reset...');
+      const keysToCheck = [
+        'euky-storage',           
+        'euky-userData-storage',  
+      ];
+      
+      const beforeReset = await AsyncStorage.multiGet(keysToCheck);
+      console.log('📦 Datos antes del reset:', beforeReset);
+      
+      await AsyncStorage.multiRemove(keysToCheck);
+
+      const afterReset = await AsyncStorage.multiGet(keysToCheck);
+      console.log('📦 Datos después del reset:', afterReset);
+      
+      navigation.navigate('welcomeForm' as never);
+    } catch (error) {
+      console.error('Error resetting storage:', error);
+    }
+  };
+
   useFocusEffect(
     useCallback(() => {
       getUserDataStoredData();
@@ -70,11 +158,6 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []),
   );
-
-  const {
-    data: dataProvidersAndTeleProviders,
-    isLoading: isFetchingProviders,
-  } = useFetchProvidersAndTeleProviders();
 
   useFocusEffect(
     useCallback(() => {
@@ -277,34 +360,11 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
 
   const MemoizedBoxProviderItem = memo(BoxProviderItem);
 
-  // const renderItem = ({
-  //   item,
-  //   section,
-  // }: {
-  //   item: ProvidersItemSchema;
-  //   section: ClinicsGroupByState;
-  // }) => {
-  //   const stateName = Array.isArray(section.data[0].state)
-  //     ? section.data[0].state[0].toString()
-  //     : section.state.toString();
-
-  //   return (
-  //     <MemoizedBoxProviderItem
-  //       onPress={handleOnPressProvider}
-  //       note={dataNotesStorage[item.id]}
-  //       provider={item}
-  //       state={section.state as string}
-  //       stateName={stateName}
-  //     />
-  //   );
-  // };
-
   const renderSectionHeader = ({
     section: { state, data },
   }: {
     section: ClinicsGroupByState;
   }) => {
-    console.log('state---', state);
     return (
       <View>
         {data.length > 0 && (
@@ -330,43 +390,55 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
 
   return (
     <View style={styles.container}>
-      {!isFetchingProviders &&
+      
+      {!isFetchingProviders && 
+        !isLoading &&
+        !isErrorModalVisible &&
+        dataProvidersAndTeleProviders &&
         !dataUserDataStorage?.userActions?.onBoardingEnd && (
           <OverlayOnboarding onFinished={handleFinishOnboarding} />
         )}
 
-      {(isFetchingProviders || isLoading) && <LoadingScreen />}
+      {(isFetchingProviders || isLoading) && !isErrorModalVisible && <LoadingScreen />}
+
+      <ErrorModal 
+        isVisible={isErrorModalVisible}
+        onRetry={handleRetry}
+        onReset={handleReset}
+      />
 
       <AppHeader navLink="welcome" title={translations.findcare_button} />
       <HeaderProviders onFilter={handleOnFilter} />
 
-      <SectionList
-        windowSize={5}
-        initialNumToRender={10}
-        maxToRenderPerBatch={5}
-        updateCellsBatchingPeriod={50}
-        removeClippedSubviews={true}
-        onEndReachedThreshold={0.5}
-        sections={
-          showAllResults
-            ? [...separatedLists.inRange, ...separatedLists.outOfRange]
-            : separatedLists.inRange
-        }
-        keyExtractor={(item, index) => `${item.id}-${index}`}
-        renderSectionHeader={renderSectionHeader}
-        ListFooterComponent={renderFooterComponent}
-        renderItem={({ item, section }) => {
-          return item.inDistanceRange || showAllResults ? (
-            <MemoizedBoxProviderItem
-              onPress={handleOnPressProvider}
-              note={dataNotesStorage[item.id]}
-              provider={item}
-              state={section.state as string}
-              stateName={item.state}
-            />
-          ) : null;
-        }}
-      />
+      {!isErrorModalVisible && (
+        <SectionList
+          windowSize={5}
+          initialNumToRender={10}
+          maxToRenderPerBatch={5}
+          updateCellsBatchingPeriod={50}
+          removeClippedSubviews={true}
+          onEndReachedThreshold={0.5}
+          sections={
+            showAllResults
+              ? [...separatedLists.inRange, ...separatedLists.outOfRange]
+              : separatedLists.inRange
+          }
+          keyExtractor={(item, index) => `${item.id}-${index}`}
+          renderSectionHeader={renderSectionHeader}
+          ListFooterComponent={renderFooterComponent}
+          renderItem={({ item, section }) => {
+            return item.inDistanceRange || showAllResults ? (
+              <MemoizedBoxProviderItem
+                onPress={handleOnPressProvider}
+                note={dataNotesStorage[item.id]}
+                provider={item}
+                state={section.state as string}
+                stateName={item.state}
+              />
+            ) : null;
+          }}
+        />
+      )}
     </View>
   );
 };
@@ -396,3 +468,4 @@ const styles = StyleSheet.create({
 });
 
 export default ProvidersPage;
+

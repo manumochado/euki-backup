@@ -1,5 +1,7 @@
-import { FC, useContext, useState, useEffect, useCallback } from 'react';
+import { FC, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { StyleSheet, View, Platform, ScrollView } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import React from 'react';
 
 import Colors from '@/lib/constants/Colors';
 import { Text } from '@/components/ui/CustomText';
@@ -11,69 +13,101 @@ import { LocalizationContext } from '@/components/ui/Translations';
 import { getZipCodeByZip } from '../../../lib/data/dbQueries';
 import type { UserLocation } from '../../../lib/utils/types';
 import LawsBox from '../LawsBox';
-import useLocalStorage from '@/lib/hooks/useLocalStorage';
+import useLocalStorage, { StorageSchema } from '@/lib/hooks/useLocalStorage';
 
 type InitialFormQ2Props = {
   onNextPage?: (stepValue?: KeyValueType) => void;
+  formResponses?: StorageSchema['userResponse'];
 };
 
-const InitialFormQ2: FC<InitialFormQ2Props> = ({
+const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
   onNextPage,
+  formResponses,
 }: InitialFormQ2Props) => {
   const { translations } = useContext(LocalizationContext);
   const [zipCode, setZipCode] = useState('');
   const [userLocation, setUserLocation] = useState<UserLocation | null>(null);
   const [zipError, setZipError] = useState<string>('');
-
   const { saveWithKey } = useLocalStorage();
+  const mountedRef = useRef(true);
 
-  const validateZipCode = useCallback(
-    async (zip: string) => {
-      if (zip.length !== 5) {
+  // Cleanup al desmontar
+  useEffect(() => {
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  // Validación de código postal
+  const validateZipCode = useCallback(async (zip: string) => {
+    if (!mountedRef.current) return;
+    
+    if (zip.length !== 5) {
+      setUserLocation(null);
+      setZipError(
+        zip.length > 0
+          ? translations['enter_a_valid_us_zip_code_(5_digits)']
+          : '',
+      );
+      return;
+    }
+
+    try {
+      const location = await getZipCodeByZip(zip);
+
+      if (!mountedRef.current) return;
+
+      if (!location) {
+        setZipError(translations['enter_a_valid_us_zip_code_(5_digits)']);
         setUserLocation(null);
-        setZipError(
-          zip.length > 0
-            ? translations['enter_a_valid_us_zip_code_(5_digits)']
-            : '',
-        );
-        return;
+      } else {
+        setUserLocation(location);
+        saveWithKey('userLocation', location);
+        setZipError('');
       }
+    } catch (error) {
+      if (!mountedRef.current) return;
+      setZipError(translations['enter_a_valid_us_zip_code_(5_digits)']);
+      setUserLocation(null);
+    }
+  }, [translations, saveWithKey, mountedRef]);
 
+  // Efecto para validar código postal
+  useEffect(() => {
+    const shouldValidate = zipCode.length === 5 && !userLocation;
+    if (shouldValidate) {
+      validateZipCode(zipCode);
+    } else if (zipCode.length < 5) {
+      setUserLocation(null);
+    }
+  }, [zipCode, validateZipCode, userLocation]);
+
+  // Limpiar estado si no hay datos en storage
+  useEffect(() => {
+    if (!mountedRef.current) return;
+    
+    const checkStorage = async () => {
       try {
-        const location: UserLocation = await getZipCodeByZip(zip);
-
-        if (!location) {
-          setZipError(translations['enter_a_valid_us_zip_code_(5_digits)']);
+        const value = await AsyncStorage.getItem('euky-storage');
+        if (!value) {
+          setZipCode('');
           setUserLocation(null);
-        } else {
-          setUserLocation(location);
-          saveWithKey('userLocation', location);
           setZipError('');
         }
       } catch (error) {
-        console.error('Error validating zip code:', error);
-        setZipError(translations['enter_a_valid_us_zip_code_(5_digits)']);
-        setUserLocation(null);
+        // Silently handle error
       }
-    },
-    [translations],
-  );
+    };
+    checkStorage();
+  }, []);
 
-  useEffect(() => {
-    if (zipCode.length === 5) {
-      validateZipCode(zipCode);
-    } else {
-      setUserLocation(null);
-    }
-  }, [zipCode, validateZipCode]);
-
-  const handleOnChange = (value: string) => {
+  const handleOnChange = useCallback((value: string) => {
     setZipCode(value);
-  };
+  }, []);
 
-  const handleNextClick = () => {
+  const handleNextClick = useCallback(() => {
     onNextPage && onNextPage({ zipCode });
-  };
+  }, [onNextPage, zipCode]);
 
   const isValidZipCode = zipCode.length === 5 && userLocation;
 
@@ -127,7 +161,10 @@ const InitialFormQ2: FC<InitialFormQ2Props> = ({
       </View>
     </View>
   );
-};
+}, (prevProps, nextProps) => {
+  // Solo re-renderizar si las props realmente cambiaron
+  return prevProps.onNextPage === nextProps.onNextPage;
+});
 
 const styles = StyleSheet.create({
   sliderItem: {

@@ -77,7 +77,19 @@ export async function GetTeleProviderBySlug(
 export function useFetchProvidersAndTeleProviders() {
   return useQuery({
     queryKey: ['fetchProvidersAndTeleProviders'],
-    queryFn: FetchProvidersAndTeleProviders,
+    queryFn: async () => {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 30000);
+      
+      try {
+        const result = await FetchProvidersAndTeleProviders();
+        clearTimeout(timeoutId);
+        return result;
+      } catch (error) {
+        clearTimeout(timeoutId);
+        throw error;
+      }
+    },
     staleTime: 0,
     retry: 3,
     retryDelay: attemptIndex => Math.min(1000 * 2 ** attemptIndex, 30000),
@@ -86,6 +98,7 @@ export function useFetchProvidersAndTeleProviders() {
 }
 
 export async function FetchProvidersAndTeleProviders(): Promise<ProvidersFormatedList> {
+  
   const fetchAllData = async (
     url: string,
     isTelehealth: boolean,
@@ -138,13 +151,10 @@ export async function FetchProvidersAndTeleProviders(): Promise<ProvidersFormate
         return accumulatedData;
       }
     } catch (error) {
-      console.error('Error fetching providers:', error);
-      const newStorageData = {
-        ...localStorageJson,
-        providers: accumulatedData,
-      };
-      AsyncStorage.setItem('euky-storage', JSON.stringify(newStorageData));
-      return accumulatedData;
+      if (error instanceof Error && error.name === 'AbortError') {
+        throw new Error('Request timeout');
+      }
+      throw error;
     }
   };
 

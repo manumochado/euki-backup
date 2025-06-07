@@ -44,7 +44,6 @@ export const filterProvidersClinics = async (
   });
 
   const filterByWeeksPregnant = filterByState.map(clinicGroup => {
-    console.log('provedores', clinicGroup);
     if (weeksPregnant) {
       const filteredClinic = clinicGroup.data
         .filter(clinic => {

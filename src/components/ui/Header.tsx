@@ -57,7 +57,16 @@ const AppHeader: FC<AppHeaderProps> = ({
     await savePrevRoute(currentRoute);
     if (navLink) {
       if (navLink === 'backToNative') {
-        navigation.navigate('AbortionSection');
+        console.log('🔍 EukiNavigation:', NativeModules.EukiNavigation);
+        console.log('🔍 Métodos disponibles:', Object.keys(NativeModules.EukiNavigation || {}));
+        
+        if (NativeModules.EukiNavigation?.dismiss) {
+          console.log('✅ Llamando a dismiss');
+          NativeModules.EukiNavigation.dismiss();
+        } else {
+          console.log('❌ El método dismiss no está disponible');
+          console.log('Módulos nativos disponibles:', Object.keys(NativeModules));
+        }
       } else {
         navigation.navigate(navLink, { from: currentRoute });
       }

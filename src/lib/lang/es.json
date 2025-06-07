@@ -1354,5 +1354,8 @@
     "urethra": "",
     "vaginal__canal": "",
     "anus": "",
-    "imageL": "@/assets/images/mainImage_ES.png"
+    "imageL": "@/assets/images/mainImage_ES.png",
+    "error_loading_results": "Estamos teniendo problemas para cargar tus resultados. Toca Reintentar para intentar de nuevo o Restablecer para limpiar tus filtros y comenzar una nueva búsqueda.",
+    "retry": "REINTENTAR",
+    "reset": "RESTABLECER"
 }

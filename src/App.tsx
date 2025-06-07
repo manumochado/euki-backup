@@ -197,6 +197,11 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                 }}
               >
                 <Stack.Navigator>
+                <Stack.Screen
+                    name="welcome"
+                    component={HomeScreen}
+                    options={{ ...pagesOption, title: 'Find care' }}
+                  />
                   <Stack.Screen
                     name="InfoSection"
                     component={InfoSectionPage}
@@ -207,11 +212,7 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                     component={BookmarksPage}
                     options={{ ...pagesOption, title: 'Bookmarks' }}
                   />
-                  <Stack.Screen
-                    name="welcome"
-                    component={HomeScreen}
-                    options={{ ...pagesOption, title: 'Find care' }}
-                  />
+                
                   <Stack.Screen
                     name="welcomeForm"
                     component={WelcomeFormPage}
