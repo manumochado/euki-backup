@@ -83,11 +83,6 @@ const ProvidersPage = ({ navigation }: ProvidersPageProps) => {
       isLoading,
       modalVisible: isErrorModalVisible
     });
-
-    if (fetchError && !dataProvidersAndTeleProviders) {
-      console.log('⚠️ Mostrando modal por error de fetch sin datos');
-      setIsErrorModalVisible(true);
-    }
   }, [fetchError, dataProvidersAndTeleProviders, isLoading]);
 
   useEffect(() => {

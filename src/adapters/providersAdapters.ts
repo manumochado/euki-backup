@@ -43,6 +43,13 @@ export async function GetProviderBySlug(
     headers: HEADERS,
   });
 
+  if (!response.ok) {
+    if (response.status === 429) {
+      console.log('⛔️ Error 429: Too Many Requests - Rate limit exceeded');
+    }
+    throw new Error(`HTTP error! status: ${response.status}`);
+  }
+
   const jsonResponse = (await response.json()) as { clinic: ClinicSchema };
   const formatedResponse = formatSingleProviderDetailPage(jsonResponse);
   return formatedResponse;
@@ -66,6 +73,13 @@ export async function GetTeleProviderBySlug(
     method: 'GET',
     headers: HEADERS,
   });
+
+  if (!response.ok) {
+    if (response.status === 429) {
+      console.log('⛔️ Error 429: Too Many Requests - Rate limit exceeded');
+    }
+    throw new Error(`HTTP error! status: ${response.status}`);
+  }
 
   const jsonResponse = (await response.json()) as {
     telehealthProvider: TelehealthProviderSchema;
@@ -120,6 +134,9 @@ export async function FetchProvidersAndTeleProviders(): Promise<ProvidersFormate
       });
 
       if (!response.ok) {
+        if (response.status === 429) {
+          console.log('⛔️ Error 429: Too Many Requests - Rate limit exceeded');
+        }
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
