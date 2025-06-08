@@ -4,12 +4,16 @@ import { NavigationProp, ParamListBase } from '@react-navigation/native';
 
 import InitialForm from '@/components/complex/initialForm/InitialForm';
 import Colors from '@/lib/constants/Colors';
+import { useFetchProvidersAndTeleProviders } from '@/adapters/providersAdapters';
 
 type WelcomeFormPageProps = {
   navigation: NavigationProp<ParamListBase>;
 };
 
 const WelcomeFormPage: FC<WelcomeFormPageProps> = ({ navigation }) => {
+  // Iniciamos la carga mientras el usuario llena el formulario
+  useFetchProvidersAndTeleProviders();
+
   const onCancel = (): void => {
     navigation.navigate('welcome');
   };
