@@ -16,7 +16,7 @@ const AbortionTypesPage = () => {
         title={getTranslation(translations, 'nav_info')}
         bookmarkData={{
           title: 'abortion_types',
-          description: getTranslation(translations, 'abortion_types_content'),
+          description: 'abortion_types_content',
           route: 'AbortionTypes',
           params: {
             headerTitle: 'abortion_types',

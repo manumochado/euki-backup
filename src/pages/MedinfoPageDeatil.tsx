@@ -12,21 +12,70 @@ const MedinfoDetail: FC = () => {
   const route = useRoute<RouteProp<AppRootShema, 'MedinfoDetail'>>();
   const { title, text1, text2, text3, text4, text5, text6, source, image1, image2, image3, image4, image5, buttonText } = route.params;
 
+  // Función para guardar el bookmark (puedes adaptarla a tu sistema de bookmarks)
+  const handleBookmark = () => {
+    const bookmarkData = {
+      title, // key
+      description: text1, // key
+      route: 'MedinfoDetail',
+      params: {
+        title,
+        text1,
+        text2,
+        text3,
+        text4,
+        text5,
+        text6,
+        source,
+        image1,
+        image2,
+        image3,
+        image4,
+        image5,
+        buttonText
+      }
+    };
+    // Aquí deberías guardar el bookmarkData
+    // saveBookmark(bookmarkData);
+    console.log('Bookmark guardado:', bookmarkData);
+  };
+
   return (
     <View style={styles.container}>
       <HeaderWithBookmark
         title={getTranslation(translations, 'medication_abortion_101_title')}
-        onBookmarkPress={() => {}}
+        onBookmarkPress={handleBookmark}
+        bookmarkData={{
+          title,
+          description: text1,
+          route: 'MedinfoDetail',
+          params: {
+            title,
+            text1,
+            text2,
+            text3,
+            text4,
+            text5,
+            text6,
+            source,
+            image1,
+            image2,
+            image3,
+            image4,
+            image5,
+            buttonText
+          }
+        }}
       />
       <ScrollView style={styles.scrollView}>
         <View style={styles.content}>
           
           <Text style={styles.title}>
-            {title}
+            {getTranslation(translations, title)}
           </Text>
 
           <Text style={styles.description}>
-            {text1}
+            {getTranslation(translations, text1)}
           </Text>
 
             <View style={styles.imageContainer}>
@@ -37,7 +86,7 @@ const MedinfoDetail: FC = () => {
               />
             </View>
             <Text style={styles.stepText}>
-              {text2}
+              {getTranslation(translations, text2)}
             </Text>
 
             <View style={styles.imageContainer}>
@@ -48,7 +97,7 @@ const MedinfoDetail: FC = () => {
               />
             </View>
             <Text style={styles.stepText}>
-              {text3}
+              {getTranslation(translations, text3)}
             </Text>
 
             <View style={styles.imageContainer}>
@@ -59,7 +108,7 @@ const MedinfoDetail: FC = () => {
               />
             </View>
             <Text style={styles.stepText}>
-              {text4}
+              {getTranslation(translations, text4)}
             </Text>
 
             <View style={styles.imageContainer}>
@@ -70,7 +119,7 @@ const MedinfoDetail: FC = () => {
               />
             </View>
             <Text style={styles.stepText}>
-              {text5}
+              {getTranslation(translations, text5)}
             </Text>
 
             <View style={styles.imageContainer}>
@@ -81,18 +130,18 @@ const MedinfoDetail: FC = () => {
               />
             </View>
             <Text style={styles.stepText}>
-              {text6}
+              {getTranslation(translations, text6)}
             </Text>
 
           
           <Text style={styles.source}>{source}</Text>
 
-          <Button
+          {/* <Button
             style={styles.button}
             onPress={() => {}}
           >
             <Text style={styles.buttonText}>{buttonText}</Text>
-          </Button>
+          </Button> */}
         </View>
       </ScrollView>
     </View>

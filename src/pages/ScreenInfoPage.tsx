@@ -358,14 +358,14 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
             
             <Pressable style={styles.card} onPress={() => {
               navigation.push('Medinfo', {
-                title: getTranslation(translations, 'mife_miso_12_weeks'),
-                text1: getTranslation(translations, 'mife_miso_12_text_1'),
-                text2: getTranslation(translations, 'mife_miso_12_text_2'),
-                text3: getTranslation(translations, 'mife_miso_12_text_3'),
-                text4: getTranslation(translations, 'mife_miso_12_text_4'),
-                text5: getTranslation(translations, 'mife_miso_12_text_5'),
-                text6: getTranslation(translations, 'mife_miso_12_text_6'),
-                text7: getTranslation(translations, 'mife_miso_12_text_7'),
+                title: 'mife_miso_12_weeks',
+                text1: 'mife_miso_12_text_1',
+                text2: 'mife_miso_12_text_2',
+                text3: 'mife_miso_12_text_3',
+                text4: 'mife_miso_12_text_4',
+                text5: 'mife_miso_12_text_5',
+                text6: 'mife_miso_12_text_6',
+                text7: 'mife_miso_12_text_7',
                 source: currentLanguage === 'en' ? 'Source: WHO' : 'Fuente: OMS',
                 image1: require('@/assets/images/miso1.png'),
                 image2: require('@/assets/images/miso2.png'),
@@ -384,13 +384,13 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
             </Pressable>
             <Pressable style={styles.card} onPress={() => {
               navigation.push('MedinfoDetail', {
-                title: getTranslation(translations, 'misoprostol_12_weeks'),
-                text1: getTranslation(translations, 'misoprostol_12_text_1'),
-                text2: getTranslation(translations, 'misoprostol_12_text_2'),
-                text3: getTranslation(translations, 'misoprostol_12_text_3'),
-                text4: getTranslation(translations, 'misoprostol_12_text_4'),
-                text5: getTranslation(translations, 'misoprostol_12_text_5'),
-                text6: getTranslation(translations, 'misoprostol_12_text_6'),
+                title: 'misoprostol_12_weeks',
+                text1: 'misoprostol_12_text_1',
+                text2: 'misoprostol_12_text_2',
+                text3: 'misoprostol_12_text_3',
+                text4: 'misoprostol_12_text_4',
+                text5: 'misoprostol_12_text_5',
+                text6: 'misoprostol_12_text_6',
                 source: currentLanguage === 'en' ? 'Source: WHO' : 'Fuente: OMS',
                 image1: require('@/assets/images/miso3.png'),
                 image2: require('@/assets/images/miso4.png'),
@@ -416,17 +416,17 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
             
             <Pressable style={styles.card} onPress={() => {
               navigation.push('MediClinicPage', {
-                title: getTranslation(translations, 'suction_or_vacuum'),
-                text1: getTranslation(translations, 'suction_or_vacuum_text_1'),
-                text2: getTranslation(translations, 'suction_or_vacuum_text_2'),
-                text3: getTranslation(translations, 'suction_or_vacuum_text_3'),
-                text4: getTranslation(translations, 'suction_or_vacuum_text_4'),
+                title: 'suction_or_vacuum',
+                text1: 'suction_or_vacuum_text_1',
+                text2: 'suction_or_vacuum_text_2',
+                text3: 'suction_or_vacuum_text_3',
+                text4: 'suction_or_vacuum_text_4',
                 source: currentLanguage === 'en' ? 'Source: WHO' : 'Fuente: OMS',
                 image1: require('@/assets/images/exam.png'),
                 image2: require('@/assets/images/speculum.png'),
                 image3: require('@/assets/images/2030Min.png'),
                 image4: require('@/assets/images/aftercare.png'),
-                buttonText: getTranslation(translations, 'set_reminders'),
+                buttonText: 'set_reminder'
               });
             }}>
               <Image 
@@ -437,24 +437,24 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
             </Pressable>
             <Pressable style={styles.card} onPress={() => {
               navigation.push('MediClinicPageDetail', {
-                title: getTranslation(translations, 'suction_abortion_subheading_2'),
-                text1: getTranslation(translations, 'dilation_evacuation_text_1'),
-                text2: getTranslation(translations, 'dilation_evacuation_text_2'),
-                text3: getTranslation(translations, 'dilation_evacuation_text_3'),
-                text4: getTranslation(translations, 'dilation_evacuation_text_4'),
+                title: 'suction_abortion_subheading_2',
+                text1: 'dilation_evacuation_text_1',
+                text2: 'dilation_evacuation_text_2',
+                text3: 'dilation_evacuation_text_3',
+                text4: 'dilation_evacuation_text_4',
                 source: currentLanguage === 'en' ? 'Source: WHO' : 'Fuente: OMS',
                 image1: require('@/assets/images/exam.png'),
                 image2: require('@/assets/images/speculum.png'),
                 image3: require('@/assets/images/2030Min.png'),
                 image4: require('@/assets/images/aftercare.png'),
-                buttonText: getTranslation(translations, 'set_reminders'),
+                buttonText: 'set_reminder'
               });
             }}>
               <Image 
                 source={require('@/assets/images/rod.png')}
                 style={styles.cardImage}
               />
-              <Text style={styles.cardTitle}>{getTranslation(translations, 'dilation_evacuation' )}</Text>
+              <Text style={styles.cardTitle}>{getTranslation(translations, 'dilation_evacuation')}</Text>
             </Pressable>
           </View>
           )

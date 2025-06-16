@@ -60,7 +60,13 @@ const MenstruationSectionPage = ({ type }: Props) => {
           sections: subSection.details.subSections,
           customBookmarkParams: {
             route: 'Menarquia',
-            backTitle: 'first_period_to_last_period'
+            backTitle: 'first_period_to_last_period',
+            headerTitle: 'menarche',
+            description: 'menarche_content',
+            title: 'menarche',
+            mainImage: require('@/assets/images/menarquia.png'),
+            translationKey: 'menarche',
+            descriptionKey: 'menarche_content'
           }
         };
       }
@@ -79,7 +85,13 @@ const MenstruationSectionPage = ({ type }: Props) => {
           sections: subSection.details.subSections,
           customBookmarkParams: {
             route: 'Menopausia',
-            backTitle: 'first_period_to_last_period'
+            backTitle: 'first_period_to_last_period',
+            headerTitle: 'menopause',
+            description: 'menopause_content',
+            title: 'menopause',
+            mainImage: require('@/assets/images/menopausia.png'),
+            translationKey: 'menopause',
+            descriptionKey: 'menopause_content'
           }
         };
       }

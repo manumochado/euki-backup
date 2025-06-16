@@ -12,21 +12,77 @@ const MedinfoPage: FC = () => {
   const route = useRoute<RouteProp<AppRootShema, 'Medinfo'>>();
   const { title, text1, text2, text3, text4, text5, text6, text7, source, image1, image2, image3, image4, image5, image6, buttonText } = route.params;
 
+  // Función para guardar el bookmark (puedes adaptarla a tu sistema de bookmarks)
+  const handleBookmark = () => {
+    // Aquí deberías llamar a tu función global o contexto para guardar el bookmark
+    // Por ejemplo: saveBookmark(bookmarkData);
+    // Este es solo un ejemplo de estructura:
+    const bookmarkData = {
+      title, // key
+      description: text1, // key
+      route: 'Medinfo',
+      params: {
+        title,
+        text1,
+        text2,
+        text3,
+        text4,
+        text5,
+        text6,
+        text7,
+        source,
+        image1,
+        image2,
+        image3,
+        image4,
+        image5,
+        image6,
+        buttonText
+      }
+    };
+    // Aquí deberías guardar el bookmarkData
+    // saveBookmark(bookmarkData);
+    console.log('Bookmark guardado:', bookmarkData);
+  };
+
   return (
     <View style={styles.container}>
       <HeaderWithBookmark
         title={getTranslation(translations, 'medication_abortion_101_title')}
-        onBookmarkPress={() => {}}
+        onBookmarkPress={handleBookmark}
+        bookmarkData={{
+          title,
+          description: text1,
+          route: 'Medinfo',
+          params: {
+            title,
+            text1,
+            text2,
+            text3,
+            text4,
+            text5,
+            text6,
+            text7,
+            source,
+            image1,
+            image2,
+            image3,
+            image4,
+            image5,
+            image6,
+            buttonText
+          }
+        }}
       />
       <ScrollView style={styles.scrollView}>
         <View style={styles.content}>
           
           <Text style={styles.title}>
-            {title}
+            {getTranslation(translations, title)}
           </Text>
 
           <Text style={styles.description}>
-            {text1}
+            {getTranslation(translations, text1)}
           </Text>
 
             <View style={styles.imageContainer}>
@@ -37,7 +93,7 @@ const MedinfoPage: FC = () => {
               />
             </View>
             <Text style={styles.stepText}>
-              {text2}
+              {getTranslation(translations, text2)}
             </Text>
 
             <View style={styles.imageContainer}>
@@ -48,7 +104,7 @@ const MedinfoPage: FC = () => {
               />
             </View>
             <Text style={styles.stepText}>
-              {text3}
+              {getTranslation(translations, text3)}
             </Text>
 
             <View style={styles.imageContainer}>
@@ -59,7 +115,7 @@ const MedinfoPage: FC = () => {
               />
             </View>
             <Text style={styles.stepText}>
-              {text4}
+              {getTranslation(translations, text4)}
             </Text>
 
             <View style={styles.imageContainer}>
@@ -70,7 +126,7 @@ const MedinfoPage: FC = () => {
               />
             </View>
             <Text style={styles.stepText}>
-              {text5}
+              {getTranslation(translations, text5)}
             </Text>
 
             <View style={styles.imageContainer}>
@@ -81,7 +137,7 @@ const MedinfoPage: FC = () => {
               />
             </View>
             <Text style={styles.stepText}>
-              {text6}
+              {getTranslation(translations, text6)}
             </Text>
 
             <View style={styles.imageContainer}>
@@ -92,17 +148,17 @@ const MedinfoPage: FC = () => {
               />
             </View>
             <Text style={styles.stepText}>
-              {text7}
+              {getTranslation(translations, text7)}
             </Text>
           
           <Text style={styles.source}>{source}</Text>
 
-          <Button
+          {/* <Button
             style={styles.button}
             onPress={() => {}}
           >
             <Text style={styles.buttonText}>{buttonText}</Text>
-          </Button>
+          </Button> */}
         </View>
       </ScrollView>
     </View>

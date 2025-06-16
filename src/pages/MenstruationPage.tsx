@@ -89,8 +89,8 @@ const MenstruationPage: React.FC = () => {
         break;
       case 5:
         navigation.navigate('SectionDetail', {
-          headerTitle: 'symptom_management',
-          backTitle: 'menstruation',
+          headerTitle: 'menstruation',
+          backTitle: 'symptom_management',
           mainImage: require('@/assets/images/menstruacionIcon.png'),
           description: 'symptom_management_content',
           items: menstruationData.sections[4].details?.subSections?.map(section => ({
@@ -103,8 +103,8 @@ const MenstruationPage: React.FC = () => {
         break;
       case 6:
         navigation.navigate('SectionDetail', {
-          headerTitle: 'menstruation_related_disorders',
-          backTitle: 'menstruation',
+          headerTitle: 'menstruation',
+          backTitle: 'menstruation_related_disorders',
           mainImage: require('@/assets/images/menstruacionIcon.png'),
           description: 'menstruation_related_disorders_content',
           items: menstruationData.sections[5].details?.subSections?.map(section => ({
@@ -117,8 +117,8 @@ const MenstruationPage: React.FC = () => {
         break;
       case 7:
         navigation.navigate('SectionDetail', {
-          headerTitle: 'menstruation_faqs',
-          backTitle: 'menstruation',
+          headerTitle: 'menstruation',
+          backTitle: 'menstruation_faqs',
           mainImage: require('@/assets/images/menstruacionIcon.png'),
           description: '',
           items: menstruationData.sections[6].details?.subSections?.map(section => ({

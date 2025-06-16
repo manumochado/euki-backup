@@ -14,72 +14,106 @@ const MediClinicPageDetail: FC = () => {
 
   console.log('route.params', route.params);
 
+  // Función para guardar el bookmark (puedes adaptarla a tu sistema de bookmarks)
+  const handleBookmark = () => {
+    const bookmarkData = {
+      title, // key
+      description: text1, // key
+      route: 'MediClinicPageDetail',
+      params: {
+        title,
+        text1,
+        text2,
+        text3,
+        text4,
+        source,
+        image1,
+        image2,
+        image3,
+        image4,
+        buttonText
+      }
+    };
+    // Aquí deberías llamar a tu función global o contexto para guardar el bookmark
+    // Por ejemplo: saveBookmark(bookmarkData);
+    console.log('Bookmark guardado:', bookmarkData);
+  };
+
   return (
     <View style={styles.container}>
       <HeaderWithBookmark
         title={getTranslation(translations, 'suction_abortion_title')}
-        onBookmarkPress={() => {}}
+        onBookmarkPress={handleBookmark}
+        bookmarkData={{
+          title,
+          description: text1,
+          route: 'MediClinicPageDetail',
+          params: {
+            title,
+            text1,
+            text2,
+            text3,
+            text4,
+            source,
+            image1,
+            image2,
+            image3,
+            image4,
+            buttonText
+          }
+        }}
       />
       <ScrollView style={styles.scrollView}>
         <View style={styles.content}>
-          
           <Text style={styles.title}>
-            {title}
+            {getTranslation(translations, title)}
           </Text>
-
-            <View style={styles.imageContainer}>
-              <Image
-                source={image1}
-                style={styles.stepImage}
-                resizeMode="contain"
-              />
-            </View>
-            <Text style={styles.stepText}>
-              {text1}
-            </Text>
-
-            <View style={styles.imageContainer}>
-              <Image
-                source={image2}
-                style={styles.stepImage}
-                resizeMode="contain"
-              />
-            </View>
-            <Text style={styles.stepText}>
-              {text2}
-            </Text>
-
-            <View style={styles.imageContainer}>
-              <Image
-                source={image3}
-                style={styles.stepImage}
-                resizeMode="contain"
-              />
-            </View>
-            <Text style={styles.stepText}>
-              {text3}
-            </Text>
-
-            <View style={styles.imageContainer}>
-              <Image
-                source={image4}
-                style={styles.stepImage}
-                resizeMode="contain"
-              />
-            </View>
-
-            <Text style={styles.description}>
-              {text4}
-            </Text>
-          
+          <View style={styles.imageContainer}>
+            <Image
+              source={image1}
+              style={styles.stepImage}
+              resizeMode="contain"
+            />
+          </View>
+          <Text style={styles.stepText}>
+            {getTranslation(translations, text1)}
+          </Text>
+          <View style={styles.imageContainer}>
+            <Image
+              source={image2}
+              style={styles.stepImage}
+              resizeMode="contain"
+            />
+          </View>
+          <Text style={styles.stepText}>
+            {getTranslation(translations, text2)}
+          </Text>
+          <View style={styles.imageContainer}>
+            <Image
+              source={image3}
+              style={styles.stepImage}
+              resizeMode="contain"
+            />
+          </View>
+          <Text style={styles.stepText}>
+            {getTranslation(translations, text3)}
+          </Text>
+          <View style={styles.imageContainer}>
+            <Image
+              source={image4}
+              style={styles.stepImage}
+              resizeMode="contain"
+            />
+          </View>
+          <Text style={styles.description}>
+            {getTranslation(translations, text4)}
+          </Text>
           <Text style={styles.source}>{source}</Text>
-
-          <Button
+          {/* <Button
             style={styles.button}
-            onPress={() => {}}
-          >
+            onPress={() => {}}>
             <Text style={styles.buttonText}>{buttonText}</Text>
-          </Button>
+          </Button> */}
         </View>
       </ScrollView>
     </View>
