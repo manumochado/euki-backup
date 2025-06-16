@@ -137,6 +137,17 @@ const MenstruationSectionPage = ({ type }: Props) => {
         sections={sections}
         backTitle="menstruation"
         source=""
+        bookmarkData={{
+          title: menstruationData.sections[0].title,
+          description: cycleData.description || '',
+          route: 'MenstrualCycle',
+          params: {
+            headerTitle: menstruationData.sections[0].title,
+            backTitle: 'menstruation',
+            mainImage: cycleData.image,
+            description: cycleData.description || ''
+          }
+        }}
       />
     );
   }

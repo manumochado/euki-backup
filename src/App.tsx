@@ -197,15 +197,16 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                 }}
               >
                 <Stack.Navigator>
-                <Stack.Screen
-                    name="welcome"
-                    component={HomeScreen}
-                    options={{ ...pagesOption, title: 'Find care' }}
-                  />
+                
                   <Stack.Screen
                     name="InfoSection"
                     component={InfoSectionPage}
                     options={{ ...pagesOption, title: 'Info Section' }}
+                  />
+                  <Stack.Screen
+                    name="welcome"
+                    component={HomeScreen}
+                    options={{ ...pagesOption, title: 'Find care' }}
                   />
                   <Stack.Screen
                     name="Bookmarks"

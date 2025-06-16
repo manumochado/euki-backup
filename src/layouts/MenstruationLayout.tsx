@@ -97,45 +97,43 @@ const MenstruationLayout = ({
     return mainImage;
   };
 
-  const getBookmarkData = (): BookmarkData => {
-    if (bookmarkData) {
-      return {
-        ...bookmarkData,
-        params: {
-          ...bookmarkData.params,
-          mainImage: serializeImage(mainImage || getMainImage())
-        }
-      };
-    }
+  // Determinar la ruta y las keys de traducción basadas en el título de la sección
+  let defaultRoute: keyof AppRootShema;
+  let defaultTitleKey: string;
+  let defaultDescriptionKey: string;
 
-    // Determinar la ruta basada en el título de la sección
-    let route: keyof AppRootShema;
-    
-    // Primero intentamos con el título exacto
-    if (sectionTitle === translations.menstrual_cycle_101) {
-      route = 'MenstrualCycle';
-    } else if (sectionTitle === translations.first_period_to_last_period) {
-      route = 'MenstruationPeriods';
-    } else {
-      // Si no coincide, usamos la ruta del customBookmarkParams o la ruta por defecto
-      route = customBookmarkParams?.route as keyof AppRootShema || 'MenstrualCycle';
-    }
+  if (sectionTitle === translations.menstrual_cycle_101) {
+    defaultRoute = 'MenstrualCycle';
+    defaultTitleKey = 'menstrual_cycle_101';
+    defaultDescriptionKey = 'menstrual_cycle_101_content';
+  } else if (sectionTitle === translations.first_period_to_last_period) {
+    defaultRoute = 'MenstruationPeriods';
+    defaultTitleKey = 'first_period_to_last_period';
+    defaultDescriptionKey = 'first_period_to_last_period_content';
+  } else if (sectionTitle === translations.menstrual_products) {
+    defaultRoute = 'MenstrualProducts';
+    defaultTitleKey = 'menstrual_products';
+    defaultDescriptionKey = customBookmarkParams?.descriptionKey || description?.toString() || '';
+  } else {
+    defaultRoute = customBookmarkParams?.route as keyof AppRootShema || 'MenstrualCycle';
+    defaultTitleKey = customBookmarkParams?.translationKey || sectionTitle;
+    defaultDescriptionKey = customBookmarkParams?.descriptionKey || description?.toString() || '';
+  }
 
-    const defaultParams: BookmarkParams = {
-      headerTitle: sectionTitle,
+  // Generamos el bookmarkData usando las keys de traducción
+  const generatedBookmarkData = {
+    title: defaultTitleKey,
+    description: defaultDescriptionKey,
+    route: defaultRoute,
+    params: {
+      headerTitle: defaultTitleKey,
       backTitle: customBookmarkParams?.backTitle || 'menstruation',
-      mainImage: serializeImage(mainImage || getMainImage()),
-      source,
-      description: description?.toString(),
-      ...customBookmarkParams
-    };
-
-    return {
-      title: sectionTitle,
-      description: description?.toString() || '',
-      route,
-      params: defaultParams
-    };
+      mainImage: mainImage || getMainImage(),
+      description: defaultDescriptionKey,
+      translationKey: defaultTitleKey,
+      descriptionKey: defaultDescriptionKey,
+      ...customBookmarkParams // Mantenemos otros params personalizados si existen
+    }
   };
 
   return (
@@ -146,7 +144,7 @@ const MenstruationLayout = ({
       />
       <HeaderWithBookmark
         title={title}
-        bookmarkData={getBookmarkData()}
+        bookmarkData={generatedBookmarkData}
       />
 
       <ScrollView 

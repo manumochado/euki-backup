@@ -5,11 +5,14 @@ import { Icon } from '@/components/icons/Icon';
 import { IconPaths } from '@/constants/iconPaths';
 import Colors from '@/lib/constants/Colors';
 import { useNavigation } from '@react-navigation/native';
-import { menstruationData } from '@/data/menstruation/menstruationData';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { menstruationData, MenstruationKeys } from '@/data/menstruation/menstruationData';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { getTranslation } from '@/utils/translations';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
 import { AppRootShema } from '@/schemas/appRouterShemas';
+
+type NavigationProp = NativeStackNavigationProp<AppRootShema>;
 
 interface BookmarkParams {
   headerTitle?: string;
@@ -32,15 +35,31 @@ interface BookmarkData {
   params: BookmarkParams;
 }
 
+interface Product {
+  id: number;
+  title: MenstruationKeys;
+  description?: MenstruationKeys;
+  image: any;
+}
+
+interface SectionDetails {
+  title?: MenstruationKeys;
+  sectionTitle?: MenstruationKeys;
+  headerTitle?: MenstruationKeys;
+  image?: any;
+  description?: MenstruationKeys;
+  products?: Product[];
+}
+
 const MenstrualProductsPage = () => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<NavigationProp>();
   const { translations } = useContext(LocalizationContext);
-  const sectionData = menstruationData.sections[3].details;
+  const sectionData = menstruationData.sections[3].details as SectionDetails;
   const currentLanguage = translations.getLanguage();
   
   if (!sectionData || !sectionData.headerTitle || !sectionData.sectionTitle || !sectionData.products) return null;
   
-  const products = sectionData.products;
+  const products = sectionData.products as Product[];
 
   const handleProductPress = (productId: number) => {
     console.log('productId', productId);
@@ -49,18 +68,19 @@ const MenstrualProductsPage = () => {
 
   const getBookmarkData = (): BookmarkData => {
     return {
-      title: translations.menstrual_products || 'Menstrual Products',
-      description: getTranslation(translations, sectionData.description || ''),
-      route: 'MenstrualProducts',
+      title: 'menstrual_products',
+      description: '',
+      route: 'MenstrualProducts' as const,
       params: {
-        headerTitle: translations.menstrual_products || 'Menstrual Products',
+        headerTitle: 'menstrual_products',
         backTitle: 'menstruation',
         mainImage: sectionData.image,
-        description: getTranslation(translations, sectionData.description || ''),
+        description: '',
+        translationKey: 'menstrual_products',
         sections: products.map(product => ({
           id: product.id,
-          title: getTranslation(translations, product.title),
-          content: getTranslation(translations, product.description || '')
+          title: product.title,
+          content: product.description || ''
         }))
       }
     };
