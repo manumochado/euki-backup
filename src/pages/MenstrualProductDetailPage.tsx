@@ -4,6 +4,7 @@ import { menstruationData } from '@/data/menstruation/menstruationData';
 import ExpandableSectionsLayout from '@/components/layouts/ExpandableSectionsLayout';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { getTranslation } from '@/utils/translations';
+import { AppRootShema } from '@/schemas/appRouterShemas';
 
 const MenstrualProductDetailPage = () => {
   const route = useRoute();
@@ -15,17 +16,28 @@ const MenstrualProductDetailPage = () => {
 
   if (!product || !product.details || !sectionData || !sectionData.title) return null;
 
+  const bookmarkData = {
+    title: product.title,
+    description: '',
+    route: 'MenstrualProductDetail' as keyof AppRootShema,
+    params: {
+      productId
+    }
+  };
+
   return (
     <ExpandableSectionsLayout
       title={getTranslation(translations, sectionData.title)}
       sectionTitle={getTranslation(translations, product.title)}
       mainImage={product.image}
       description=""
+      source=""
       sections={product.details.subSections.map(section => ({
         ...section,
         title: getTranslation(translations, section.title),
         content: getTranslation(translations, section.content)
       }))}
+      bookmarkData={bookmarkData}
     />
   );
 };

@@ -26,6 +26,17 @@ const MenstruationPeriodsPage = () => {
       sectionTitle={translations.first_period_to_last_period}
       mainImage={require('@/assets/images/menstruacionIcon.png')}
       description={translations.first_period_to_last_period_content}
+      bookmarkData={{
+        title: 'first_period_to_last_period',
+        description: 'first_period_to_last_period_content',
+        route: 'MenstruationPeriods',
+        params: {
+          headerTitle: 'first_period_to_last_period',
+          backTitle: 'menstruation',
+          mainImage: require('@/assets/images/menstruacionIcon.png'),
+          description: 'first_period_to_last_period_content'
+        }
+      }}
     >
       <View style={styles.periodsContainer}>
         <Pressable 

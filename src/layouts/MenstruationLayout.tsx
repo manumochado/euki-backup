@@ -24,7 +24,7 @@ interface BookmarkParams {
     title: string;
     content?: any;
   }>;
-  [key: string]: any; // Para parámetros adicionales específicos
+  [key: string]: any;
 }
 
 interface BookmarkData {
@@ -97,45 +97,6 @@ const MenstruationLayout = ({
     return mainImage;
   };
 
-  // Determinar la ruta y las keys de traducción basadas en el título de la sección
-  let defaultRoute: keyof AppRootShema;
-  let defaultTitleKey: string;
-  let defaultDescriptionKey: string;
-
-  if (sectionTitle === translations.menstrual_cycle_101) {
-    defaultRoute = 'MenstrualCycle';
-    defaultTitleKey = 'menstrual_cycle_101';
-    defaultDescriptionKey = 'menstrual_cycle_101_content';
-  } else if (sectionTitle === translations.first_period_to_last_period) {
-    defaultRoute = 'MenstruationPeriods';
-    defaultTitleKey = 'first_period_to_last_period';
-    defaultDescriptionKey = 'first_period_to_last_period_content';
-  } else if (sectionTitle === translations.menstrual_products) {
-    defaultRoute = 'MenstrualProducts';
-    defaultTitleKey = 'menstrual_products';
-    defaultDescriptionKey = customBookmarkParams?.descriptionKey || description?.toString() || '';
-  } else {
-    defaultRoute = customBookmarkParams?.route as keyof AppRootShema || 'MenstrualCycle';
-    defaultTitleKey = customBookmarkParams?.translationKey || sectionTitle;
-    defaultDescriptionKey = customBookmarkParams?.descriptionKey || description?.toString() || '';
-  }
-
-  // Generamos el bookmarkData usando las keys de traducción
-  const generatedBookmarkData = {
-    title: defaultTitleKey,
-    description: defaultDescriptionKey,
-    route: defaultRoute,
-    params: {
-      headerTitle: defaultTitleKey,
-      backTitle: customBookmarkParams?.backTitle || 'menstruation',
-      mainImage: mainImage || getMainImage(),
-      description: defaultDescriptionKey,
-      translationKey: defaultTitleKey,
-      descriptionKey: defaultDescriptionKey,
-      ...customBookmarkParams // Mantenemos otros params personalizados si existen
-    }
-  };
-
   return (
     <View style={styles.container}>
       <StatusBar 
@@ -144,14 +105,14 @@ const MenstruationLayout = ({
       />
       <HeaderWithBookmark
         title={title}
-        bookmarkData={generatedBookmarkData}
+        bookmarkData={bookmarkData}
       />
 
       <ScrollView 
         ref={scrollViewRef}
         style={styles.scrollContainer}
       >
-        <View style={styles.contentContainer}>
+        <View >
           <Text style={styles.sectionTitle}>{sectionTitle}</Text>
           <Image 
             source={deserializeImage(mainImage) || getMainImage()}
@@ -186,48 +147,45 @@ const styles = StyleSheet.create({
   },
   scrollContainer: {
     flex: 1,
+    backgroundColor: '#F3F6F6',
   },
-  contentContainer: {
-    paddingVertical: 16,
+  
+  sectionTitle: {
+    paddingTop: 16,
+    paddingHorizontal: 16,
+    fontSize: 20,
+    fontFamily: 'SF Pro',
+    fontWeight: '500',
+    lineHeight: 20,
+    color: '#000',
+    marginBottom: 16,
   },
   mainImage: {
-    width: '100%',
+    width: 200,
     height: 200,
     resizeMode: 'contain',
     marginBottom: 16,
-    paddingHorizontal: 16,
-  },
-  description: {
-    fontSize: 16,
-    lineHeight: 24,
-    marginBottom: 24,
-    paddingHorizontal: 16,
-  },
-  descriptionResourse: {
-    marginTop: 200,
-    fontSize: 16,
-    lineHeight: 24,
-    marginBottom: 24,
-    paddingHorizontal: 16,
-  },
-  sectionTitle: {
-    fontSize: 20,
-    fontFamily: 'System',
-    color: '#000',
-    marginBottom: 16,
-    paddingHorizontal: 16,
+    alignSelf: 'center',
   },
   source: {
-    fontFamily: 'SF Pro Text',
+    paddingHorizontal: 16,
+    fontSize: 14,
+    color: '#666',
+    marginBottom: 16,
+  },
+  description: {
+    paddingHorizontal: 16,
     fontSize: 16,
     lineHeight: 24,
-    fontWeight: '400',
-    color: '#000000',
-    textAlign: 'left',
-    marginBottom: 24,
-    marginLeft: 16,
-    marginRight: 16,
-    marginTop: 10,
+    color: '#333',
+    marginBottom: 16,
+  },
+  descriptionResourse: {
+    fontSize: 16,
+    lineHeight: 24,
+    color: '#333',
+    marginBottom: 16,
+    fontStyle: 'italic',
   },
 });
 

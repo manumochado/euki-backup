@@ -195,13 +195,24 @@ const MenstruationSectionPage = ({ type }: Props) => {
     }
   }));
 
+  // Generar bookmarkData si existe customBookmarkParams
+  let bookmarkData = undefined;
+  if (data.customBookmarkParams) {
+    bookmarkData = {
+      title: data.customBookmarkParams.title || data.sectionTitle,
+      description: data.customBookmarkParams.description || data.description || '',
+      route: data.customBookmarkParams.route as keyof import('@/schemas/appRouterShemas').AppRootShema,
+      params: { ...data.customBookmarkParams }
+    };
+  }
+
   return (
     <MenstruationLayout
       title={data.title}
       sectionTitle={data.sectionTitle}
       mainImage={data.mainImage}
       description={data.description}
-      customBookmarkParams={data.customBookmarkParams}
+      bookmarkData={bookmarkData}
     >
       {sections.map(section => (
         <View key={section.id}>
