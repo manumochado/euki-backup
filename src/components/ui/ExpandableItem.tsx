@@ -1,4 +1,4 @@
-import React, { useContext, useRef, useEffect } from 'react';
+import React, { useContext, useRef, useEffect, useState } from 'react';
 import { View, Pressable, StyleSheet, Animated, Dimensions, findNodeHandle } from 'react-native';
 import { Text } from './CustomText';
 import { Icon } from '../icons/Icon';
@@ -6,6 +6,8 @@ import { IconPaths } from '@/constants/iconPaths';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { getTranslation } from '@/utils/translations';
 import Colors from '@/lib/constants/Colors';
+import { AppRootShema } from '@/schemas/appRouterShemas';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 interface ExpandableItemProps {
   title: string;
@@ -14,7 +16,14 @@ interface ExpandableItemProps {
   onPress: () => void;
   formatContent: (text: string | string[]) => React.ReactNode;
   onLayout?: (event: any) => void;
+  bookmarkData?: {
+    title: string;
+    description: string;
+    route: keyof AppRootShema;
+    params?: Record<string, any>;
+  };
 }
+
 
 const ExpandableItem = ({ 
   title, 
@@ -22,12 +31,15 @@ const ExpandableItem = ({
   isExpanded, 
   onPress,
   formatContent,
-  onLayout
+  onLayout,
+  bookmarkData,
 }: ExpandableItemProps) => {
   const { translations } = useContext(LocalizationContext);
   const animatedHeight = useRef(new Animated.Value(0)).current;
   const viewRef = useRef<View>(null);
   const contentViewRef = useRef<View>(null);
+  const BOOKMARKS_STORAGE_KEY = 'euki-bookmarks';
+  const [isBookmarked, setIsBookmarked] = useState(false);
 
   useEffect(() => {
     Animated.timing(animatedHeight, {
@@ -50,7 +62,7 @@ const ExpandableItem = ({
           });
         }
       }, 100);
-    }
+    } 
   }, [isExpanded]);
 
   const getTranslatedContent = () => {
@@ -58,6 +70,63 @@ const ExpandableItem = ({
       return content.map(key => getTranslation(translations, key)).join('\n\n');
     }
     return getTranslation(translations, content);
+  };
+
+  const handleBookmarkToggle = async () => {
+    if (!bookmarkData) {
+      console.error('❌ No se puede guardar bookmark sin datos', {
+        title,
+        bookmarkData
+      });
+      return;
+    }
+
+    try {
+      const currentBookmarks = await AsyncStorage.getItem(BOOKMARKS_STORAGE_KEY);
+      const bookmarksObj = currentBookmarks ? JSON.parse(currentBookmarks) : {};
+      
+      const newIsBookmarked = !isBookmarked;
+      const key = `${String(bookmarkData.route)}-${JSON.stringify(bookmarkData.params || {})}`;
+      
+      if (newIsBookmarked) {
+        // Log detallado de los datos originales antes de guardar
+        console.log('🔍 Datos originales del bookmark:', {
+          key,
+          bookmarkData: {
+            title: bookmarkData.title,
+            description: bookmarkData.description,
+            route: bookmarkData.route,
+            params: bookmarkData.params
+          }
+        });
+        
+        // Guardamos las keys sin traducir
+        bookmarksObj[key] = {
+          title: bookmarkData.title,
+          description: bookmarkData.description,
+          route: bookmarkData.route,
+          params: bookmarkData.params,
+          timestamp: Date.now()
+        };
+
+        console.log('📚 Bookmark guardado:', {
+          key,
+          data: bookmarksObj[key]
+        });
+      } else {
+        delete bookmarksObj[key];
+        console.log('🗑️ Bookmark eliminado:', {
+          key
+        });
+      }
+      
+      await AsyncStorage.setItem(BOOKMARKS_STORAGE_KEY, JSON.stringify(bookmarksObj));
+      setIsBookmarked(newIsBookmarked);
+      
+     
+    } catch (error) {
+      console.error('❌ Error al manejar bookmark:', error);
+    }
   };
 
   return (
@@ -72,7 +141,7 @@ const ExpandableItem = ({
           </Text>
         </View>
         {isExpanded ? (
-          <Pressable style={styles.bookmarkButton} hitSlop={8}>
+          <Pressable style={styles.bookmarkButton} hitSlop={8} onPress={handleBookmarkToggle}>
             <Icon path={IconPaths.bookmark} size={20} color={Colors.light.primary} />
           </Pressable>
         ) : (

@@ -110,6 +110,19 @@ const STIDetailPage: React.FC<STIDetailProps> = ({ route }) => {
             sections={items}
             formatContent={formatTextWithBullets}
             onItemLayout={handleItemLayout}
+            bookmarkData={{
+              title: title,
+              description: content,
+              route: 'STIDetail',
+              params: {
+                title,
+                backTitle,
+                content,
+                mainImage,
+                items
+              }
+            }}
+            name={'STIDetail'}
           />
         </View>
       </ScrollView>

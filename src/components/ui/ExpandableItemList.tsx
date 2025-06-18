@@ -1,6 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { ScrollView, View, StyleSheet, Dimensions } from 'react-native';
 import ExpandableItem from './ExpandableItem';
+import { AppRootShema } from '@/schemas/appRouterShemas';
 
 interface ExpandableSection {
   id: number;
@@ -12,9 +13,16 @@ interface ExpandableItemListProps {
   sections: ExpandableSection[];
   formatContent?: (text: string | string[]) => React.ReactNode;
   onItemLayout?: (event: any) => void;
+  bookmarkData?: {
+    title: string;
+    description: string;
+    route: keyof AppRootShema;
+    params?: Record<string, any>;
+  };
+  name?: string;
 }
 
-const ExpandableItemList = ({ sections, formatContent, onItemLayout }: ExpandableItemListProps) => {
+const ExpandableItemList = ({ sections, formatContent, onItemLayout, bookmarkData, name }: ExpandableItemListProps) => {
   const [expandedItemId, setExpandedItemId] = useState<number | null>(null);
   const scrollRef = useRef<ScrollView>(null);
   const expandedRef = useRef<number | null>(null);
@@ -76,6 +84,7 @@ const ExpandableItemList = ({ sections, formatContent, onItemLayout }: Expandabl
                   handleItemLayout(event);
                 }
               }}
+              bookmarkData={bookmarkData}
             />
           ))}
         </View>

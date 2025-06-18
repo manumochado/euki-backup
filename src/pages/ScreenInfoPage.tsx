@@ -265,6 +265,29 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
             }))}
             formatContent={formatTextWithBullets}
             onItemLayout={handleItemLayout}
+            bookmarkData={{
+              title: headerTitle,
+              description: description || '',
+              route: 'ScreenInfo',
+              params: {
+                headerTitle,
+                backTitle,
+                mainImage: mainImage ? JSON.stringify(mainImage) : undefined,
+                description,
+                source,
+                links,
+                boldTexts,
+                items: items?.map(item => ({
+                  ...item,
+                  title: item.title,
+                  content: item.content,
+                  mainImage: item.mainImage ? JSON.stringify(item.mainImage) : undefined
+                })),
+                cards,
+                cardsTwo
+              }
+            }}
+            name={'ScreenInfo'}
           />
         )}
         {navigableItems.length > 0 && (

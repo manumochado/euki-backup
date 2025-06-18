@@ -142,6 +142,7 @@ const SectionDetailPage = () => {
               <ExpandableItemList 
                 sections={sections} 
                 formatContent={formatTextWithBullets}
+                name={'SectionDetail'}
               />
             )
           )}
