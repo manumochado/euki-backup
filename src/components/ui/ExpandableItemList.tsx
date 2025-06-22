@@ -18,11 +18,13 @@ interface ExpandableItemListProps {
     description: string;
     route: keyof AppRootShema;
     params?: Record<string, any>;
+    expandedItemId?: string;
   };
   name?: string;
 }
 
 const ExpandableItemList = ({ sections, formatContent, onItemLayout, bookmarkData, name }: ExpandableItemListProps) => {
+  const [withoutChanges, setWithoutChanges] = useState(false);
   const [expandedItemId, setExpandedItemId] = useState<number | null>(null);
   const scrollRef = useRef<ScrollView>(null);
   const expandedRef = useRef<number | null>(null);
@@ -34,6 +36,7 @@ const ExpandableItemList = ({ sections, formatContent, onItemLayout, bookmarkDat
       setExpandedItemId(itemId);
       expandedRef.current = itemId;
     }
+    setWithoutChanges(true);
   };
 
   const handleItemLayout = (event: any) => {
@@ -71,12 +74,12 @@ const ExpandableItemList = ({ sections, formatContent, onItemLayout, bookmarkDat
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.container}>
-          {sections.map((section) => (
+          {sections.map((section, index) => (
             <ExpandableItem
               key={section.id}
               title={section.title}
               content={section.content}
-              isExpanded={expandedItemId === section.id}
+              isExpanded={expandedItemId === section.id || (bookmarkData?.params?.expandedItemId === index.toString() && !withoutChanges)}
               onPress={() => handleItemPress(section.id)}
               formatContent={formatContent || defaultFormatContent}
               onLayout={(event: any) => {
@@ -85,6 +88,7 @@ const ExpandableItemList = ({ sections, formatContent, onItemLayout, bookmarkDat
                 }
               }}
               bookmarkData={bookmarkData}
+              id={`${name}-${section.id}-${index}`}
             />
           ))}
         </View>

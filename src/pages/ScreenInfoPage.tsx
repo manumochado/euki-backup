@@ -41,6 +41,7 @@ interface ScreenInfoParams {
   items?: Array<ItemType>;
   cards?: boolean;
   cardsTwo?: boolean;
+  expandedItemId?: string;
 }
 
 type Props = NativeStackScreenProps<AppRootShema, 'ScreenInfo'>;
@@ -57,7 +58,8 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
     boldTexts = [], 
     items,
     cards = false,
-    cardsTwo = false
+    cardsTwo = false,
+    expandedItemId = ''
   }: ScreenInfoParams = route.params;
   const currentLanguage = translations.getLanguage();
   const scrollViewRef = useRef<ScrollView>(null);
@@ -284,7 +286,8 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
                   mainImage: item.mainImage ? JSON.stringify(item.mainImage) : undefined
                 })),
                 cards,
-                cardsTwo
+                cardsTwo,
+                expandedItemId: expandedItemId?.toString() || null
               }
             }}
             name={'ScreenInfo'}
@@ -319,6 +322,8 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
     }
   };
 
+  console.log('🔍 bookmark infoPage', expandedItemId);
+
   return (
     <View style={styles.container}>
       <HeaderWithBookmark 
@@ -342,7 +347,8 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
               mainImage: item.mainImage ? JSON.stringify(item.mainImage) : undefined
             })),
             cards,
-            cardsTwo
+            cardsTwo,
+            expandedItemId: expandedItemId?.toString() || null
           }
         }}
         onBookmarkPress={handleBookmarkPress}

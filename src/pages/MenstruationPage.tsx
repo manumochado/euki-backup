@@ -111,7 +111,9 @@ const MenstruationPage: React.FC = () => {
             id: section.id,
             title: section.title,
             content: section.content,
-            isExpandable: section.isExpandable
+            isExpandable: section.isExpandable,
+            titleKey: section.title,
+            contentKey: section.content
           })) || []
         });
         break;
@@ -125,7 +127,9 @@ const MenstruationPage: React.FC = () => {
             id: section.id,
             title: section.title,
             content: section.content,
-            isExpandable: section.isExpandable
+            isExpandable: section.isExpandable,
+            titleKey: section.title,
+            contentKey: section.content
           })) || []
         });
         break;
@@ -178,7 +182,9 @@ const MenstruationPage: React.FC = () => {
           title: section.title,
           content: section.content,
           route: section.id === 1 ? 'MenstrualCycle' : 
-                 section.id === 2 ? 'MenstruationPeriods' : undefined
+                 section.id === 2 ? 'MenstruationPeriods' : undefined,
+          titleKey: section.title,
+          contentKey: section.content
         }))
       }
     };

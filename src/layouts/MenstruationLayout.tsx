@@ -25,6 +25,7 @@ interface BookmarkParams {
     content?: any;
   }>;
   [key: string]: any;
+  expandedItemId?: string;
 }
 
 interface BookmarkData {

@@ -16,11 +16,13 @@ interface ExpandableItemProps {
   onPress: () => void;
   formatContent: (text: string | string[]) => React.ReactNode;
   onLayout?: (event: any) => void;
+  id?: string;
   bookmarkData?: {
     title: string;
     description: string;
     route: keyof AppRootShema;
     params?: Record<string, any>;
+    expandedItemId?: string;
   };
 }
 
@@ -32,6 +34,7 @@ const ExpandableItem = ({
   onPress,
   formatContent,
   onLayout,
+  id,
   bookmarkData,
 }: ExpandableItemProps) => {
   const { translations } = useContext(LocalizationContext);
@@ -72,6 +75,24 @@ const ExpandableItem = ({
     return getTranslation(translations, content);
   };
 
+  useEffect(() => {
+    const loadBookmarkState = async () => {
+      if (!bookmarkData?.route) return;
+      
+      try {
+        const bookmarks = await AsyncStorage.getItem(BOOKMARKS_STORAGE_KEY);
+        if (bookmarks) {
+          const bookmarksObj = JSON.parse(bookmarks);
+          const key = `${String(bookmarkData.route)}-${JSON.stringify(bookmarkData.params || {})}-${id}`;
+          setIsBookmarked(!!bookmarksObj[key]);
+        }
+      } catch (error) {
+        console.error('Error loading bookmark state:', error);
+      }
+    };
+    loadBookmarkState();
+  }, [bookmarkData]);
+
   const handleBookmarkToggle = async () => {
     if (!bookmarkData) {
       console.error('❌ No se puede guardar bookmark sin datos', {
@@ -86,7 +107,7 @@ const ExpandableItem = ({
       const bookmarksObj = currentBookmarks ? JSON.parse(currentBookmarks) : {};
       
       const newIsBookmarked = !isBookmarked;
-      const key = `${String(bookmarkData.route)}-${JSON.stringify(bookmarkData.params || {})}`;
+      const key = `${String(bookmarkData.route)}-${JSON.stringify(bookmarkData.params || {})}-${id}`;
       
       if (newIsBookmarked) {
         // Log detallado de los datos originales antes de guardar
@@ -102,10 +123,11 @@ const ExpandableItem = ({
         
         // Guardamos las keys sin traducir
         bookmarksObj[key] = {
-          title: bookmarkData.title,
-          description: bookmarkData.description,
+          title: title,
+          description: content,
           route: bookmarkData.route,
           params: bookmarkData.params,
+          expandedItemId: id?.toString().split('-')[2],
           timestamp: Date.now()
         };
 
@@ -129,6 +151,7 @@ const ExpandableItem = ({
     }
   };
 
+
   return (
     <View ref={viewRef} style={styles.fullWidth}>
       <Pressable
@@ -142,7 +165,13 @@ const ExpandableItem = ({
         </View>
         {isExpanded ? (
           <Pressable style={styles.bookmarkButton} hitSlop={8} onPress={handleBookmarkToggle}>
-            <Icon path={IconPaths.bookmark} size={20} color={Colors.light.primary} />
+            <Icon 
+                path={isBookmarked ? IconPaths.bookmarkFilled : IconPaths.bookmark}
+                size={20}
+                color={isBookmarked ? '#614FC2' : '#CCCCCC'}
+                fill={isBookmarked ? '#614FC2' : 'none'}
+                strokeWidth={isBookmarked ? 0 : 2}
+              />
           </Pressable>
         ) : (
           <Icon path={IconPaths.down} size={20} color="#4A3880" />

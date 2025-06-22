@@ -1,11 +1,12 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
+import { useRoute } from '@react-navigation/native';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { menstruationData } from '@/data/menstruation/menstruationData';
 import ExpandableSectionsLayout from '@/components/layouts/ExpandableSectionsLayout';
 import ResourcesLayout from '@/components/layouts/ResourcesLayout';
 import MenstruationLayout from '@/layouts/MenstruationLayout';
 import { getTranslation } from '@/utils/translations';
-import { View, Text, Image, StyleSheet } from 'react-native';
+import { View, Text, Image, StyleSheet, ScrollView } from 'react-native';
 import ExpandableSection from '@/components/ui/ExpandableSection';
 
 type SectionType = 
@@ -29,6 +30,8 @@ interface Section {
     source: any;
     caption: string;
   };
+  titleKey?: string;
+  contentKey?: string;
 }
 
 interface ResourceSection {
@@ -41,7 +44,13 @@ interface ResourceSection {
 }
 
 const MenstruationSectionPage = ({ type }: Props) => {
+  const route = useRoute();
+  const routeParams = route.params as any;
+  const [expandedIndex, setExpandedIndex] = useState<{isExpanded: boolean, id: string}>({isExpanded: false, id: ''});
+  const [withoutChanges, setWithoutChanges] = useState(false);
   const { translations } = useContext(LocalizationContext);
+  const scrollViewRef = useRef<ScrollView>(null);
+  const sectionRefs = useRef<View[]>([]);
   
   const getSectionData = (sectionType: SectionType) => {
     switch(sectionType) {
@@ -128,6 +137,7 @@ const MenstruationSectionPage = ({ type }: Props) => {
   };
   
   if (type === 'menstrual_cycle') {
+    console.log('🔍 routeParams--->', routeParams);
     const cycleData = menstruationData.sections[0].details!;
     const sections = cycleData.subSections?.map(section => ({
       id: section.id,
@@ -137,7 +147,10 @@ const MenstruationSectionPage = ({ type }: Props) => {
         source: section.image.source,
         caption: getTranslation(translations, section.image.caption)
       } : undefined,
-      isExpandable: true
+      isExpandable: true,
+      titleKey: section.title,
+      contentKey: section.content,
+      expandedItemId: section.id.toString() || routeParams?.expandedItemId
     })) || [];
 
     return (
@@ -157,9 +170,13 @@ const MenstruationSectionPage = ({ type }: Props) => {
             headerTitle: menstruationData.sections[0].title,
             backTitle: 'menstruation',
             mainImage: cycleData.image,
-            description: cycleData.description || ''
-          }
+            description: cycleData.description || '',
+            expandedItemId: sections[0].expandedItemId
+          },
         }}
+        expandedItemId={routeParams?.fromBookmark ? routeParams?.expandedItemId : sections[0].expandedItemId} 
+        withoutChanges={withoutChanges}
+        fromBookmark={routeParams?.fromBookmark ? routeParams?.fromBookmark : false}
       />
     );
   }
@@ -192,7 +209,9 @@ const MenstruationSectionPage = ({ type }: Props) => {
     image: section.image && {
       source: section.image.source,
       caption: getTranslation(translations, section.image.caption)
-    }
+    },
+    titleKey: section.title,
+    contentKey: section.content
   }));
 
   // Generar bookmarkData si existe customBookmarkParams
@@ -206,6 +225,36 @@ const MenstruationSectionPage = ({ type }: Props) => {
     };
   }
 
+  const handleExpand = (id: string) => {
+    if (expandedIndex?.id === id) {
+      setExpandedIndex({isExpanded: false, id: ''});
+      return;
+    }
+
+    const index = sections.findIndex(section => section.id === parseInt(id));
+
+    setExpandedIndex({isExpanded: true, id: id});
+    
+    setTimeout(() => {
+      sectionRefs.current[index]?.measureLayout(
+        scrollViewRef.current as any,
+        (x, y) => {
+          scrollViewRef.current?.scrollTo({
+            y: y,
+            animated: true
+          });
+        },
+        () => console.log('measurement failed')
+      );
+    }, 50);
+  };
+
+  useEffect(() => {
+    if (routeParams?.fromBookmark) {
+      setExpandedIndex({isExpanded: true, id: routeParams?.expandedItemId || ''});
+    }
+  }, [routeParams?.fromBookmark]);
+
   return (
     <MenstruationLayout
       title={data.title}
@@ -213,6 +262,7 @@ const MenstruationSectionPage = ({ type }: Props) => {
       mainImage={data.mainImage}
       description={data.description}
       bookmarkData={bookmarkData}
+      scrollViewRef={scrollViewRef}
     >
       {sections.map(section => (
         <View key={section.id}>
@@ -220,8 +270,12 @@ const MenstruationSectionPage = ({ type }: Props) => {
             title={section.title}
             content={section.content}
             image={section.image}
-            isExpanded={false}
-            onExpand={() => {}}
+            bookmarkData={bookmarkData}
+            id={section.id.toString()}
+            isExpanded={expandedIndex.isExpanded && expandedIndex.id === section.id.toString()}
+            onExpand={() => handleExpand(section.id.toString())}
+            titleKey={section.titleKey}
+            contentKey={section.contentKey}
           />
         </View>
       ))}

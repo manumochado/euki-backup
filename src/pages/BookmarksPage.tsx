@@ -23,6 +23,7 @@ interface BookmarkItem {
   route: keyof AppRootShema;
   params?: Record<string, any>;
   timestamp: number;
+  expandedItemId?: number;
 }
 
 export const BookmarksPage = () => {
@@ -48,18 +49,15 @@ export const BookmarksPage = () => {
   };
 
   const handleBookmarkPress = (bookmark: BookmarkItem) => {
-    // Log para debug
-    console.log('🔍 Navegando con bookmark:', {
-      route: bookmark.route,
-      params: bookmark.params,
-      originalTitle: bookmark.title,
-      originalDescription: bookmark.description
-    });
-    
+
+    console.log('🔍 ---------bookmark--->', bookmark);
+    //return
     (navigation.navigate as any)(bookmark.route, {
       ...bookmark.params,
       headerTitle: bookmark.params?.headerTitle || bookmark.title,
-      backTitle: bookmark.params?.backTitle || 'back_button'
+      backTitle: bookmark.params?.backTitle || 'back_button',
+      expandedItemId: bookmark.expandedItemId?.toString() || null,
+      fromBookmark: true
     });
   };
 
@@ -83,7 +81,7 @@ export const BookmarksPage = () => {
       <ScrollView style={styles.scrollView}>
         <View style={styles.content}>
           <Image 
-            source={require('@/assets/images/bookmarkIcon.png')} 
+            source={require('@/assets/images/icon_bookmark.png')} 
             style={styles.headerImage}
           />
           
@@ -92,10 +90,14 @@ export const BookmarksPage = () => {
               {/* {getTranslation(translations, 'no_saved_bookmarks')} */}
             </Text>
           ) : (
-            Object.entries(bookmarks).map(([key, bookmark]) => (
+            Object.entries(bookmarks).map(([key, bookmark], index, array) => (
               <Pressable
                 key={key}
-                style={styles.bookmarkCard}
+                style={[
+                  styles.bookmarkCard,
+                  index === 0 && styles.firstCard,
+                  index === array.length - 1 && styles.lastCard
+                ]}
                 onPress={() => handleBookmarkPress(bookmark)}
               >
                 <Text style={styles.bookmarkTitle}>
@@ -122,40 +124,56 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    padding: 16,
+    padding: 0,
   },
   headerImage: {
     width: '100%',
     height: 200,
     resizeMode: 'contain',
+    marginTop: 32,
     marginBottom: 24,
+    paddingHorizontal: 16,
   },
   emptyText: {
     textAlign: 'center',
     fontSize: 16,
     color: '#666666',
     marginTop: 24,
+    paddingHorizontal: 16,
   },
   bookmarkCard: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 8,
+    width: '100%',
     padding: 16,
-    marginBottom: 12,
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
+    marginBottom: 0,
+    borderTopWidth: 0,
+    borderBottomWidth: 1,
+    borderTopColor: '#000000',
+    borderBottomColor: '#000000',
+    elevation: 0,
+    shadowColor: 'transparent',
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0,
+    shadowRadius: 0,
   },
   bookmarkTitle: {
-    fontSize: 18,
-    fontWeight: '600',
+    fontSize: 16,
+    fontWeight: '500',
+    fontFamily: 'SFProText-Medium',
     color: '#4A3880',
     marginBottom: 8,
   },
   bookmarkDescription: {
     fontSize: 14,
-    color: '#666666',
+    fontWeight: '400',
+    fontFamily: 'SFProText-Medium',
+    color: '#000000',
     lineHeight: 20,
+  },
+  firstCard: {
+    borderTopWidth: 1,
+  },
+  lastCard: {
+    borderBottomWidth: 1,
   },
 }); 

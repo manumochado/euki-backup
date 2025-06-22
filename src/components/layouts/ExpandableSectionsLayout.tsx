@@ -1,5 +1,5 @@
-import React, { useContext, useRef, useState } from 'react';
-import { View, ScrollView } from 'react-native';
+import React, { useContext, useEffect, useRef, useState } from 'react';
+import { View, ScrollView, Text } from 'react-native';
 import { LocalizationContext } from '@/components/ui/Translations';
 import MenstruationLayout from '@/layouts/MenstruationLayout';
 import ExpandableSection from '@/components/ui/ExpandableSection';
@@ -31,10 +31,16 @@ interface ExpandableSectionsLayoutProps {
       source: any;
       caption: string;
     };
+    titleKey?: string;
+    contentKey?: string;
   }>;
   backTitle?: string;
   bookmarkData?: BookmarkData;
+  expandedItemId?: string;
+  withoutChanges?: boolean;
+  fromBookmark?: boolean;
 }
+
 
 const ExpandableSectionsLayout = ({
   title,
@@ -45,18 +51,23 @@ const ExpandableSectionsLayout = ({
   sections,
   backTitle,
   bookmarkData,
+  expandedItemId,
+  withoutChanges,
+  fromBookmark
 }: ExpandableSectionsLayoutProps) => {
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+  const [expandedIndex, setExpandedIndex] = useState<{isExpanded: boolean, id: string}>({isExpanded: false, id: ''});
   const scrollViewRef = useRef<ScrollView>(null);
   const sectionRefs = useRef<View[]>([]);
 
-  const handleExpand = (index: number) => {
-    if (expandedIndex === index) {
-      setExpandedIndex(null);
+  const handleExpand = (id: string) => {
+    if (expandedIndex?.id === id) {
+      setExpandedIndex({isExpanded: false, id: ''});
       return;
     }
 
-    setExpandedIndex(index);
+    const index = sections.findIndex(section => section.id === parseInt(id));
+
+    setExpandedIndex({isExpanded: true, id: id});
     
     setTimeout(() => {
       sectionRefs.current[index]?.measureLayout(
@@ -72,6 +83,13 @@ const ExpandableSectionsLayout = ({
     }, 50);
   };
 
+  useEffect(() => {
+    if (fromBookmark) {
+      setExpandedIndex({isExpanded: true, id: expandedItemId || ''});
+    }
+  }, [fromBookmark]);
+
+
   return (
     <MenstruationLayout
       title={title}
@@ -82,6 +100,7 @@ const ExpandableSectionsLayout = ({
       source={source}
       bookmarkData={bookmarkData}
     >
+        
       <View>
         {sections.map((section, index) => (
           <View
@@ -92,8 +111,14 @@ const ExpandableSectionsLayout = ({
               title={section.title}
               content={section.content}
               image={section.image}
-              isExpanded={expandedIndex === index}
-              onExpand={() => handleExpand(index)}
+              isExpanded={expandedIndex.isExpanded && expandedIndex.id === index.toString()}
+              onExpand={() => handleExpand(index.toString())}
+              bookmarkData={bookmarkData}
+              id={index.toString()}
+              titleKey={section.titleKey}
+              contentKey={section.contentKey}
+              expandedItemId={expandedItemId}
+              withoutChanges={withoutChanges}
             />
           </View>
         ))}
