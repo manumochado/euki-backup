@@ -12,6 +12,7 @@ import NavigableItemList from '@/components/ui/NavigableItemList';
 import ExpandableItemList from '@/components/ui/ExpandableItemList';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
+import { getImageRequire } from '@/utils/imageMapper';
 
 const BACKGROUND_COLOR = '#ffffff';
 
@@ -26,6 +27,14 @@ interface SectionItem {
     backTitle: ContraceptionKeys;
     mainImage: any;
     items: SectionItem[];
+    bookmarkData?: {
+      title: string;
+      description: string;
+      route: keyof AppRootShema;
+      params?: Record<string, any>;
+      fromBookmark?: boolean;
+      expandedItemId?: string;
+    };
   };
 }
 
@@ -43,6 +52,7 @@ const SectionDetailPage = () => {
   const { translations } = useContext(LocalizationContext);
   const navigation = useNavigation();
   const route = useRoute();
+  const routeParams = route.params as any;
   const data = route.params as SectionData;
 
   const formatTextWithBullets = (text: string | string[]): React.ReactNode => {
@@ -86,8 +96,28 @@ const SectionDetailPage = () => {
       params: item.routeParams
     }));
 
+  console.log('🔍 navigableItems----->xxx', navigableItems);
+
   const handleBackPress = () => {
     navigation.goBack();
+  };
+
+  const getImagePath = (image: any): string => {
+    if (typeof image === 'number') {
+      // Mapeo inverso de números a rutas
+      const numberToPath: Record<number, string> = {
+        18: '@/assets/images/abortion_sec_1.png',
+        20: '@/assets/images/medication_abortion.png',
+        21: '@/assets/images/medication_abortion.png',
+        27: '@/assets/images/contraceptionIcon.png',
+        // Agregar más mapeos según sea necesario
+      };
+      return numberToPath[image] || `Número desconocido: ${image}`;
+    }
+    if (typeof image === 'string') {
+      return image;
+    }
+    return `Tipo desconocido: ${typeof image}`;
   };
 
   return (
@@ -105,7 +135,7 @@ const SectionDetailPage = () => {
           params: {
             headerTitle: data.headerTitle,
             backTitle: data.backTitle,
-            mainImage: data.mainImage,
+            mainImage: getImagePath(data.mainImage),
             description: data.description,
             items: data.items
           }
@@ -121,7 +151,7 @@ const SectionDetailPage = () => {
           {data.mainImage && (
             <View style={styles.imageContainer}>
               <Image 
-                source={data.mainImage}
+                source={getImageRequire(getImagePath(data.mainImage))}
                 style={styles.mainImage}
               />
             </View>
@@ -142,7 +172,20 @@ const SectionDetailPage = () => {
               <ExpandableItemList 
                 sections={sections} 
                 formatContent={formatTextWithBullets}
-                name={'SectionDetail'}
+                bookmarkData={{
+                  title: data.backTitle,
+                  description: data.description || '',
+                  route: 'SectionDetail',
+                  params: {
+                    headerTitle: data.headerTitle,
+                    backTitle: data.backTitle,
+                    mainImage: getImagePath(data.mainImage),
+                    description: data.description,
+                    items: data.items
+                  },
+                  fromBookmark: routeParams?.fromBookmark,
+                  expandedItemId: routeParams?.expandedItemId,
+                }}
               />
             )
           )}

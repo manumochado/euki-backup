@@ -33,6 +33,7 @@ interface BookmarkData {
   description: string;
   route: keyof AppRootShema;
   params: BookmarkParams;
+  fromBookmark?: boolean;
 }
 
 interface MenstruationLayoutProps {
@@ -58,7 +59,6 @@ const MenstruationLayout = ({
   descriptionStyle,
   scrollViewRef,
   bookmarkData,
-  customBookmarkParams
 }: MenstruationLayoutProps) => {
   const { translations } = useContext(LocalizationContext);
   const currentLanguage = translations.getLanguage();
@@ -97,6 +97,7 @@ const MenstruationLayout = ({
     }
     return mainImage;
   };
+
 
   return (
     <View style={styles.container}>

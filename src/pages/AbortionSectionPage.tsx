@@ -32,7 +32,7 @@ const AbortionSectionPage = () => {
     navigation.navigate('SectionDetail', {
       headerTitle: 'knowledge_base_title',
       backTitle: 'info_section_abortion',
-      mainImage: require('@/assets/images/abortion_sec_1.png'),
+      mainImage: '@/assets/images/abortion_sec_1.png',
       description: 'knowledge_base_content',
       items: [
         {
@@ -43,7 +43,7 @@ const AbortionSectionPage = () => {
             routeParams: {
               headerTitle: 'abortion_types',
               backTitle: 'nav_info',
-              mainImage: require('@/assets/images/abortion_sec_1.png'),
+              mainImage: '@/assets/images/abortion_sec_1.png',
               description: 'abortion_types_content',
               source: 'Centers for Disease Control',
             }
@@ -56,7 +56,7 @@ const AbortionSectionPage = () => {
           routeParams: {
             headerTitle: 'abortion_faqs',
             backTitle: 'nav_info',
-            mainImage: require('@/assets/images/abortion_sec_1.png'),
+            mainImage: '@/assets/images/abortion_sec_1.png',
             description: 'abortion_faqs_content',
             source: currentLanguage === 'en' ? 'National Abortion Federation' : 'Federación Nacional del Aborto',
             links: [
@@ -67,7 +67,7 @@ const AbortionSectionPage = () => {
                   params: {
                     headerTitle: 'sexuality_resources',
                     backTitle: 'back_button',
-                    mainImage: require('@/assets/images/menstruacionIcon.png'),
+                    mainImage: '@/assets/images/menstruacionIcon.png',
                     description: 'menstruation_resources_content',
                     links: [
                       {
@@ -144,7 +144,7 @@ const AbortionSectionPage = () => {
           routeParams: {
             headerTitle: 'getting_care_clinic_title',
             backTitle: 'info_section_abortion',
-            mainImage: require('@/assets/images/abortion_sec_1.png'),
+            mainImage: '@/assets/images/abortion_sec_1.png',
             items: [
               {
                 id: 1,
@@ -213,7 +213,7 @@ const AbortionSectionPage = () => {
           routeParams: {
             headerTitle: 'telehealth',
             backTitle: 'nav_info',
-            mainImage: require('@/assets/images/abortion_sec_1.png'),
+            mainImage: '@/assets/images/abortion_sec_1.png',
             description: 'telehealth_content',
           }
         },
@@ -225,7 +225,7 @@ const AbortionSectionPage = () => {
           routeParams: {
             headerTitle: 'self_managed_abortion_title',
             backTitle: 'nav_info',
-            mainImage: require('@/assets/images/abortion_sec_1.png'),
+            mainImage: '@/assets/images/abortion_sec_1.png',
             description: 'self_managed_abortion_content',
             links: [
               {
@@ -257,7 +257,7 @@ const AbortionSectionPage = () => {
           routeParams: {
             headerTitle: 'abortion_stories_title',
             backTitle: 'nav_info',
-            mainImage: require('@/assets/images/abortion_sec_1.png'),
+            mainImage: '@/assets/images/abortion_sec_1.png',
             description: 'abortion_stories_content',
             items: [
               {
@@ -360,7 +360,7 @@ const AbortionSectionPage = () => {
           routeParams: {
             headerTitle: 'payment_abortion',
             backTitle: 'nav_info',
-            mainImage: require('@/assets/images/abortion_sec_1.png'),
+            mainImage: '@/assets/images/abortion_sec_1.png',
             items: [
               {
                 id: 1,
@@ -428,7 +428,7 @@ const AbortionSectionPage = () => {
           routeParams: {
             headerTitle: 'post_abortion_care',
             backTitle: 'nav_info',
-            mainImage: require('@/assets/images/abortion_sec_1.png'),
+            mainImage: '@/assets/images/abortion_sec_1.png',
             items: [
               {
                 id: 1,
@@ -523,7 +523,7 @@ const AbortionSectionPage = () => {
           routeParams: {
             headerTitle: 'abortion_laws',
             backTitle: 'nav_info',
-            mainImage: require('@/assets/images/abortion_sec_1.png'),
+            mainImage: '@/assets/images/abortion_sec_1.png',
             description: 'abortion_laws_content',
             source: 'If\/When\/How',
             items: [
@@ -610,7 +610,7 @@ const AbortionSectionPage = () => {
           routeParams: {
             headerTitle: 'resources_title',
             backTitle: 'nav_info',
-            mainImage: require('@/assets/images/abortion_sec_1.png'),
+            mainImage: '@/assets/images/abortion_sec_1.png',
             description: 'resources_description',
             items: [
               {
@@ -916,7 +916,7 @@ const AbortionSectionPage = () => {
           route: 'AbortionSection',
           params: {
             headerTitle: 'info_section_abortion',
-            mainImage: require('@/assets/images/abortion_sec_1.png'),
+            mainImage: '@/assets/images/abortion_sec_1.png',
             description: ''
           }
         }}

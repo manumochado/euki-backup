@@ -54,7 +54,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
         params: subsection.id === 3 ? {
           headerTitle: 'info_section_pregnancy',
           backTitle: 'back_button',
-          mainImage: require('@/assets/images/pregnancyIcon.png'),
+          mainImage: '@/assets/images/pregnancyIcon.png',
           description: 'pregnancy_options_content',
           items: [
             {
@@ -65,7 +65,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               routeParams: {
                 headerTitle: 'pregnancy_parenting',
                 backTitle: 'info_section_pregnancy',
-                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_parenting_content',
                 links: [
                   {
@@ -91,7 +91,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               routeParams: {
                 headerTitle: 'pregnancy_adoption',
                 backTitle: 'info_section_pregnancy',
-                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_adoption_content',
                 links: [
                   {
@@ -133,7 +133,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               routeParams: {
                 headerTitle: 'pregnancy_abortion',
                 backTitle: 'info_section_pregnancy',
-                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_abortion_content'
               }
             },
@@ -145,7 +145,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               routeParams: {
                 headerTitle: 'pregnancy_im_unsure',
                 backTitle: 'info_section_pregnancy',
-                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_im_unsure_content',
                 links: [
                   {
@@ -167,7 +167,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               routeParams: {
                 headerTitle: 'pregnancy_more_info',
                 backTitle: 'info_section_pregnancy',
-                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_more_info_content',
               }
             }
@@ -175,7 +175,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
         } : subsection.id === 4 ? {
           headerTitle: 'prepare_clinic_visit',
           backTitle: 'prepare_clinic_visit',
-          mainImage: require('@/assets/images/contraceptionIcon.png'),
+          mainImage: '@/assets/images/contraceptionIcon.png',
           items: [
             {
               id: 1,
@@ -184,7 +184,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               params: {
                 headerTitle: 'prepare_clinic_heading_1',
                 backTitle: 'prepare_clinic_visit',
-                mainImage: require('@/assets/images/contraceptionIcon.png'),
+                mainImage: '@/assets/images/contraceptionIcon.png',
                 items: [
                   {
                     id: 1,
@@ -278,7 +278,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               routeParams: {
                 headerTitle: 'preventing_sti',
                 backTitle: 'back_button',
-                mainImage: require('@/assets/images/stisIcon.png'),
+                mainImage: '@/assets/images/stisIcon.png',
                 description: 'preventing_sti_content',
                 source: 'Centers for Disease Control',
               }
@@ -292,7 +292,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               routeParams: {
                 headerTitle: 'getting_tested',
                 backTitle: 'back_button',
-                mainImage: require('@/assets/images/stisIcon.png'),
+                mainImage: '@/assets/images/stisIcon.png',
                 description: 'getting_tested_content',
                 links: [
                   {
@@ -323,7 +323,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               routeParams: {
                 headerTitle: 'talking_to_partner',
                 backTitle: 'back_button',
-                mainImage: require('@/assets/images/stisIcon.png'),
+                mainImage: '@/assets/images/stisIcon.png',
                 description: 'talking_to_partner_content',
                 source: 'Get Yourself Tested Campaign'
               }
@@ -336,7 +336,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               routeParams: {
                 headerTitle: 'stis_faqs',
                 backTitle: 'back_button',
-                mainImage: require('@/assets/images/stisIcon.png'),
+                mainImage: '@/assets/images/stisIcon.png',
                 description: 'stis_faqs_content',
                 items: [
                   {
@@ -374,7 +374,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               routeParams: {
                 headerTitle: 'sexuality_resources',
                 backTitle: 'back_button',
-                mainImage: require('@/assets/images/stisIcon.png'),
+                mainImage: '@/assets/images/stisIcon.png',
                 description: 'resources_content',
                 links: [
                   {

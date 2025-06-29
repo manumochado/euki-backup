@@ -137,7 +137,6 @@ const MenstruationSectionPage = ({ type }: Props) => {
   };
   
   if (type === 'menstrual_cycle') {
-    console.log('🔍 routeParams--->', routeParams);
     const cycleData = menstruationData.sections[0].details!;
     const sections = cycleData.subSections?.map(section => ({
       id: section.id,
@@ -152,6 +151,7 @@ const MenstruationSectionPage = ({ type }: Props) => {
       contentKey: section.content,
       expandedItemId: section.id.toString() || routeParams?.expandedItemId
     })) || [];
+    
 
     return (
       <ExpandableSectionsLayout
@@ -171,12 +171,12 @@ const MenstruationSectionPage = ({ type }: Props) => {
             backTitle: 'menstruation',
             mainImage: cycleData.image,
             description: cycleData.description || '',
-            expandedItemId: sections[0].expandedItemId
           },
+          fromBookmark: routeParams?.fromBookmark ? routeParams?.fromBookmark : false,
+          expandedItemId: routeParams?.expandedItemId
         }}
         expandedItemId={routeParams?.fromBookmark ? routeParams?.expandedItemId : sections[0].expandedItemId} 
         withoutChanges={withoutChanges}
-        fromBookmark={routeParams?.fromBookmark ? routeParams?.fromBookmark : false}
       />
     );
   }
@@ -264,6 +264,7 @@ const MenstruationSectionPage = ({ type }: Props) => {
       bookmarkData={bookmarkData}
       scrollViewRef={scrollViewRef}
     >
+      
       {sections.map(section => (
         <View key={section.id}>
           <ExpandableSection

@@ -21,7 +21,7 @@ const AbortionTypesPage = () => {
           params: {
             headerTitle: 'abortion_types',
             backTitle: 'nav_info',
-            mainImage: JSON.stringify(require('@/assets/images/abortion_sec_1.png')),
+            mainImage: '@/assets/images/abortion_sec_1.png',
             description: 'abortion_types_content'
           }
         }}
@@ -40,7 +40,7 @@ const AbortionTypesPage = () => {
               navigation.push('ScreenInfo', {
                 headerTitle: 'medication_abortion_101_title',
                 backTitle: 'abortion_types',
-                mainImage: require('@/assets/images/medication_abortion.png'),
+                mainImage: '@/assets/images/medication_abortion.png',
                 description: 'medication_abortion_101_content',
                 cards: true,
                 items: [
@@ -97,7 +97,7 @@ const AbortionTypesPage = () => {
               navigation.push('ScreenInfo', {
                 headerTitle: 'suction_abortion_title',
                 backTitle: 'abortion_types',
-                mainImage: require('@/assets/images/procedural_abortion.png'),
+                mainImage: '@/assets/images/procedural_abortion.png',
                 description: 'suction_abortion_content',
                 source: 'NATIONAL ABORTION FEDERATION',
                 cardsTwo: true,

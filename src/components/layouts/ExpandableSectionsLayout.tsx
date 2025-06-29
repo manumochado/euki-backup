@@ -9,6 +9,8 @@ interface BookmarkData {
   title: string;
   description: string;
   route: keyof AppRootShema;
+  fromBookmark?: boolean;
+  expandedItemId?: string;
   params: {
     headerTitle?: string;
     backTitle?: string;
@@ -64,10 +66,13 @@ const ExpandableSectionsLayout = ({
       setExpandedIndex({isExpanded: false, id: ''});
       return;
     }
-
-    const index = sections.findIndex(section => section.id === parseInt(id));
-
+    
     setExpandedIndex({isExpanded: true, id: id});
+    animationItemExpanded(id);
+  };
+
+  const animationItemExpanded = (id: string) => {
+    const index = sections.findIndex(section => section.id === parseInt(id));
     
     setTimeout(() => {
       sectionRefs.current[index]?.measureLayout(
@@ -81,13 +86,13 @@ const ExpandableSectionsLayout = ({
         () => console.log('measurement failed')
       );
     }, 50);
-  };
+  }
 
   useEffect(() => {
-    if (fromBookmark) {
-      setExpandedIndex({isExpanded: true, id: expandedItemId || ''});
+    if (bookmarkData?.expandedItemId) {
+      setExpandedIndex({isExpanded: true, id: bookmarkData.expandedItemId});
     }
-  }, [fromBookmark]);
+  }, [bookmarkData?.expandedItemId]);
 
 
   return (

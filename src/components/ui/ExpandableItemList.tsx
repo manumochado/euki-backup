@@ -18,25 +18,24 @@ interface ExpandableItemListProps {
     description: string;
     route: keyof AppRootShema;
     params?: Record<string, any>;
+    fromBookmark?: boolean;
     expandedItemId?: string;
   };
   name?: string;
 }
 
 const ExpandableItemList = ({ sections, formatContent, onItemLayout, bookmarkData, name }: ExpandableItemListProps) => {
-  const [withoutChanges, setWithoutChanges] = useState(false);
-  const [expandedItemId, setExpandedItemId] = useState<number | null>(null);
+  const [expandedIndex, setExpandedIndex] = useState<{isExpanded: boolean, id: string}>({isExpanded: false, id: ''});
   const scrollRef = useRef<ScrollView>(null);
   const expandedRef = useRef<number | null>(null);
 
-  const handleItemPress = (itemId: number) => {
-    if (expandedItemId === itemId) {
-      setExpandedItemId(null);
-    } else {
-      setExpandedItemId(itemId);
-      expandedRef.current = itemId;
+  const handleItemPress = (itemId: string) => {
+    if (expandedIndex?.id === itemId) {
+      setExpandedIndex({isExpanded: false, id: ''});
+      return;
     }
-    setWithoutChanges(true);
+
+    setExpandedIndex({isExpanded: true, id: itemId.toString()});
   };
 
   const handleItemLayout = (event: any) => {
@@ -66,6 +65,12 @@ const ExpandableItemList = ({ sections, formatContent, onItemLayout, bookmarkDat
 
   const screenWidth = Dimensions.get('window').width;
 
+  useEffect(() => {
+    if (bookmarkData?.fromBookmark) {
+      setExpandedIndex({isExpanded: true, id: bookmarkData?.expandedItemId || ''});
+    }
+  }, [bookmarkData?.fromBookmark]);
+
   return (
     <View style={[styles.outerContainer, { width: screenWidth }]}>
       <ScrollView 
@@ -79,16 +84,16 @@ const ExpandableItemList = ({ sections, formatContent, onItemLayout, bookmarkDat
               key={section.id}
               title={section.title}
               content={section.content}
-              isExpanded={expandedItemId === section.id || (bookmarkData?.params?.expandedItemId === index.toString() && !withoutChanges)}
-              onPress={() => handleItemPress(section.id)}
+              isExpanded={expandedIndex.isExpanded && expandedIndex?.id === index.toString()}
+              onPress={() => handleItemPress(index.toString())}
               formatContent={formatContent || defaultFormatContent}
               onLayout={(event: any) => {
-                if (expandedItemId === section.id) {
+                if (expandedIndex?.id === section.id.toString()) {
                   handleItemLayout(event);
                 }
               }}
               bookmarkData={bookmarkData}
-              id={`${name}-${section.id}-${index}`}
+              id={index.toString()}
             />
           ))}
         </View>

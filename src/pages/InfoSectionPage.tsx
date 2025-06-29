@@ -606,7 +606,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
       navigation.navigate('SectionDetail', {
         headerTitle: 'info_section_stis',
         backTitle: 'i_had_unprotected_sex',
-        mainImage: require('@/assets/images/stisIcon.png'),
+        mainImage: '@/assets/images/stisIcon.png',
         description: 'stis_description',
         items: [
           {
@@ -624,7 +624,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             routeParams: {
               headerTitle: 'preventing_sti',
               backTitle: 'back_button',
-              mainImage: require('@/assets/images/stisIcon.png'),
+              mainImage: '@/assets/images/stisIcon.png',
               description: 'preventing_sti_content',
               source: 'Centers for Disease Control',
             }
@@ -638,7 +638,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             routeParams: {
               headerTitle: 'getting_tested',
               backTitle: 'back_button',
-              mainImage: require('@/assets/images/stisIcon.png'),
+              mainImage: '@/assets/images/stisIcon.png',
               description: 'getting_tested_content',
               links: [
                 {
@@ -669,7 +669,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             routeParams: {
               headerTitle: 'talking_to_partner',
               backTitle: 'back_button',
-              mainImage: require('@/assets/images/stisIcon.png'),
+              mainImage: '@/assets/images/stisIcon.png',
               description: 'talking_to_partner_content',
               source: 'Get Yourself Tested Campaign'
             }
@@ -682,7 +682,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             routeParams: {
               headerTitle: 'stis_faqs',
               backTitle: 'back_button',
-              mainImage: require('@/assets/images/stisIcon.png'),
+              mainImage: '@/assets/images/stisIcon.png',
               description: 'stis_faqs_content',
               items: [
                 {
@@ -720,7 +720,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             routeParams: {
               headerTitle: 'sexuality_resources',
               backTitle: 'back_button',
-              mainImage: require('@/assets/images/stisIcon.png'),
+              mainImage: '@/assets/images/stisIcon.png',
               description: 'resources_content',
               links: [
                 {
@@ -744,7 +744,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
       navigation.navigate('ScreenInfo', {
         headerTitle: 'sexuality',
         backTitle: 'nav_info',
-        mainImage: require('@/assets/images/sexualityIcon.png'),
+        mainImage: '@/assets/images/sexualityIcon.png',
         description: 'sexuality_content',
         items: [
           {
@@ -756,7 +756,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             routeParams: {
               headerTitle: 'sexuality_101',
               backTitle: 'sexuality',
-              mainImage: require('@/assets/images/sexualityIcon.png'),
+              mainImage: '@/assets/images/sexualityIcon.png',
               description: 'sexuality_101_content',
               links: [
                 {
@@ -766,7 +766,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
                     params: {
                       headerTitle: 'sexuality_resources',
                       backTitle: 'back_button',
-                      mainImage: require('@/assets/images/sexualityIcon.png'),
+                      mainImage: '@/assets/images/sexualityIcon.png',
                       links: [
                         {
                           text: 'Pregúntale a Alicia',
@@ -875,7 +875,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
                     params: {
                       headerTitle: 'sexuality_resources',
                       backTitle: 'back_button',
-                      mainImage: require('@/assets/images/sexualityIcon.png'),
+                      mainImage: '@/assets/images/sexualityIcon.png',
                       links: [
                         {
                           text: 'Pregúntale a Alicia',
@@ -1041,7 +1041,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             routeParams: {
               headerTitle: 'sexuality_consent',
               backTitle: 'sexuality',
-              mainImage: require('@/assets/images/sexualityIcon.png'),
+              mainImage: '@/assets/images/sexualityIcon.png',
               description: 'sexuality_consent_content',
             }
           },
@@ -1054,7 +1054,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             routeParams: {
               headerTitle: 'sexuality_practicing_abstinence',
               backTitle: 'sexuality',
-              mainImage: require('@/assets/images/sexualityIcon.png'),
+              mainImage: '@/assets/images/sexualityIcon.png',
               description: 'sexuality_practicing_abstinence_content',
             }
           },
@@ -1068,7 +1068,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             routeParams: {
               headerTitle: 'sexuality_improving_sex_life',
               backTitle: 'sexuality',
-              mainImage: require('@/assets/images/sexualityIcon.png'),
+              mainImage: '@/assets/images/sexualityIcon.png',
               description: 'sexuality_improving_sex_life_content',
               links: [
                 {
@@ -1100,7 +1100,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             routeParams: {
               headerTitle: 'resources',
               backTitle: 'sexuality',
-              mainImage: require('@/assets/images/sexualityIcon.png'),
+              mainImage: '@/assets/images/sexualityIcon.png',
               links: [
                 {
                   text: 'Pregúntale a Alicia',
@@ -1207,7 +1207,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
       navigation.navigate('ScreenInfo', {
         headerTitle: 'info_section_pregnancy',
           backTitle: 'back_button',
-          mainImage: require('@/assets/images/pregnancyIcon.png'),
+          mainImage: '@/assets/images/pregnancyIcon.png',
           description: 'pregnancy_options_content',
           items: [
             {
@@ -1218,7 +1218,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
               routeParams: {
                 headerTitle: 'pregnancy_parenting',
                 backTitle: 'info_section_pregnancy',
-                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_parenting_content',
                 links: [
                   {
@@ -1244,7 +1244,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
               routeParams: {
                 headerTitle: 'pregnancy_adoption',
                 backTitle: 'info_section_pregnancy',
-                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_adoption_content',
                 links: [
                   {
@@ -1286,7 +1286,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
               routeParams: {
                 headerTitle: 'pregnancy_abortion',
                 backTitle: 'info_section_pregnancy',
-                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_abortion_content'
               }
             },
@@ -1298,7 +1298,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
               routeParams: {
                 headerTitle: 'pregnancy_im_unsure',
                 backTitle: 'info_section_pregnancy',
-                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_im_unsure_content',
                 links: [
                   {
@@ -1320,7 +1320,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
               routeParams: {
                 headerTitle: 'pregnancy_more_info',
                 backTitle: 'info_section_pregnancy',
-                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_more_info_content',
               }
             }
@@ -1330,7 +1330,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
       navigation.navigate('ScreenInfo', {
         headerTitle: 'miscarriage',
         backTitle: 'nav_info',
-        mainImage: require('@/assets/images/miscarriageIcon.png'),
+        mainImage: '@/assets/images/miscarriageIcon.png',
         description: 'miscarriage_content',
         items: [
           {
@@ -1342,7 +1342,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             routeParams: {
               headerTitle: 'treatment_options',
               backTitle: 'miscarriage',
-              mainImage: require('@/assets/images/sexualityIcon.png'),
+              mainImage: '@/assets/images/sexualityIcon.png',
               description: 'treatment_options_content',
               source: 'American Family Physician',
               boldTexts: [
@@ -1364,7 +1364,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             routeParams: {
               headerTitle: 'emotional_care',
               backTitle: 'miscarriage',
-              mainImage: require('@/assets/images/miscarriageIcon.png'),
+              mainImage: '@/assets/images/miscarriageIcon.png',
               description: 'emotional_care_content',
               source: 'Everyday Feminism',
             }
@@ -1378,7 +1378,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             routeParams: {
               headerTitle: 'shared_stories',
               backTitle: 'miscarriage',
-              mainImage: require('@/assets/images/miscarriageIcon.png'),
+              mainImage: '@/assets/images/miscarriageIcon.png',
               links: [
                 {
                   text: 'Sue',
@@ -1474,7 +1474,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             routeParams: {
               headerTitle: 'miscarriage_faqs',
               backTitle: 'miscarriage',
-              mainImage: require('@/assets/images/miscarriageIcon.png'),
+              mainImage: '@/assets/images/miscarriageIcon.png',
               description: 'miscarriage_faqs_content',
               source: 'Parents Magazine, the Miscarriage Association',
               links: [
@@ -1526,7 +1526,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             routeParams: {
               headerTitle: 'resources',
               backTitle: 'miscarriage',
-              mainImage: require('@/assets/images/miscarriageIcon.png'),
+              mainImage: '@/assets/images/miscarriageIcon.png',
               description: 'miscarriage_resources_content',
               links: [
                 {
@@ -1591,7 +1591,9 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
       <View style={styles.mainContainer}>
         <View style={Platform.OS === 'ios' ? styles.appBarIOS : styles.appBarAndroid}>
           <View style={styles.logo}></View>
-          <ShapeIcon width={24} height={24} color="#4A3880" />
+          <Pressable onPress={() => navigation.navigate('InfoSectionSearchPage')} hitSlop={10}>
+            <ShapeIcon width={24} height={24} color="#4A3880" />
+          </Pressable>
         </View>
         <ScrollView
           ref={scrollViewRef}
@@ -1801,11 +1803,6 @@ const styles = StyleSheet.create({
     width: 80,
     height: 40,
     resizeMode: 'contain',
-  },
-  searchIcon: {
-    width: 24,
-    height: 24,
-    marginRight: 5,
   },
   gridContainer: {
     flexDirection: 'row',

@@ -59,6 +59,7 @@ import MediClinicPage from './pages/MediClinicPage';
 import MediClinicPageDetail from './pages/MediClinicPageDetatil';
 import MenstruationSurvey from './pages/menstruation_survey';
 import { BookmarksPage } from '@/pages/BookmarksPage';
+import InfoSectionSearchPage from '@/pages/InfoSectionSearchPage';
 
 const Stack = createNativeStackNavigator<AppRootShema>();
 const queryClient = new QueryClient();
@@ -415,6 +416,11 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                     options={{
                       headerShown: false
                     }}
+                  />
+                  <Stack.Screen
+                    name="InfoSectionSearchPage"
+                    component={InfoSectionSearchPage}
+                    options={{ headerShown: false, title: 'Buscar' }}
                   />
                 </Stack.Navigator>
               </NavigationContainer>

@@ -8,6 +8,7 @@ import { getTranslation } from '../utils/translations';
 import { HeaderWithBookmark } from '../components/ui/HeaderWithBookmark';
 import ExpandableItemList from '../components/ui/ExpandableItemList';
 import NavigableItemList from '../components/ui/NavigableItemList';
+import { getImageRequire } from '@/utils/imageMapper';
 
 const BACKGROUND_COLOR = '#ffffff';
 
@@ -63,6 +64,7 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
   }: ScreenInfoParams = route.params;
   const currentLanguage = translations.getLanguage();
   const scrollViewRef = useRef<ScrollView>(null);
+  const routeParams = route.params as any;
   
   const handleLinkPress = (link: LinkType) => {
     if (link.internalRoute) {
@@ -228,23 +230,6 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
     });
   };
   
-
-  const handleBookmarkPress = (isBookmarked: boolean) => {
-    console.log('🔖 Bookmark presionado:', { 
-      isBookmarked,
-      headerTitle,
-      route: 'ScreenInfo',
-      params: {
-        headerTitle,
-        backTitle,
-        description
-      }
-    });
-    if (!isBookmarked) {
-      navigation.navigate('Bookmarks');
-    }
-  };
-
   const handleBackPress = () => {
     navigation.goBack();
   };
@@ -254,7 +239,6 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
 
     const expandableItems = items.filter(item => item.isExpandable);
     const navigableItems = items.filter(item => !item.isExpandable);
-
 
     return (
       <>
@@ -274,7 +258,7 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
               params: {
                 headerTitle,
                 backTitle,
-                mainImage: mainImage ? JSON.stringify(mainImage) : undefined,
+                mainImage: mainImage ? getImagePath(mainImage) : undefined,
                 description,
                 source,
                 links,
@@ -283,14 +267,14 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
                   ...item,
                   title: item.title,
                   content: item.content,
-                  mainImage: item.mainImage ? JSON.stringify(item.mainImage) : undefined
+                  mainImage: item.mainImage ? getImagePath(item.mainImage) : undefined
                 })),
                 cards,
                 cardsTwo,
-                expandedItemId: expandedItemId?.toString() || null
-              }
+              },
+              fromBookmark: routeParams?.fromBookmark,
+              expandedItemId: routeParams?.expandedItemId
             }}
-            name={'ScreenInfo'}
           />
         )}
         {navigableItems.length > 0 && (
@@ -309,20 +293,73 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
     );
   };
 
-  const restoreImage = (imageString: string | undefined) => {
+  // Mapeo de números a rutas de imágenes (para compatibilidad con bookmarks existentes)
+  const imageNumberToPath: Record<number, string> = {
+    20: '@/assets/images/medication_abortion.png',
+    21: '@/assets/images/medication_abortion.png',
+    27: '@/assets/images/abortionIcon.png',
+    // Agregar más mapeos según sea necesario
+  };
+
+  // Mapeo estático de rutas a require() (para evitar require dinámico)
+  const imagePathToRequire: Record<string, any> = {
+    '@/assets/images/medication_abortion.png': require('@/assets/images/medication_abortion.png'),
+    '@/assets/images/abortionIcon.png': require('@/assets/images/abortionIcon.png'),
+    // Agregar más mapeos según sea necesario
+  };
+
+  const restoreImage = (imageString: string | number | undefined) => {
+    console.log('🖼️ restoreImage recibió:', imageString, 'tipo:', typeof imageString);
     if (!imageString) return undefined;
     try {
-      // Intentar parsear la ruta de la imagen
-      const parsedImage = JSON.parse(imageString);
-      // Aquí podríamos agregar más lógica para validar la ruta si es necesario
+      // Si ya es un número, devolverlo directamente (compatibilidad hacia atrás)
+      if (typeof imageString === 'number') {
+        console.log('✅ restoreImage devolvió número:', imageString);
+        return imageString;
+      }
+      
+      // Si es string, intentar parsearlo como JSON primero
+      let parsedImage;
+      try {
+        parsedImage = JSON.parse(imageString);
+        console.log('✅ restoreImage parseó JSON:', parsedImage, 'tipo:', typeof parsedImage);
+      } catch (jsonError) {
+        // Si no es JSON válido, usar el string directamente
+        parsedImage = imageString;
+        console.log('✅ restoreImage usó string directamente:', parsedImage);
+      }
+      
+      // Si es una ruta de imagen, buscar en el mapeo estático
+      if (typeof parsedImage === 'string' && imagePathToRequire[parsedImage]) {
+        console.log('✅ restoreImage convirtió ruta a require:', parsedImage);
+        return imagePathToRequire[parsedImage];
+      }
+      
+      // Si después de parsear sigue siendo string, intentar convertirlo a número (compatibilidad)
+      if (typeof parsedImage === 'string') {
+        const numberImage = parseInt(parsedImage, 10);
+        if (!isNaN(numberImage)) {
+          console.log('✅ restoreImage convirtió string a número:', numberImage);
+          return numberImage;
+        }
+      }
+      
       return parsedImage;
     } catch (e) {
-      console.error('Error al restaurar la imagen:', e);
+      console.error('❌ Error en restoreImage:', e);
       return undefined;
     }
   };
 
-  console.log('🔍 bookmark infoPage', expandedItemId);
+  const getImagePath = (image: any): string | undefined => {
+    if (!image) return undefined;
+    // Si es un número, buscar en el mapeo
+    if (typeof image === 'number') {
+      return imageNumberToPath[image];
+    }
+    return image;
+  };
+
 
   return (
     <View style={styles.container}>
@@ -335,7 +372,7 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
           params: {
             headerTitle,
             backTitle,
-            mainImage: mainImage ? JSON.stringify(mainImage) : undefined,
+            mainImage: mainImage ? getImagePath(mainImage) : undefined,
             description,
             source,
             links,
@@ -344,15 +381,14 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
               ...item,
               title: item.title,
               content: item.content,
-              mainImage: item.mainImage ? JSON.stringify(item.mainImage) : undefined
+              mainImage: item.mainImage ? getImagePath(item.mainImage) : undefined
             })),
             cards,
             cardsTwo,
-            expandedItemId: expandedItemId?.toString() || null
           }
         }}
-        onBookmarkPress={handleBookmarkPress}
       />
+
 
       <ScrollView ref={scrollViewRef}>
         <View style={styles.content}>
@@ -363,7 +399,7 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
           {mainImage && (
             <View style={styles.imageContainer}>
               <Image 
-                source={typeof mainImage === 'string' ? restoreImage(mainImage) : mainImage} 
+                source={getImageRequire(getImagePath(routeParams?.fromBookmark ? routeParams?.mainImage : mainImage))}
                 style={styles.mainImage} 
               />
             </View>
@@ -396,17 +432,17 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
                 text6: 'mife_miso_12_text_6',
                 text7: 'mife_miso_12_text_7',
                 source: currentLanguage === 'en' ? 'Source: WHO' : 'Fuente: OMS',
-                image1: require('@/assets/images/miso1.png'),
-                image2: require('@/assets/images/miso2.png'),
-                image3: require('@/assets/images/miso3.png'),
-                image4: require('@/assets/images/miso4.png'),
-                image5: require('@/assets/images/miso5.png'),
-                image6: require('@/assets/images/miso6.png'),
+                image1: '@/assets/images/miso1.png',
+                image2: '@/assets/images/miso2.png',
+                image3: '@/assets/images/miso3.png',
+                image4: '@/assets/images/miso4.png',
+                image5: '@/assets/images/miso5.png',
+                image6: '@/assets/images/miso6.png',
                 buttonText: getTranslation(translations, 'set_reminders'),
               });
             }}>
               <Image 
-                source={require('@/assets/images/two_pen.png')}
+                source={getImageRequire('@/assets/images/two_pen.png')}
                 style={styles.cardImage}
               />
               <Text style={styles.cardTitle}>{getTranslation(translations, 'mife_miso')}</Text>
@@ -421,16 +457,16 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
                 text5: 'misoprostol_12_text_5',
                 text6: 'misoprostol_12_text_6',
                 source: currentLanguage === 'en' ? 'Source: WHO' : 'Fuente: OMS',
-                image1: require('@/assets/images/miso3.png'),
-                image2: require('@/assets/images/miso4.png'),
-                image3: require('@/assets/images/miso3.png'),
-                image4: require('@/assets/images/miso5.png'),
-                image5: require('@/assets/images/miso6.png'),
+                image1: '@/assets/images/miso3.png',
+                image2: '@/assets/images/miso4.png',
+                image3: '@/assets/images/miso3.png',
+                image4: '@/assets/images/miso5.png',
+                image5: '@/assets/images/miso6.png',
                 buttonText: getTranslation(translations, 'set_reminders'),
               });
             }}>
               <Image 
-                source={require('@/assets/images/one_pen.png')}
+                source={getImageRequire('@/assets/images/one_pen.png')}
                 style={styles.cardImageTwo}
               />
               <Text style={styles.cardTitle}>{getTranslation(translations, 'miso' )}</Text>
@@ -451,15 +487,15 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
                 text3: 'suction_or_vacuum_text_3',
                 text4: 'suction_or_vacuum_text_4',
                 source: currentLanguage === 'en' ? 'Source: WHO' : 'Fuente: OMS',
-                image1: require('@/assets/images/exam.png'),
-                image2: require('@/assets/images/speculum.png'),
-                image3: require('@/assets/images/2030Min.png'),
-                image4: require('@/assets/images/aftercare.png'),
+                image1: '@/assets/images/exam.png',
+                image2: '@/assets/images/speculum.png',
+                image3: '@/assets/images/2030Min.png',
+                image4: '@/assets/images/aftercare.png',
                 buttonText: 'set_reminder'
               });
             }}>
               <Image 
-                source={require('@/assets/images/speculum.png')}
+                source={getImageRequire('@/assets/images/speculum.png')}
                 style={styles.cardImage}
               />
               <Text style={styles.cardTitle}>{getTranslation(translations, 'suction_or_vacuum')}</Text>
@@ -472,15 +508,15 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
                 text3: 'dilation_evacuation_text_3',
                 text4: 'dilation_evacuation_text_4',
                 source: currentLanguage === 'en' ? 'Source: WHO' : 'Fuente: OMS',
-                image1: require('@/assets/images/exam.png'),
-                image2: require('@/assets/images/speculum.png'),
-                image3: require('@/assets/images/2030Min.png'),
-                image4: require('@/assets/images/aftercare.png'),
+                image1: '@/assets/images/exam.png',
+                image2: '@/assets/images/speculum.png',
+                image3: '@/assets/images/2030Min.png',
+                image4: '@/assets/images/aftercare.png',
                 buttonText: 'set_reminder'
               });
             }}>
               <Image 
-                source={require('@/assets/images/rod.png')}
+                source={getImageRequire('@/assets/images/rod.png')}
                 style={styles.cardImage}
               />
               <Text style={styles.cardTitle}>{getTranslation(translations, 'dilation_evacuation')}</Text>

@@ -50,12 +50,11 @@ export const BookmarksPage = () => {
 
   const handleBookmarkPress = (bookmark: BookmarkItem) => {
 
-    console.log('🔍 ---------bookmark--->', bookmark);
-    //return
     (navigation.navigate as any)(bookmark.route, {
       ...bookmark.params,
       headerTitle: bookmark.params?.headerTitle || bookmark.title,
       backTitle: bookmark.params?.backTitle || 'back_button',
+      mainImage: bookmark.params?.mainImage,
       expandedItemId: bookmark.expandedItemId?.toString() || null,
       fromBookmark: true
     });

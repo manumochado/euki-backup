@@ -6,6 +6,7 @@ import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
 import { Button } from '@/components/ui/Button';
 import { useRoute, RouteProp } from '@react-navigation/native';
 import { AppRootShema } from '@/schemas/appRouterShemas';
+import { getImageRequire } from '@/utils/imageMapper';
 
 const MediClinicPageDetail: FC = () => {
   const { translations } = useContext(LocalizationContext);
@@ -27,10 +28,10 @@ const MediClinicPageDetail: FC = () => {
         text3,
         text4,
         source,
-        image1,
-        image2,
-        image3,
-        image4,
+        image1: typeof image1 === 'string' ? image1 : undefined,
+        image2: typeof image2 === 'string' ? image2 : undefined,
+        image3: typeof image3 === 'string' ? image3 : undefined,
+        image4: typeof image4 === 'string' ? image4 : undefined,
         buttonText
       }
     };
@@ -55,10 +56,10 @@ const MediClinicPageDetail: FC = () => {
             text3,
             text4,
             source,
-            image1,
-            image2,
-            image3,
-            image4,
+            image1: typeof image1 === 'string' ? image1 : undefined,
+            image2: typeof image2 === 'string' ? image2 : undefined,
+            image3: typeof image3 === 'string' ? image3 : undefined,
+            image4: typeof image4 === 'string' ? image4 : undefined,
             buttonText
           }
         }}
@@ -70,7 +71,7 @@ const MediClinicPageDetail: FC = () => {
           </Text>
           <View style={styles.imageContainer}>
             <Image
-              source={image1}
+              source={getImageRequire(image1)}
               style={styles.stepImage}
               resizeMode="contain"
             />
@@ -80,7 +81,7 @@ const MediClinicPageDetail: FC = () => {
           </Text>
           <View style={styles.imageContainer}>
             <Image
-              source={image2}
+              source={getImageRequire(image2)}
               style={styles.stepImage}
               resizeMode="contain"
             />
@@ -90,7 +91,7 @@ const MediClinicPageDetail: FC = () => {
           </Text>
           <View style={styles.imageContainer}>
             <Image
-              source={image3}
+              source={getImageRequire(image3)}
               style={styles.stepImage}
               resizeMode="contain"
             />
@@ -100,7 +101,7 @@ const MediClinicPageDetail: FC = () => {
           </Text>
           <View style={styles.imageContainer}>
             <Image
-              source={image4}
+              source={getImageRequire(image4)}
               style={styles.stepImage}
               resizeMode="contain"
             />

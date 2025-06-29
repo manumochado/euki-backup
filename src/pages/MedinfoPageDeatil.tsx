@@ -6,6 +6,7 @@ import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
 import { Button } from '@/components/ui/Button';
 import { useRoute, RouteProp } from '@react-navigation/native';
 import { AppRootShema } from '@/schemas/appRouterShemas';
+import { getImageRequire } from '@/utils/imageMapper';
 
 const MedinfoDetail: FC = () => {
   const { translations } = useContext(LocalizationContext);
@@ -80,7 +81,7 @@ const MedinfoDetail: FC = () => {
 
             <View style={styles.imageContainer}>
               <Image
-                source={image1}
+                source={getImageRequire(image1)}
                 style={styles.stepImage}
                 resizeMode="contain"
               />
@@ -91,7 +92,7 @@ const MedinfoDetail: FC = () => {
 
             <View style={styles.imageContainer}>
               <Image
-                source={image2}
+                source={getImageRequire(image2)}
                 style={styles.stepImage}
                 resizeMode="contain"
               />
@@ -102,7 +103,7 @@ const MedinfoDetail: FC = () => {
 
             <View style={styles.imageContainer}>
               <Image
-                source={image3}
+                source={getImageRequire(image3)}
                 style={styles.stepImage}
                 resizeMode="contain"
               />
@@ -113,7 +114,7 @@ const MedinfoDetail: FC = () => {
 
             <View style={styles.imageContainer}>
               <Image
-                source={image4}
+                source={getImageRequire(image4)}
                 style={styles.stepImage}
                 resizeMode="contain"
               />
@@ -124,7 +125,7 @@ const MedinfoDetail: FC = () => {
 
             <View style={styles.imageContainer}>
               <Image
-                source={image5}
+                source={getImageRequire(image5)}
                 style={styles.stepImage}
                 resizeMode="contain"
               />

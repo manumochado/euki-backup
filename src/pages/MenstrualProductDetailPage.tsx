@@ -8,6 +8,7 @@ import { AppRootShema } from '@/schemas/appRouterShemas';
 
 const MenstrualProductDetailPage = () => {
   const route = useRoute();
+  const routeParams = route.params as any;
   const { productId } = route.params as { productId: number };
   const { translations } = useContext(LocalizationContext);
   
@@ -18,12 +19,16 @@ const MenstrualProductDetailPage = () => {
 
   const bookmarkData = {
     title: product.title,
-    description: '',
+    description: product.details.description,
     route: 'MenstrualProductDetail' as keyof AppRootShema,
     params: {
       productId
-    }
+    },
+    fromBookmark: routeParams?.fromBookmark,
+    expandedItemId: routeParams?.expandedItemId 
   };
+
+  console.log('sectionTitl', product.details.subSections)
 
   return (
     <ExpandableSectionsLayout
@@ -35,7 +40,9 @@ const MenstrualProductDetailPage = () => {
       sections={product.details.subSections.map(section => ({
         ...section,
         title: getTranslation(translations, section.title),
-        content: getTranslation(translations, section.content)
+        content: getTranslation(translations, section.content),
+        titleKey: section.title,
+        contentKey: section.content
       }))}
       bookmarkData={bookmarkData}
     />

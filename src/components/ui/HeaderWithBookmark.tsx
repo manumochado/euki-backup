@@ -9,6 +9,7 @@ import { useNavigation } from '@react-navigation/native';
 import { getTranslation } from '@/utils/translations';
 import { LocalizationContext } from './Translations';
 import { AppRootShema } from '@/schemas/appRouterShemas';
+import { isBookmarkInStorage, toggleBookmarkInStorage } from '@/utils/bookmarksHelpers';
 
 const BACKGROUND_COLOR = '#ffffff';
 const BOOKMARKS_STORAGE_KEY = 'euki-bookmarks';
@@ -20,12 +21,14 @@ interface HeaderWithBookmarkProps {
     description: string;
     route: keyof AppRootShema;
     params?: Record<string, any>;
+    fromBookmark?: boolean;
   };
   onBookmarkPress?: (isBookmarked: boolean) => void;
   hideBackButton?: boolean;
   showDoneInstead?: boolean;
   onDonePress?: () => void;
   hideBookmarkButton?: boolean;
+  centerTitle?: string;
 }
 
 export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
@@ -36,38 +39,23 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
   showDoneInstead = false,
   onDonePress,
   hideBookmarkButton = false,
+  centerTitle,
 }) => {
   const navigation = useNavigation();
   const { translations } = useContext(LocalizationContext);
   const [isBookmarked, setIsBookmarked] = useState(false);
 
-  // Log para detectar si falta bookmarkData cuando se intenta usar el bookmark
   useEffect(() => {
-    if (!showDoneInstead && !bookmarkData) {
-      console.warn('⚠️ HeaderWithBookmark: bookmarkData no proporcionado', {
-        title,
-        stack: new Error().stack
-      });
-    }
-  }, [bookmarkData, title, showDoneInstead]);
-
-  // Cargar estado del bookmark al montar
-  useEffect(() => {
-    const loadBookmarkState = async () => {
-      if (!bookmarkData?.route) return;
+    const checkBookmark = async () => {
       
-      try {
-        const bookmarks = await AsyncStorage.getItem(BOOKMARKS_STORAGE_KEY);
-        if (bookmarks) {
-          const bookmarksObj = JSON.parse(bookmarks);
-          const key = `${String(bookmarkData.route)}-${JSON.stringify(bookmarkData.params || {})}`;
-          setIsBookmarked(!!bookmarksObj[key]);
-        }
-      } catch (error) {
-        console.error('Error loading bookmark state:', error);
-      }
+      if (!bookmarkData?.route) return;
+      const exists = await isBookmarkInStorage({
+        route: bookmarkData.route,
+        params: bookmarkData.params,
+      });
+      setIsBookmarked(exists);
     };
-    loadBookmarkState();
+    checkBookmark();
   }, [bookmarkData]);
 
   const handleBookmarkToggle = async () => {
@@ -78,49 +66,9 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
       });
       return;
     }
-
     try {
-      const currentBookmarks = await AsyncStorage.getItem(BOOKMARKS_STORAGE_KEY);
-      const bookmarksObj = currentBookmarks ? JSON.parse(currentBookmarks) : {};
-      
-      const newIsBookmarked = !isBookmarked;
-      const key = `${String(bookmarkData.route)}-${JSON.stringify(bookmarkData.params || {})}`;
-      
-      if (newIsBookmarked) {
-        // Log detallado de los datos originales antes de guardar
-        console.log('🔍 Datos originales del bookmark:', {
-          key,
-          bookmarkData: {
-            title: bookmarkData.title,
-            description: bookmarkData.description,
-            route: bookmarkData.route,
-            params: bookmarkData.params
-          }
-        });
-        
-        // Guardamos las keys sin traducir
-        bookmarksObj[key] = {
-          title: bookmarkData.title,
-          description: bookmarkData.description,
-          route: bookmarkData.route,
-          params: bookmarkData.params,
-          timestamp: Date.now()
-        };
-
-        console.log('📚 Bookmark guardado:', {
-          key,
-          data: bookmarksObj[key]
-        });
-      } else {
-        delete bookmarksObj[key];
-        console.log('🗑️ Bookmark eliminado:', {
-          key
-        });
-      }
-      
-      await AsyncStorage.setItem(BOOKMARKS_STORAGE_KEY, JSON.stringify(bookmarksObj));
+      const newIsBookmarked = await toggleBookmarkInStorage(bookmarkData, isBookmarked, true);
       setIsBookmarked(newIsBookmarked);
-      
       if (onBookmarkPress) {
         onBookmarkPress(newIsBookmarked);
       }
@@ -128,6 +76,7 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
       console.error('❌ Error al manejar bookmark:', error);
     }
   };
+  
 
   const handleDonePress = () => {
     if (onDonePress) {
@@ -167,31 +116,43 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
             </Text>
           </Pressable>
         </View>
-        {!hideBookmarkButton && (
-          showDoneInstead ? (
-            <Pressable 
-              style={styles.doneButton}
-              hitSlop={8}
-              onPress={handleDonePress}
-            >
-              <Text style={styles.doneText}>{getTranslation(translations, 'done').toUpperCase()}</Text>
-            </Pressable>
-          ) : (
-            <Pressable 
-              style={styles.bookmarkButton}
-              hitSlop={8}
-              onPress={handleBookmarkToggle}
-            >
-              <Icon 
-                path={isBookmarked ? IconPaths.bookmarkFilled : IconPaths.bookmark}
-                size={28}
-                color={isBookmarked ? '#614FC2' : '#CCCCCC'}
-                fill={isBookmarked ? '#614FC2' : 'none'}
-                strokeWidth={isBookmarked ? 0 : 2}
-              />
-            </Pressable>
-          )
-        )}
+        
+        
+        <View style={styles.headerCenter}>
+          {centerTitle && (
+            <Text numberOfLines={1} ellipsizeMode="tail" style={styles.titleTextCentered}>
+              {centerTitle}
+            </Text>
+          )}
+        </View>
+        
+        <View style={styles.headerRight}>
+          {!hideBookmarkButton && (
+            showDoneInstead ? (
+              <Pressable 
+                style={styles.doneButton}
+                hitSlop={8}
+                onPress={handleDonePress}
+              >
+                <Text style={styles.doneText}>{getTranslation(translations, 'done').toUpperCase()}</Text>
+              </Pressable>
+            ) : (
+              <Pressable 
+                style={styles.bookmarkButton}
+                hitSlop={8}
+                onPress={handleBookmarkToggle}
+              >
+                <Icon 
+                  path={isBookmarked  ? IconPaths.bookmarkFilled : IconPaths.bookmark}
+                  size={28}
+                  color={isBookmarked  ? '#614FC2' : '#CCCCCC'}
+                  fill={isBookmarked  ? '#614FC2' : 'none'}
+                  strokeWidth={isBookmarked  ? 0 : 2}
+                />
+              </Pressable>
+            )
+          )}
+        </View>
       </View>
     </>
   );
@@ -264,4 +225,29 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#000000'
   },
-}); 
+  headerCenter: {
+    flex: 2,
+    justifyContent: 'center',
+    alignItems: 'center',
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: 0,
+    bottom: 0,
+    zIndex: -1,
+  },
+  titleTextCentered: {
+    fontFamily: 'SF Pro',
+    fontWeight: '500',
+    lineHeight: 24,
+    fontSize: 16,
+    color: '#000000'
+  },
+  headerRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+    justifyContent: 'flex-end',
+  },
+});
+

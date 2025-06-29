@@ -8,6 +8,7 @@ import { getTranslation } from '@/utils/translations';
 import Colors from '@/lib/constants/Colors';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { isBookmarkInStorage, toggleBookmarkInStorage } from '@/utils/bookmarksHelpers';
 
 interface ExpandableItemProps {
   title: string;
@@ -76,76 +77,37 @@ const ExpandableItem = ({
   };
 
   useEffect(() => {
-    const loadBookmarkState = async () => {
+    const checkBookmark = async () => {
       if (!bookmarkData?.route) return;
-      
-      try {
-        const bookmarks = await AsyncStorage.getItem(BOOKMARKS_STORAGE_KEY);
-        if (bookmarks) {
-          const bookmarksObj = JSON.parse(bookmarks);
-          const key = `${String(bookmarkData.route)}-${JSON.stringify(bookmarkData.params || {})}-${id}`;
-          setIsBookmarked(!!bookmarksObj[key]);
-        }
-      } catch (error) {
-        console.error('Error loading bookmark state:', error);
-      }
+
+      const exists = await isBookmarkInStorage({
+        route: bookmarkData.route,
+        params: bookmarkData.params,
+        expandedItemId: id
+      });
+      setIsBookmarked(exists);
     };
-    loadBookmarkState();
+    checkBookmark();
   }, [bookmarkData]);
 
   const handleBookmarkToggle = async () => {
     if (!bookmarkData) {
-      console.error('❌ No se puede guardar bookmark sin datos', {
+      console.error('❌ No se puede guardar bookmark sin datosxxx', {
         title,
         bookmarkData
       });
       return;
     }
-
     try {
-      const currentBookmarks = await AsyncStorage.getItem(BOOKMARKS_STORAGE_KEY);
-      const bookmarksObj = currentBookmarks ? JSON.parse(currentBookmarks) : {};
-      
-      const newIsBookmarked = !isBookmarked;
-      const key = `${String(bookmarkData.route)}-${JSON.stringify(bookmarkData.params || {})}-${id}`;
-      
-      if (newIsBookmarked) {
-        // Log detallado de los datos originales antes de guardar
-        console.log('🔍 Datos originales del bookmark:', {
-          key,
-          bookmarkData: {
-            title: bookmarkData.title,
-            description: bookmarkData.description,
-            route: bookmarkData.route,
-            params: bookmarkData.params
-          }
-        });
-        
-        // Guardamos las keys sin traducir
-        bookmarksObj[key] = {
-          title: title,
-          description: content,
-          route: bookmarkData.route,
-          params: bookmarkData.params,
-          expandedItemId: id?.toString().split('-')[2],
-          timestamp: Date.now()
-        };
-
-        console.log('📚 Bookmark guardado:', {
-          key,
-          data: bookmarksObj[key]
-        });
-      } else {
-        delete bookmarksObj[key];
-        console.log('🗑️ Bookmark eliminado:', {
-          key
-        });
+      const bookmarkDataToSend = {
+        title: title,
+        description: content as string,
+        route: bookmarkData.route,
+        params: bookmarkData.params,
+        expandedItemId: id
       }
-      
-      await AsyncStorage.setItem(BOOKMARKS_STORAGE_KEY, JSON.stringify(bookmarksObj));
+      const newIsBookmarked = await toggleBookmarkInStorage(bookmarkDataToSend, isBookmarked);
       setIsBookmarked(newIsBookmarked);
-      
-     
     } catch (error) {
       console.error('❌ Error al manejar bookmark:', error);
     }

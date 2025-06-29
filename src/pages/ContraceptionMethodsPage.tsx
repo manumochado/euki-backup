@@ -223,7 +223,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     const introSlide = {
       id: 'intro',
       type: 'intro',
-      content: getTranslation(translations, 'menstruation_quiz_instructions')
+      content: getTranslation(translations, 'contraception_quiz_instructions')
     };
     
     // Luego las preguntas
@@ -239,8 +239,8 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
       id: 'results',
       type: 'results',
       content: hasUserAnswers 
-        ? getTranslation(translations, 'recommended_methods_menstruation')
-        : getTranslation(translations, 'no_recommended_methods_menstruation')
+        ? getTranslation(translations, 'recommended_methods')
+        : getTranslation(translations, 'no_recommended_methods')
     };
     
     // Combinamos todas las slides
@@ -324,7 +324,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
           if (currentQuestion.selectedOption === 'q1_1') {
             // Opción 1: On my own - activa métodos 8, 9, 10 y 12
             updatedProducts = updatedProducts.map(p => {
-              if (['other_barriers', 'condom', 'pull_out', 'fertility_awareness'].includes(p.id)) {
+              if (['other_barriers', 'condom', 'pull_out', 'fertility_awareness', 'pill'].includes(p.id)) {
                 return {...p, isRecommended: true};
               }
               return {...p, isRecommended: false};
@@ -571,6 +571,22 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
     }
   };
 
+  // Control del scroll en tiempo real
+  const handleScroll = (event: any) => {
+    const offset = event.nativeEvent.contentOffset.x;
+    const currentPage = Math.round(offset / windowWidth);
+    
+    // Solo permitir cambios cuando estemos muy cerca del centro de una tarjeta
+    const tolerance = 20; // Muy pequeña tolerancia
+    const targetOffset = currentPage * windowWidth;
+    
+    if (Math.abs(offset - targetOffset) < tolerance) {
+      if (currentPage !== currentQuestionIndex && currentPage >= 0 && currentPage < allSlides.length) {
+        setCurrentQuestionIndex(currentPage);
+      }
+    }
+  };
+
   const handleProductPress = (productId: number) => {
     console.log('productId------', productId);
     navigation.navigate('ContraceptionMethodDetail', { methodId: productId });
@@ -644,9 +660,9 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
   return (
     <SafeAreaView style={styles.container}>
       <HeaderWithBookmark 
-        title={currentQuestionIndex === 0 ? "QUIZ" : "QUIZ"}
-        hideBackButton={true}
-        showDoneInstead={true}
+        title={getTranslation(translations, 'back_button')}
+        centerTitle={getTranslation(translations, 'quiz')}
+        hideBookmarkButton={true}
         onDonePress={() => navigation.goBack()}
       />
       <View style={styles.content}>
@@ -657,20 +673,23 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
             renderItem={renderSlideItem}
             keyExtractor={item => item.id}
             horizontal
-            pagingEnabled
             showsHorizontalScrollIndicator={false}
             scrollEnabled={true}
             initialScrollIndex={0}
             snapToAlignment="center"
             snapToInterval={windowWidth}
-            decelerationRate="fast"
+            decelerationRate="normal"
             getItemLayout={(data, index) => ({
               length: windowWidth,
               offset: windowWidth * index,
               index,
             })}
-            onMomentumScrollEnd={handlePageChange}
+            onScroll={handleScroll}
             contentContainerStyle={styles.flatListContainer}
+            scrollEventThrottle={1}
+            bounces={false}
+            overScrollMode="never"
+            disableIntervalMomentum={true}
           />
         </View>
         
@@ -709,12 +728,10 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    paddingVertical: 16,
+    paddingVertical: 8,
   },
   carouselContainer: {
     height: 300, 
-    marginBottom: 30,
-    marginTop: 10,
   },
   cardContainer: {
     height: 300,
@@ -746,14 +763,14 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
   },
   introText: {
-    fontFamily: 'SF Pro Text',
-    fontSize: 18,
-    fontWeight: 'bold',
-    textAlign: 'center',
-    color: '#333',
-    lineHeight: 26,
-    alignSelf: 'center',
+    fontFamily: 'SFProText-Regular',
+    fontSize: 16,
+    fontWeight: '500',
+    color: '#000000',
+    lineHeight: 24,
+    alignSelf: 'flex-start',
     width: '100%',
+    textAlign: 'left',
   },
   questionText: {
     fontSize: 16,
@@ -793,7 +810,6 @@ const styles = StyleSheet.create({
     color: '#333',
   },
   selectedOption: {
-    backgroundColor: 'rgba(74, 56, 128, 0.1)',
   },
   productsGrid: {
     flexDirection: 'row',

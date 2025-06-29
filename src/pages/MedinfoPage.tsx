@@ -6,50 +6,18 @@ import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
 import { Button } from '@/components/ui/Button';
 import { useRoute, RouteProp } from '@react-navigation/native';
 import { AppRootShema } from '@/schemas/appRouterShemas';
+import { getImageRequire } from '@/utils/imageMapper';
 
 const MedinfoPage: FC = () => {
   const { translations } = useContext(LocalizationContext);
   const route = useRoute<RouteProp<AppRootShema, 'Medinfo'>>();
   const { title, text1, text2, text3, text4, text5, text6, text7, source, image1, image2, image3, image4, image5, image6, buttonText } = route.params;
 
-  // Función para guardar el bookmark (puedes adaptarla a tu sistema de bookmarks)
-  const handleBookmark = () => {
-    // Aquí deberías llamar a tu función global o contexto para guardar el bookmark
-    // Por ejemplo: saveBookmark(bookmarkData);
-    // Este es solo un ejemplo de estructura:
-    const bookmarkData = {
-      title, // key
-      description: text1, // key
-      route: 'Medinfo',
-      params: {
-        title,
-        text1,
-        text2,
-        text3,
-        text4,
-        text5,
-        text6,
-        text7,
-        source,
-        image1,
-        image2,
-        image3,
-        image4,
-        image5,
-        image6,
-        buttonText
-      }
-    };
-    // Aquí deberías guardar el bookmarkData
-    // saveBookmark(bookmarkData);
-    console.log('Bookmark guardado:', bookmarkData);
-  };
-
+  console.log('🔍 mediInfoPage', image1);
   return (
     <View style={styles.container}>
       <HeaderWithBookmark
         title={getTranslation(translations, 'medication_abortion_101_title')}
-        onBookmarkPress={handleBookmark}
         bookmarkData={{
           title,
           description: text1,
@@ -87,7 +55,7 @@ const MedinfoPage: FC = () => {
 
             <View style={styles.imageContainer}>
               <Image
-                source={image1}
+                source={getImageRequire(image1)}
                 style={styles.stepImage}
                 resizeMode="contain"
               />
@@ -98,7 +66,7 @@ const MedinfoPage: FC = () => {
 
             <View style={styles.imageContainer}>
               <Image
-                source={image2}
+                source={getImageRequire(image2)}
                 style={styles.stepImage}
                 resizeMode="contain"
               />
@@ -109,7 +77,7 @@ const MedinfoPage: FC = () => {
 
             <View style={styles.imageContainer}>
               <Image
-                source={image3}
+                source={getImageRequire(image3)}
                 style={styles.stepImage}
                 resizeMode="contain"
               />
@@ -120,7 +88,7 @@ const MedinfoPage: FC = () => {
 
             <View style={styles.imageContainer}>
               <Image
-                source={image4}
+                source={getImageRequire(image4)}
                 style={styles.stepImage}
                 resizeMode="contain"
               />
@@ -131,7 +99,7 @@ const MedinfoPage: FC = () => {
 
             <View style={styles.imageContainer}>
               <Image
-                source={image5}
+                source={getImageRequire(image5)}
                 style={styles.stepImage}
                 resizeMode="contain"
               />
@@ -142,7 +110,7 @@ const MedinfoPage: FC = () => {
 
             <View style={styles.imageContainer}>
               <Image
-                source={image6}
+                source={getImageRequire(image6)}
                 style={styles.stepImage}
                 resizeMode="contain"
               />
