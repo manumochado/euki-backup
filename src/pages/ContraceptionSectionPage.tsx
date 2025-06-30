@@ -9,6 +9,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import NavigableItemList from '@/components/ui/NavigableItemList';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
+import { getImageRequire } from '@/utils/imageMapper';
 
 const BACKGROUND_COLOR = '#ffffff';
 
@@ -437,7 +438,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
           {data.mainImage && (
             <View style={styles.imageContainer}>
               <Image 
-                source={data.mainImage}
+                source={getImageRequire(data.mainImage)}
                 style={styles.mainImage}
               />
             </View>

@@ -11,6 +11,7 @@ import { LocalizationContext } from '@/components/ui/Translations';
 import { getTranslation } from '@/utils/translations';
 import ExpandableItemList from '@/components/ui/ExpandableItemList';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
+import { Route } from '@react-navigation/native';
 
 const BACKGROUND_COLOR = '#ffffff';
 
@@ -31,6 +32,8 @@ const STIDetailPage: React.FC<STIDetailProps> = ({ route }) => {
   const { translations, appLanguage } = useContext(LocalizationContext);
   const { title, backTitle, content, mainImage, items } = route.params;
   const scrollViewRef = useRef<ScrollView>(null);
+  const routeParams = route.params as { fromBookmark?: boolean; expandedItemId?: string };
+  console.log('routeParams----', routeParams)
 
   const formatTextWithBullets = (text: string | string[]): React.ReactNode => {
     if (!text) return null;
@@ -120,9 +123,10 @@ const STIDetailPage: React.FC<STIDetailProps> = ({ route }) => {
                 content,
                 mainImage,
                 items
-              }
+              },
+              fromBookmark: routeParams.fromBookmark || false,
+              expandedItemId: routeParams.expandedItemId
             }}
-            name={'STIDetail'}
           />
         </View>
       </ScrollView>

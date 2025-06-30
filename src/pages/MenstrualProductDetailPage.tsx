@@ -28,8 +28,6 @@ const MenstrualProductDetailPage = () => {
     expandedItemId: routeParams?.expandedItemId 
   };
 
-  console.log('sectionTitl', product.details.subSections)
-
   return (
     <ExpandableSectionsLayout
       title={getTranslation(translations, sectionData.title)}

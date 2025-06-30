@@ -12,6 +12,7 @@ import { Text } from '@/components/ui/CustomText';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
 import { LocalizationContext } from '../components/ui/Translations';
 import { AppRootShema } from '@/schemas/appRouterShemas';
+import { getImageRequire } from '@/utils/imageMapper';
 
 interface BookmarkParams {
   headerTitle?: string;
@@ -117,7 +118,7 @@ const MenstruationLayout = ({
         <View >
           <Text style={styles.sectionTitle}>{sectionTitle}</Text>
           <Image 
-            source={deserializeImage(mainImage) || getMainImage()}
+            source={getImageRequire(mainImage) || deserializeImage(mainImage) || getMainImage()}
             style={styles.mainImage}
           />
 

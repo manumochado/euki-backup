@@ -243,7 +243,7 @@ export const contraceptionData: {
   title: 'contraception',
   introduction: {
     text: 'contraception_content',
-    image: require('@/assets/images/contraceptionIcon.png')
+    image: '@/assets/images/contraceptionIcon.png'
   },
   sections: [
     {
@@ -260,12 +260,12 @@ export const contraceptionData: {
       details: {
         headerTitle: 'contraception',
         sectionTitle: 'method_information',
-        image: require('@/assets/images/contraceptionIcon.png'),
+        image: '@/assets/images/contraceptionIcon.png',
         products: [
           {
             id: 1,
             title: 'iud',
-            image: require('@/assets/images/diu.png'),
+            image: '@/assets/images/diu.png',
             details: {
               subSections: [
                 {
@@ -317,7 +317,7 @@ export const contraceptionData: {
           {
             id: 2,
             title: 'copper_uid',
-            image: require('@/assets/images/copper_diu.png'),
+            image: '@/assets/images/copper_diu.png',
             details: {
               subSections: [
                 {
@@ -369,7 +369,7 @@ export const contraceptionData: {
           {
             id: 3,
             title: 'implant',
-            image: require('@/assets/images/implante.png'),
+            image: '@/assets/images/implante.png',
             details: {
               subSections: [
                 {
@@ -421,7 +421,7 @@ export const contraceptionData: {
           {
             id: 4,
             title: 'shot',
-            image: require('@/assets/images/shot.png'),
+            image: '@/assets/images/shot.png',
             details: {
               subSections: [
                 {
@@ -473,7 +473,7 @@ export const contraceptionData: {
           {
             id: 5,
             title: 'patch',
-            image: require('@/assets/images/path.png'),
+            image: '@/assets/images/path.png',
             details: {
               subSections: [
                 {
@@ -525,7 +525,7 @@ export const contraceptionData: {
           {
             id: 6,
             title: 'pill',
-            image: require('@/assets/images/pill.png'),
+            image: '@/assets/images/pill.png',
             details: {
               subSections: [
                 {
@@ -577,7 +577,7 @@ export const contraceptionData: {
           {
             id: 7,
             title: 'ring',
-            image: require('@/assets/images/ring.png'),
+            image: '@/assets/images/ring.png',
             details: {
               subSections: [
                 {
@@ -629,7 +629,7 @@ export const contraceptionData: {
           {
             id: 8,
             title: 'other_barriers',
-            image: require('@/assets/images/other_barriers.png'),
+            image: '@/assets/images/other_barriers.png',
             details: {
               subSections: [
                 {
@@ -681,7 +681,7 @@ export const contraceptionData: {
           {
             id: 9,
             title: 'condom',
-            image: require('@/assets/images/condom.png'),
+            image: '@/assets/images/condom.png',
             details: {
               subSections: [
                 {
@@ -733,7 +733,7 @@ export const contraceptionData: {
           {
             id: 10,
             title: 'pull_out',
-            image: require('@/assets/images/pull_out.png'),
+            image: '@/assets/images/pull_out.png',
             details: {
               subSections: [
                 {
@@ -779,7 +779,7 @@ export const contraceptionData: {
           {
             id: 11,
             title: 'tubes_tied',
-            image: require('@/assets/images/trompes.png'),
+            image: '@/assets/images/trompes.png',
             details: {
               subSections: [
                 {
@@ -831,7 +831,7 @@ export const contraceptionData: {
           {
             id: 12,
             title: 'rhythm',
-            image: require('@/assets/images/observation.png'),
+            image: '@/assets/images/observation.png',
             details: {
               subSections: [
                 {
@@ -878,7 +878,7 @@ export const contraceptionData: {
           {
             id: 13,
             title: 'practicing_abstinence',
-            image: require('@/assets/images/abstinence.png'),
+            image: '@/assets/images/abstinence.png',
             details: {
               description: 'practicing_abstinence_content',
               source: 'bedsider_association'
@@ -895,7 +895,7 @@ export const contraceptionData: {
       details: {
         headerTitle: 'i_had_unprotected_sex',
         sectionTitle: 'i_had_unprotected_sex',
-        image: require('@/assets/images/contraceptionIcon.png'),
+        image: '@/assets/images/contraceptionIcon.png',
         description: 'emergency_contraception',
         subSections: [
           {
@@ -904,13 +904,13 @@ export const contraceptionData: {
             content: 'emergency_contraception_content_1',
             isExpandable: false,
             image: {
-              source: require('@/assets/images/contraceptionIcon.png'),
+              source: '@/assets/images/contraceptionIcon.png',
               caption: 'learn_ec'
             },
             details: {
               headerTitle: 'contraception',
               sectionTitle: 'learn_ec',
-              image: require('@/assets/images/contraceptionIcon.png'),
+              image: '@/assets/images/contraceptionIcon.png',
               subSections: [
                 {
                   id: 1,
@@ -969,13 +969,13 @@ export const contraceptionData: {
             content: 'sti_short_info',
             isExpandable: false,
             image: {
-              source: require('@/assets/images/stisIcon.png'),
+              source: '@/assets/images/stisIcon.png',
               caption: 'concerned_sti_hiv'
             },
             details: {
               headerTitle: 'back_button',
               sectionTitle: 'concerned_sti_hiv',
-              image: require('@/assets/images/stisIcon.png'),
+              image: '@/assets/images/stisIcon.png',
               description: 'stis_description',
               subSections: [
                 {
@@ -1017,13 +1017,13 @@ export const contraceptionData: {
             content: 'concerned_pregnancy',
             isExpandable: false,
             image: {
-              source: require('@/assets/images/contraceptionIcon.png'),
+              source: '@/assets/images/contraceptionIcon.png',
               caption: 'concerned_pregnancy'
             },
             details: {
               headerTitle: 'contraception',
               sectionTitle: 'concerned_pregnancy',
-              image: require('@/assets/images/contraceptionIcon.png')
+              image: '@/assets/images/contraceptionIcon.png'
             }
           }
         ]

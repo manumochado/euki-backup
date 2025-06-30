@@ -22,6 +22,20 @@ export const imagePathToRequire: Record<string, any> = {
   '@/assets/images/sexualityIcon.png': require('@/assets/images/sexualityIcon.png'),
   '@/assets/images/pregnancyIcon.png': require('@/assets/images/pregnancyIcon.png'),
   '@/assets/images/miscarriageIcon.png': require('@/assets/images/miscarriageIcon.png'),
+  '@/assets/images/contraceptionIcon.png': require('@/assets/images/contraceptionIcon.png'),
+  '@/assets/images/copper_diu.png': require('@/assets/images/copper_diu.png'),
+  '@/assets/images/diu.png': require('@/assets/images/diu.png'),
+  '@/assets/images/implante.png': require('@/assets/images/implante.png'),
+  '@/assets/images/shot.png': require('@/assets/images/shot.png'),
+  '@/assets/images/path.png': require('@/assets/images/path.png'),
+  '@/assets/images/pill.png': require('@/assets/images/pill.png'),
+  '@/assets/images/ring.png': require('@/assets/images/ring.png'),
+  '@/assets/images/other_barriers.png': require('@/assets/images/other_barriers.png'),
+  '@/assets/images/condom.png': require('@/assets/images/condom.png'),
+  '@/assets/images/pull_out.png': require('@/assets/images/pull_out.png'),
+  '@/assets/images/trompes.png': require('@/assets/images/trompes.png'),
+  '@/assets/images/observation.png': require('@/assets/images/observation.png'),
+  '@/assets/images/abstinence.png': require('@/assets/images/abstinence.png'),
   // Agregar más mapeos según sea necesario
 };
 

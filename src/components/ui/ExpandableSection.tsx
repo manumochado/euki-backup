@@ -55,8 +55,6 @@ const ExpandableSection = ({
   const BOOKMARKS_STORAGE_KEY = 'euki-bookmarks';
   const [isBookmarked, setIsBookmarked] = useState(false);
 
-  console.log('keys', titleKey, contentKey);
-
   useEffect(() => {
     if (!bookmarkData?.route) return;
     if(!isExpanded) return;
@@ -73,8 +71,6 @@ const ExpandableSection = ({
 
   const handleBookmarkToggle = async () => {
 
-    console.log('bookmarkData', titleKey, contentKey);
-    
     if (!bookmarkData) {
       console.error('❌ No se puede guardar bookmark sin datos', {
         title,
@@ -122,6 +118,7 @@ const ExpandableSection = ({
       caption: translations.outside_body_look
     }
   ];
+
 
   return (
     <View style={styles.container}>

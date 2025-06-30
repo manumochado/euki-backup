@@ -94,6 +94,8 @@ const ExpandableSectionsLayout = ({
     }
   }, [bookmarkData?.expandedItemId]);
 
+  console.log('sections--->', sections)
+
 
   return (
     <MenstruationLayout
@@ -107,6 +109,7 @@ const ExpandableSectionsLayout = ({
     >
         
       <View>
+        
         {sections.map((section, index) => (
           <View
             key={section.id}

@@ -8,7 +8,8 @@ import { getTranslation } from '@/utils/translations';
 
 const ContraceptionMethodDetailPage = () => {
   const route = useRoute();
-  const methodId = (route.params as { methodId: number }).methodId;
+  const routeParams = route.params as { methodId: number; fromBookmark?: boolean; expandedItemId?: string };
+  const methodId = routeParams.methodId;
   const { translations } = useContext(LocalizationContext);
   
   // Buscar el método en todas las secciones
@@ -22,10 +23,11 @@ const ContraceptionMethodDetailPage = () => {
 
   if (!method) return null;
 
-  console.log(method.details?.source);
 
   // Si el método tiene subsecciones, usar ExpandableSectionsLayout
   if (method.details?.subSections) {
+
+    console.log('route.params', route.params)
     return (
       <ExpandableSectionsLayout
         title={getTranslation(translations, 'information')}
@@ -36,7 +38,9 @@ const ContraceptionMethodDetailPage = () => {
         sections={method.details.subSections.map(section => ({
           ...section,
           title: getTranslation(translations, section.title),
-          content: getTranslation(translations, section.content)
+          content: getTranslation(translations, section.content),
+          titleKey: section.title,
+          contentKey: section.content
         }))}
         backTitle="contraception"
         bookmarkData={{
@@ -47,7 +51,9 @@ const ContraceptionMethodDetailPage = () => {
             methodId,
             backTitle: 'contraception',
             mainImage: method.image
-          }
+          },
+          fromBookmark: routeParams.fromBookmark || false,
+          expandedItemId: routeParams.expandedItemId
         }}
       />
     );

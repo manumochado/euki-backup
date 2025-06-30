@@ -8,6 +8,7 @@ import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import { getTranslation } from '@/utils/translations';
+import { getImageRequire } from '@/utils/imageMapper';
 
 const MARGIN = 12;
 const CARDS_PER_ROW = 2;
@@ -64,7 +65,7 @@ const ContraceptionInfoPage = () => {
             ]}
             onPress={() => handleMethodPress(method.id)}
           >
-            <Image source={method.image} style={styles.methodImage} />
+            <Image source={getImageRequire(method.image)} style={styles.methodImage} />
             <Text style={styles.methodTitle}>
               {getTranslation(translations, method.title)}
             </Text>

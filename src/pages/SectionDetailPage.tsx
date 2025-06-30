@@ -96,8 +96,6 @@ const SectionDetailPage = () => {
       params: item.routeParams
     }));
 
-  console.log('🔍 navigableItems----->xxx', navigableItems);
-
   const handleBackPress = () => {
     navigation.goBack();
   };

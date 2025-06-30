@@ -19,6 +19,8 @@ import { contraceptionData, ContraceptionKeys } from '@/data/contraception/contr
 import { LocalizationContext } from '@/components/ui/Translations';
 import { getTranslation } from '@/utils/translations';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
+import { useRoute } from '@react-navigation/native';
+import { getImageRequire } from '@/utils/imageMapper';
 
 interface SubSection {
   id: number;
@@ -90,6 +92,9 @@ const BACKGROUND_COLOR = '#ffffff';
 const ContraceptionPage: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
   const { translations } = useContext(LocalizationContext);
+  const route = useRoute();
+  const routeParams = route.params as any;
+  const fromBookmark = routeParams?.fromBookmark;
 
   const handleSectionPress = (sectionId: number) => {
     const section = contraceptionData.sections.find(s => s.id === sectionId);
@@ -99,7 +104,7 @@ const ContraceptionPage: React.FC = () => {
       navigation.navigate('ScreenInfo', {
         headerTitle: 'preparing_for_clinic',
         backTitle: 'info_section_contraceptives',
-        mainImage: require('@/assets/images/contraceptionIcon.png'),
+        mainImage: '@/assets/images/contraceptionIcon.png',
         items: [
           {
             id: 1,
@@ -128,7 +133,7 @@ const ContraceptionPage: React.FC = () => {
       navigation.navigate('ScreenInfo', {
         headerTitle: 'talking_contraception_title',
         backTitle: 'info_section_contraceptives',
-        mainImage: require('@/assets/images/contraceptionIcon.png'),
+        mainImage: '@/assets/images/contraceptionIcon.png',
         description: 'talking_contraception_content',
         links: [
           {
@@ -152,7 +157,7 @@ const ContraceptionPage: React.FC = () => {
       navigation.navigate('ScreenInfo', {
         headerTitle: 'coercion_title',
         backTitle: 'info_section_contraceptives',
-        mainImage: require('@/assets/images/contraceptionIcon.png'),
+        mainImage: '@/assets/images/contraceptionIcon.png',
         description: 'coercion_content',
 
       });
@@ -163,7 +168,7 @@ const ContraceptionPage: React.FC = () => {
       navigation.navigate('ScreenInfo', {
         headerTitle: 'what_if_no_method_works',
         backTitle: 'info_section_contraceptives',
-        mainImage: require('@/assets/images/contraceptionIcon.png'),
+        mainImage: '@/assets/images/contraceptionIcon.png',
         description: 'what_if_no_method_works_content',
       });
       return;
@@ -173,7 +178,7 @@ const ContraceptionPage: React.FC = () => {
       navigation.navigate('ScreenInfo', {
         headerTitle: 'resources',
         backTitle: 'info_section_contraceptives',
-        mainImage: require('@/assets/images/contraceptionIcon.png'),
+        mainImage: '@/assets/images/contraceptionIcon.png',
         description: 'contraception_resources_content',
         links: [
           {
@@ -270,7 +275,7 @@ const ContraceptionPage: React.FC = () => {
 
           <View style={styles.imageContainer}>
             <Image
-              source={contraceptionData.introduction.image}
+              source={getImageRequire(contraceptionData.introduction.image)}
               style={styles.headerImage}
             />
           </View>

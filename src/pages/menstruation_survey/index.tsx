@@ -531,6 +531,9 @@ const MenstruationSurvey = ({ navigation }: Props) => {
         hideBookmarkButton={true}
         onDonePress={() => navigation.goBack()}
       />
+      <Text style={{ fontFamily: 'SFProText-Medium', fontSize: 30 }}>PRUEBA</Text>
+      <Text style={{ fontFamily: 'SF Pro Text Medium', fontSize: 30 }}>PRUEBA</Text>
+      <Text style={{ fontFamily: 'SF Pro Text', fontSize: 30 }}>PRUEBA</Text>
       <View style={styles.content}>
         <View style={styles.carouselContainer}>
           <FlatList
@@ -629,7 +632,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
   },
   introText: {
-    fontFamily: 'SFProText-Regular',
+    fontFamily: 'SFProText-Medium',
     fontSize: 16,
     fontWeight: '500',
     color: '#000000',

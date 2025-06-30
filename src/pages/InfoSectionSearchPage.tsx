@@ -1,37 +1,109 @@
 import React, { useState } from 'react';
-import { View, TextInput, Text, TouchableOpacity, FlatList, StyleSheet, SafeAreaView } from 'react-native';
+import { View, TextInput, Text, TouchableOpacity, FlatList, StyleSheet, SafeAreaView, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { INFO_SECTION_SEARCH_DATA } from './InfoSectionSearchData';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { LocalizationContext } from '@/components/ui/Translations';
+import { getTranslation } from '@/utils/translations';
 
 const InfoSectionSearchPage = () => {
   const navigation = useNavigation();
+  const { translations } = React.useContext(LocalizationContext);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<typeof INFO_SECTION_SEARCH_DATA>([]);
+  const [jsonOutput, setJsonOutput] = useState('');
 
   const handleSearch = (text: string) => {
     setQuery(text);
     if (text.trim() === '') {
       setResults([]);
     } else {
-      const filtered = INFO_SECTION_SEARCH_DATA.filter(item =>
-        item.title.toLowerCase().includes(text.toLowerCase()) ||
-        item.description.toLowerCase().includes(text.toLowerCase())
-      );
+      const filtered = INFO_SECTION_SEARCH_DATA.filter(item => {
+        const title = getTranslation(translations, item.titleKey) || '';
+        const description = getTranslation(translations, item.descriptionKey) || '';
+        const match = title.toLowerCase().includes(text.toLowerCase()) ||
+                      description.toLowerCase().includes(text.toLowerCase());
+        console.log('[SEARCH]', {
+          query: text,
+          titleKey: item.titleKey,
+          title,
+          descriptionKey: item.descriptionKey,
+          description,
+          match
+        });
+        return match;
+      });
       setResults(filtered);
     }
   };
 
-  const renderItem = ({ item }: any) => (
-    <View style={styles.resultItem}>
-      <Text style={styles.resultTitle}>{item.title}</Text>
-      {item.description ? (
-        <Text style={styles.resultDescription}>{item.description}</Text>
-      ) : null}
-    </View>
-  );
+  // FUNCIÓN PARA GENERAR EL ARRAY DESDE LOS BOOKMARKS Y MOSTRARLO EN UN TEXTINPUT
+  const generateSearchDataFromBookmarks = async () => {
+    const bookmarksRaw = await AsyncStorage.getItem('euki-bookmarks');
+    if (!bookmarksRaw) {
+      Alert.alert('No hay bookmarks guardados');
+      return;
+    }
+    const bookmarksObj = JSON.parse(bookmarksRaw);
+    const searchData = Object.values(bookmarksObj).map((bookmark: any, idx) => ({
+      id: String(idx + 1),
+      titleKey: bookmark.title || bookmark.params?.headerTitle || '',
+      descriptionKey: bookmark.description || bookmark.params?.descriptionKey || bookmark.params?.description || '',
+    }));
+    setJsonOutput(JSON.stringify(searchData, null, 2));
+  };
+
+  const renderItem = ({ item, index }: any) => {
+    const title = getTranslation(translations, item.titleKey);
+    const description = getTranslation(translations, item.descriptionKey);
+    const hasDescription = !!description;
+    const isLast = index === results.length - 1;
+
+    return (
+      <View
+        style={[
+          styles.resultItem,
+          !hasDescription && { justifyContent: 'center', height: 80 },
+          isLast && { borderBottomWidth: 0.5, borderBottomColor: '#000' }
+        ]}
+      >
+        <Text style={styles.resultTitle}>{title}</Text>
+        {hasDescription ? (
+          <Text style={styles.resultDescription} numberOfLines={3} ellipsizeMode="clip">
+            {description}
+          </Text>
+        ) : null}
+      </View>
+    );
+  };
 
   return (
     <SafeAreaView style={styles.container}>
+      {/* BOTÓN TEMPORAL PARA GENERAR EL ARRAY */}
+      <TouchableOpacity
+        style={{ backgroundColor: '#4A3880', padding: 10, margin: 10, borderRadius: 8 }}
+        onPress={generateSearchDataFromBookmarks}
+      >
+        <Text style={{ color: 'white', textAlign: 'center' }}>Generar DATA para InfoSectionSearchData.ts</Text>
+      </TouchableOpacity>
+      {jsonOutput.length > 0 && (
+        <TextInput
+          style={{
+            height: 300,
+            borderColor: '#4A3880',
+            borderWidth: 1,
+            margin: 10,
+            padding: 10,
+            color: '#333',
+            backgroundColor: '#fafafa',
+            fontSize: 13,
+          }}
+          value={jsonOutput}
+          editable
+          multiline
+          selectTextOnFocus
+        />
+      )}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
           <Text style={styles.doneText}>DONE</Text>
@@ -48,7 +120,7 @@ const InfoSectionSearchPage = () => {
       <FlatList
         data={results}
         keyExtractor={item => item.id}
-        renderItem={renderItem}
+        renderItem={({ item, index }) => renderItem({ item, index })}
         contentContainerStyle={styles.resultsList}
         keyboardShouldPersistTaps="handled"
       />
@@ -96,20 +168,31 @@ const styles = StyleSheet.create({
     padding: 0,
   },
   resultItem: {
-    borderTopWidth: 1,
-    borderTopColor: '#eee',
+    borderTopWidth: 0.5,
+    borderTopColor: '#000',
     padding: 16,
-    backgroundColor: '#fff',
+    paddingRight: 24,
+    backgroundColor: '#ffffff',
+    flexDirection: 'column',
+    minHeight: 60,
   },
   resultTitle: {
+    fontFamily: 'SFProText-Regular',
     color: '#4A3880',
-    fontWeight: 'bold',
+    fontWeight: '500',
     fontSize: 16,
-    marginBottom: 4,
+    marginBottom: 20,
+    textAlign: 'left',
+    alignSelf: 'stretch',
   },
   resultDescription: {
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '400',
     color: '#333',
     fontSize: 14,
+    lineHeight: 24,
+    paddingBottom: 2,
+    paddingRight: 16,
   },
 });
 

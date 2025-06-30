@@ -49,6 +49,7 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
     const checkBookmark = async () => {
       
       if (!bookmarkData?.route) return;
+      
       const exists = await isBookmarkInStorage({
         route: bookmarkData.route,
         params: bookmarkData.params,
