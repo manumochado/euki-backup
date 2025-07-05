@@ -59,7 +59,7 @@ const ContraceptionMethodDetailPage = () => {
     );
   }
 
-  // Si el método solo tiene descripción, usar ContraceptionLayout
+  console.log('method----->', method)
   return (
     <ContraceptionLayout
       title={getTranslation(translations, 'information')}

@@ -531,9 +531,9 @@ const MenstruationSurvey = ({ navigation }: Props) => {
         hideBookmarkButton={true}
         onDonePress={() => navigation.goBack()}
       />
-      <Text style={{ fontFamily: 'SFProText-Medium', fontSize: 30 }}>PRUEBA</Text>
+      {/* <Text style={{ fontFamily: 'SFProText-Medium', fontSize: 30 }}>PRUEBA</Text>
       <Text style={{ fontFamily: 'SF Pro Text Medium', fontSize: 30 }}>PRUEBA</Text>
-      <Text style={{ fontFamily: 'SF Pro Text', fontSize: 30 }}>PRUEBA</Text>
+      <Text style={{ fontFamily: 'SF Pro Text', fontSize: 30 }}>PRUEBA</Text> */}
       <View style={styles.content}>
         <View style={styles.carouselContainer}>
           <FlatList

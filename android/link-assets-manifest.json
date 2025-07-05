@@ -2,12 +2,36 @@
   "migIndex": 1,
   "data": [
     {
-      "path": "src/assets/icons/icomoon.ttf",
-      "sha1": "1e0d28b2432271a6309bafd6316202ed3a63f85c"
+      "path": "src/assets/svg/backIcon.svg",
+      "sha1": "b801576f06e12e8e1d5c041e35768f8c2e9430b2"
     },
     {
-      "path": "src/assets/icons/selection.json",
-      "sha1": "77f53ed2d24a6e2d8befcb0e8e8f93513051b95b"
+      "path": "src/assets/svg/bookmarkIcon.svg",
+      "sha1": "f045848f9519e00f4a93c9d81208dcacb19cd806"
+    },
+    {
+      "path": "src/assets/svg/downIcon.svg",
+      "sha1": "03e1a5e2aa3b22d8077067894e65acdff5f34cc4"
+    },
+    {
+      "path": "src/assets/svg/humm.svg",
+      "sha1": "065029a6684b18c8f7e1432fc9096d1a285ded6b"
+    },
+    {
+      "path": "src/assets/svg/nextIcon.svg",
+      "sha1": "fa5c65d276fd4e752e3ba43bd6b1e8ac78e2fb74"
+    },
+    {
+      "path": "src/assets/fonts/Lobster-Regular.ttf",
+      "sha1": "f72f086abd7d25658450b896610fb9b105043ef0"
+    },
+    {
+      "path": "src/assets/fonts/SFProText-Medium.ttf",
+      "sha1": "e2332e82b8318e1501846af6d6febc0d7544872a"
+    },
+    {
+      "path": "src/assets/fonts/SFProText-Regular.ttf",
+      "sha1": "85698e2658057ce4246a46a3716f6b14e6b7a996"
     }
   ]
 }

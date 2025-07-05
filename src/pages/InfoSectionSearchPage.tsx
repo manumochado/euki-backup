@@ -5,12 +5,24 @@ import { INFO_SECTION_SEARCH_DATA } from './InfoSectionSearchData';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { getTranslation } from '@/utils/translations';
+import { AppRootShema } from '@/schemas/appRouterShemas';
+import Icon from '@/components/ui/Icon';
+
+interface SearchDataItem {
+  id: string;
+  titleKey: string;
+  descriptionKey: string;
+  route?: keyof AppRootShema;
+  params?: Record<string, any>;
+  expandedItemId?: string | number;
+  timestamp?: number;
+}
 
 const InfoSectionSearchPage = () => {
   const navigation = useNavigation();
   const { translations } = React.useContext(LocalizationContext);
   const [query, setQuery] = useState('');
-  const [results, setResults] = useState<typeof INFO_SECTION_SEARCH_DATA>([]);
+  const [results, setResults] = useState<SearchDataItem[]>([]);
   const [jsonOutput, setJsonOutput] = useState('');
 
   const handleSearch = (text: string) => {
@@ -37,7 +49,6 @@ const InfoSectionSearchPage = () => {
     }
   };
 
-  // FUNCIÓN PARA GENERAR EL ARRAY DESDE LOS BOOKMARKS Y MOSTRARLO EN UN TEXTINPUT
   const generateSearchDataFromBookmarks = async () => {
     const bookmarksRaw = await AsyncStorage.getItem('euki-bookmarks');
     if (!bookmarksRaw) {
@@ -49,6 +60,11 @@ const InfoSectionSearchPage = () => {
       id: String(idx + 1),
       titleKey: bookmark.title || bookmark.params?.headerTitle || '',
       descriptionKey: bookmark.description || bookmark.params?.descriptionKey || bookmark.params?.description || '',
+      // Información de navegación
+      route: bookmark.route,
+      params: bookmark.params || {},
+      expandedItemId: bookmark.expandedItemId,
+      timestamp: bookmark.timestamp
     }));
     setJsonOutput(JSON.stringify(searchData, null, 2));
   };
@@ -59,34 +75,51 @@ const InfoSectionSearchPage = () => {
     const hasDescription = !!description;
     const isLast = index === results.length - 1;
 
+    const handleItemPress = () => {
+      if (item.route) {
+        (navigation.navigate as any)(item.route, {
+          ...item.params,
+          headerTitle: item.params?.headerTitle || title,
+          backTitle: item.params?.backTitle || 'back_button',
+          mainImage: item.params?.mainImage,
+          expandedItemId: item.expandedItemId?.toString() || null,
+          fromBookmark: true
+        });
+      }
+    };
+
     return (
-      <View
+      <TouchableOpacity
         style={[
           styles.resultItem,
-          !hasDescription && { justifyContent: 'center', height: 80 },
+          { height: 140, justifyContent: 'center' },
           isLast && { borderBottomWidth: 0.5, borderBottomColor: '#000' }
         ]}
+        onPress={handleItemPress}
+        activeOpacity={0.7}
       >
-        <Text style={styles.resultTitle}>{title}</Text>
+        <Text style={[
+          styles.resultTitle,
+          !hasDescription && { marginBottom: 0 }
+        ]}>{title}</Text>
         {hasDescription ? (
           <Text style={styles.resultDescription} numberOfLines={3} ellipsizeMode="clip">
             {description}
           </Text>
         ) : null}
-      </View>
+      </TouchableOpacity>
     );
   };
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* BOTÓN TEMPORAL PARA GENERAR EL ARRAY */}
-      <TouchableOpacity
+      {/* <TouchableOpacity
         style={{ backgroundColor: '#4A3880', padding: 10, margin: 10, borderRadius: 8 }}
         onPress={generateSearchDataFromBookmarks}
       >
         <Text style={{ color: 'white', textAlign: 'center' }}>Generar DATA para InfoSectionSearchData.ts</Text>
-      </TouchableOpacity>
-      {jsonOutput.length > 0 && (
+      </TouchableOpacity> */}
+      {/* {jsonOutput.length > 0 && (
         <TextInput
           style={{
             height: 300,
@@ -103,19 +136,23 @@ const InfoSectionSearchPage = () => {
           multiline
           selectTextOnFocus
         />
-      )}
+      )} */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Text style={styles.doneText}>DONE</Text>
+          <Text style={styles.doneText}>{getTranslation(translations, 'done').toUpperCase()}</Text>
         </TouchableOpacity>
+        
       </View>
       <View style={styles.searchBarContainer}>
-        <TextInput
-          style={styles.searchInput}
-          placeholder="Search..."
-          value={query}
-          onChangeText={handleSearch}
-        />
+        <View style={styles.searchInputContainer}>
+          <Icon name="search" size={24} color="#4A3880" style={styles.searchIcon} />
+          <TextInput
+            style={styles.searchInput}
+            placeholder={getTranslation(translations, 'search')}
+            value={query}
+            onChangeText={handleSearch}
+          />
+        </View>
       </View>
       <FlatList
         data={results}
@@ -142,9 +179,10 @@ const styles = StyleSheet.create({
     borderBottomColor: '#eee',
   },
   doneText: {
+    fontFamily: 'SFProText-Regular',
     color: '#4A3880',
-    fontWeight: 'bold',
-    fontSize: 16,
+    fontWeight: '500',
+    fontSize: 14,
   },
   searchBarContainer: {
     flexDirection: 'row',
@@ -154,15 +192,25 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#eee',
   },
+  searchInputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+    height: 45,
+    borderRadius: 3,
+    backgroundColor: '#fafafa',
+    paddingRight: 10,
+    paddingTop: 10,
+  },
+  searchIcon: {
+    marginRight: 8,
+  },
   searchInput: {
     flex: 1,
-    height: 40,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: '#ccc',
-    paddingHorizontal: 12,
     fontSize: 16,
-    backgroundColor: '#fafafa',
+    color: '#6C5BA0',
+    borderBottomWidth: 2,
+    borderBottomColor: '#4A3880',
   },
   resultsList: {
     padding: 0,
@@ -170,11 +218,11 @@ const styles = StyleSheet.create({
   resultItem: {
     borderTopWidth: 0.5,
     borderTopColor: '#000',
-    padding: 16,
+    paddingVertical: 20,
+    paddingHorizontal: 16,
     paddingRight: 24,
     backgroundColor: '#ffffff',
     flexDirection: 'column',
-    minHeight: 60,
   },
   resultTitle: {
     fontFamily: 'SFProText-Regular',

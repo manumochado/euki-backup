@@ -763,13 +763,13 @@ export const contraceptionData: {
                 {
                   id: 5,
                   title: 'who_shouldnt_use_it',
-                  content: 'pull_out_content_6',
+                  content: 'pull_out_content_5',
                   isExpandable: true
                 },
                 {
                   id: 6,
                   title: 'more_information',
-                  content: 'pull_out_content_7',
+                  content: 'pull_out_content_6',
                   isExpandable: true
                 }
               ],

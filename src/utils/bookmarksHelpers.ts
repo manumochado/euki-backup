@@ -17,7 +17,6 @@ export async function isBookmarkInStorage(
     const bookmarks = await AsyncStorage.getItem('euki-bookmarks');
     if (!bookmarks) return false;
     const bookmarksObj = JSON.parse(bookmarks);
-    console.log('bookmarksObj----->', bookmarksObj)
     const { mainImage, ...paramsWithoutImage } = bookmarkData.params || {};
     const cleanedParams = cleanParams(paramsWithoutImage);
     

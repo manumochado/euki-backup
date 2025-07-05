@@ -17,6 +17,7 @@ import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
+import { getImageRequire } from '@/utils/imageMapper';
 
 interface ContraceptionLayoutProps {
   title: string;
@@ -67,7 +68,7 @@ const ContraceptionLayout = ({
           <Text style={styles.sectionTitle}>{sectionTitle}</Text>
           {mainImage && (
             <Image 
-              source={mainImage}
+              source={getImageRequire(mainImage)}
               style={styles.mainImage}
             />
           )}
