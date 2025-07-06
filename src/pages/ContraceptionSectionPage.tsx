@@ -53,7 +53,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
         title: subsection.title,
         route: subsection.id === 3 || subsection.id === 4 ? 'ScreenInfo'  : 'SectionDetail' as keyof AppRootShema,
         params: subsection.id === 3 ? {
-          headerTitle: 'info_section_pregnancy',
+          headerTitle: 'pregnancy_options',
           backTitle: 'back_button',
           mainImage: '@/assets/images/pregnancyIcon.png',
           description: 'pregnancy_options_content',
@@ -65,7 +65,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               route: 'ScreenInfo',
               routeParams: {
                 headerTitle: 'pregnancy_parenting',
-                backTitle: 'info_section_pregnancy',
+                backTitle: 'pregnancy_options',
                 mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_parenting_content',
                 links: [
@@ -91,7 +91,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               route: 'ScreenInfo',
               routeParams: {
                 headerTitle: 'pregnancy_adoption',
-                backTitle: 'info_section_pregnancy',
+                backTitle: 'pregnancy_options',
                 mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_adoption_content',
                 links: [
@@ -133,7 +133,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               route: 'ScreenInfo',
               routeParams: {
                 headerTitle: 'pregnancy_abortion',
-                backTitle: 'info_section_pregnancy',
+                backTitle: 'pregnancy_options',
                 mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_abortion_content'
               }
@@ -145,7 +145,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               route: 'ScreenInfo',
               routeParams: {
                 headerTitle: 'pregnancy_im_unsure',
-                backTitle: 'info_section_pregnancy',
+                backTitle: 'pregnancy_options',
                 mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_im_unsure_content',
                 links: [
@@ -167,7 +167,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               route: 'ScreenInfo',
               routeParams: {
                 headerTitle: 'pregnancy_more_info',
-                backTitle: 'info_section_pregnancy',
+                backTitle: 'pregnancy_options',
                 mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_more_info_content',
               }
@@ -259,7 +259,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
             },
             {
               id: 8,
-              title: 'who_shouldnt_use_it',
+              title: 'who_shouldnt_use_it_masc',
               isExpandable: true,
               content: 'learn_ec_content_8'
             }

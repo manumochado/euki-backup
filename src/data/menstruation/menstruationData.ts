@@ -87,12 +87,12 @@ export type MenstruationKeys =
   | 'reusable_pad_content_5'
   | 'reusable_pad_content_6'
   | 'reusable_pad_content_7'
-  | 'how_is_it_used_p'
-  | 'when_do_you_change_it_p'
-  | 'what_do_you_do_after_you_use_it_p'
-  | 'how_does_it_feel'
-  | 'where_can_you_get_it_p'
-  | 'how_much_does_it_cost'
+  | 'how_is_it_used_plural'
+  | 'when_do_you_change_it_plural_fem'
+  | 'what_do_you_do_after_you_use_it_plural_fem'
+  | 'how_does_it_feel_plural'
+  | 'where_can_you_get_it_plural_fem'
+  | 'how_much_does_it_cost_plural'
   | 'what_is_it_disposable_pad_content_1'
   | 'disposable_pad_content_2'
   | 'disposable_pad_content_3'
@@ -442,37 +442,37 @@ export const menstruationData: {
                 },
                 {
                   id: 2,
-                  title: 'how_is_it_used_p',
+                  title: 'how_is_it_used_plural',
                   content: 'reusable_pad_content_2',
                   isExpandable: true
                 },
                 {
                   id: 3,
-                  title: 'when_do_you_change_it_p',
+                  title: 'when_do_you_change_it_plural_fem',
                   content: 'reusable_pad_content_3',
                   isExpandable: true
                 },
                 {
                   id: 4,
-                  title: 'what_do_you_do_after_you_use_it_p',
+                  title: 'what_do_you_do_after_you_use_it_plural_fem',
                   content: 'reusable_pad_content_4',
                   isExpandable: true
                 },
                 {
                   id: 5,
-                  title: 'how_does_it_feel',
+                  title: 'how_does_it_feel_plural',
                   content: 'reusable_pad_content_5',
                   isExpandable: true
                 },
                 {
                   id: 6,
-                  title: 'where_can_you_get_it_p',
+                  title: 'where_can_you_get_it_plural_fem',
                   content: 'reusable_pad_content_6',
                   isExpandable: true
                 },
                 {
                   id: 7,
-                  title: 'how_much_does_it_cost',
+                  title: 'how_much_does_it_cost_plural',
                   content: 'reusable_pad_content_7',
                   isExpandable: true
                 }
@@ -493,37 +493,37 @@ export const menstruationData: {
                 },
                 {
                   id: 2,
-                  title: 'how_is_it_used_p',
+                  title: 'how_is_it_used_plural',
                   content: 'disposable_pad_content_2',
                   isExpandable: true
                 },
                 {
                   id: 3,
-                  title: 'when_do_you_change_it_p',
+                  title: 'when_do_you_change_it_plural_fem',
                   content: 'disposable_pad_content_3',
                   isExpandable: true
                 },
                 {
                   id: 4,
-                  title: 'what_do_you_do_after_you_use_it_p',
+                  title: 'what_do_you_do_after_you_use_it_plural_fem',
                   content: 'disposable_pad_content_4',
                   isExpandable: true
                 },
                 {
                   id: 5,
-                  title: 'how_does_it_feel',
+                  title: 'how_does_it_feel_plural',
                   content: 'disposable_pad_content_5',
                   isExpandable: true
                 },
                 {
                   id: 6,
-                  title: 'where_can_you_get_it_p',
+                  title: 'where_can_you_get_it_plural_fem',
                   content: 'disposable_pad_content_6',
                   isExpandable: true
                 },
                 {
                   id: 7,
-                  title: 'how_much_does_it_cost',
+                  title: 'how_much_does_it_cost_plural',
                   content: 'disposable_pad_content_7',
                   isExpandable: true
                 }
@@ -544,37 +544,37 @@ export const menstruationData: {
                 },
                 {
                   id: 2,
-                  title: 'how_is_it_used_p',
+                  title: 'how_is_it_used_plural',
                   content: 'tampon_content_2',
                   isExpandable: true
                 },
                 {
                   id: 3,
-                  title: 'when_do_you_change_it_p',
+                  title: 'when_do_you_change_it_plural_fem',
                   content: 'tampon_content_3',
                   isExpandable: true
                 },
                 {
                   id: 4,
-                  title: 'what_do_you_do_after_you_use_it_p',
+                  title: 'what_do_you_do_after_you_use_it_plural_fem',
                   content: 'tampon_content_4',
                   isExpandable: true
                 },
                 {
                   id: 5,
-                  title: 'how_does_it_feel',
+                  title: 'how_does_it_feel_plural',
                   content: 'tampon_content_5',
                   isExpandable: true
                 },
                 {
                   id: 6,
-                  title: 'where_can_you_get_it_p',
+                  title: 'where_can_you_get_it_plural_fem',
                   content: 'tampon_content_6',
                   isExpandable: true
                 },
                 {
                   id: 7,
-                  title: 'how_much_does_it_cost',
+                  title: 'how_much_does_it_cost_plural',
                   content: 'tampon_content_7',
                   isExpandable: true
                 }
@@ -595,37 +595,37 @@ export const menstruationData: {
                 },
                 {
                   id: 2,
-                  title: 'how_is_it_used_p',
+                  title: 'how_is_it_used_plural',
                   content: 'menstrual_cup_content_2',
                   isExpandable: true
                 },
                 {
                   id: 3,
-                  title: 'when_do_you_change_it_p',
+                  title: 'when_do_you_change_it_plural_fem',
                   content: 'menstrual_cup_content_3',
                   isExpandable: true
                 },
                 {
                   id: 4,
-                  title: 'what_do_you_do_after_you_use_it_p',
+                  title: 'what_do_you_do_after_you_use_it_plural_fem',
                   content: 'menstrual_cup_content_4',
                   isExpandable: true
                 },
                 {
                   id: 5,
-                  title: 'how_does_it_feel',
+                  title: 'how_does_it_feel_plural',
                   content: 'menstrual_cup_content_5',
                   isExpandable: true
                 },
                 {
                   id: 6,
-                  title: 'where_can_you_get_it_p',
+                  title: 'where_can_you_get_it_plural_fem',
                   content: 'menstrual_cup_content_6',
                   isExpandable: true
                 },
                 {
                   id: 7,
-                  title: 'how_much_does_it_cost',
+                  title: 'how_much_does_it_cost_plural',
                   content: 'menstrual_cup_content_7',
                   isExpandable: true
                 }
@@ -646,37 +646,37 @@ export const menstruationData: {
                 },
                 {
                   id: 2,
-                  title: 'how_is_it_used_p',
+                  title: 'how_is_it_used_plural',
                   content: 'menstrual_disc_content_2',
                   isExpandable: true
                 },
                 {
                   id: 3,
-                  title: 'when_do_you_change_it_p',
+                  title: 'when_do_you_change_it_plural_fem',
                   content: 'menstrual_disc_content_3',
                   isExpandable: true
                 },
                 {
                   id: 4,
-                  title: 'what_do_you_do_after_you_use_it_p',
+                  title: 'what_do_you_do_after_you_use_it_plural_fem',
                   content: 'menstrual_disc_content_4',
                   isExpandable: true
                 },
                 {
                   id: 5,
-                  title: 'how_does_it_feel',
+                  title: 'how_does_it_feel_plural',
                   content: 'menstrual_disc_content_5',
                   isExpandable: true
                 },
                 {
                   id: 6,
-                  title: 'where_can_you_get_it_p',
+                  title: 'where_can_you_get_it_plural_fem',
                   content: 'menstrual_disc_content_6',
                   isExpandable: true
                 },
                 {
                   id: 7,
-                  title: 'how_much_does_it_cost',
+                  title: 'how_much_does_it_cost_plural',
                   content: 'menstrual_disc_content_7',
                   isExpandable: true
                 }
@@ -697,37 +697,37 @@ export const menstruationData: {
                 },
                 {
                   id: 2,
-                  title: 'how_is_it_used_p',
+                  title: 'how_is_it_used_plural',
                   content: 'period_underwear_content_2',
                   isExpandable: true
                 },
                 {
                   id: 3,
-                  title: 'when_do_you_change_it_p',
+                  title: 'when_do_you_change_it_plural_fem',
                   content: 'period_underwear_content_3',
                   isExpandable: true
                 },
                 {
                   id: 4,
-                  title: 'what_do_you_do_after_you_use_it_p',
+                  title: 'what_do_you_do_after_you_use_it_plural_fem',
                   content: 'period_underwear_content_4',
                   isExpandable: true
                 },
                 {
                   id: 5,
-                  title: 'how_does_it_feel',
+                  title: 'how_does_it_feel_plural',
                   content: 'period_underwear_content_5',
                   isExpandable: true
                 },
                 {
                   id: 6,
-                  title: 'where_can_you_get_it_p',
+                  title: 'where_can_you_get_it_plural_fem',
                   content: 'period_underwear_content_6',
                   isExpandable: true
                 },
                 {
                   id: 7,
-                  title: 'how_much_does_it_cost',
+                  title: 'how_much_does_it_cost_plural',
                   content: 'period_underwear_content_7',
                   isExpandable: true
                 }
@@ -748,37 +748,37 @@ export const menstruationData: {
                 },
                 {
                   id: 2,
-                  title: 'how_is_it_used_p',
+                  title: 'how_is_it_used_plural',
                   content: 'liner_content_2',
                   isExpandable: true
                 },
                 {
                   id: 3,
-                  title: 'when_do_you_change_it_p',
+                  title: 'when_do_you_change_it_plural_fem',
                   content: 'liner_content_3',
                   isExpandable: true
                 },
                 {
                   id: 4,
-                  title: 'what_do_you_do_after_you_use_it_p',
+                  title: 'what_do_you_do_after_you_use_it_plural_fem',
                   content: 'liner_content_4',
                   isExpandable: true
                 },
                 {
                   id: 5,
-                  title: 'how_does_it_feel',
+                  title: 'how_does_it_feel_plural',
                   content: 'liner_content_5',
                   isExpandable: true
                 },
                 {
                   id: 6,
-                  title: 'where_can_you_get_it_p',
+                  title: 'where_can_you_get_it_plural_fem',
                   content: 'liner_content_6',
                   isExpandable: true
                 },
                 {
                   id: 7,
-                  title: 'how_much_does_it_cost',
+                  title: 'how_much_does_it_cost_plural',
                   content: 'liner_content_7',
                   isExpandable: true
                 }

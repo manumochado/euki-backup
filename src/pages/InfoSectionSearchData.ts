@@ -538,7 +538,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "27",
-    "titleKey": "when_do_you_change_it_p",
+    "titleKey": "reusable_pad_content_3",
     "descriptionKey": "reusable_pad_content_3",
     "route": "MenstrualProductDetail",
     "params": {
@@ -549,7 +549,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "28",
-    "titleKey": "what_do_you_do_after_you_use_it_p",
+    "titleKey": "what_do_you_do_after_you_use_it_plural_fem",
     "descriptionKey": "reusable_pad_content_4",
     "route": "MenstrualProductDetail",
     "params": {
@@ -571,7 +571,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "30",
-    "titleKey": "where_can_you_get_it_p",
+    "titleKey": "where_can_you_get_it_plural_fem",
     "descriptionKey": "reusable_pad_content_6",
     "route": "MenstrualProductDetail",
     "params": {
@@ -582,7 +582,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "31",
-    "titleKey": "how_much_does_it_cost",
+    "titleKey": "how_much_does_it_cost_plural",
     "descriptionKey": "reusable_pad_content_7",
     "route": "MenstrualProductDetail",
     "params": {
@@ -625,7 +625,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "35",
-    "titleKey": "when_do_you_change_it_p",
+    "titleKey": "when_do_you_change_it_plural_fem",
     "descriptionKey": "disposable_pad_content_3",
     "route": "MenstrualProductDetail",
     "params": {
@@ -636,7 +636,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "36",
-    "titleKey": "what_do_you_do_after_you_use_it_p",
+    "titleKey": "what_do_you_do_after_you_use_it_plural_fem",
     "descriptionKey": "disposable_pad_content_4",
     "route": "MenstrualProductDetail",
     "params": {
@@ -658,7 +658,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "38",
-    "titleKey": "where_can_you_get_it_p",
+    "titleKey": "where_can_you_get_it_plural_fem",
     "descriptionKey": "disposable_pad_content_6",
     "route": "MenstrualProductDetail",
     "params": {
@@ -669,7 +669,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "39",
-    "titleKey": "how_much_does_it_cost",
+    "titleKey": "how_much_does_it_cost_plural",
     "descriptionKey": "disposable_pad_content_7",
     "route": "MenstrualProductDetail",
     "params": {
@@ -712,7 +712,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "43",
-    "titleKey": "when_do_you_change_it_p",
+    "titleKey": "when_do_you_change_it_plural_fem",
     "descriptionKey": "tampon_content_3",
     "route": "MenstrualProductDetail",
     "params": {
@@ -723,7 +723,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "44",
-    "titleKey": "what_do_you_do_after_you_use_it_p",
+    "titleKey": "what_do_you_do_after_you_use_it_plural_fem",
     "descriptionKey": "tampon_content_4",
     "route": "MenstrualProductDetail",
     "params": {
@@ -745,7 +745,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "46",
-    "titleKey": "where_can_you_get_it_p",
+    "titleKey": "where_can_you_get_it_plural_fem",
     "descriptionKey": "tampon_content_6",
     "route": "MenstrualProductDetail",
     "params": {
@@ -756,7 +756,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "47",
-    "titleKey": "how_much_does_it_cost",
+    "titleKey": "how_much_does_it_cost_plural",
     "descriptionKey": "tampon_content_7",
     "route": "MenstrualProductDetail",
     "params": {
@@ -799,7 +799,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "51",
-    "titleKey": "when_do_you_change_it_p",
+    "titleKey": "when_do_you_change_it_plural_fem",
     "descriptionKey": "menstrual_cup_content_3",
     "route": "MenstrualProductDetail",
     "params": {
@@ -810,7 +810,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "52",
-    "titleKey": "what_do_you_do_after_you_use_it_p",
+    "titleKey": "what_do_you_do_after_you_use_it_plural_fem",
     "descriptionKey": "menstrual_cup_content_4",
     "route": "MenstrualProductDetail",
     "params": {
@@ -832,7 +832,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "54",
-    "titleKey": "where_can_you_get_it_p",
+    "titleKey": "where_can_you_get_it_plural_fem",
     "descriptionKey": "menstrual_cup_content_6",
     "route": "MenstrualProductDetail",
     "params": {
@@ -843,7 +843,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "55",
-    "titleKey": "how_much_does_it_cost",
+    "titleKey": "how_much_does_it_cost_plural",
     "descriptionKey": "menstrual_cup_content_7",
     "route": "MenstrualProductDetail",
     "params": {
@@ -886,7 +886,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "59",
-    "titleKey": "when_do_you_change_it_p",
+    "titleKey": "when_do_you_change_it_plural_fem",
     "descriptionKey": "menstrual_disc_content_3",
     "route": "MenstrualProductDetail",
     "params": {
@@ -897,7 +897,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "60",
-    "titleKey": "what_do_you_do_after_you_use_it_p",
+    "titleKey": "what_do_you_do_after_you_use_it_plural_fem",
     "descriptionKey": "menstrual_disc_content_4",
     "route": "MenstrualProductDetail",
     "params": {
@@ -919,7 +919,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "62",
-    "titleKey": "where_can_you_get_it_p",
+    "titleKey": "where_can_you_get_it_plural_fem",
     "descriptionKey": "menstrual_disc_content_6",
     "route": "MenstrualProductDetail",
     "params": {
@@ -930,7 +930,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "63",
-    "titleKey": "how_much_does_it_cost",
+    "titleKey": "how_much_does_it_cost_plural",
     "descriptionKey": "menstrual_disc_content_7",
     "route": "MenstrualProductDetail",
     "params": {
@@ -973,7 +973,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "67",
-    "titleKey": "when_do_you_change_it_p",
+    "titleKey": "when_do_you_change_it_plural_fem",
     "descriptionKey": "period_underwear_content_3",
     "route": "MenstrualProductDetail",
     "params": {
@@ -984,7 +984,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "68",
-    "titleKey": "what_do_you_do_after_you_use_it_p",
+    "titleKey": "what_do_you_do_after_you_use_it_plural_fem",
     "descriptionKey": "period_underwear_content_4",
     "route": "MenstrualProductDetail",
     "params": {
@@ -1006,7 +1006,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "70",
-    "titleKey": "where_can_you_get_it_p",
+    "titleKey": "where_can_you_get_it_plural_fem",
     "descriptionKey": "period_underwear_content_6",
     "route": "MenstrualProductDetail",
     "params": {
@@ -1017,7 +1017,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "71",
-    "titleKey": "how_much_does_it_cost",
+    "titleKey": "how_much_does_it_cost_plural",
     "descriptionKey": "period_underwear_content_7",
     "route": "MenstrualProductDetail",
     "params": {
@@ -1060,7 +1060,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "75",
-    "titleKey": "when_do_you_change_it_p",
+    "titleKey": "when_do_you_change_it_plural_fem",
     "descriptionKey": "liner_content_3",
     "route": "MenstrualProductDetail",
     "params": {
@@ -1093,7 +1093,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "78",
-    "titleKey": "where_can_you_get_it_p",
+    "titleKey": "where_can_you_get_it_plural_fem",
     "descriptionKey": "liner_content_6",
     "route": "MenstrualProductDetail",
     "params": {
@@ -1104,7 +1104,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "79",
-    "titleKey": "how_much_does_it_cost",
+    "titleKey": "how_much_does_it_cost_plural",
     "descriptionKey": "liner_content_7",
     "route": "MenstrualProductDetail",
     "params": {
@@ -9805,7 +9805,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 6,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "iud_content_6",
                       "isExpandable": true
                     },
@@ -9857,7 +9857,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 6,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "copper_uid_content_6",
                       "isExpandable": true
                     },
@@ -9909,7 +9909,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 6,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "implant_content_6",
                       "isExpandable": true
                     },
@@ -9961,16 +9961,10 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 6,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "shot_content_6",
                       "isExpandable": true
                     },
-                    {
-                      "id": 7,
-                      "title": "more_information",
-                      "content": "shot_content_7",
-                      "isExpandable": true
-                    }
                   ],
                   "source": "bedsider_association"
                 }
@@ -10013,7 +10007,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 6,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "patch_content_6",
                       "isExpandable": true
                     },
@@ -10065,7 +10059,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 6,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "pill_content_6",
                       "isExpandable": true
                     },
@@ -10117,7 +10111,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 6,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "ring_content_6",
                       "isExpandable": true
                     },
@@ -10169,7 +10163,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 6,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "other_barriers_content_6",
                       "isExpandable": true
                     },
@@ -10221,7 +10215,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 6,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "condom_content_6",
                       "isExpandable": true
                     },
@@ -10267,7 +10261,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 5,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "pull_out_content_6",
                       "isExpandable": true
                     },
@@ -10319,7 +10313,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 6,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "tubes_tied_content_6",
                       "isExpandable": true
                     },
@@ -10365,7 +10359,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 5,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "rhythm_content_5",
                       "isExpandable": true
                     },
@@ -10462,7 +10456,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 8,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "learn_ec_content_8",
                       "isExpandable": true
                     }
@@ -10669,7 +10663,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "174",
-    "titleKey": "who_shouldnt_use_it",
+    "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "iud_content_6",
     "route": "ContraceptionMethodDetail",
     "params": {
@@ -10772,7 +10766,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "182",
-    "titleKey": "who_shouldnt_use_it",
+    "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "copper_uid_content_6",
     "route": "ContraceptionMethodDetail",
     "params": {
@@ -10875,7 +10869,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "190",
-    "titleKey": "who_shouldnt_use_it",
+    "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "implant_content_6",
     "route": "ContraceptionMethodDetail",
     "params": {
@@ -10978,7 +10972,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "198",
-    "titleKey": "who_shouldnt_use_it",
+    "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "shot_content_6",
     "route": "ContraceptionMethodDetail",
     "params": {
@@ -10988,19 +10982,6 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     },
     "expandedItemId": "5",
     "timestamp": 1751738942048
-  },
-  {
-    "id": "199",
-    "titleKey": "more_information",
-    "descriptionKey": "shot_content_7",
-    "route": "ContraceptionMethodDetail",
-    "params": {
-      "methodId": 4,
-      "backTitle": "contraception",
-      "mainImage": "@/assets/images/shot.png"
-    },
-    "expandedItemId": "6",
-    "timestamp": 1751738944959
   },
   {
     "id": "200",
@@ -12030,12 +12011,6 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                       "title": "who_shouldnt_use_it",
                       "content": "shot_content_6",
                       "isExpandable": true
-                    },
-                    {
-                      "id": 7,
-                      "title": "more_information",
-                      "content": "shot_content_7",
-                      "isExpandable": true
                     }
                   ],
                   "source": "bedsider_association"
@@ -12871,7 +12846,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "title": "concerned_pregnancy",
           "route": "ScreenInfo",
           "params": {
-            "headerTitle": "info_section_pregnancy",
+            "headerTitle": "pregnancy_options",
             "backTitle": "back_button",
             "mainImage": "@/assets/images/pregnancyIcon.png",
             "description": "pregnancy_options_content",
@@ -12883,7 +12858,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                 "route": "ScreenInfo",
                 "routeParams": {
                   "headerTitle": "pregnancy_parenting",
-                  "backTitle": "info_section_pregnancy",
+                  "backTitle": "pregnancy_options",
                   "mainImage": "@/assets/images/pregnancyIcon.png",
                   "description": "pregnancy_parenting_content",
                   "links": [
@@ -12909,7 +12884,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                 "route": "ScreenInfo",
                 "routeParams": {
                   "headerTitle": "pregnancy_adoption",
-                  "backTitle": "info_section_pregnancy",
+                  "backTitle": "pregnancy_options",
                   "mainImage": "@/assets/images/pregnancyIcon.png",
                   "description": "pregnancy_adoption_content",
                   "links": [
@@ -12951,7 +12926,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                 "route": "ScreenInfo",
                 "routeParams": {
                   "headerTitle": "pregnancy_abortion",
-                  "backTitle": "info_section_pregnancy",
+                  "backTitle": "pregnancy_options",
                   "mainImage": "@/assets/images/pregnancyIcon.png",
                   "description": "pregnancy_abortion_content"
                 }
@@ -12963,7 +12938,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                 "route": "ScreenInfo",
                 "routeParams": {
                   "headerTitle": "pregnancy_im_unsure",
-                  "backTitle": "info_section_pregnancy",
+                  "backTitle": "pregnancy_options",
                   "mainImage": "@/assets/images/pregnancyIcon.png",
                   "description": "pregnancy_im_unsure_content",
                   "links": [
@@ -12985,7 +12960,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                 "route": "ScreenInfo",
                 "routeParams": {
                   "headerTitle": "pregnancy_more_info",
-                  "backTitle": "info_section_pregnancy",
+                  "backTitle": "pregnancy_options",
                   "mainImage": "@/assets/images/pregnancyIcon.png",
                   "description": "pregnancy_more_info_content"
                 }
@@ -15989,11 +15964,11 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "333",
-    "titleKey": "info_section_pregnancy",
+    "titleKey": "pregnancy_options",
     "descriptionKey": "pregnancy_options_content",
     "route": "ScreenInfo",
     "params": {
-      "headerTitle": "info_section_pregnancy",
+      "headerTitle": "pregnancy_options",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/pregnancyIcon.png",
       "description": "pregnancy_options_content",
@@ -16006,7 +15981,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "pregnancy_parenting",
-            "backTitle": "info_section_pregnancy",
+            "backTitle": "pregnancy_options",
             "mainImage": "@/assets/images/pregnancyIcon.png",
             "description": "pregnancy_parenting_content",
             "links": [
@@ -16032,7 +16007,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "pregnancy_adoption",
-            "backTitle": "info_section_pregnancy",
+            "backTitle": "pregnancy_options",
             "mainImage": "@/assets/images/pregnancyIcon.png",
             "description": "pregnancy_adoption_content",
             "links": [
@@ -16074,7 +16049,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "pregnancy_abortion",
-            "backTitle": "info_section_pregnancy",
+            "backTitle": "pregnancy_options",
             "mainImage": "@/assets/images/pregnancyIcon.png",
             "description": "pregnancy_abortion_content"
           }
@@ -16086,7 +16061,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "pregnancy_im_unsure",
-            "backTitle": "info_section_pregnancy",
+            "backTitle": "pregnancy_options",
             "mainImage": "@/assets/images/pregnancyIcon.png",
             "description": "pregnancy_im_unsure_content",
             "links": [
@@ -16108,7 +16083,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "pregnancy_more_info",
-            "backTitle": "info_section_pregnancy",
+            "backTitle": "pregnancy_options",
             "mainImage": "@/assets/images/pregnancyIcon.png",
             "description": "pregnancy_more_info_content"
           }
@@ -16126,7 +16101,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "pregnancy_parenting",
-      "backTitle": "info_section_pregnancy",
+      "backTitle": "pregnancy_options",
       "mainImage": "@/assets/images/pregnancyIcon.png",
       "description": "pregnancy_parenting_content",
       "links": [
@@ -16156,7 +16131,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "pregnancy_adoption",
-      "backTitle": "info_section_pregnancy",
+      "backTitle": "pregnancy_options",
       "mainImage": "@/assets/images/pregnancyIcon.png",
       "description": "pregnancy_adoption_content",
       "links": [
@@ -16202,7 +16177,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "pregnancy_abortion",
-      "backTitle": "info_section_pregnancy",
+      "backTitle": "pregnancy_options",
       "mainImage": "@/assets/images/pregnancyIcon.png",
       "description": "pregnancy_abortion_content",
       "boldTexts": [],
@@ -16218,7 +16193,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "pregnancy_im_unsure",
-      "backTitle": "info_section_pregnancy",
+      "backTitle": "pregnancy_options",
       "mainImage": "@/assets/images/pregnancyIcon.png",
       "description": "pregnancy_im_unsure_content",
       "links": [
@@ -16244,7 +16219,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "pregnancy_more_info",
-      "backTitle": "info_section_pregnancy",
+      "backTitle": "pregnancy_options",
       "mainImage": "@/assets/images/pregnancyIcon.png",
       "description": "pregnancy_more_info_content",
       "boldTexts": [],

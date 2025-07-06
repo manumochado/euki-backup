@@ -604,7 +604,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
       navigation.navigate('Contraception');
     } else if (itemId === 4) {
       navigation.navigate('SectionDetail', {
-        headerTitle: 'info_section_stis',
+        headerTitle: 'stis',
         backTitle: 'i_had_unprotected_sex',
         mainImage: '@/assets/images/stisIcon.png',
         description: 'stis_description',
@@ -1205,7 +1205,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
       });
     } else if (itemId === 6) {
       navigation.navigate('ScreenInfo', {
-        headerTitle: 'info_section_pregnancy',
+        headerTitle: 'pregnancy_options',
           backTitle: 'back_button',
           mainImage: '@/assets/images/pregnancyIcon.png',
           description: 'pregnancy_options_content',
@@ -1217,7 +1217,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
               route: 'ScreenInfo',
               routeParams: {
                 headerTitle: 'pregnancy_parenting',
-                backTitle: 'info_section_pregnancy',
+                backTitle: 'pregnancy_options',
                 mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_parenting_content',
                 links: [
@@ -1243,7 +1243,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
               route: 'ScreenInfo',
               routeParams: {
                 headerTitle: 'pregnancy_adoption',
-                backTitle: 'info_section_pregnancy',
+                backTitle: 'pregnancy_options',
                 mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_adoption_content',
                 links: [
@@ -1285,7 +1285,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
               route: 'ScreenInfo',
               routeParams: {
                 headerTitle: 'pregnancy_abortion',
-                backTitle: 'info_section_pregnancy',
+                backTitle: 'pregnancy_options',
                 mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_abortion_content'
               }
@@ -1297,7 +1297,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
               route: 'ScreenInfo',
               routeParams: {
                 headerTitle: 'pregnancy_im_unsure',
-                backTitle: 'info_section_pregnancy',
+                backTitle: 'pregnancy_options',
                 mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_im_unsure_content',
                 links: [
@@ -1319,7 +1319,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
               route: 'ScreenInfo',
               routeParams: {
                 headerTitle: 'pregnancy_more_info',
-                backTitle: 'info_section_pregnancy',
+                backTitle: 'pregnancy_options',
                 mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_more_info_content',
               }

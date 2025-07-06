@@ -68,7 +68,6 @@ export type ContraceptionKeys =
   | 'shot_content_4'
   | 'shot_content_5'
   | 'shot_content_6'
-  | 'shot_content_7'
   | 'practicing_abstinence_content_7'
   | 'practicing_abstinence_content'
   | 'bedsider_association'
@@ -458,12 +457,6 @@ export const contraceptionData: {
                   id: 6,
                   title: 'who_shouldnt_use_it_masc',
                   content: 'shot_content_6',
-                  isExpandable: true
-                },
-                {
-                  id: 7,
-                  title: 'more_information',
-                  content: 'shot_content_7',
                   isExpandable: true
                 }
               ],

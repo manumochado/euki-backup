@@ -103,7 +103,7 @@ const ContraceptionPage: React.FC = () => {
     if (sectionId === 4) { // Prepararse para visitar una clínica
       navigation.navigate('ScreenInfo', {
         headerTitle: 'preparing_for_clinic',
-        backTitle: 'info_section_contraceptives',
+        backTitle: 'contraception',
         mainImage: '@/assets/images/contraceptionIcon.png',
         items: [
           {
@@ -132,7 +132,7 @@ const ContraceptionPage: React.FC = () => {
     if (sectionId === 5) { // Hablar sobre anticonceptivos
       navigation.navigate('ScreenInfo', {
         headerTitle: 'talking_contraception_title',
-        backTitle: 'info_section_contraceptives',
+        backTitle: 'contraception',
         mainImage: '@/assets/images/contraceptionIcon.png',
         description: 'talking_contraception_content',
         links: [
@@ -156,7 +156,7 @@ const ContraceptionPage: React.FC = () => {
     if (sectionId === 6) { // Coerción
       navigation.navigate('ScreenInfo', {
         headerTitle: 'coercion_title',
-        backTitle: 'info_section_contraceptives',
+        backTitle: 'contraception',
         mainImage: '@/assets/images/contraceptionIcon.png',
         description: 'coercion_content',
 
@@ -167,17 +167,17 @@ const ContraceptionPage: React.FC = () => {
     if (sectionId === 7) { // No funciona ningún método
       navigation.navigate('ScreenInfo', {
         headerTitle: 'what_if_no_method_works',
-        backTitle: 'info_section_contraceptives',
+        backTitle: 'contraception',
         mainImage: '@/assets/images/contraceptionIcon.png',
         description: 'what_if_no_method_works_content',
       });
       return;
     }
 
-    if (sectionId === 8) { // Recursos sobre anticonceptivos
+    if (sectionId === 8) { 
       navigation.navigate('ScreenInfo', {
         headerTitle: 'resources',
-        backTitle: 'info_section_contraceptives',
+        backTitle: 'contraception',
         mainImage: '@/assets/images/contraceptionIcon.png',
         description: 'contraception_resources_content',
         links: [
