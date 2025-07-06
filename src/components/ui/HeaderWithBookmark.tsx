@@ -91,10 +91,7 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
 
   return (
     <>
-      <StatusBar 
-        backgroundColor={BACKGROUND_COLOR}
-        barStyle={Platform.OS === 'ios' ? 'dark-content' : 'light-content'}
-      />
+      
       <View style={Platform.OS === 'ios' ? styles.headerIos : styles.headerAndroid}>
         <View style={styles.headerLeft}>
           {!hideBackButton && (
@@ -163,16 +160,16 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
 
 const styles = StyleSheet.create({
   headerIos: {
-    height: 40,
+    height: 45,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: BACKGROUND_COLOR,
-    borderBottomWidth: 0.2,
+    backgroundColor: '#f1f7f6',
+    borderBottomWidth: 1,
     borderBottomColor: '#000000',
+    paddingBottom: 10,
   },
   headerAndroid: {
-    paddingTop: 10,
     height: 60,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -180,6 +177,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#f1f7f6',
     borderBottomWidth: 0.2,
     borderBottomColor: '#000000',
+    paddingTop: Platform.OS === 'android' ? 10 : 0,
   },
   headerLeft: {
     flexDirection: 'row',
@@ -235,7 +233,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: 0,
     right: 0,
-    top: 0,
+    top: Platform.OS === 'android' ? 10 : 0,
     bottom: 0,
     zIndex: -1,
   },

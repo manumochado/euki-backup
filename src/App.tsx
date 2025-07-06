@@ -9,6 +9,7 @@ import {
   useColorScheme,
   StyleSheet,
   Platform,
+  View,
 } from 'react-native';
 import '../global.css';
 
@@ -143,7 +144,7 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
 
   const getStatusBarStyle = useCallback(() => {
     if (Platform.OS === 'ios') {
-      return isDarkMode ? 'dark-content' : 'light-content';
+      return  'dark-content';
     }
     if (Platform.OS === 'android') {
       return 'light-content';
@@ -153,7 +154,7 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
 
   const getStatusBarBackgroundColor = useCallback(() => {
     if (Platform.OS === 'ios') {
-      return Colors.white;
+      return '#ff0000';
     }else{
       return 'black';
     }
@@ -169,21 +170,16 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
   return (
     <>
       <StatusBar
-        translucent
-        backgroundColor="transparent"
-        barStyle="dark-content"
+        barStyle={getStatusBarStyle()}
+        backgroundColor={getStatusBarBackgroundColor()}
       />
       <QueryClientProvider client={queryClient}>
         <RootContext.Provider value={{ latestBleedingTracking }}>
           <LocalizationProvider>
             <SafeAreaView style={{ 
               flex: 1, 
-              backgroundColor: currentScreen === 'InfoSection' ? '#f3f5f6' : 'white' 
+              backgroundColor: Platform.OS === 'ios' ? '#f1f7f6' : (currentScreen === 'InfoSection' ? '#f3f5f6' : 'white')
             }}>
-              <StatusBar
-                barStyle={getStatusBarStyle()}
-                backgroundColor={getStatusBarBackgroundColor()}
-              />
               <NavigationContainer
                 ref={navigationRef}
                 onStateChange={() => {

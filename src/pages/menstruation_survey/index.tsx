@@ -473,7 +473,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     <SafeAreaView style={styles.container}>
       <HeaderWithBookmark 
         title={getTranslation(translations, 'back_button')}
-        centerTitle={getTranslation(translations, 'quiz')}
+        centerTitle={getTranslation(translations, 'product_quiz')}
         hideBookmarkButton={true}
         onDonePress={() => navigation.goBack()}
       />
@@ -543,7 +543,7 @@ const styles = StyleSheet.create({
     paddingVertical: 0,
   },
   carouselContainer: {
-    height: 320, 
+    height: 280, 
     marginBottom: 20,
   },
   cardContainer: {
@@ -551,7 +551,7 @@ const styles = StyleSheet.create({
     marginBottom: 30,
   },
   slideItem: {
-    height: 320,
+    height: 280,
     width: '100%',
     alignItems: 'center',
     paddingTop: 0,
@@ -560,13 +560,15 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
     borderRadius: 12,
     padding: 20,
-    height: 300, 
+    height: 260, 
     width: '93%', 
     shadowColor: 'rgba(0, 0, 0, 0.15)',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 1,
     shadowRadius: 8,
-    elevation: 3,
+    elevation: 8,
+    borderWidth: 1,
+    borderColor: 'rgba(0, 0, 0, 0.05)',
   },
   introCard: {
     justifyContent: 'center',
@@ -597,7 +599,7 @@ const styles = StyleSheet.create({
   optionButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginVertical: 4,
+    marginVertical: 2,
     paddingVertical: 4,
     paddingHorizontal: 2,
     borderRadius: 3,

@@ -1680,7 +1680,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             onPress={handleFavoritesPress}
           >
             <BookmarkIcon width={34} height={34} color="#4A3880" />
-            <Text style={styles.favoritesText}>{translations.info_section_favorites}</Text>
+            <Text style={styles.favoritesText}>{translations.bookmarks}</Text>
           </Pressable>
           <View style={styles.buttonContainer}>
             <Button
@@ -1688,7 +1688,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
               onPress={handleEditButtonPress}
               color="primaryInverse">
               <Text color={Colors.light.primary}>
-                {isEditMode ? translations.done : translations.info_section_edit_page}
+                {isEditMode ? translations.done : translations.edit_tiles}
               </Text>
             </Button>
           </View>
@@ -1782,9 +1782,9 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     padding: 10,
-    backgroundColor: '#f3f5f6',
+    backgroundColor: '#f1f7f6',
     elevation: 8,
-    borderBottomWidth: 0.5,
+    borderBottomWidth: 1,
     borderBottomColor: '#000000',
   },
   appBarAndroid: {

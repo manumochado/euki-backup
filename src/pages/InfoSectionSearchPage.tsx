@@ -167,15 +167,17 @@ const InfoSectionSearchPage = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#f1f7f6',
   },
   header: {
+    height:45,
     flexDirection: 'row',
     justifyContent: 'flex-end',
     alignItems: 'center',
-    padding: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    paddingRight: 16,
+    borderBottomWidth: 0.5,
+    borderBottomColor: '#000000',
+    backgroundColor: '#f1f7f6',
   },
   doneText: {
     fontFamily: 'SFProText-Regular',

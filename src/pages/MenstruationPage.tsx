@@ -192,10 +192,7 @@ const MenstruationPage: React.FC = () => {
 
   return (
     <View style={styles.container}>
-      <StatusBar 
-        backgroundColor={BACKGROUND_COLOR}
-        barStyle="dark-content"
-      />
+      
       <HeaderWithBookmark
         title={getTranslation(translations, 'information')}
         bookmarkData={getBookmarkData()}
@@ -298,7 +295,7 @@ const styles = StyleSheet.create({
     backgroundColor: BACKGROUND_COLOR,
   },
   contentContainer: {
-    backgroundColor: '#F3F6F6',
+    backgroundColor: '#f1f7f6',
     padding: 16,
   },
   title: {

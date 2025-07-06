@@ -93,7 +93,9 @@ const MenstruationLayout = ({
   };
 
   const getMainImage = () => {
+    console.log('sectionTitle', sectionTitle);
     if (sectionTitle === 'Conceptos básicos del ciclo menstrual' || sectionTitle === 'Menstrual cycle 101') {
+      console.log('currentLanguage', currentLanguage);
       return currentLanguage === 'es'
         ? require('@/assets/images/mainImage_ES.png')
         : require('@/assets/images/mainImage_EN.png');
@@ -121,7 +123,7 @@ const MenstruationLayout = ({
         <View >
           <Text style={styles.sectionTitle}>{sectionTitle}</Text>
           <Image 
-            source={getImageRequire(mainImage) || deserializeImage(mainImage) || getMainImage()}
+            source={getMainImage()}
             style={styles.mainImage}
           />
 
