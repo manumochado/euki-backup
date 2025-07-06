@@ -293,49 +293,40 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
     );
   };
 
-  // Mapeo de números a rutas de imágenes (para compatibilidad con bookmarks existentes)
   const imageNumberToPath: Record<number, string> = {
     20: '@/assets/images/medication_abortion.png',
     21: '@/assets/images/medication_abortion.png',
     27: '@/assets/images/abortionIcon.png',
-    // Agregar más mapeos según sea necesario
   };
 
-  // Mapeo estático de rutas a require() (para evitar require dinámico)
   const imagePathToRequire: Record<string, any> = {
     '@/assets/images/medication_abortion.png': require('@/assets/images/medication_abortion.png'),
     '@/assets/images/abortionIcon.png': require('@/assets/images/abortionIcon.png'),
-    // Agregar más mapeos según sea necesario
   };
 
   const restoreImage = (imageString: string | number | undefined) => {
     console.log('🖼️ restoreImage recibió:', imageString, 'tipo:', typeof imageString);
     if (!imageString) return undefined;
     try {
-      // Si ya es un número, devolverlo directamente (compatibilidad hacia atrás)
       if (typeof imageString === 'number') {
         console.log('✅ restoreImage devolvió número:', imageString);
         return imageString;
       }
       
-      // Si es string, intentar parsearlo como JSON primero
       let parsedImage;
       try {
         parsedImage = JSON.parse(imageString);
         console.log('✅ restoreImage parseó JSON:', parsedImage, 'tipo:', typeof parsedImage);
       } catch (jsonError) {
-        // Si no es JSON válido, usar el string directamente
         parsedImage = imageString;
         console.log('✅ restoreImage usó string directamente:', parsedImage);
       }
       
-      // Si es una ruta de imagen, buscar en el mapeo estático
       if (typeof parsedImage === 'string' && imagePathToRequire[parsedImage]) {
         console.log('✅ restoreImage convirtió ruta a require:', parsedImage);
         return imagePathToRequire[parsedImage];
       }
       
-      // Si después de parsear sigue siendo string, intentar convertirlo a número (compatibilidad)
       if (typeof parsedImage === 'string') {
         const numberImage = parseInt(parsedImage, 10);
         if (!isNaN(numberImage)) {
@@ -353,7 +344,6 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
 
   const getImagePath = (image: any): string | undefined => {
     if (!image) return undefined;
-    // Si es un número, buscar en el mapeo
     if (typeof image === 'number') {
       return imageNumberToPath[image];
     }

@@ -16,6 +16,7 @@ import { AppRootShema } from '../../schemas/appRouterShemas';
 import { HeaderWithBookmark } from '../../components/ui/HeaderWithBookmark';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { getTranslation } from '@/utils/translations'
+import { Icon } from '@/components/icons/Icon';
 
 type Props = NativeStackScreenProps<AppRootShema, 'MenstruationSurvey'>;
 
@@ -38,6 +39,8 @@ interface QuestionType {
   selectedOption: string | null;
 }
 
+const CHECK_PATH = "M5 13l4 4L19 7";
+
 const MenstruationSurvey = ({ navigation }: Props) => {
   const windowWidth = Dimensions.get('window').width;
   const flatListRef = useRef<FlatList>(null);
@@ -46,7 +49,6 @@ const MenstruationSurvey = ({ navigation }: Props) => {
   const [showResults, setShowResults] = useState(false);
   const { translations } = useContext(LocalizationContext);
   const currentLanguage = translations.getLanguage();
-  // Preguntas de la encuesta
   const [questions, setQuestions] = useState<QuestionType[]>([
     {
       id: 'q1',
@@ -100,7 +102,6 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     },
   ]);
 
-  // Productos disponibles
   const [products, setProducts] = useState<ProductType[]>([
     {
       id: 'reusable_pad',
@@ -160,26 +161,21 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     },
   ]);
 
-  // Estado para guardar los productos activados para cada pregunta
   const [questionProducts, setQuestionProducts] = useState<{[key: string]: ProductType[]}>({});
 
-  // Preparar todas las diapositivas (intro + preguntas + resultados)
   useEffect(() => {
-    // Primero la slide de introducción
     const introSlide = {
       id: 'intro',
       type: 'intro',
       content: getTranslation(translations, 'menstruation_quiz_instructions')
     };
     
-    // Luego las preguntas
     const questionSlides = questions.map(q => ({
       id: q.id,
       type: 'question',
       question: q
     }));
     
-    // Añadir slide de resultados
     const hasUserAnswers = questions.some(q => q.selectedOption !== null);
     const resultsSlide = {
       id: 'results',
@@ -189,44 +185,33 @@ const MenstruationSurvey = ({ navigation }: Props) => {
         : getTranslation(translations, 'no_recommended_methods_menstruation')
     };
     
-    // Combinamos todas las slides
     setAllSlides([introSlide, ...questionSlides, resultsSlide]);
   }, [questions, translations]);
 
-  // Efecto para asegurar que todos los productos estén desactivados en la introducción
   useEffect(() => {
     if (currentQuestionIndex === 0) {
-      // Si estamos en la introducción, desactivar todos los productos
       const resetProducts = products.map(p => ({...p, isRecommended: false}));
       setProducts(resetProducts);
     } else if (currentQuestionIndex > 0 && currentQuestionIndex <= questions.length) {
-      // Si estamos en una pregunta, mostrar los productos guardados para esa pregunta
       const currentQuestion = questions[currentQuestionIndex - 1];
       if (currentQuestion && questionProducts[currentQuestion.id]) {
         setProducts(questionProducts[currentQuestion.id]);
       } else {
-        // Si no hay productos guardados para esta pregunta, desactivar todos
         const resetProducts = products.map(p => ({...p, isRecommended: false}));
         setProducts(resetProducts);
       }
     } else if (currentQuestionIndex === questions.length + 1) {
-      // Si estamos en la pantalla de resultados, actualizar los productos
       updateResultsProducts();
     }
   }, [currentQuestionIndex, questionProducts]);
 
-  // Función para actualizar productos en la pantalla de resultados
   const updateResultsProducts = () => {
-    // Calcular puntuaciones
     const scores: {[key: string]: number} = {};
     
-    // Iterar por todas las preguntas que tienen respuesta
     questions.forEach(question => {
       if (question.selectedOption) {
-        // Buscar los productos recomendados para esta pregunta
         const productsForQuestion = questionProducts[question.id];
         if (productsForQuestion) {
-          // Incrementar la puntuación de cada producto recomendado
           productsForQuestion.forEach(product => {
             if (product.isRecommended) {
               scores[product.id] = (scores[product.id] || 0) + 1;
@@ -236,12 +221,10 @@ const MenstruationSurvey = ({ navigation }: Props) => {
       }
     });
     
-    // Obtener los IDs de los 3 productos con mayor puntuación
     const topProductIds = Object.keys(scores)
       .sort((a, b) => scores[b] - scores[a])
       .slice(0, 3);
     
-    // Actualizar los productos
     const updatedProducts = products.map(p => ({
       ...p,
       isRecommended: topProductIds.includes(p.id)
@@ -250,25 +233,19 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     setProducts(updatedProducts);
   };
 
-  // Verificar si hay respuestas seleccionadas
   const hasAnswers = () => {
     return questions.some(q => q.selectedOption !== null);
   };
 
-  // Efecto para actualizar productos basados en respuestas
   useEffect(() => {
-    // Solo procesamos si no estamos en la introducción
     if (currentQuestionIndex > 0 && currentQuestionIndex <= questions.length) {
       const currentQuestion = questions[currentQuestionIndex - 1];
       
-      // Solo actualizamos si hay una respuesta seleccionada
       if (currentQuestion && currentQuestion.selectedOption) {
         let updatedProducts: ProductType[] = products.map(p => ({...p, isRecommended: false}));
         
-        // Lógica para la Pregunta 1
         if (currentQuestion.id === 'q1') {
           if (currentQuestion.selectedOption === 'q1_1') {
-            // En la farmacia
             updatedProducts = updatedProducts.map(p => {
               if (['disposable_pad', 'tampon', 'menstrual_cup', 'menstrual_disc', 'liner'].includes(p.id)) {
                 return {...p, isRecommended: true};
@@ -276,7 +253,6 @@ const MenstruationSurvey = ({ navigation }: Props) => {
               return {...p, isRecommended: false};
             });
           } else if (currentQuestion.selectedOption === 'q1_2') {
-            // En el supermercado
             updatedProducts = updatedProducts.map(p => {
               if (['reusable_pad', 'disposable_pad', 'tampon', 'liner'].includes(p.id)) {
                 return {...p, isRecommended: true};
@@ -284,7 +260,6 @@ const MenstruationSurvey = ({ navigation }: Props) => {
               return {...p, isRecommended: false};
             });
           } else if (currentQuestion.selectedOption === 'q1_3') {
-            // En la gasolinera
             updatedProducts = updatedProducts.map(p => {
               if (['disposable_pad', 'tampon', 'liner'].includes(p.id)) {
                 return {...p, isRecommended: true};
@@ -292,10 +267,8 @@ const MenstruationSurvey = ({ navigation }: Props) => {
               return {...p, isRecommended: false};
             });
           } else if (currentQuestion.selectedOption === 'q1_4') {
-            // En línea
             updatedProducts = updatedProducts.map(p => ({...p, isRecommended: true}));
           } else if (currentQuestion.selectedOption === 'q1_5') {
-            // Gratis en una clínica
             updatedProducts = updatedProducts.map(p => {
               if (['disposable_pad', 'tampon', 'liner'].includes(p.id)) {
                 return {...p, isRecommended: true};
@@ -305,10 +278,8 @@ const MenstruationSurvey = ({ navigation }: Props) => {
           }
         }
         
-        // Lógica para la Pregunta 2
         else if (currentQuestion.id === 'q2') {
           if (currentQuestion.selectedOption === 'q2_1') {
-            // About $5-10 per month
             updatedProducts = updatedProducts.map(p => {
               if (['disposable_pad', 'tampon', 'liner'].includes(p.id)) {
                 return {...p, isRecommended: true};
@@ -316,7 +287,6 @@ const MenstruationSurvey = ({ navigation }: Props) => {
               return {...p, isRecommended: false};
             });
           } else if (currentQuestion.selectedOption === 'q2_2') {
-            // About $15-20 per month
             updatedProducts = updatedProducts.map(p => {
               if (['menstrual_disc'].includes(p.id)) {
                 return {...p, isRecommended: true};
@@ -324,7 +294,6 @@ const MenstruationSurvey = ({ navigation }: Props) => {
               return {...p, isRecommended: false};
             });
           } else if (currentQuestion.selectedOption === 'q2_3') {
-            // About $20-50 one-time
             updatedProducts = updatedProducts.map(p => {
               if (['reusable_pad', 'menstrual_cup', 'period_underwear'].includes(p.id)) {
                 return {...p, isRecommended: true};
@@ -334,10 +303,8 @@ const MenstruationSurvey = ({ navigation }: Props) => {
           }
         }
         
-        // Lógica para la Pregunta 3
         else if (currentQuestion.id === 'q3') {
           if (currentQuestion.selectedOption === 'q3_1') {
-            // Respuesta "sí" - puede nadar con el producto
             updatedProducts = updatedProducts.map(p => {
               if (['tampon', 'menstrual_cup', 'menstrual_disc'].includes(p.id)) {
                 return {...p, isRecommended: true};
@@ -345,7 +312,6 @@ const MenstruationSurvey = ({ navigation }: Props) => {
               return {...p, isRecommended: false};
             });
           } else if (currentQuestion.selectedOption === 'q3_2') {
-            // Respuesta "no" - no es necesario nadar con el producto
             updatedProducts = updatedProducts.map(p => {
               if (['reusable_pad', 'disposable_pad', 'period_underwear', 'liner'].includes(p.id)) {
                 return {...p, isRecommended: true};
@@ -355,10 +321,8 @@ const MenstruationSurvey = ({ navigation }: Props) => {
           }
         }
         
-        // Lógica para la Pregunta 4
         else if (currentQuestion.id === 'q4') {
           if (currentQuestion.selectedOption === 'q4_1') {
-            // Two-four hours
             updatedProducts = updatedProducts.map(p => {
               if (['reusable_pad', 'disposable_pad', 'tampon', 'liner'].includes(p.id)) {
                 return {...p, isRecommended: true};
@@ -366,7 +330,6 @@ const MenstruationSurvey = ({ navigation }: Props) => {
               return {...p, isRecommended: false};
             });
           } else if (currentQuestion.selectedOption === 'q4_2') {
-            // Four-eight hours
             updatedProducts = updatedProducts.map(p => {
               if (['tampon', 'period_underwear'].includes(p.id)) {
                 return {...p, isRecommended: true};
@@ -374,7 +337,6 @@ const MenstruationSurvey = ({ navigation }: Props) => {
               return {...p, isRecommended: false};
             });
           } else if (currentQuestion.selectedOption === 'q4_3') {
-            // Up to 12 hours
             updatedProducts = updatedProducts.map(p => {
               if (['menstrual_cup', 'menstrual_disc', 'period_underwear'].includes(p.id)) {
                 return {...p, isRecommended: true};
@@ -384,10 +346,8 @@ const MenstruationSurvey = ({ navigation }: Props) => {
           }
         }
         
-        // Lógica para la Pregunta 5
         else if (currentQuestion.id === 'q5') {
           if (currentQuestion.selectedOption === 'q5_1') {
-            // Usar fuera del cuerpo
             updatedProducts = updatedProducts.map(p => {
               if (['reusable_pad', 'disposable_pad', 'period_underwear', 'liner'].includes(p.id)) {
                 return {...p, isRecommended: true};
@@ -395,7 +355,6 @@ const MenstruationSurvey = ({ navigation }: Props) => {
               return {...p, isRecommended: false};
             });
           } else if (currentQuestion.selectedOption === 'q5_2') {
-            // Insertar en el cuerpo
             updatedProducts = updatedProducts.map(p => {
               if (['tampon', 'menstrual_cup', 'menstrual_disc'].includes(p.id)) {
                 return {...p, isRecommended: true};
@@ -405,10 +364,8 @@ const MenstruationSurvey = ({ navigation }: Props) => {
           }
         }
         
-        // Actualizar los productos en la UI
         setProducts(updatedProducts);
         
-        // Guardar el estado de productos para esta pregunta específica
         setQuestionProducts(prev => ({
           ...prev,
           [currentQuestion.id]: updatedProducts
@@ -417,7 +374,6 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     }
   }, [currentQuestionIndex, questions]);
 
-  // Seleccionar respuesta
   const handleSelectOption = (questionId: string, optionId: string) => {
     const updatedQuestions = questions.map(q => 
       q.id === questionId ? {...q, selectedOption: optionId} : q
@@ -425,9 +381,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     setQuestions(updatedQuestions);
   };
 
-  // Evento cuando cambia la página del carrusel
   const handlePageChange = (event: any) => {
-    // Calcular el índice de página basado en el desplazamiento
     const offset = event.nativeEvent.contentOffset.x;
     const page = Math.round(offset / windowWidth);
     if (page !== currentQuestionIndex) {
@@ -435,13 +389,11 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     }
   };
 
-  // Control del scroll en tiempo real
   const handleScroll = (event: any) => {
     const offset = event.nativeEvent.contentOffset.x;
     const currentPage = Math.round(offset / windowWidth);
     
-    // Solo permitir cambios cuando estemos muy cerca del centro de una tarjeta
-    const tolerance = 20; // Muy pequeña tolerancia
+    const tolerance = 20; 
     const targetOffset = currentPage * windowWidth;
     
     if (Math.abs(offset - targetOffset) < tolerance) {
@@ -452,12 +404,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
   };
 
   const handleProductPress = (productId: number) => {
-    // Aquí puedes navegar a la página de detalle del producto
-    navigation.navigate('MenstrualProductDetail', { productId: productId });
-  };
-
-  const handleBookmarkPress = () => {
-    // Implementar lógica de bookmark aquí
+    navigation.navigate('MenstrualProductDetail', { productId: productId, fromSurvey: true });
   };
 
   const resetSurvey = () => {
@@ -470,7 +417,6 @@ const MenstruationSurvey = ({ navigation }: Props) => {
 
   const renderSlideItem = ({ item, index }: { item: any, index: number }) => {
     if (item.type === 'intro') {
-      // Slide de introducción
       return (
         <View style={[styles.slideItem, { width: windowWidth }]}>
           <View style={[styles.card, styles.introCard]}>
@@ -479,7 +425,6 @@ const MenstruationSurvey = ({ navigation }: Props) => {
         </View>
       );
     } else if (item.type === 'question') {
-      // Slide de pregunta
       const question = item.question;
       return (
         <View style={[styles.slideItem, { width: windowWidth }]}>
@@ -495,10 +440,13 @@ const MenstruationSurvey = ({ navigation }: Props) => {
                   ]}
                   onPress={() => handleSelectOption(question.id, option.id)}
                 >
-                  <View style={styles.radioButton}>
-                    {question.selectedOption === option.id && 
-                      <View style={styles.radioButtonInner} />
-                    }
+                  <View style={[
+                    styles.radioButton,
+                    question.selectedOption === option.id && styles.radioButtonSelected
+                  ]}>
+                    {question.selectedOption === option.id && (
+                      <Icon path={CHECK_PATH} size={16} color="#fff" />
+                    )}
                   </View>
                   <Text style={styles.optionText}>{option.text}</Text>
                 </TouchableOpacity>
@@ -508,7 +456,6 @@ const MenstruationSurvey = ({ navigation }: Props) => {
         </View>
       );
     } else if (item.type === 'results') {
-      // Slide de resultados
       return (
         <View style={[styles.slideItem, { width: windowWidth }]}>
           <View style={[styles.card, styles.introCard]}>
@@ -522,7 +469,6 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     return null;
   };
 
-  // Pantalla principal con carrusel de slides
   return (
     <SafeAreaView style={styles.container}>
       <HeaderWithBookmark 
@@ -531,9 +477,6 @@ const MenstruationSurvey = ({ navigation }: Props) => {
         hideBookmarkButton={true}
         onDonePress={() => navigation.goBack()}
       />
-      {/* <Text style={{ fontFamily: 'SFProText-Medium', fontSize: 30 }}>PRUEBA</Text>
-      <Text style={{ fontFamily: 'SF Pro Text Medium', fontSize: 30 }}>PRUEBA</Text>
-      <Text style={{ fontFamily: 'SF Pro Text', fontSize: 30 }}>PRUEBA</Text> */}
       <View style={styles.content}>
         <View style={styles.carouselContainer}>
           <FlatList
@@ -597,26 +540,27 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    paddingVertical: 8,
+    paddingVertical: 0,
   },
   carouselContainer: {
-    height: 280, 
+    height: 320, 
+    marginBottom: 20,
   },
   cardContainer: {
     height: 280,
     marginBottom: 30,
   },
   slideItem: {
-    height: 280,
+    height: 320,
     width: '100%',
     alignItems: 'center',
-    paddingTop: 2,
+    paddingTop: 0,
   },
   card: {
     backgroundColor: '#ffffff',
     borderRadius: 12,
     padding: 20,
-    height: '90%', 
+    height: 300, 
     width: '93%', 
     shadowColor: 'rgba(0, 0, 0, 0.15)',
     shadowOffset: { width: 0, height: 2 },
@@ -667,12 +611,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 10,
+    backgroundColor: '#fff',
   },
-  radioButtonInner: {
-    height: 10,
-    width: 10,
-    borderRadius: 5,
+  radioButtonSelected: {
     backgroundColor: '#4A3880',
+    borderColor: '#4A3880',
   },
   optionText: {
     fontSize: 16,
@@ -781,12 +724,13 @@ const styles = StyleSheet.create({
     marginVertical: 20,
   },
   resultsText: {
-    fontSize: 15,
-    fontWeight: 'bold',
-    textAlign: 'center',
-    color: '#333',
-    lineHeight: 18,
-    paddingHorizontal: 10,
+    fontFamily: 'SFProText-Medium',
+    fontSize: 16,
+    fontWeight: '500',
+    textAlign: 'left',
+    color: '#000000',
+    lineHeight: 24,
+    paddingHorizontal: 5,
     maxWidth: '95%',
   },
 });

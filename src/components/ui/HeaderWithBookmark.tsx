@@ -11,7 +11,7 @@ import { LocalizationContext } from './Translations';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import { isBookmarkInStorage, toggleBookmarkInStorage } from '@/utils/bookmarksHelpers';
 
-const BACKGROUND_COLOR = '#ffffff';
+const BACKGROUND_COLOR =  Platform.OS === 'ios' ? '#ffffff' : 'black';
 const BOOKMARKS_STORAGE_KEY = 'euki-bookmarks';
 
 interface HeaderWithBookmarkProps {
@@ -29,6 +29,7 @@ interface HeaderWithBookmarkProps {
   onDonePress?: () => void;
   hideBookmarkButton?: boolean;
   centerTitle?: string;
+  fromSurvey?: boolean;
 }
 
 export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
@@ -40,6 +41,7 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
   onDonePress,
   hideBookmarkButton = false,
   centerTitle,
+  fromSurvey
 }) => {
   const navigation = useNavigation();
   const { translations } = useContext(LocalizationContext);
@@ -91,7 +93,7 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
     <>
       <StatusBar 
         backgroundColor={BACKGROUND_COLOR}
-        barStyle="dark-content"
+        barStyle={Platform.OS === 'ios' ? 'dark-content' : 'light-content'}
       />
       <View style={Platform.OS === 'ios' ? styles.headerIos : styles.headerAndroid}>
         <View style={styles.headerLeft}>
@@ -113,7 +115,7 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
             style={[styles.headerTitle, hideBackButton && styles.headerTitleWithoutBack]}
           >
             <Text numberOfLines={1} ellipsizeMode="tail" style={styles.titleText}>
-              {title}
+              {fromSurvey ? getTranslation(translations, 'quiz') : title}
             </Text>
           </Pressable>
         </View>
@@ -170,12 +172,12 @@ const styles = StyleSheet.create({
     borderBottomColor: '#000000',
   },
   headerAndroid: {
-    paddingTop: 35,
-    height: 90,
+    paddingTop: 10,
+    height: 60,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: BACKGROUND_COLOR,
+    backgroundColor: '#f1f7f6',
     borderBottomWidth: 0.2,
     borderBottomColor: '#000000',
   },

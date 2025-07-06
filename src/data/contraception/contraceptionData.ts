@@ -38,7 +38,7 @@ export type ContraceptionKeys =
   | 'pregnancy_prevention_effectiveness'
   | 'positive_negative_effect'
   | 'how_where_get_it'
-  | 'who_shouldnt_use_it'
+  | 'who_shouldnt_use_it_masc'
   | 'more_information'
   | 'iud_content_1'
   | 'iud_content_2'
@@ -300,7 +300,7 @@ export const contraceptionData: {
                 },
                 {
                   id: 6,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'iud_content_6',
                   isExpandable: true
                 },
@@ -352,7 +352,7 @@ export const contraceptionData: {
                 },
                 {
                   id: 6,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'copper_uid_content_6',
                   isExpandable: true
                 },
@@ -404,7 +404,7 @@ export const contraceptionData: {
                 },
                 {
                   id: 6,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'implant_content_6',
                   isExpandable: true
                 },
@@ -456,7 +456,7 @@ export const contraceptionData: {
                 },
                 {
                   id: 6,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'shot_content_6',
                   isExpandable: true
                 },
@@ -508,7 +508,7 @@ export const contraceptionData: {
                 },
                 {
                   id: 6,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'patch_content_6',
                   isExpandable: true
                 },
@@ -560,7 +560,7 @@ export const contraceptionData: {
                 },
                 {
                   id: 6,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'pill_content_6',
                   isExpandable: true
                 },
@@ -612,7 +612,7 @@ export const contraceptionData: {
                 },
                 {
                   id: 6,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'ring_content_6',
                   isExpandable: true
                 },
@@ -664,7 +664,7 @@ export const contraceptionData: {
                 },
                 {
                   id: 6,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'other_barriers_content_6',
                   isExpandable: true
                 },
@@ -716,7 +716,7 @@ export const contraceptionData: {
                 },
                 {
                   id: 6,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'condom_content_6',
                   isExpandable: true
                 },
@@ -762,7 +762,7 @@ export const contraceptionData: {
                 },
                 {
                   id: 5,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'pull_out_content_5',
                   isExpandable: true
                 },
@@ -814,7 +814,7 @@ export const contraceptionData: {
                 },
                 {
                   id: 6,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'tubes_tied_content_6',
                   isExpandable: true
                 },
@@ -861,7 +861,7 @@ export const contraceptionData: {
                 
                 {
                   id: 5,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'rhythm_content_5',
                   isExpandable: true
                 },
@@ -956,7 +956,7 @@ export const contraceptionData: {
                 },
                 {
                   id: 8,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'learn_ec_content_8',
                   isExpandable: true
                 }

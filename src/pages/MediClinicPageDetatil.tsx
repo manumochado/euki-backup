@@ -13,9 +13,6 @@ const MediClinicPageDetail: FC = () => {
   const route = useRoute<RouteProp<AppRootShema, 'MediClinicPageDetail'>>();
   const { title, text1, text2, text3, text4, source, image1, image2, image3, image4, buttonText } = route.params;
 
-  console.log('route.params', route.params);
-
-  // Función para guardar el bookmark (puedes adaptarla a tu sistema de bookmarks)
   const handleBookmark = () => {
     const bookmarkData = {
       title, // key
@@ -35,8 +32,6 @@ const MediClinicPageDetail: FC = () => {
         buttonText
       }
     };
-    // Aquí deberías llamar a tu función global o contexto para guardar el bookmark
-    // Por ejemplo: saveBookmark(bookmarkData);
     console.log('Bookmark guardado:', bookmarkData);
   };
 

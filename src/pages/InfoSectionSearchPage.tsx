@@ -30,21 +30,20 @@ const InfoSectionSearchPage = () => {
     if (text.trim() === '') {
       setResults([]);
     } else {
-      const filtered = INFO_SECTION_SEARCH_DATA.filter(item => {
-        const title = getTranslation(translations, item.titleKey) || '';
-        const description = getTranslation(translations, item.descriptionKey) || '';
-        const match = title.toLowerCase().includes(text.toLowerCase()) ||
-                      description.toLowerCase().includes(text.toLowerCase());
-        console.log('[SEARCH]', {
-          query: text,
-          titleKey: item.titleKey,
-          title,
-          descriptionKey: item.descriptionKey,
-          description,
-          match
-        });
-        return match;
-      });
+      const filtered = INFO_SECTION_SEARCH_DATA
+        .map(item => {
+          const title = getTranslation(translations, item.titleKey) || '';
+          const description = getTranslation(translations, item.descriptionKey) || '';
+          const inTitle = title.toLowerCase().includes(text.toLowerCase());
+          const inDescription = description.toLowerCase().includes(text.toLowerCase());
+          let score = 0;
+          if (inTitle) score += 2;
+          if (inDescription) score += 1;
+          return score > 0 ? { ...item, score } : null;
+        })
+        .filter((item): item is (SearchDataItem & { score: number }) => item !== null)
+        .sort((a, b) => b.score - a.score)
+        .map(({ score, ...rest }) => rest);
       setResults(filtered);
     }
   };

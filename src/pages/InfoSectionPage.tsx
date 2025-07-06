@@ -379,7 +379,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
           const defaultItems = [
             {
               id: 1,
-              title: translations.info_section_menstruation,
+              title: translations.menstruation,
               imageUrl: require('@/assets/images/menstruacionIcon.png'),
               color: '#FF6347',
               isVisible: true,
@@ -387,7 +387,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             },
             {
               id: 2,
-              title: translations.info_section_abortion,
+              title: translations.abortion,
               imageUrl: require('@/assets/images/abortionIcon.png'),
               color: '#90EE90',
               isVisible: true,
@@ -395,7 +395,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             },
             {
               id: 3,
-              title: translations.info_section_contraceptives,
+              title: translations.contraception,
               imageUrl: require('@/assets/images/contraceptionIcon.png'),
               color: '#4682B4',
               isVisible: true,
@@ -403,7 +403,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             },
             {
               id: 4,
-              title: translations.info_section_stis,
+              title: translations.stis,
               imageUrl: require('@/assets/images/stisIcon.png'),
               color: '#32CD32',
               isVisible: true,
@@ -411,7 +411,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             },
             {
               id: 5,
-              title: translations.info_section_sexuality,
+              title: translations.sexuality,
               imageUrl: require('@/assets/images/sexualityIcon.png'),
               color: '#FFD700',
               isVisible: true,
@@ -419,7 +419,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             },
             {
               id: 6,
-              title: translations.info_section_pregnancy,
+              title: translations.pregnancy_options,
               imageUrl: require('@/assets/images/pregnancyIcon.png'),
               color: '#1E90FF',
               isVisible: true,
@@ -427,7 +427,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             },
             {
               id: 7,
-              title: translations.info_section_miscarriage,
+              title: translations.miscarriage,
               imageUrl: require('@/assets/images/miscarriageIcon.png'),
               color: '#32CD32',
               isVisible: true,
@@ -1773,7 +1773,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
 const styles = StyleSheet.create({
   mainContainer: {
     flex: 1,
-    backgroundColor: '#f3f5f6',
+    backgroundColor: '#f0f6f5',
   },
   appBarIOS: {
     paddingTop: 5,
@@ -1788,16 +1788,16 @@ const styles = StyleSheet.create({
     borderBottomColor: '#000000',
   },
   appBarAndroid: {
-    paddingTop: 35,
-    height: 85,
+    paddingTop: 5,
+    height: 60,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 10,
-    backgroundColor: '#f3f5f6',
+    paddingHorizontal: 10,
+    backgroundColor: '#f1f7f6',
     elevation: 8,
     borderBottomWidth: 0.5,
-    borderBottomColor: '#000000',
+    borderBottomColor: '#f1f7f6',
   },
   logo: {
     width: 80,

@@ -7,11 +7,53 @@ import { Button } from '@/components/ui/Button';
 import { useRoute, RouteProp } from '@react-navigation/native';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import { getImageRequire } from '@/utils/imageMapper';
+import { useNavigation } from '@react-navigation/native';
+import HTMLView from 'react-native-htmlview';
+import { HtmlRenderBySizeFN } from '@/lib/utils/htmlRenderUtils';
 
 const MedinfoPage: FC = () => {
   const { translations } = useContext(LocalizationContext);
   const route = useRoute<RouteProp<AppRootShema, 'Medinfo'>>();
   const { title, text1, text2, text3, text4, text5, text6, text7, source, image1, image2, image3, image4, image5, image6, buttonText } = route.params;
+  const navigation = useNavigation();
+  
+  // Función para renderizar HTML con enlaces personalizada
+  const renderHtmlAsText = (
+    node: any,
+    index: number,
+    siblings: any,
+    parent: any,
+    defaultRenderer: any,
+  ) => {
+    if (node.name === 'p') {
+      return (
+        <Text style={styles.stepText} key={index}>
+          {defaultRenderer(node.children, parent)}
+        </Text>
+      );
+    }
+    if (node.name === 'b') {
+      return (
+        <Text style={[styles.stepText, { fontWeight: 'bold' }]} key={index}>
+          {defaultRenderer(node.children, parent)}
+        </Text>
+      );
+    }
+    if (node.name === 'a') {
+      return (
+        <Text
+          onPress={() => {
+            (navigation as any).navigate('WebViewPage', {
+              url: node.attribs.href,
+            });
+          }}
+          style={[styles.stepText, styles.linkStyle]}
+          key={index}>
+          {defaultRenderer(node.children, parent)}
+        </Text>
+      );
+    }
+  };
 
   console.log('🔍 mediInfoPage', image1);
   return (
@@ -49,9 +91,11 @@ const MedinfoPage: FC = () => {
             {getTranslation(translations, title)}
           </Text>
 
-          <Text style={styles.description}>
-            {getTranslation(translations, text1)}
-          </Text>
+          <HTMLView
+            style={styles.HTMLView}
+            renderNode={renderHtmlAsText}
+            value={`<p>${getTranslation(translations, text1)}</p>`}
+          />
 
             <View style={styles.imageContainer}>
               <Image
@@ -191,6 +235,13 @@ const styles = StyleSheet.create({
     color: '#4A3993',
     fontSize: 16,
     fontWeight: 'bold',
+  },
+  HTMLView: {
+    marginBottom: 16,
+  },
+  linkStyle: {
+    color: '#FF69B4',
+    textDecorationLine: 'none',
   },
 });
 

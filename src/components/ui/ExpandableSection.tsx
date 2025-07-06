@@ -36,6 +36,7 @@ interface ExpandableSectionProps {
   contentKey?: string;
   expandedItemId?: string;
   withoutChanges?: boolean;
+  sectionTitle?: string;
 }
 
 const ExpandableSection = ({ 
@@ -48,12 +49,16 @@ const ExpandableSection = ({
   onExpand,
   titleKey,
   contentKey,
+  sectionTitle
 }: ExpandableSectionProps) => {
   const { translations } = useContext(LocalizationContext);
   const currentLanguage = translations.getLanguage();
   const [currentPage, setCurrentPage] = useState(0);
   const BOOKMARKS_STORAGE_KEY = 'euki-bookmarks';
   const [isBookmarked, setIsBookmarked] = useState(false);
+  const SECTIONS_WITHOUT_BULLETS = 'Observación de la fertilidad';
+  const SUBSECTION_WITH_BULLETS_KEY = 'positive_negative_effect';
+
 
   useEffect(() => {
     if (!bookmarkData?.route) return;
@@ -119,7 +124,6 @@ const ExpandableSection = ({
     }
   ];
 
-
   return (
     <View style={styles.container}>
       <View style={styles.separator} />
@@ -146,7 +150,10 @@ const ExpandableSection = ({
         <View style={styles.expandedContent}>
           <BulletText 
             items={items} 
-            showBullets={title === getTranslation(translations, "positive_negative_effect")}
+            showBullets={
+              title === getTranslation(translations, SUBSECTION_WITH_BULLETS_KEY) && 
+              sectionTitle != SECTIONS_WITHOUT_BULLETS
+            }
           />
           {image && (
             <View style={styles.carouselWrapper}>

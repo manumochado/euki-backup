@@ -31,7 +31,7 @@ const AbortionSectionPage = () => {
   const handleInformationPress = () => {
     navigation.navigate('SectionDetail', {
       headerTitle: 'knowledge_base_title',
-      backTitle: 'info_section_abortion',
+      backTitle: 'abortion',
       mainImage: '@/assets/images/abortion_sec_1.png',
       description: 'knowledge_base_content',
       items: [
@@ -143,7 +143,7 @@ const AbortionSectionPage = () => {
           route: 'ScreenInfo',
           routeParams: {
             headerTitle: 'getting_care_clinic_title',
-            backTitle: 'info_section_abortion',
+            backTitle: 'abortion',
             mainImage: '@/assets/images/abortion_sec_1.png',
             items: [
               {
@@ -911,11 +911,11 @@ const AbortionSectionPage = () => {
       <HeaderWithBookmark 
         title={getTranslation(translations, 'back_button')}
         bookmarkData={{
-          title: 'info_section_abortion',
+          title: 'abortion',
           description: '',
           route: 'AbortionSection',
           params: {
-            headerTitle: 'info_section_abortion',
+            headerTitle: 'abortion',
             mainImage: '@/assets/images/abortion_sec_1.png',
             description: ''
           }
@@ -924,7 +924,7 @@ const AbortionSectionPage = () => {
 
       <View style={styles.content}>
         <View style={styles.titleContainer}>
-          <Text style={styles.title}>{getTranslation(translations, 'info_section_abortion')}</Text>
+          <Text style={styles.title}>{getTranslation(translations, 'abortion')}</Text>
         </View>
 
         <Pressable style={styles.card} onPress={handleFindCarePress}>

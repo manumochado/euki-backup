@@ -48,6 +48,7 @@ interface MenstruationLayoutProps {
   scrollViewRef?: React.RefObject<ScrollView>;
   bookmarkData?: BookmarkData;
   customBookmarkParams?: BookmarkParams;
+  fromSurvey?: boolean;
 }
 
 const MenstruationLayout = ({ 
@@ -60,6 +61,7 @@ const MenstruationLayout = ({
   descriptionStyle,
   scrollViewRef,
   bookmarkData,
+  fromSurvey
 }: MenstruationLayoutProps) => {
   const { translations } = useContext(LocalizationContext);
   const currentLanguage = translations.getLanguage();
@@ -109,6 +111,7 @@ const MenstruationLayout = ({
       <HeaderWithBookmark
         title={title}
         bookmarkData={bookmarkData}
+        fromSurvey={fromSurvey}
       />
 
       <ScrollView 

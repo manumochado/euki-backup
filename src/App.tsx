@@ -141,16 +141,12 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
     loadInitialData();
   }, [getByKey, saveWithKey]);
 
-  useEffect(() => {
-    console.log('isOnSpecificScreen--->', navigationRef.getCurrentRoute()?.name);
-  }, [navigationRef]);
-
   const getStatusBarStyle = useCallback(() => {
     if (Platform.OS === 'ios') {
-      return isDarkMode ? 'light-content' : 'dark-content';
+      return isDarkMode ? 'dark-content' : 'light-content';
     }
     if (Platform.OS === 'android') {
-      return 'dark-content';
+      return 'light-content';
     }
     return 'light-content';
   }, [isDarkMode]);
@@ -158,8 +154,9 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
   const getStatusBarBackgroundColor = useCallback(() => {
     if (Platform.OS === 'ios') {
       return Colors.white;
+    }else{
+      return 'black';
     }
-    return 'transparent';
   }, [currentScreen]);
 
   useEffect(() => {

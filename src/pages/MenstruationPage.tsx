@@ -137,7 +137,7 @@ const MenstruationPage: React.FC = () => {
         navigation.navigate('ScreenInfo', {
           headerTitle: 'resources',
           backTitle: 'menstruation',
-          mainImage: require('@/assets/images/menstruacionIcon.png'),
+          mainImage: '@/assets/images/menstruacionIcon.png',
           description: 'menstruation_resources_content',
           links: [
             {

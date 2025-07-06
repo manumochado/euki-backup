@@ -2841,11 +2841,11 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "105",
-    "titleKey": "info_section_abortion",
+    "titleKey": "abortion",
     "descriptionKey": "",
     "route": "AbortionSection",
     "params": {
-      "headerTitle": "info_section_abortion",
+      "headerTitle": "abortion",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": ""
     },
@@ -2853,12 +2853,12 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "106",
-    "titleKey": "info_section_abortion",
+    "titleKey": "abortion",
     "descriptionKey": "knowledge_base_content",
     "route": "SectionDetail",
     "params": {
       "headerTitle": "knowledge_base_title",
-      "backTitle": "info_section_abortion",
+      "backTitle": "abortion",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "knowledge_base_content",
       "items": [
@@ -2965,7 +2965,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "getting_care_clinic_title",
-            "backTitle": "info_section_abortion",
+            "backTitle": "abortion",
             "mainImage": "@/assets/images/abortion_sec_1.png",
             "items": [
               {
@@ -4869,7 +4869,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "getting_care_clinic_title",
-      "backTitle": "info_section_abortion",
+      "backTitle": "abortion",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "links": [
         {
@@ -4938,7 +4938,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "getting_care_clinic_title",
-      "backTitle": "info_section_abortion",
+      "backTitle": "abortion",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "links": [
         {
@@ -5008,7 +5008,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "getting_care_clinic_title",
-      "backTitle": "info_section_abortion",
+      "backTitle": "abortion",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "links": [
         {
@@ -5078,7 +5078,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "getting_care_clinic_title",
-      "backTitle": "info_section_abortion",
+      "backTitle": "abortion",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "links": [
         {
@@ -5148,7 +5148,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "getting_care_clinic_title",
-      "backTitle": "info_section_abortion",
+      "backTitle": "abortion",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "links": [
         {
@@ -5218,7 +5218,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "getting_care_clinic_title",
-      "backTitle": "info_section_abortion",
+      "backTitle": "abortion",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "links": [
         {

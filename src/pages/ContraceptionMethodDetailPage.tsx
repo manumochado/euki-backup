@@ -8,11 +8,10 @@ import { getTranslation } from '@/utils/translations';
 
 const ContraceptionMethodDetailPage = () => {
   const route = useRoute();
-  const routeParams = route.params as { methodId: number; fromBookmark?: boolean; expandedItemId?: string };
+  const routeParams = route.params as { methodId: number; fromBookmark?: boolean; expandedItemId?: string; fromQuiz?: boolean };
   const methodId = routeParams.methodId;
   const { translations } = useContext(LocalizationContext);
   
-  // Buscar el método en todas las secciones
   let method;
   for (const section of contraceptionData.sections) {
     if (section.details?.products) {
@@ -24,13 +23,11 @@ const ContraceptionMethodDetailPage = () => {
   if (!method) return null;
 
 
-  // Si el método tiene subsecciones, usar ExpandableSectionsLayout
   if (method.details?.subSections) {
 
-    console.log('route.params', route.params)
     return (
       <ExpandableSectionsLayout
-        title={getTranslation(translations, 'information')}
+        title={routeParams.fromQuiz ? getTranslation(translations, 'information') : getTranslation(translations, 'quiz')}
         sectionTitle={getTranslation(translations, method.title)}
         mainImage={method.image}
         source={getTranslation(translations, 'source_format') + getTranslation(translations, method.details?.source || '')}
@@ -59,7 +56,6 @@ const ContraceptionMethodDetailPage = () => {
     );
   }
 
-  console.log('method----->', method)
   return (
     <ContraceptionLayout
       title={getTranslation(translations, 'information')}
