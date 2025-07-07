@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { useRoute, RouteProp } from '@react-navigation/native';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import { getImageRequire } from '@/utils/imageMapper';
+import { HtmlRender } from '@/components/ui/HtmlReader';
 
 const MedinfoDetail: FC = () => {
   const { translations } = useContext(LocalizationContext);
@@ -75,9 +76,9 @@ const MedinfoDetail: FC = () => {
             {getTranslation(translations, title)}
           </Text>
 
-          <Text style={styles.description}>
-            {getTranslation(translations, text1)}
-          </Text>
+          <HtmlRender
+            htmlText={getTranslation(translations, text1)}
+          />
 
             <View style={styles.imageContainer}>
               <Image
@@ -86,9 +87,9 @@ const MedinfoDetail: FC = () => {
                 resizeMode="contain"
               />
             </View>
-            <Text style={styles.stepText}>
-              {getTranslation(translations, text2)}
-            </Text>
+            <HtmlRender
+              htmlText={getTranslation(translations, text2)}
+            />
 
             <View style={styles.imageContainer}>
               <Image
@@ -97,9 +98,9 @@ const MedinfoDetail: FC = () => {
                 resizeMode="contain"
               />
             </View>
-            <Text style={styles.stepText}>
-              {getTranslation(translations, text3)}
-            </Text>
+            <HtmlRender
+              htmlText={getTranslation(translations, text3)}
+            />
 
             <View style={styles.imageContainer}>
               <Image
@@ -108,9 +109,9 @@ const MedinfoDetail: FC = () => {
                 resizeMode="contain"
               />
             </View>
-            <Text style={styles.stepText}>
-              {getTranslation(translations, text4)}
-            </Text>
+            <HtmlRender
+              htmlText={getTranslation(translations, text4)}
+            />
 
             <View style={styles.imageContainer}>
               <Image
@@ -119,9 +120,9 @@ const MedinfoDetail: FC = () => {
                 resizeMode="contain"
               />
             </View>
-            <Text style={styles.stepText}>
-              {getTranslation(translations, text5)}
-            </Text>
+            <HtmlRender
+              htmlText={getTranslation(translations, text5)}
+            />
 
             <View style={styles.imageContainer}>
               <Image
@@ -130,9 +131,9 @@ const MedinfoDetail: FC = () => {
                 resizeMode="contain"
               />
             </View>
-            <Text style={styles.stepText}>
-              {getTranslation(translations, text6)}
-            </Text>
+            <HtmlRender
+              htmlText={getTranslation(translations, text6)}
+            />
 
           
           <Text style={styles.source}>{source}</Text>
@@ -152,7 +153,7 @@ const MedinfoDetail: FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#f3f6f6',
   },
   scrollView: {
     flex: 1,
@@ -162,6 +163,7 @@ const styles = StyleSheet.create({
     paddingTop: 16,
   },
   title: {
+    fontFamily: 'SFProText-Medium',
     fontSize: 20,
     fontWeight: 'bold',
     color: '#000000',

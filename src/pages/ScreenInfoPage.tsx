@@ -9,6 +9,7 @@ import { HeaderWithBookmark } from '../components/ui/HeaderWithBookmark';
 import ExpandableItemList from '../components/ui/ExpandableItemList';
 import NavigableItemList from '../components/ui/NavigableItemList';
 import { getImageRequire } from '@/utils/imageMapper';
+import { HtmlRender } from '@/components/ui/HtmlReader';
 
 const BACKGROUND_COLOR = '#ffffff';
 
@@ -350,7 +351,6 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
     return image;
   };
 
-
   return (
     <View style={styles.container}>
       <HeaderWithBookmark 
@@ -396,10 +396,10 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
           )}
 
           {description && (
-            <View style={styles.description}>
-              
-              {formatTextWithBullets(getTranslation(translations, description))}
-            </View>
+            <HtmlRender
+              style={styles.description}
+              htmlText={getTranslation(translations, description)}
+            />
           )}
 
           {source && (
@@ -535,20 +535,19 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 20,
-    fontFamily: 'SF Pro Text',
-    fontWeight: '600',
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '400',
     color: '#000000',
-    marginBottom: 16,
+    marginBottom: 20,
     marginLeft: 0,
   },
   mainImage: {
-    width: 240,
-    height: 200,
+    width: 250,
+    height: 250,
     resizeMode: 'contain'
   },
   imageContainer: {
     alignItems: 'center',
-    marginBottom: 28,
   },
   sourceText: {
     fontFamily: 'SF Pro Text',
@@ -564,12 +563,6 @@ const styles = StyleSheet.create({
   description: {
     marginBottom: 24,
     marginHorizontal: 0,
-    fontFamily: 'SF Pro Text',
-    fontWeight: '400',
-    fontSize: 16,
-    lineHeight: 24,
-    letterSpacing: 0,
-    color: '#000000',
   },
   bulletItem: {
     flexDirection: 'row',

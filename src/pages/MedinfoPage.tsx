@@ -10,52 +10,14 @@ import { getImageRequire } from '@/utils/imageMapper';
 import { useNavigation } from '@react-navigation/native';
 import HTMLView from 'react-native-htmlview';
 import { HtmlRenderBySizeFN } from '@/lib/utils/htmlRenderUtils';
+import { HtmlRender } from '@/components/ui/HtmlReader';
 
 const MedinfoPage: FC = () => {
   const { translations } = useContext(LocalizationContext);
   const route = useRoute<RouteProp<AppRootShema, 'Medinfo'>>();
   const { title, text1, text2, text3, text4, text5, text6, text7, source, image1, image2, image3, image4, image5, image6, buttonText } = route.params;
   const navigation = useNavigation();
-  
-  // Función para renderizar HTML con enlaces personalizada
-  const renderHtmlAsText = (
-    node: any,
-    index: number,
-    siblings: any,
-    parent: any,
-    defaultRenderer: any,
-  ) => {
-    if (node.name === 'p') {
-      return (
-        <Text style={styles.stepText} key={index}>
-          {defaultRenderer(node.children, parent)}
-        </Text>
-      );
-    }
-    if (node.name === 'b') {
-      return (
-        <Text style={[styles.stepText, { fontWeight: 'bold' }]} key={index}>
-          {defaultRenderer(node.children, parent)}
-        </Text>
-      );
-    }
-    if (node.name === 'a') {
-      return (
-        <Text
-          onPress={() => {
-            (navigation as any).navigate('WebViewPage', {
-              url: node.attribs.href,
-            });
-          }}
-          style={[styles.stepText, styles.linkStyle]}
-          key={index}>
-          {defaultRenderer(node.children, parent)}
-        </Text>
-      );
-    }
-  };
 
-  console.log('🔍 mediInfoPage', image1);
   return (
     <View style={styles.container}>
       <HeaderWithBookmark
@@ -91,11 +53,11 @@ const MedinfoPage: FC = () => {
             {getTranslation(translations, title)}
           </Text>
 
-          <HTMLView
-            style={styles.HTMLView}
-            renderNode={renderHtmlAsText}
-            value={`<p>${getTranslation(translations, text1)}</p>`}
+          <HtmlRender
+            htmlText={getTranslation(translations, text1)}
           />
+
+          
 
             <View style={styles.imageContainer}>
               <Image
@@ -104,9 +66,9 @@ const MedinfoPage: FC = () => {
                 resizeMode="contain"
               />
             </View>
-            <Text style={styles.stepText}>
-              {getTranslation(translations, text2)}
-            </Text>
+            <HtmlRender
+              htmlText={getTranslation(translations, text2)}
+            />
 
             <View style={styles.imageContainer}>
               <Image
@@ -115,9 +77,9 @@ const MedinfoPage: FC = () => {
                 resizeMode="contain"
               />
             </View>
-            <Text style={styles.stepText}>
-              {getTranslation(translations, text3)}
-            </Text>
+              <Text style={styles.stepText}>
+                {getTranslation(translations, text3)}
+              </Text>
 
             <View style={styles.imageContainer}>
               <Image
@@ -126,9 +88,9 @@ const MedinfoPage: FC = () => {
                 resizeMode="contain"
               />
             </View>
-            <Text style={styles.stepText}>
-              {getTranslation(translations, text4)}
-            </Text>
+              <Text style={styles.stepText}>
+                {getTranslation(translations, text4)}
+              </Text>
 
             <View style={styles.imageContainer}>
               <Image
@@ -137,9 +99,9 @@ const MedinfoPage: FC = () => {
                 resizeMode="contain"
               />
             </View>
-            <Text style={styles.stepText}>
-              {getTranslation(translations, text5)}
-            </Text>
+            <HtmlRender
+              htmlText={getTranslation(translations, text5)}
+            />
 
             <View style={styles.imageContainer}>
               <Image
@@ -148,9 +110,9 @@ const MedinfoPage: FC = () => {
                 resizeMode="contain"
               />
             </View>
-            <Text style={styles.stepText}>
-              {getTranslation(translations, text6)}
-            </Text>
+            <HtmlRender
+              htmlText={getTranslation(translations, text6)}
+            />
 
             <View style={styles.imageContainer}>
               <Image
@@ -159,9 +121,9 @@ const MedinfoPage: FC = () => {
                 resizeMode="contain"
               />
             </View>
-            <Text style={styles.stepText}>
-              {getTranslation(translations, text7)}
-            </Text>
+            <HtmlRender
+              htmlText={getTranslation(translations, text7)}
+            />
           
           <Text style={styles.source}>{source}</Text>
 
@@ -180,7 +142,7 @@ const MedinfoPage: FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#f3f6f6',
   },
   scrollView: {
     flex: 1,
@@ -190,6 +152,7 @@ const styles = StyleSheet.create({
     paddingTop: 16,
   },
   title: {
+    fontFamily: 'SFProText-Medium',
     fontSize: 20,
     fontWeight: 'bold',
     color: '#000000',

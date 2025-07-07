@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { useRoute, RouteProp } from '@react-navigation/native';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import { getImageRequire } from '@/utils/imageMapper';
+import { HtmlRender } from '@/components/ui/HtmlReader';
 
 const MediClinicPage: FC = () => {
   const { translations } = useContext(LocalizationContext);
@@ -74,9 +75,9 @@ const MediClinicPage: FC = () => {
               resizeMode="contain"
             />
           </View>
-          <Text style={styles.stepText}>
-            {getTranslation(translations, text1)}
-          </Text>
+          <HtmlRender
+            htmlText={getTranslation(translations, text1)}
+          />
           <View style={styles.imageContainer}>
             <Image
               source={getImageRequire(image2)}
@@ -84,9 +85,9 @@ const MediClinicPage: FC = () => {
               resizeMode="contain"
             />
           </View>
-          <Text style={styles.stepText}>
-            {getTranslation(translations, text2)}
-          </Text>
+          <HtmlRender
+            htmlText={getTranslation(translations, text2)}
+          />
           <View style={styles.imageContainer}>
             <Image
               source={getImageRequire(image3)}
@@ -94,9 +95,9 @@ const MediClinicPage: FC = () => {
               resizeMode="contain"
             />
           </View>
-          <Text style={styles.stepText}>
-            {getTranslation(translations, text3)}
-          </Text>
+          <HtmlRender
+            htmlText={getTranslation(translations, text3)}
+          />
           <View style={styles.imageContainer}>
             <Image
               source={getImageRequire(image4)}
@@ -104,9 +105,9 @@ const MediClinicPage: FC = () => {
               resizeMode="contain"
             />
           </View>
-          <Text style={styles.description}>
-            {getTranslation(translations, text4)}
-          </Text>
+          <HtmlRender
+            htmlText={getTranslation(translations, text4)}
+          />
           <Text style={styles.source}>{source}</Text>
           {/* <Button
             style={styles.button}
@@ -122,7 +123,7 @@ const MediClinicPage: FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#f3f6f6',
   },
   scrollView: {
     flex: 1,
@@ -132,6 +133,7 @@ const styles = StyleSheet.create({
     paddingTop: 16,
   },
   title: {
+    fontFamily: 'SFProText-Medium',
     fontSize: 20,
     fontWeight: 'bold',
     color: '#000000',

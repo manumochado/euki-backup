@@ -214,9 +214,7 @@ const MenstruationPage: React.FC = () => {
           <Text style={styles.introText}>
             {getTranslation(translations, menstruationData.introduction.text)}
           </Text>
-          <Text style={styles.subheader}>
-            {getTranslation(translations, menstruationData.subheader)}
-          </Text>
+         
 
           <View style={styles.sectionsContainer}>
             {menstruationData.sections.map((section) => (
@@ -295,35 +293,37 @@ const styles = StyleSheet.create({
     backgroundColor: BACKGROUND_COLOR,
   },
   contentContainer: {
-    backgroundColor: '#f1f7f6',
+    backgroundColor: '#f3f6f6',
     padding: 16,
   },
   title: {
     fontSize: 20,
-    fontFamily: 'SF Pro',
-    fontWeight: 'bold',
-    lineHeight: 20,
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '400',
+    lineHeight: 30,
     color: '#000000',
   },
   headerImage: {
-    width: 200,
+    width: 166,
     height: 200,
     resizeMode: 'contain',
-    marginTop: 25,
-    marginBottom: 16,
+    marginTop: 20,
+    marginBottom: 20,
   },
   introText: {
     fontSize: 16,
-    fontFamily: 'SF Pro',
+    fontFamily: 'SFProText-Regular',
     lineHeight: 24,
-    color: '#333',
+    fontWeight: '400',
+    color: '#000',
     marginBottom: 16,
   },
   subheader: {
-    fontSize: 15,
-    fontFamily: 'System',
-    lineHeight: 20,
-    color: '#333',
+    fontSize: 16,
+    fontFamily: 'SFProText-Regular',
+    lineHeight: 24,
+    fontWeight: '400',
+    color: '#000',
     marginBottom: 24,
   },
   sectionsContainer: {
@@ -345,15 +345,14 @@ const styles = StyleSheet.create({
     borderBottomColor: '#000000',
   },
   sectionTitle: {
-    fontFamily: 'SF Pro',
+    fontFamily: 'SFProText-Regular',
     fontWeight: '500',
     fontSize: 16,
     lineHeight: 24,
-    color: '#45359D',
+    color: '#45369d',
   },
   imageContainer: {
     alignItems: 'center',
-    marginBottom: 12,
   },
 });
 

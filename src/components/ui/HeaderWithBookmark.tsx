@@ -144,7 +144,7 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
               >
                 <Icon 
                   path={isBookmarked  ? IconPaths.bookmarkFilled : IconPaths.bookmark}
-                  size={28}
+                  size={24}
                   color={isBookmarked  ? '#614FC2' : '#CCCCCC'}
                   fill={isBookmarked  ? '#614FC2' : 'none'}
                   strokeWidth={isBookmarked  ? 0 : 2}
@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#f1f7f6',
+    backgroundColor: '#f3f6f6',
     borderBottomWidth: 1,
     borderBottomColor: '#000000',
     paddingBottom: 10,
@@ -174,7 +174,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#f1f7f6',
+    backgroundColor: '#f3f6f6',
     borderBottomWidth: 0.2,
     borderBottomColor: '#000000',
     paddingTop: Platform.OS === 'android' ? 10 : 0,
