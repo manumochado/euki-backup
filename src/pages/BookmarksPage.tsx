@@ -63,7 +63,7 @@ export const BookmarksPage = () => {
   return (
     <View style={styles.container}>
       <HeaderWithBookmark 
-        title={getTranslation(translations, "bookmarks")}
+        title={getTranslation(translations, "information")}
         hideBackButton={false}
         hideBookmarkButton={true}
         bookmarkData={{
@@ -79,15 +79,23 @@ export const BookmarksPage = () => {
       
       <ScrollView style={styles.scrollView}>
         <View style={styles.content}>
+          <Text style={styles.headerTitle}>
+            {getTranslation(translations, 'bookmarks')}
+          </Text>
           <Image 
             source={require('@/assets/images/icon_bookmark.png')} 
             style={styles.headerImage}
           />
           
           {Object.entries(bookmarks).length === 0 ? (
-            <Text style={styles.emptyText}>
-              {/* {getTranslation(translations, 'no_saved_bookmarks')} */}
-            </Text>
+              <>
+              <Text style={styles.emptyText}>
+                {getTranslation(translations, 'bookmarks_empty_title')}
+              </Text>
+              <Text style={styles.emptyContentText}>
+                {getTranslation(translations, 'bookmarks_empty_content')}
+              </Text>
+              </>
           ) : (
             Object.entries(bookmarks).map(([key, bookmark], index, array) => (
               <Pressable
@@ -119,6 +127,13 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F3F6F6',
   },
+  headerTitle: {
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '400',
+    lineHeight: 24,
+    marginLeft: 16,
+    marginTop: 5,
+  },
   scrollView: {
     flex: 1,
   },
@@ -126,19 +141,32 @@ const styles = StyleSheet.create({
     padding: 0,
   },
   headerImage: {
-    width: '100%',
+    width: 166,
     height: 200,
     resizeMode: 'contain',
-    marginTop: 32,
+    marginTop: 24,
     marginBottom: 24,
-    paddingHorizontal: 16,
+    alignSelf: 'center',
   },
   emptyText: {
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '500',
+    lineHeight: 24,
     textAlign: 'center',
     fontSize: 16,
-    color: '#666666',
-    marginTop: 24,
+    color: '#000000',
+    marginTop: 70,
     paddingHorizontal: 16,
+  },
+  emptyContentText: {
+    fontFamily: 'SFProText-Regular',
+    fontSize: 14,
+    fontWeight: '400',
+    lineHeight: 24,
+    textAlign: 'center',
+    color: '#000000',
+    paddingHorizontal: 16,
+    marginTop: 5,
   },
   bookmarkCard: {
     backgroundColor: '#FFFFFF',

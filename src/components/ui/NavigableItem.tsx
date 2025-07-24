@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 16,
-    minHeight: 72,
+    minHeight: 80,
     borderBottomWidth: 0.4,
     borderBottomColor: '#000000',
     borderTopWidth: 0.4,
@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   itemTitle: {
-    fontFamily: 'SF Pro',
+    fontFamily: 'SFProText-Medium',
     fontWeight: '500',
     fontSize: 16,
     lineHeight: 24,

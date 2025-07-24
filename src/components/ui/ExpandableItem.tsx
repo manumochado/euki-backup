@@ -9,6 +9,7 @@ import Colors from '@/lib/constants/Colors';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { isBookmarkInStorage, toggleBookmarkInStorage } from '@/utils/bookmarksHelpers';
+import { HtmlRender } from './HtmlReader';
 
 interface ExpandableItemProps {
   title: string;
@@ -155,7 +156,9 @@ const ExpandableItem = ({
             }
           ]}
         >
-          {formatContent(getTranslatedContent())}
+          <HtmlRender
+            htmlText={getTranslatedContent() as string}
+          />
         </Animated.View>
       )}
     </View>
@@ -185,7 +188,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   itemTitle: {
-    fontFamily: 'SF Pro',
+    fontFamily: 'SFProText-Medium',
     fontWeight: '500',
     fontSize: 16,
     lineHeight: 24,

@@ -101,6 +101,11 @@ const MenstruationLayout = ({
     return mainImage;
   };
 
+  const escapeSymbols = (text: string) => {
+    return text.replace('%@', '');
+  }
+  
+
 
   return (
     <View style={styles.container}>
@@ -128,7 +133,7 @@ const MenstruationLayout = ({
 
           {source && (
             <Text style={styles.source}>
-              {currentLanguage === 'en' ? 'Source: ' : 'Fuente: '}{source}
+              {escapeSymbols(source)}
             </Text>
           )}
           
@@ -175,9 +180,12 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   source: {
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '400',
+    lineHeight: 24,
     paddingHorizontal: 16,
-    fontSize: 14,
-    color: '#666',
+    fontSize: 16,
+    color: '#000',
     marginBottom: 16,
   },
   description: {

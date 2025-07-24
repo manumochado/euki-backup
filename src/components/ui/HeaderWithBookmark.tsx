@@ -144,7 +144,8 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
               >
                 <Icon 
                   path={isBookmarked  ? IconPaths.bookmarkFilled : IconPaths.bookmark}
-                  size={24}
+                  width={28}
+                  height={24}
                   color={isBookmarked  ? '#614FC2' : '#CCCCCC'}
                   fill={isBookmarked  ? '#614FC2' : 'none'}
                   strokeWidth={isBookmarked  ? 0 : 2}

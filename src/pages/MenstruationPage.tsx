@@ -20,7 +20,7 @@ import { LocalizationContext } from '@/components/ui/Translations';
 import { getTranslation } from '@/utils/translations';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
 
-const BACKGROUND_COLOR = '#ffffff';
+const BACKGROUND_COLOR = '#f3f6f6';
 
 interface BookmarkParams {
   headerTitle?: string;
@@ -217,13 +217,17 @@ const MenstruationPage: React.FC = () => {
          
 
           <View style={styles.sectionsContainer}>
-            {menstruationData.sections.map((section) => (
+            {menstruationData.sections.map((section, index) => (
               <Pressable
                 key={section.id}
-                style={styles.sectionButton}
+                style={[
+                  styles.sectionButton,
+                  index === 0 && styles.firstSectionButton,
+                  index === menstruationData.sections.length - 1 && styles.lastSectionButton
+                ]}
                 onPress={() => handleSectionPress(section.id)}
               >
-                <Text style={styles.sectionTitle}>
+                <Text style={styles.sectionTitle} numberOfLines={3}>
                   {getTranslation(translations, section.title)}
                 </Text>
                 <Icon 
@@ -245,27 +249,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: BACKGROUND_COLOR,
   },
-  headerAndroid: {
-    paddingTop: 35,
-    height: 80,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    backgroundColor: BACKGROUND_COLOR,
-    borderBottomWidth: 1.5,
-    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
-  },
-  headerIos: {
-    height: 50,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    backgroundColor: BACKGROUND_COLOR,
-    borderBottomWidth: 1.5,
-    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
-  },
+  
   headerLeft: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -297,10 +281,10 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   title: {
-    fontSize: 20,
-    fontFamily: 'SFProText-Regular',
-    fontWeight: '400',
-    lineHeight: 30,
+    fontSize: 16,
+    fontFamily: 'SFProText-Medium',
+    fontWeight: '500',
+    lineHeight: 24,
     color: '#000000',
   },
   headerImage: {
@@ -331,18 +315,26 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     overflow: 'hidden',
     marginHorizontal: -25,
-    borderTopWidth: 0.4,
-    borderTopColor: '#000000',
+    borderBottomWidth: 0.4,
+    borderBottomColor: '#000000',
   },
   sectionButton: {
+    height: 80,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: 24,
+    paddingVertical: 16,
     paddingHorizontal: 24,
     backgroundColor: 'white',
     borderBottomWidth: 0.4,
     borderBottomColor: '#000000',
+  },
+  firstSectionButton: {
+    borderTopWidth: 0.4,
+    borderTopColor: '#000000',
+  },
+  lastSectionButton: {
+    borderBottomWidth: 0,
   },
   sectionTitle: {
     fontFamily: 'SFProText-Regular',
@@ -350,6 +342,9 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 24,
     color: '#45369d',
+    flex: 1,
+    marginRight: 16,
+    textAlignVertical: 'center',
   },
   imageContainer: {
     alignItems: 'center',

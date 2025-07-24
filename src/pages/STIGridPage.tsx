@@ -405,10 +405,12 @@ const STIGridPage: React.FC<Props> = ({ navigation }) => {
           <Text style={styles.title}>
             {getTranslation(translations, 'sti_information')}
           </Text>
+          <View style={styles.imageContainer}>
           <Image 
             source={require('@/assets/images/stisIcon.png')}
             style={styles.mainImage}
           />
+          </View>
           <View style={styles.grid}>
             {stiList.map((sti) => (
               <Pressable
@@ -500,9 +502,12 @@ const styles = StyleSheet.create({
     color: '#000000', 
     marginBottom: 16,
   },
+  imageContainer: {
+    alignItems: 'center',
+  },
   mainImage: {
-    width: '100%',
-    height: 180,
+    width: 166,
+    height: 200,
     resizeMode: 'contain',
     marginBottom: 24,
   },

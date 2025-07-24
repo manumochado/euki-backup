@@ -21,6 +21,7 @@ import { getTranslation } from '@/utils/translations';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
 import { useRoute } from '@react-navigation/native';
 import { getImageRequire } from '@/utils/imageMapper';
+import { HtmlRender } from '@/components/ui/HtmlReader';
 
 interface SubSection {
   id: number;
@@ -280,13 +281,15 @@ const ContraceptionPage: React.FC = () => {
             />
           </View>
 
-          <Text style={styles.introText}>
-            {getTranslation(translations, contraceptionData.introduction.text)}
-          </Text>
+          <HtmlRender
+            style={styles.introText}
+            htmlText={getTranslation(translations, contraceptionData.introduction.text)}
+          />
           {contraceptionData.subheader && (
-            <Text style={styles.subheader}>
-              {getTranslation(translations, contraceptionData.subheader)}
-            </Text>
+            <HtmlRender
+              style={styles.subheader}
+              htmlText={getTranslation(translations, contraceptionData.subheader)}
+            />
           )}
 
           <View style={styles.sectionsContainer}>
@@ -316,7 +319,7 @@ const ContraceptionPage: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: BACKGROUND_COLOR,
+    backgroundColor: '#f3f6f6',
   },
   headerAndroid: {
     paddingTop: 35,
@@ -366,17 +369,18 @@ const styles = StyleSheet.create({
     backgroundColor: BACKGROUND_COLOR,
   },
   contentContainer: {
+    backgroundColor: '#f3f6f6',
     padding: 16,
   },
   title: {
     fontSize: 20,
-    fontFamily: 'SF Pro',
-    fontWeight: 'bold',
-    lineHeight: 20,
-    color: '#000000'
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '400',
+    lineHeight: 30,
+    color: '#000000',
   },
   headerImage: {
-    width: 200,
+    width: 166,
     height: 200,
     resizeMode: 'contain',
     marginTop: 25,
@@ -405,6 +409,7 @@ const styles = StyleSheet.create({
     borderTopColor: '#000000',
   },
   sectionButton: {
+    height: 80,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -415,11 +420,11 @@ const styles = StyleSheet.create({
     borderBottomColor: '#000000',
   },
   sectionTitle: {
-    fontFamily: 'SF Pro',
+    fontFamily: 'SFProText-Regular',
     fontWeight: '500',
     fontSize: 16,
     lineHeight: 24,
-    color: '#45359D',
+    color: '#45369d',
   },
   imageContainer: {
     alignItems: 'center',

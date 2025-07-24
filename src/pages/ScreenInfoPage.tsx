@@ -390,23 +390,26 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
             <View style={styles.imageContainer}>
               <Image 
                 source={getImageRequire(getImagePath(routeParams?.fromBookmark ? routeParams?.mainImage : mainImage))}
-                style={styles.mainImage} 
+                style={
+                  getImagePath(routeParams?.fromBookmark ? routeParams?.mainImage : mainImage)?.includes('abortion_sec_1') 
+                    ? styles.mainImageTwo 
+                    : styles.mainImage
+                } 
               />
             </View>
           )}
 
           {description && (
             <HtmlRender
-              style={styles.description}
               htmlText={getTranslation(translations, description)}
             />
           )}
 
-          {source && (
+          {/* {source && (
             <Text style={styles.sourceText}>
               {currentLanguage === 'en' ? 'Source' : 'Fuente'}: {source}
             </Text>
-          )}
+          )} */}
 
           {cards && (
             <View style={styles.cardsContainer}>
@@ -542,12 +545,19 @@ const styles = StyleSheet.create({
     marginLeft: 0,
   },
   mainImage: {
-    width: 250,
-    height: 250,
-    resizeMode: 'contain'
+    width: 166,
+    height: 200,
+    resizeMode: 'contain',
+  },
+
+  mainImageTwo: {
+    width: 240,
+    height: 200,
+    resizeMode: 'contain',
   },
   imageContainer: {
     alignItems: 'center',
+    marginBottom: 24,
   },
   sourceText: {
     fontFamily: 'SF Pro Text',

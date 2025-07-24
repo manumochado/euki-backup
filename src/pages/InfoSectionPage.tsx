@@ -1679,7 +1679,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             style={styles.favoritesContainer}
             onPress={handleFavoritesPress}
           >
-            <BookmarkIcon width={34} height={34} color="#4A3880" />
+            <BookmarkIcon width={28} height={24} color="#614FC2" />
             <Text style={styles.favoritesText}>{translations.bookmarks}</Text>
           </Pressable>
           <View style={styles.buttonContainer}>
@@ -1789,7 +1789,7 @@ const styles = StyleSheet.create({
   },
   appBarAndroid: {
     paddingTop: 5,
-    height: 60,
+    height: 50,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -1859,8 +1859,11 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   favoritesText: {
+    fontFamily: 'SFProText-Medium',
+    fontWeight: '500',
+    lineHeight: 20,
     fontSize: 16,
-    color: '#4B0082',
+    color: '45359D',
   },
   buttonContainer: {
     width: '100%',

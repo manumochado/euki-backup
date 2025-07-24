@@ -13,6 +13,7 @@ import ExpandableItemList from '@/components/ui/ExpandableItemList';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
 import { getImageRequire } from '@/utils/imageMapper';
+import { HtmlRender } from '@/components/ui/HtmlReader';
 
 const BACKGROUND_COLOR = '#ffffff';
 
@@ -150,16 +151,19 @@ const SectionDetailPage = () => {
             <View style={styles.imageContainer}>
               <Image 
                 source={getImageRequire(getImagePath(data.mainImage))}
-                style={styles.mainImage}
+                style={getImagePath(data.mainImage)?.includes('abortion_sec_1') 
+                  ? styles.mainImageTwo 
+                  : styles.mainImage
+                } 
               />
             </View>
           )}
           
           {data.description && (
             <View style={styles.description}>
-              <Text style={styles.descriptionText}>
-                {getTranslation(translations, data.description)}
-              </Text>
+              <HtmlRender
+                htmlText={getTranslation(translations, data.description)}
+              />
             </View>
           )}
 
@@ -209,7 +213,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 17,
     fontFamily: 'System',
-    color: '#000000',
+    color: '#000',
     flex: 1,
   },
   backButton: {
@@ -222,18 +226,21 @@ const styles = StyleSheet.create({
     padding: 16
   },
   title: {
-    fontFamily: 'SF Pro',
-    fontWeight: 'bold',
     fontSize: 20,
-    lineHeight: 20,
-    color: '#000000',
-    marginBottom: 16,
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '400',
+    lineHeight: 30,
+    color: '#000',
   },
   mainImage: {
+    width: 166,
+    height: 200,
+    resizeMode: 'contain',
+  },
+  mainImageTwo: {
     width: 240,
     height: 200,
     resizeMode: 'contain',
-    marginBottom: 24,
   },
   description: {
     marginBottom: 24,
@@ -279,7 +286,7 @@ const styles = StyleSheet.create({
   },
   imageContainer: {
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: 24,
   },
 });
 

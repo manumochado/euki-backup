@@ -77,9 +77,9 @@ const MedinfoPage: FC = () => {
                 resizeMode="contain"
               />
             </View>
-              <Text style={styles.stepText}>
-                {getTranslation(translations, text3)}
-              </Text>
+            <Text style={styles.stepText}>
+              {getTranslation(translations, text3)}
+            </Text>
 
             <View style={styles.imageContainer}>
               <Image
@@ -88,9 +88,9 @@ const MedinfoPage: FC = () => {
                 resizeMode="contain"
               />
             </View>
-              <Text style={styles.stepText}>
-                {getTranslation(translations, text4)}
-              </Text>
+            <Text style={styles.stepText}>
+              {getTranslation(translations, text4)}
+            </Text>
 
             <View style={styles.imageContainer}>
               <Image

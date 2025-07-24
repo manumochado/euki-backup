@@ -126,6 +126,7 @@ const ExpandableSectionsLayout = ({
               expandedItemId={expandedItemId}
               withoutChanges={withoutChanges}
               sectionTitle={sectionTitle}
+              isFirst={index === 0}
             />
           </View>
         ))}

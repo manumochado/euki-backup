@@ -8,6 +8,22 @@ interface HtmlRenderProps {
   style?: any;
 }
 
+function splitContentAndSource(text: string) {
+  if (!text) return { content: '', source: null };
+  const lines = text.split('\n');
+  const fuenteIndex = lines.findIndex(line =>
+    line.trim().toLowerCase().startsWith('fuente:') ||
+    line.trim().toLowerCase().startsWith('source:')
+  );
+  if (fuenteIndex !== -1) {
+    return {
+      content: lines.slice(0, fuenteIndex).join('\n').trim(),
+      source: lines.slice(fuenteIndex).join('\n').trim()
+    };
+  }
+  return { content: text, source: null };
+}
+
 export const HtmlRender: React.FC<HtmlRenderProps> = ({ 
   htmlText, 
   style,
@@ -171,12 +187,19 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({
     }
   };
 
+  const { content: mainContent, source } = splitContentAndSource(htmlText);
+
   return (
-    <HTMLView
-      style={[styles.container, style]}
-      value={processHtmlWithBullets(htmlText)}
-      renderNode={renderHtmlAsText}
-    />
+    <>
+      <HTMLView
+        style={[styles.container, style]}
+        value={processHtmlWithBullets(mainContent)}
+        renderNode={renderHtmlAsText}
+      />
+      {source && (
+        <Text style={styles.sourceText}>{source}</Text>
+      )}
+    </>
   );
 };
 
@@ -184,6 +207,7 @@ const styles = StyleSheet.create({
   container: {
     marginHorizontal: 0,
     backgroundColor: '',
+    marginBottom: 24,
   },
   bulletItem: {
     flexDirection: 'row',
@@ -214,12 +238,18 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 24,
     letterSpacing: 0,
-    color: '#000000',
+    color: '#000',
   },
   link: {
     fontFamily: 'SFProText-Regular',
     color: '#f18285',
     fontSize: 16,
     lineHeight: 24,
+  },
+  sourceText: {
+    fontFamily: 'SFProText-Regular',
+    lineHeight: 24,
+    fontSize: 16,
+    color: '#000',
   },
 }); 

@@ -9,6 +9,7 @@ import BulletText from './BulletText';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import { isBookmarkInStorage, toggleBookmarkInStorage } from '@/utils/bookmarksHelpers';
+import { HtmlRender } from './HtmlReader';
 
 const { width: screenWidth } = Dimensions.get('window');
 const HORIZONTAL_PADDING = 16;
@@ -37,6 +38,7 @@ interface ExpandableSectionProps {
   expandedItemId?: string;
   withoutChanges?: boolean;
   sectionTitle?: string;
+  isFirst?: boolean;
 }
 
 const ExpandableSection = ({ 
@@ -49,7 +51,8 @@ const ExpandableSection = ({
   onExpand,
   titleKey,
   contentKey,
-  sectionTitle
+  sectionTitle,
+  isFirst
 }: ExpandableSectionProps) => {
   const { translations } = useContext(LocalizationContext);
   const currentLanguage = translations.getLanguage();
@@ -126,7 +129,7 @@ const ExpandableSection = ({
 
   return (
     <View style={styles.container}>
-      <View style={styles.separator} />
+      {isFirst && <View style={styles.separator} />}
       <Pressable 
         style={styles.header} 
         onPress={() => onExpand(id)}
@@ -143,18 +146,21 @@ const ExpandableSection = ({
               />
           </Pressable>
         ) : (
-          <Icon path={IconPaths.down} size={20} color="#4A3880" />
+          <Icon path={IconPaths.down} size={25} color="#4A3880" />
         )}
       </Pressable>
       {(isExpanded) && (
         <View style={styles.expandedContent}>
-          <BulletText 
+          <HtmlRender
+            htmlText={content || ''}
+          />
+          {/* <BulletText 
             items={items} 
             showBullets={
               title === getTranslation(translations, SUBSECTION_WITH_BULLETS_KEY) && 
               sectionTitle != SECTIONS_WITHOUT_BULLETS
             }
-          />
+          /> */}
           {image && (
             <View style={styles.carouselWrapper}>
               <ScrollView 
@@ -208,11 +214,11 @@ const styles = StyleSheet.create({
   container: {
     width: '100%',
     backgroundColor: '#ffffff',
-    borderBottomWidth: 0.4,
+    borderBottomWidth: 0.5,
     borderBottomColor: '#000000',
   },
   separator: {
-    height: 0.4,
+    height: 0.5,
     backgroundColor: '#000000',
     width: '100%',
   },
@@ -223,10 +229,11 @@ const styles = StyleSheet.create({
     padding: 16,
     paddingVertical: 20,
     width: '100%',
+    minHeight: 80,
   },
   title: {
     fontSize: 16,
-    fontFamily: 'SF Pro',
+    fontFamily: 'SFProText-Medium',
     fontWeight: '500',
     lineHeight: 24,
     color: '#45359D',
@@ -234,7 +241,9 @@ const styles = StyleSheet.create({
     marginRight: 16,
   },
   expandedContent: {
+    backgroundColor: 'white',
     paddingVertical: 16,
+    paddingHorizontal: 16,
   },
   carouselWrapper: {
     width: '100%',

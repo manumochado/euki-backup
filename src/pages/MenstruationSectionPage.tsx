@@ -265,7 +265,7 @@ const MenstruationSectionPage = ({ type }: Props) => {
       scrollViewRef={scrollViewRef}
     >
       
-      {sections.map(section => (
+      {sections.map((section, index) => (
         <View key={section.id}>
           <ExpandableSection
             title={section.title}
@@ -277,6 +277,7 @@ const MenstruationSectionPage = ({ type }: Props) => {
             onExpand={() => handleExpand(section.id.toString())}
             titleKey={section.titleKey}
             contentKey={section.contentKey}
+            isFirst={index === 0}
           />
         </View>
       ))}
