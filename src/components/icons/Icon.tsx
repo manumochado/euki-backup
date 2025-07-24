@@ -6,12 +6,14 @@ interface IconProps extends SvgProps {
   path: string;
   size?: number;
   color?: string;
+  fill?: string;
 }
 
 export const Icon: React.FC<IconProps> = ({ 
   path,
   size = 24,
   color = Colors.light.primary,
+  fill = 'none',
   ...props 
 }) => {
   return (
@@ -27,7 +29,7 @@ export const Icon: React.FC<IconProps> = ({
         strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"
-        fill="none"
+        fill={fill}
       />
     </Svg>
   );

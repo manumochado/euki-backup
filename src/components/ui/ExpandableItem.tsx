@@ -1,11 +1,15 @@
-import React, { useContext, useRef, useEffect } from 'react';
-import { View, Pressable, StyleSheet, Animated, LayoutAnimation } from 'react-native';
+import React, { useContext, useRef, useEffect, useState } from 'react';
+import { View, Pressable, StyleSheet, Animated, Dimensions, findNodeHandle } from 'react-native';
 import { Text } from './CustomText';
 import { Icon } from '../icons/Icon';
 import { IconPaths } from '@/constants/iconPaths';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { getTranslation } from '@/utils/translations';
 import Colors from '@/lib/constants/Colors';
+import { AppRootShema } from '@/schemas/appRouterShemas';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { isBookmarkInStorage, toggleBookmarkInStorage } from '@/utils/bookmarksHelpers';
+import { HtmlRender } from './HtmlReader';
 
 interface ExpandableItemProps {
   title: string;
@@ -14,7 +18,16 @@ interface ExpandableItemProps {
   onPress: () => void;
   formatContent: (text: string | string[]) => React.ReactNode;
   onLayout?: (event: any) => void;
+  id?: string;
+  bookmarkData?: {
+    title: string;
+    description: string;
+    route: keyof AppRootShema;
+    params?: Record<string, any>;
+    expandedItemId?: string;
+  };
 }
+
 
 const ExpandableItem = ({ 
   title, 
@@ -22,11 +35,16 @@ const ExpandableItem = ({
   isExpanded, 
   onPress,
   formatContent,
-  onLayout
+  onLayout,
+  id,
+  bookmarkData,
 }: ExpandableItemProps) => {
   const { translations } = useContext(LocalizationContext);
   const animatedHeight = useRef(new Animated.Value(0)).current;
   const viewRef = useRef<View>(null);
+  const contentViewRef = useRef<View>(null);
+  const BOOKMARKS_STORAGE_KEY = 'euki-bookmarks';
+  const [isBookmarked, setIsBookmarked] = useState(false);
 
   useEffect(() => {
     Animated.timing(animatedHeight, {
@@ -36,10 +54,20 @@ const ExpandableItem = ({
     }).start();
 
     if (isExpanded && viewRef.current) {
-      viewRef.current.measure((x: number, y: number, width: number, height: number, pageX: number, pageY: number) => {
-        onLayout?.({ nativeEvent: { layout: { x, y, width, height, pageX, pageY } } });
-      });
-    }
+      setTimeout(() => {
+        if (viewRef.current) {
+          viewRef.current.measure((x, y, width, height, pageX, pageY) => {
+            if (onLayout) {
+              onLayout({ 
+                nativeEvent: { 
+                  layout: { pageY }
+                } 
+              });
+            }
+          });
+        }
+      }, 100);
+    } 
   }, [isExpanded]);
 
   const getTranslatedContent = () => {
@@ -49,41 +77,72 @@ const ExpandableItem = ({
     return getTranslation(translations, content);
   };
 
+  useEffect(() => {
+    const checkBookmark = async () => {
+      if (!bookmarkData?.route) return;
+
+      const exists = await isBookmarkInStorage({
+        route: bookmarkData.route,
+        params: bookmarkData.params,
+        expandedItemId: id
+      });
+      setIsBookmarked(exists);
+    };
+    checkBookmark();
+  }, [bookmarkData]);
+
+  const handleBookmarkToggle = async () => {
+    if (!bookmarkData) {
+      console.error('❌ No se puede guardar bookmark sin datosxxx', {
+        title,
+        bookmarkData
+      });
+      return;
+    }
+    try {
+      const bookmarkDataToSend = {
+        title: title,
+        description: content as string,
+        route: bookmarkData.route,
+        params: bookmarkData.params,
+        expandedItemId: id
+      }
+      const newIsBookmarked = await toggleBookmarkInStorage(bookmarkDataToSend, isBookmarked);
+      setIsBookmarked(newIsBookmarked);
+    } catch (error) {
+      console.error('❌ Error al manejar bookmark:', error);
+    }
+  };
+
+
   return (
-    <View ref={viewRef}>
+    <View ref={viewRef} style={styles.fullWidth}>
       <Pressable
-        style={[
-          styles.item,
-          isExpanded && styles.itemExpanded
-        ]}
+        style={[styles.item, isExpanded && styles.itemExpanded]}
         onPress={onPress}
       >
         <View style={styles.itemContent}>
-          <Text style={styles.itemTitle} numberOfLines={2}>
+          <Text style={styles.itemTitle} numberOfLines={3}>
             {getTranslation(translations, title)}
           </Text>
         </View>
         {isExpanded ? (
-          <Pressable 
-            style={styles.bookmarkButton}
-            hitSlop={8}
-          >
+          <Pressable style={styles.bookmarkButton} hitSlop={8} onPress={handleBookmarkToggle}>
             <Icon 
-              path={IconPaths.bookmark}
-              size={20}
-              color={Colors.light.primary}
-            />
+                path={isBookmarked ? IconPaths.bookmarkFilled : IconPaths.bookmark}
+                size={20}
+                color={isBookmarked ? '#614FC2' : '#CCCCCC'}
+                fill={isBookmarked ? '#614FC2' : 'none'}
+                strokeWidth={isBookmarked ? 0 : 2}
+              />
           </Pressable>
         ) : (
-          <Icon 
-            path={IconPaths.down}
-            size={20} 
-            color="#4A3880"
-          />
+          <Icon path={IconPaths.down} size={20} color="#4A3880" />
         )}
       </Pressable>
       {isExpanded && content && (
         <Animated.View 
+          ref={contentViewRef}
           style={[
             styles.expandedContent,
             {
@@ -97,7 +156,9 @@ const ExpandableItem = ({
             }
           ]}
         >
-          {formatContent(getTranslatedContent())}
+          <HtmlRender
+            htmlText={getTranslatedContent() as string}
+          />
         </Animated.View>
       )}
     </View>
@@ -105,15 +166,19 @@ const ExpandableItem = ({
 };
 
 const styles = StyleSheet.create({
+  fullWidth: {
+    width: '100%',
+  },
   item: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 16,
     minHeight: 72,
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
+    borderBottomWidth: 0.4,
+    borderBottomColor: '#000000',
     backgroundColor: '#fff',
+    width: '100%',
   },
   itemExpanded: {
     borderBottomWidth: 0,
@@ -123,10 +188,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   itemTitle: {
+    fontFamily: 'SFProText-Medium',
+    fontWeight: '500',
     fontSize: 16,
-    color: '#4A3880',
+    lineHeight: 24,
+    color: '#45359D',
     marginRight: 16,
-    lineHeight: 20,
   },
   bookmarkButton: {
     padding: 4,
@@ -134,15 +201,10 @@ const styles = StyleSheet.create({
   expandedContent: {
     padding: 16,
     backgroundColor: '#fff',
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
+    borderBottomWidth: 0.4,
+    borderBottomColor: '#000000',
+    width: '100%',
   },
-  paragraphText: {
-    fontSize: 15,
-    color: '#333333',
-    lineHeight: 24,
-    marginBottom: 8,
-  }
 });
 
-export default ExpandableItem; 
+export default ExpandableItem;

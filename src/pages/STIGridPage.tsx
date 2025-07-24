@@ -369,6 +369,7 @@ const STIGridPage: React.FC<Props> = ({ navigation }) => {
   const handleCardPress = (sti: typeof stiList[0]) => {
     navigation.navigate('STIDetail', {
       title: sti.title,
+      backTitle: 'sti_short_info',
       content: sti.routeParams.items[0].content,
       mainImage: sti.routeParams.mainImage,
       items: sti.routeParams.items.map((item: any) => ({
@@ -388,7 +389,15 @@ const STIGridPage: React.FC<Props> = ({ navigation }) => {
 
       <HeaderWithBookmark 
         title={getTranslation(translations, 'back_button')}
-        onBookmarkPress={() => {}}
+        bookmarkData={{
+          title: 'sti_information',
+          description: 'sti_short_info',
+          route: 'STIGrid',
+          params: {
+            backTitle: 'back_button',
+            mainImage: require('@/assets/images/stisIcon.png')
+          }
+        }}
       />
 
       <ScrollView>
@@ -396,10 +405,12 @@ const STIGridPage: React.FC<Props> = ({ navigation }) => {
           <Text style={styles.title}>
             {getTranslation(translations, 'sti_information')}
           </Text>
+          <View style={styles.imageContainer}>
           <Image 
             source={require('@/assets/images/stisIcon.png')}
             style={styles.mainImage}
           />
+          </View>
           <View style={styles.grid}>
             {stiList.map((sti) => (
               <Pressable
@@ -432,7 +443,7 @@ const STIGridPage: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: BACKGROUND_COLOR,
+    backgroundColor: '#F3F6F6',
   },
   headerAndroid: {
     paddingTop: 35,
@@ -484,14 +495,19 @@ const styles = StyleSheet.create({
     padding: 16
   },
   title: {
-    fontSize: 18,
-    fontFamily: 'System',
-    color: '#000000',
+    fontSize: 20,
+    fontFamily: 'SF Pro',
+    fontWeight: '500',
+    lineHeight: 20,
+    color: '#000000', 
     marginBottom: 16,
   },
+  imageContainer: {
+    alignItems: 'center',
+  },
   mainImage: {
-    width: '100%',
-    height: 180,
+    width: 166,
+    height: 200,
     resizeMode: 'contain',
     marginBottom: 24,
   },
@@ -503,6 +519,7 @@ const styles = StyleSheet.create({
   },
   card: {
     width: cardWidth,
+    height: 200,
     backgroundColor: '#fff',
     borderRadius: 8,
     padding: 16,
@@ -514,26 +531,29 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
-    height: 160,
     justifyContent: 'flex-start',
   },
   cardImageContainer: {
-    width: '100%',
-    height: 80,
+    width: 100,
+    height: 100,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 12,
+    marginTop: 20,
+    marginBottom: 16,
+    alignSelf: 'center',
+
   },
   cardImage: {
-    width: (cardWidth - 32) * 0.5,
-    height: (cardWidth - 32) * 0.5,
+    width: 100,
+    height: 100,
     resizeMode: 'contain',
   },
   cardTitle: {
+    fontFamily: 'SF Pro',
     fontSize: 16,
+    fontWeight: '500',
     color: Colors.light.primary,
     textAlign: 'center',
-    fontFamily: 'System',
     width: '100%',
   }
 });

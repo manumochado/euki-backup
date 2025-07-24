@@ -36,15 +36,14 @@ const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
   const [dataStorage, setDataStorage] = useState<StorageSchema>();
 
   const saveStorageData = async (value: StorageSchema) => {
-    const stringData = JSON.stringify(value);
     try {
+      const stringData = JSON.stringify(value);
       await AsyncStorage.setItem(key, stringData);
       setDataStorage(value);
-      return {
-        result: true,
-      };
+      return { result: true };
     } catch (e) {
       console.error('Error saving data', e);
+      return { result: false };
     }
   };
 
@@ -52,22 +51,27 @@ const useLocalStorage = (key: StorageKeys = 'euky-storage') => {
     try {
       await AsyncStorage.removeItem(key);
       setDataStorage(undefined);
-      return {
-        result: true,
-      };
+      return { result: true };
     } catch (e) {
       console.error('Error removing data', e);
+      return { result: false };
     }
   };
 
-  const getStoredData = async () => {
+  const getStoredData = async (): Promise<StorageSchema | undefined> => {
     try {
-      const currentValue = await AsyncStorage.getItem(key);
-      const jsonValue = JSON.parse(currentValue as string) as StorageSchema;
-      await setDataStorage(jsonValue);
-      return jsonValue;
-    } catch (e) {
-      console.error('Error retrieving data', e);
+      const value = await AsyncStorage.getItem(key);
+      if (!value) {
+        setDataStorage(undefined);
+        return undefined;
+      }
+      const parsedValue = JSON.parse(value) as StorageSchema;
+      setDataStorage(parsedValue);
+      return parsedValue;
+    } catch (error) {
+      console.error('Error getting data from storage:', error);
+      setDataStorage(undefined);
+      return undefined;
     }
   };
 

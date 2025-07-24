@@ -37,9 +37,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 16,
-    minHeight: 72,
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
+    minHeight: 80,
+    borderBottomWidth: 0.4,
+    borderBottomColor: '#000000',
+    borderTopWidth: 0.4,
+    borderTopColor: '#000000',
     backgroundColor: '#fff',
   },
   itemContent: {
@@ -47,10 +49,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   itemTitle: {
+    fontFamily: 'SFProText-Medium',
+    fontWeight: '500',
     fontSize: 16,
-    color: '#4A3880',
+    lineHeight: 24,
+    color: '#45359D',
     marginRight: 16,
-    lineHeight: 20,
   },
 });
 

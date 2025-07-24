@@ -1,11 +1,14 @@
-import { FC, useContext, useState } from 'react';
+import { FC, useContext, useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { DateType } from 'react-native-ui-datepicker';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import React from 'react';
 
 import dayjs, { Dayjs } from 'dayjs';
 
 import Colors from '@/lib/constants/Colors';
 import { YYYYMMDD } from '@/lib/constants/dateConstants';
+import { StorageSchema } from '@/lib/hooks/useLocalStorage';
 
 import { Text } from '@/components/ui/CustomText';
 import { ExpandedText } from '@/components/ui/ExpandedText';
@@ -57,48 +60,77 @@ const PregnantTime = ({
 
 type InitialFormQ1Props = {
   onNextPage?: (stepValue?: KeyValueType) => void;
+  formResponses?: StorageSchema['userResponse'];
 };
 
-const InitialFormQ1: FC<InitialFormQ1Props> = ({
+const InitialFormQ1: FC<InitialFormQ1Props> = React.memo(({
   onNextPage,
 }: InitialFormQ1Props) => {
   const [showDataPicker, setShowDataPicker] = useState<boolean>(false);
   const [selectedRadioItem, setSelectedRadioItem] = useState<string>('');
   const [finalValue, setFinalValue] = useState<string>('');
   const [selectedDate, setSelectedDate] = useState<Dayjs>(dayjs());
+  const mountedRef = useRef(true);
 
   const { latestBleedingTracking } = useContext(RootContext);
   const { translations } = useContext(LocalizationContext);
 
-  const lastTrakedDate = dayjs(latestBleedingTracking);
+  // Cleanup al desmontar
+  useEffect(() => {
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
-  const optionsSelect = [
-    { label: translations.less_than_6_wks, value: '6' },
-    { label: translations['6_to_10_wks'], value: '10' },
-    { label: translations['10_to_12_wks'], value: '12' },
-    { label: translations.more_than_12_wks, value: '1000' },
-  ];
+  // Limpiar estado si no hay datos en storage
+  useEffect(() => {
+    if (!mountedRef.current) return;
+    
+    const checkStorage = async () => {
+      try {
+        const value = await AsyncStorage.getItem('euky-storage');
+        if (!value) {
+          setSelectedRadioItem('');
+          setFinalValue('');
+          setSelectedDate(dayjs());
+          setShowDataPicker(false);
+        }
+      } catch (error) {
+        console.error('❌ Error checking storage:', error);
+      }
+    };
+    checkStorage();
+  }, []);
 
-  const handleOnSelectRadio = (itemValue: string) => {
+  const handleOnSelectRadio = useCallback((itemValue: string) => {
     setFinalValue('');
     setShowDataPicker(true);
     setSelectedRadioItem(itemValue);
-  };
+  }, []);
 
-  const handleOnChangeDatePicker = (date: DateType) => {
+  const handleOnChangeDatePicker = useCallback((date: DateType) => {
     setShowDataPicker(false);
     setSelectedDate(dayjs(date));
     setFinalValue(dayjs(date).format(YYYYMMDD));
-  };
+  }, []);
 
-  const handleNextClick = () => {
+  const handleNextClick = useCallback(() => {
     const weeksPregnant =
       calculateGestationalAge(finalValue)?.weeks ?? finalValue;
     onNextPage &&
       onNextPage({
         weeksPregnant: String(weeksPregnant),
       });
-  };
+  }, [finalValue, onNextPage]);
+
+  const lastTrakedDate = useMemo(() => dayjs(latestBleedingTracking), [latestBleedingTracking]);
+
+  const optionsSelect = useMemo(() => [
+    { label: translations.less_than_6_wks, value: '6' },
+    { label: translations['6_to_10_wks'], value: '10' },
+    { label: translations['10_to_12_wks'], value: '12' },
+    { label: translations.more_than_12_wks, value: '1000' },
+  ], [translations]);
 
   return (
     <View style={styles.sliderItem}>
@@ -222,7 +254,10 @@ const InitialFormQ1: FC<InitialFormQ1Props> = ({
       </View>
     </View>
   );
-};
+}, (prevProps, nextProps) => {
+  // Solo re-renderizar si las props realmente cambiaron
+  return prevProps.onNextPage === nextProps.onNextPage;
+});
 
 const styles = StyleSheet.create({
   sliderItem: {

@@ -8,6 +8,7 @@ import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import { getTranslation } from '@/utils/translations';
+import { getImageRequire } from '@/utils/imageMapper';
 
 const MARGIN = 12;
 const CARDS_PER_ROW = 2;
@@ -20,14 +21,37 @@ const ContraceptionInfoPage = () => {
   const methodsData = contraceptionData.sections[1]; // Sección de información de métodos
 
   const handleMethodPress = (methodId: number) => {
-    navigation.navigate('ContraceptionMethodDetail', { methodId });
+    const method = methodsData.details?.products?.find(p => p.id === methodId);
+    if (!method) return;
+    
+    navigation.navigate('ContraceptionMethodDetail', { 
+      methodId,
+      bookmarkData: {
+        title: method.title,
+        description: method.details?.description || '',
+        route: 'ContraceptionMethodDetail',
+        params: {
+          methodId,
+          backTitle: 'contraception',
+          mainImage: method.image
+        }
+      }
+    });
   };
 
   return (
     <ContraceptionLayout
       title={getTranslation(translations, contraceptionData.headerTitle)}
-      sectionTitle={getTranslation(translations, methodsData.title)}
-      mainImage={require('@/assets/images/contraceptionIcon.png')}
+      sectionTitle={getTranslation(translations, 'method_information')}
+      bookmarkData={{
+        title: 'method_information',
+        description: methodsData.details?.description || '',
+        route: 'ContraceptionInfo',
+        params: {
+          backTitle: 'contraception',
+          mainImage: require('@/assets/images/contraceptionIcon.png')
+        }
+      }}
     >
       <View style={[styles.gridContainer, { padding: MARGIN }]}>
         {methodsData.details?.products?.map((method) => (
@@ -41,7 +65,7 @@ const ContraceptionInfoPage = () => {
             ]}
             onPress={() => handleMethodPress(method.id)}
           >
-            <Image source={method.image} style={styles.methodImage} />
+            <Image source={getImageRequire(method.image)} style={styles.methodImage} />
             <Text style={styles.methodTitle}>
               {getTranslation(translations, method.title)}
             </Text>
@@ -76,13 +100,16 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   methodImage: {
-    width: 80,
-    height: 80,
+    width: 100,
+    height: 100,
     resizeMode: 'contain',
     marginBottom: 12,
   },
   methodTitle: {
-    fontSize: 14,
+    fontFamily: 'SF Pro',
+    fontSize: 16,
+    fontWeight: '500',
+    lineHeight: 20,
     textAlign: 'center',
     color: '#4A3880',
   },

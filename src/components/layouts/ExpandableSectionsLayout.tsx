@@ -1,14 +1,29 @@
-import React, { useContext, useRef, useState } from 'react';
-import { View, ScrollView } from 'react-native';
+import React, { useContext, useEffect, useRef, useState } from 'react';
+import { View, ScrollView, Text } from 'react-native';
 import { LocalizationContext } from '@/components/ui/Translations';
 import MenstruationLayout from '@/layouts/MenstruationLayout';
 import ExpandableSection from '@/components/ui/ExpandableSection';
-import { MenstruationKeys } from '@/types/MenstruationKeys';
+import { AppRootShema } from '@/schemas/appRouterShemas';
+
+interface BookmarkData {
+  title: string;
+  description: string;
+  route: keyof AppRootShema;
+  fromBookmark?: boolean;
+  expandedItemId?: string;
+  params: {
+    headerTitle?: string;
+    backTitle?: string;
+    mainImage?: any;
+    [key: string]: any;
+  };
+}
 
 interface ExpandableSectionsLayoutProps {
   title: string;
   sectionTitle: string;
   mainImage: any;
+  source: string;
   description: string;
   sections: Array<{
     id: number;
@@ -18,29 +33,48 @@ interface ExpandableSectionsLayoutProps {
       source: any;
       caption: string;
     };
+    titleKey?: string;
+    contentKey?: string;
   }>;
-  backTitle?: MenstruationKeys;
+  backTitle?: string;
+  bookmarkData?: BookmarkData;
+  expandedItemId?: string;
+  withoutChanges?: boolean;
+  fromBookmark?: boolean;
+  fromSurvey?: boolean;
 }
+
 
 const ExpandableSectionsLayout = ({
   title,
   sectionTitle,
   mainImage,
+  source,
   description,
   sections,
   backTitle,
+  bookmarkData,
+  expandedItemId,
+  withoutChanges,
+  fromBookmark,
+  fromSurvey
 }: ExpandableSectionsLayoutProps) => {
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+  const [expandedIndex, setExpandedIndex] = useState<{isExpanded: boolean, id: string}>({isExpanded: false, id: ''});
   const scrollViewRef = useRef<ScrollView>(null);
   const sectionRefs = useRef<View[]>([]);
 
-  const handleExpand = (index: number) => {
-    if (expandedIndex === index) {
-      setExpandedIndex(null);
+  const handleExpand = (id: string) => {
+    if (expandedIndex?.id === id) {
+      setExpandedIndex({isExpanded: false, id: ''});
       return;
     }
+    
+    setExpandedIndex({isExpanded: true, id: id});
+    animationItemExpanded(id);
+  };
 
-    setExpandedIndex(index);
+  const animationItemExpanded = (id: string) => {
+    const index = sections.findIndex(section => section.id === parseInt(id));
     
     setTimeout(() => {
       sectionRefs.current[index]?.measureLayout(
@@ -54,7 +88,13 @@ const ExpandableSectionsLayout = ({
         () => console.log('measurement failed')
       );
     }, 50);
-  };
+  }
+
+  useEffect(() => {
+    if (bookmarkData?.expandedItemId) {
+      setExpandedIndex({isExpanded: true, id: bookmarkData.expandedItemId});
+    }
+  }, [bookmarkData?.expandedItemId]);
 
   return (
     <MenstruationLayout
@@ -63,7 +103,9 @@ const ExpandableSectionsLayout = ({
       mainImage={mainImage}
       description={description}
       scrollViewRef={scrollViewRef}
-      backTitle={backTitle}
+      source={source}
+      bookmarkData={bookmarkData}
+      fromSurvey={fromSurvey}
     >
       <View>
         {sections.map((section, index) => (
@@ -75,8 +117,16 @@ const ExpandableSectionsLayout = ({
               title={section.title}
               content={section.content}
               image={section.image}
-              isExpanded={expandedIndex === index}
-              onExpand={() => handleExpand(index)}
+              isExpanded={expandedIndex.isExpanded && expandedIndex.id === index.toString()}
+              onExpand={() => handleExpand(index.toString())}
+              bookmarkData={bookmarkData}
+              id={index.toString()}
+              titleKey={section.titleKey}
+              contentKey={section.contentKey}
+              expandedItemId={expandedItemId}
+              withoutChanges={withoutChanges}
+              sectionTitle={sectionTitle}
+              isFirst={index === 0}
             />
           </View>
         ))}

@@ -12,6 +12,8 @@ import NavigableItemList from '@/components/ui/NavigableItemList';
 import ExpandableItemList from '@/components/ui/ExpandableItemList';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
+import { getImageRequire } from '@/utils/imageMapper';
+import { HtmlRender } from '@/components/ui/HtmlReader';
 
 const BACKGROUND_COLOR = '#ffffff';
 
@@ -26,6 +28,14 @@ interface SectionItem {
     backTitle: ContraceptionKeys;
     mainImage: any;
     items: SectionItem[];
+    bookmarkData?: {
+      title: string;
+      description: string;
+      route: keyof AppRootShema;
+      params?: Record<string, any>;
+      fromBookmark?: boolean;
+      expandedItemId?: string;
+    };
   };
 }
 
@@ -43,12 +53,14 @@ const SectionDetailPage = () => {
   const { translations } = useContext(LocalizationContext);
   const navigation = useNavigation();
   const route = useRoute();
+  const routeParams = route.params as any;
   const data = route.params as SectionData;
 
-  console.log('SectionDetailPage');
-  console.log(route.params);
-
-  const formatTextWithBullets = (text: string) => {
+  const formatTextWithBullets = (text: string | string[]): React.ReactNode => {
+    if (Array.isArray(text)) {
+      return text.map((item, idx) => formatTextWithBullets(item));
+    }
+    
     if (!text) return null;
     
     return text.split('\n').map((line, index) => {
@@ -89,6 +101,24 @@ const SectionDetailPage = () => {
     navigation.goBack();
   };
 
+  const getImagePath = (image: any): string => {
+    if (typeof image === 'number') {
+      // Mapeo inverso de números a rutas
+      const numberToPath: Record<number, string> = {
+        18: '@/assets/images/abortion_sec_1.png',
+        20: '@/assets/images/medication_abortion.png',
+        21: '@/assets/images/medication_abortion.png',
+        27: '@/assets/images/contraceptionIcon.png',
+        // Agregar más mapeos según sea necesario
+      };
+      return numberToPath[image] || `Número desconocido: ${image}`;
+    }
+    if (typeof image === 'string') {
+      return image;
+    }
+    return `Tipo desconocido: ${typeof image}`;
+  };
+
   return (
     <View style={styles.container}>
       <StatusBar 
@@ -97,7 +127,18 @@ const SectionDetailPage = () => {
       />
       <HeaderWithBookmark 
         title={getTranslation(translations, data.headerTitle)}
-        onBookmarkPress={() => {}}
+        bookmarkData={{
+          title: data.backTitle,
+          description: data.description || '',
+          route: 'SectionDetail',
+          params: {
+            headerTitle: data.headerTitle,
+            backTitle: data.backTitle,
+            mainImage: getImagePath(data.mainImage),
+            description: data.description,
+            items: data.items
+          }
+        }}
       />
 
       <ScrollView>
@@ -107,15 +148,22 @@ const SectionDetailPage = () => {
           </Text>
 
           {data.mainImage && (
-            <Image 
-              source={data.mainImage}
-              style={styles.mainImage}
-            />
+            <View style={styles.imageContainer}>
+              <Image 
+                source={getImageRequire(getImagePath(data.mainImage))}
+                style={getImagePath(data.mainImage)?.includes('abortion_sec_1') 
+                  ? styles.mainImageTwo 
+                  : styles.mainImage
+                } 
+              />
+            </View>
           )}
           
           {data.description && (
             <View style={styles.description}>
-              <Text style={styles.descriptionText}>{getTranslation(translations, data.description)}</Text>
+              <HtmlRender
+                htmlText={getTranslation(translations, data.description)}
+              />
             </View>
           )}
 
@@ -123,7 +171,24 @@ const SectionDetailPage = () => {
             <NavigableItemList sections={navigableItems} />
           ) : (
             sections.length > 0 && (
-              <ExpandableItemList sections={sections} formatContent={formatTextWithBullets} />
+              <ExpandableItemList 
+                sections={sections} 
+                formatContent={formatTextWithBullets}
+                bookmarkData={{
+                  title: data.backTitle,
+                  description: data.description || '',
+                  route: 'SectionDetail',
+                  params: {
+                    headerTitle: data.headerTitle,
+                    backTitle: data.backTitle,
+                    mainImage: getImagePath(data.mainImage),
+                    description: data.description,
+                    items: data.items
+                  },
+                  fromBookmark: routeParams?.fromBookmark,
+                  expandedItemId: routeParams?.expandedItemId,
+                }}
+              />
             )
           )}
         </View>
@@ -135,27 +200,10 @@ const SectionDetailPage = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: BACKGROUND_COLOR,
+    backgroundColor: '#F3F6F6',
   },
-  headerIos: {
-    height: 50,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: BACKGROUND_COLOR,
-    borderBottomWidth: 1.5,
-    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
-  },
-  headerAndroid: {
-    paddingTop: 35,
-    height: 80,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: BACKGROUND_COLOR,
-    borderBottomWidth: 1.5,
-    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
-  },
+
+  
   headerLeft: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -165,10 +213,8 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 17,
     fontFamily: 'System',
-    color: '#000000',
+    color: '#000',
     flex: 1,
-    marginRight: 16,
-    marginLeft: -10,
   },
   backButton: {
     width: 40,
@@ -180,24 +226,31 @@ const styles = StyleSheet.create({
     padding: 16
   },
   title: {
-    fontSize: 18,
-    fontFamily: 'System',
-    color: '#000000',
-    marginBottom: 16,
+    fontSize: 20,
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '400',
+    lineHeight: 30,
+    color: '#000',
   },
   mainImage: {
-    width: '100%',
-    height: 180,
+    width: 166,
+    height: 200,
     resizeMode: 'contain',
-    marginBottom: 24,
+  },
+  mainImageTwo: {
+    width: 240,
+    height: 200,
+    resizeMode: 'contain',
   },
   description: {
     marginBottom: 24,
   },
   descriptionText: {
-    fontSize: 15,
-    color: '#333333',
+    fontFamily: 'SF Pro',
+    fontWeight: '400',
+    fontSize: 16,
     lineHeight: 24,
+    color: '#333333',
   },
   bulletItem: {
     flexDirection: 'row',
@@ -219,16 +272,21 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   paragraphText: {
-    fontSize: 15,
-    color: '#333333',
+    fontFamily: 'SF Pro',
+    fontWeight: '400',
+    fontSize: 16,
     lineHeight: 24,
-    marginBottom: 12,
+    color: '#000000',
   },
   bookmarkButton: {
     width: 40,
     height: 40,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  imageContainer: {
+    alignItems: 'center',
+    marginBottom: 24,
   },
 });
 

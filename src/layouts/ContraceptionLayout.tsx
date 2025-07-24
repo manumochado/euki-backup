@@ -17,6 +17,7 @@ import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
+import { getImageRequire } from '@/utils/imageMapper';
 
 interface ContraceptionLayoutProps {
   title: string;
@@ -27,6 +28,12 @@ interface ContraceptionLayoutProps {
   children?: React.ReactNode;
   descriptionStyle?: StyleProp<TextStyle>;
   scrollViewRef?: React.RefObject<ScrollView>;
+  bookmarkData?: {
+    title: string;
+    description: string;
+    route: keyof AppRootShema;
+    params?: Record<string, any>;
+  };
 }
 
 const ContraceptionLayout = ({ 
@@ -37,7 +44,8 @@ const ContraceptionLayout = ({
   subheader,
   children,
   descriptionStyle,
-  scrollViewRef 
+  scrollViewRef,
+  bookmarkData
 }: ContraceptionLayoutProps) => {
   const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
 
@@ -49,9 +57,9 @@ const ContraceptionLayout = ({
       />
       <HeaderWithBookmark
         title={title}
+        bookmarkData={bookmarkData}
       />
       
-
       <ScrollView 
         ref={scrollViewRef}
         style={styles.scrollContainer}
@@ -60,7 +68,7 @@ const ContraceptionLayout = ({
           <Text style={styles.sectionTitle}>{sectionTitle}</Text>
           {mainImage && (
             <Image 
-              source={mainImage}
+              source={getImageRequire(mainImage)}
               style={styles.mainImage}
             />
           )}
@@ -84,7 +92,7 @@ const ContraceptionLayout = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#F3F6F6',
   },
   header: {
     flexDirection: 'row',
@@ -116,11 +124,12 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
   },
   mainImage: {
-    width: '100%',
+    width: 200,
     height: 200,
     resizeMode: 'contain',
     marginBottom: 16,
     paddingHorizontal: 16,
+    alignSelf: 'center',
   },
   description: {
     fontSize: 16,
@@ -138,7 +147,9 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 20,
-    fontFamily: 'System',
+    fontFamily: 'SF Pro',
+    fontWeight: '500',
+    lineHeight: 20,
     color: '#000',
     marginBottom: 16,
     paddingHorizontal: 16,

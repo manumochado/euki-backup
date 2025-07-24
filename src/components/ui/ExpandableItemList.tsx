@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
-import { View, StyleSheet } from 'react-native';
+import React, { useRef, useState, useEffect } from 'react';
+import { ScrollView, View, StyleSheet, Dimensions } from 'react-native';
 import ExpandableItem from './ExpandableItem';
+import { AppRootShema } from '@/schemas/appRouterShemas';
 
 interface ExpandableSection {
   id: number;
@@ -12,13 +13,47 @@ interface ExpandableItemListProps {
   sections: ExpandableSection[];
   formatContent?: (text: string | string[]) => React.ReactNode;
   onItemLayout?: (event: any) => void;
+  bookmarkData?: {
+    title: string;
+    description: string;
+    route: keyof AppRootShema;
+    params?: Record<string, any>;
+    fromBookmark?: boolean;
+    expandedItemId?: string;
+  };
+  name?: string;
 }
 
-const ExpandableItemList = ({ sections, formatContent, onItemLayout }: ExpandableItemListProps) => {
-  const [expandedItemId, setExpandedItemId] = useState<number | null>(null);
+const ExpandableItemList = ({ sections, formatContent, onItemLayout, bookmarkData, name }: ExpandableItemListProps) => {
+  const [expandedIndex, setExpandedIndex] = useState<{isExpanded: boolean, id: string}>({isExpanded: false, id: ''});
+  const scrollRef = useRef<ScrollView>(null);
+  const expandedRef = useRef<number | null>(null);
 
-  const handleItemPress = (itemId: number) => {
-    setExpandedItemId(expandedItemId === itemId ? null : itemId);
+  const handleItemPress = (itemId: string) => {
+    if (expandedIndex?.id === itemId) {
+      setExpandedIndex({isExpanded: false, id: ''});
+      return;
+    }
+
+    setExpandedIndex({isExpanded: true, id: itemId.toString()});
+  };
+
+  const handleItemLayout = (event: any) => {
+    if (onItemLayout) {
+      onItemLayout(event);
+    } else {
+      const { pageY } = event.nativeEvent.layout;
+      const offsetY = Math.max(0, pageY - 120);
+      
+      requestAnimationFrame(() => {
+        if (scrollRef.current) {
+          scrollRef.current.scrollTo({
+            y: offsetY,
+            animated: true
+          });
+        }
+      });
+    }
   };
 
   const defaultFormatContent = (text: string | string[]) => {
@@ -28,30 +63,58 @@ const ExpandableItemList = ({ sections, formatContent, onItemLayout }: Expandabl
     return text;
   };
 
+  const screenWidth = Dimensions.get('window').width;
+
+  useEffect(() => {
+    if (bookmarkData?.fromBookmark) {
+      setExpandedIndex({isExpanded: true, id: bookmarkData?.expandedItemId || ''});
+    }
+  }, [bookmarkData?.fromBookmark]);
+
   return (
-    <View style={styles.container}>
-      {sections.map((section) => (
-        <ExpandableItem
-          key={section.id}
-          title={section.title}
-          content={section.content}
-          isExpanded={expandedItemId === section.id}
-          onPress={() => handleItemPress(section.id)}
-          formatContent={formatContent || defaultFormatContent}
-          onLayout={expandedItemId === section.id ? onItemLayout : undefined}
-        />
-      ))}
+    <View style={[styles.outerContainer, { width: screenWidth }]}>
+      <ScrollView 
+        ref={scrollRef} 
+        contentContainerStyle={styles.scrollContainer}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.container}>
+          {sections.map((section, index) => (
+            <ExpandableItem
+              key={section.id}
+              title={section.title}
+              content={section.content}
+              isExpanded={expandedIndex.isExpanded && expandedIndex?.id === index.toString()}
+              onPress={() => handleItemPress(index.toString())}
+              formatContent={formatContent || defaultFormatContent}
+              onLayout={(event: any) => {
+                if (expandedIndex?.id === section.id.toString()) {
+                  handleItemLayout(event);
+                }
+              }}
+              bookmarkData={bookmarkData}
+              id={index.toString()}
+            />
+          ))}
+        </View>
+      </ScrollView>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
+  outerContainer: {
     marginHorizontal: -16,
-    borderTopWidth: 1,
-    borderTopColor: 'rgba(0, 0, 0, 0.15)',
+    alignSelf: 'center',
+  },
+  scrollContainer: {
+    paddingBottom: 32,
+  },
+  container: {
+    borderTopWidth: 0.4,
+    borderTopColor: '#000000',
     backgroundColor: '#fff',
-  }
+  },
 });
 
-export default ExpandableItemList; 
+export default ExpandableItemList;

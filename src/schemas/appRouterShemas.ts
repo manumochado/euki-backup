@@ -32,10 +32,12 @@ export type AppRootShema = {
   MenstrualCycle: undefined;
   MenstruationPeriods: undefined;
   Menarquia: undefined;
+  Menopausia: undefined;
   ComingSoon: undefined;
   MenstrualProducts: undefined;
   MenstrualProductDetail: {
     productId: number;
+    fromSurvey: boolean;
   };
   SymptomManagement: undefined;
   MenstruationRelatedDisorders: undefined;
@@ -79,6 +81,8 @@ export type AppRootShema = {
     mainImage: any;
     description?: string;
     source?: string;
+    cards?: boolean;
+    cardsTwo?: boolean;
     links?: Array<{
       text: string;
       url: string;
@@ -92,4 +96,66 @@ export type AppRootShema = {
   };
   HelloWorld: undefined;
   AbortionTypes: undefined;
+  Medinfo: {
+    title: string;
+    text1: string;
+    text2: string;
+    text3: string;
+    text4: string;
+    text5: string;
+    text6: string;
+    text7: string;
+    source: string;
+    image1: any;
+    image2: any;
+    image3: any;
+    image4: any;
+    image5: any;
+    image6: any;
+    buttonText: string;
+  };
+  MedinfoDetail: {
+    title: string;
+    text1: string;
+    text2: string;
+    text3: string;
+    text4: string;
+    text5: string;
+    text6: string;
+    source: string;
+    image1: any;
+    image2: any;
+    image3: any;
+    image4: any;
+    image5: any;
+    buttonText: string;
+  };
+  MediClinicPage: {
+    title: string;
+    text1: string;
+    text2: string;
+    text3: string;
+    text4: string;
+    source: string;
+    image1: any;
+    image2: any;
+    image3: any;
+    image4: any;
+    buttonText: string;
+  };
+  MediClinicPageDetail: {
+    title: string;
+    text1: string;
+    text2: string;
+    text3: string;
+    text4: string;
+    source: string;
+    image1: any;
+    image2: any;
+    image3: any;
+    image4: any;
+    buttonText: string;
+  };
+  MenstruationSurvey: undefined;
+  Bookmarks: undefined;
 };

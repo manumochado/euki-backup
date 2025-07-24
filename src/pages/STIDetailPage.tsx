@@ -11,6 +11,7 @@ import { LocalizationContext } from '@/components/ui/Translations';
 import { getTranslation } from '@/utils/translations';
 import ExpandableItemList from '@/components/ui/ExpandableItemList';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
+import { Route } from '@react-navigation/native';
 
 const BACKGROUND_COLOR = '#ffffff';
 
@@ -31,11 +32,16 @@ const STIDetailPage: React.FC<STIDetailProps> = ({ route }) => {
   const { translations, appLanguage } = useContext(LocalizationContext);
   const { title, backTitle, content, mainImage, items } = route.params;
   const scrollViewRef = useRef<ScrollView>(null);
+  const routeParams = route.params as { fromBookmark?: boolean; expandedItemId?: string };
+  console.log('routeParams----', routeParams)
 
-  const formatTextWithBullets = (text: string) => {
+  const formatTextWithBullets = (text: string | string[]): React.ReactNode => {
     if (!text) return null;
     
-    return text.split('\n').map((line, index) => {
+    // Si text es un array, lo unimos con saltos de línea
+    const textContent = Array.isArray(text) ? text.join('\n') : text;
+    
+    return textContent.split('\n').map((line, index) => {
       if (line.trim().startsWith('-')) {
         return (
           <View key={index} style={styles.bulletItem}>
@@ -70,8 +76,19 @@ const STIDetailPage: React.FC<STIDetailProps> = ({ route }) => {
       />
 
       <HeaderWithBookmark 
-        title={getTranslation(translations, 'sti_information')}
-        onBookmarkPress={() => {}}
+        title={getTranslation(translations, backTitle)}
+        bookmarkData={{
+          title: title,
+          description: content,
+          route: 'STIDetail',
+          params: {
+            title,
+            backTitle,
+            content,
+            mainImage,
+            items
+          }
+        }}
       />
 
       <ScrollView ref={scrollViewRef}>
@@ -81,14 +98,16 @@ const STIDetailPage: React.FC<STIDetailProps> = ({ route }) => {
           </Text>
 
           {mainImage && (
-            <View>
+            <View style={styles.imageContainer}>
               <Image 
                 source={mainImage}
                 style={styles.mainImage}
               />
-              <Text style={styles.sourceText}>
-                {appLanguage === 'es' ? 'Fuente: ' : 'Source: '}Centers for Disease Control
-              </Text>
+              <View style={styles.sourceContainer}>
+                <Text style={styles.sourceText}>
+                  {appLanguage === 'es' ? 'Fuente: ' : 'Source: '}Centers for Disease Control
+                </Text>
+              </View>
             </View>
           )}
 
@@ -96,6 +115,20 @@ const STIDetailPage: React.FC<STIDetailProps> = ({ route }) => {
             sections={items}
             formatContent={formatTextWithBullets}
             onItemLayout={handleItemLayout}
+            bookmarkData={{
+              title: title,
+              description: content,
+              route: 'STIDetail',
+              params: {
+                title,
+                backTitle,
+                content,
+                mainImage,
+                items
+              },
+              fromBookmark: routeParams.fromBookmark || false,
+              expandedItemId: routeParams.expandedItemId
+            }}
           />
         </View>
       </ScrollView>
@@ -106,7 +139,7 @@ const STIDetailPage: React.FC<STIDetailProps> = ({ route }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: BACKGROUND_COLOR,
+    backgroundColor: '#F3F6F6',
   },
   headerIos: {
     height: 50,
@@ -163,19 +196,28 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     marginLeft: 8,
   },
+  imageContainer: {
+    alignItems: 'center',
+    marginTop: 16,
+  },
   mainImage: {
-    width: '100%',
-    height: 180,
+    width: 200,
+    height: 200,
     resizeMode: 'contain',
     marginBottom: 8,
   },
+  sourceContainer: {
+    width: '100%',
+    alignItems: 'flex-start',
+    marginTop: 24,
+    marginBottom: 28,
+  },
   sourceText: {
-    fontSize: 12,
-    color: '#666666',
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '400',
+    fontSize: 16,
+    lineHeight: 24,
     textAlign: 'left',
-    marginTop: 10,
-    marginBottom: 10,
-    fontStyle: 'italic',
   },
   bulletItem: {
     flexDirection: 'row',
@@ -197,9 +239,11 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   paragraphText: {
-    fontSize: 15,
-    color: '#333333',
+    fontFamily: 'SF Pro',
+    fontWeight: '400',
+    fontSize: 16,
     lineHeight: 24,
+    color: '#000000',
   },
   bookmarkButton: {
     width: 40,

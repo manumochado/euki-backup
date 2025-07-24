@@ -1,4 +1,4 @@
-import { FC, useEffect, useContext } from 'react';
+import { FC, useEffect, useContext, useState, useRef, useMemo, useCallback } from 'react';
 import {
   Dimensions,
   Pressable,
@@ -8,11 +8,22 @@ import {
   Image,
   NativeModules,
   Platform,
+  Animated,
+  PanResponder,
+  GestureResponderEvent,
+  LayoutAnimation,
+  UIManager,
+  NativeSyntheticEvent,
+  NativeTouchEvent,
+  PanResponderGestureState,
+  NativeScrollEvent,
+  Modal,
+  TextInput,
 } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AppRootShema } from '@/schemas/appRouterShemas';
-import useLocalStorage from '@/lib/hooks/useLocalStorage';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LocalizationContext } from '@/components/ui/Translations';
 
 import { Text } from '@/components/ui/CustomText';
@@ -26,87 +37,576 @@ interface InfoSectionPageProps {
   onFinished?: () => void;
 }
 
+interface MenuItem {
+  id: number;
+  title: string;
+  imageUrl: any;
+  color: string;
+  isVisible: boolean;
+  order: number;
+  position?: Animated.ValueXY;
+  route?: string;
+  routeParams?: any;
+  content?: string;
+}
+
+const MENU_ITEMS_KEY = 'euky-menu-items';
+
+async function loadMenuItemsFromStorage() {
+  try {
+    const stored = await AsyncStorage.getItem(MENU_ITEMS_KEY);
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      if (Array.isArray(parsed)) {
+        return parsed;
+      }
+    }
+  } catch (e) {
+    // Mantener el error silencioso
+  }
+  return null;
+}
+
+async function saveMenuItemsToStorage(items: MenuItem[]) {
+  try {
+    await AsyncStorage.setItem(MENU_ITEMS_KEY, JSON.stringify(items));
+  } catch (e) {
+    // Mantener el error silencioso
+  }
+}
+
+function restoreImageUrl(item: MenuItem): MenuItem {
+  switch (item.id) {
+    case 1:
+      return { ...item, imageUrl: require('@/assets/images/menstruacionIcon.png') };
+    case 2:
+      return { ...item, imageUrl: require('@/assets/images/abortionIcon.png') };
+    case 3:
+      return { ...item, imageUrl: require('@/assets/images/contraceptionIcon.png') };
+    case 4:
+      return { ...item, imageUrl: require('@/assets/images/stisIcon.png') };
+    case 5:
+      return { ...item, imageUrl: require('@/assets/images/sexualityIcon.png') };
+    case 6:
+      return { ...item, imageUrl: require('@/assets/images/pregnancyIcon.png') };
+    case 7:
+      return { ...item, imageUrl: require('@/assets/images/miscarriageIcon.png') };
+    default:
+      return item;
+  }
+}
+
+interface GestureState {
+  dx: number;
+  dy: number;
+}
+
+interface Position {
+  x: number;
+  y: number;
+}
+
+interface Positions {
+  [key: number]: Position;
+}
+
 const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
   const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
-  const { dataStorage } = useLocalStorage();
   const { translations } = useContext(LocalizationContext);
-  const MARGIN = 12;
-  const CARDS_PER_ROW = 2;
-  const screenWidth = Dimensions.get('window').width;
-  const cardWidth = (screenWidth - MARGIN * (CARDS_PER_ROW + 1)) / CARDS_PER_ROW;
+  const [isEditMode, setIsEditMode] = useState(false);
+  const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [draggingIndex, setDraggingIndex] = useState<number | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [draggedId, setDraggedId] = useState<number | null>(null);
+  const [draggedCardLayout, setDraggedCardLayout] = useState<Position | null>(null);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [positions, setPositions] = useState<Positions>({});
+  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollY = useRef(new Animated.Value(0)).current;
+  const itemRefs = useRef<View[]>([]);
+  const gridRefs = useRef<View[]>([]);
+  const pan = useRef(new Animated.ValueXY()).current;
+  const isInitializedRef = useRef(false);
+  const menuItemsRef = useRef<MenuItem[]>([]);
+  const isLoadingRef = useRef(true);
+  const scrollEnabled = useRef(true);
+  const [autoScrolling, setAutoScrolling] = useState(false);
+  const autoScrollTimer = useRef<NodeJS.Timeout | null>(null);
+  const [scrollOffset, setScrollOffset] = useState(0);
+  const cardHeight = 205; // Altura de la tarjeta
+  const scrollThreshold = 60; // Zona de auto-scroll
+  const [autoScrollSpeed, setAutoScrollSpeed] = useState(0);
+  const [autoScrollDirection, setAutoScrollDirection] = useState<'up' | 'down' | null>(null);
+  const autoScrollInterval = useRef<NodeJS.Timeout | null>(null);
+  const lastCollisionCheck = useRef<number | null>(null);
+  const [accumulatedOffset, setAccumulatedOffset] = useState({ x: 0, y: 0 });
+  const [clonedCard, setClonedCard] = useState<{
+    index: number;
+    position: { x: number; y: number };
+    size: { width: number; height: number };
+    touchOffset: { x: number; y: number };
+  } | null>(null);
+  const [isEditNameModalVisible, setIsEditNameModalVisible] = useState(false);
+  const [selectedCardForEdit, setSelectedCardForEdit] = useState<MenuItem | null>(null);
+  const [newCardName, setNewCardName] = useState('');
 
+  // Calcular dimensiones de la cuadrícula
+  const layout = useMemo(() => {
+    const MARGIN = 12;
+    const CARDS_PER_ROW = 2;
+    const screenWidth = Dimensions.get('window').width;
+    const cardWidth = (screenWidth - MARGIN * (CARDS_PER_ROW + 1)) / CARDS_PER_ROW;
+    return { MARGIN, CARDS_PER_ROW, screenWidth, cardWidth };
+  }, []);
 
+  // Mantener las refs actualizadas
+  useEffect(() => {
+    menuItemsRef.current = menuItems;
+  }, [menuItems]);
 
-useFocusEffect(
-  React.useCallback(() => {
-    if (NativeModules.EukiNavigation) {
-      NativeModules.EukiNavigation.setNavBarVisible(true);
+  useEffect(() => {
+    isLoadingRef.current = isLoading;
+  }, [isLoading]);
 
-      return () => {
-        NativeModules.EukiNavigation.setNavBarVisible(false);
-      };
+  // Mantener el offset de scroll actualizado
+  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    setScrollOffset(event.nativeEvent.contentOffset.y);
+  };
+
+  // Función para manejar el scroll automático
+  const handleAutoScroll = useCallback(() => {
+    if (!scrollViewRef.current || !isDragging || !autoScrollDirection) return;
+
+    const SCROLL_SPEED = 5;
+    const newOffset = autoScrollDirection === 'up' 
+      ? Math.max(0, scrollOffset - SCROLL_SPEED)
+      : scrollOffset + SCROLL_SPEED;
+
+    scrollViewRef.current.scrollTo({ y: newOffset, animated: false });
+    setScrollOffset(newOffset);
+  }, [isDragging, autoScrollDirection, scrollOffset]);
+
+  // Configurar/limpiar el intervalo de scroll
+  useEffect(() => {
+    if (autoScrollDirection) {
+      autoScrollInterval.current = setInterval(handleAutoScroll, 16);
+    } else if (autoScrollInterval.current) {
+      clearInterval(autoScrollInterval.current);
     }
-    return undefined;
-  }, [])
-);
 
-  const menuItems = [
-    {
-      id: 1,
-      title: translations.info_section_menstruation,
-      imageUrl: require('@/assets/images/menstruacionIcon.png'),
-      color: '#FF6347',
-    },
-    {
-      id: 2,
-      title: translations.info_section_abortion,
-      imageUrl: require('@/assets/images/abortionIcon.png'),
-      color: '#90EE90',
-    },
-    {
-      id: 3,
-      title: translations.info_section_contraceptives,
-      imageUrl: require('@/assets/images/contraceptionIcon.png'),
-      color: '#4682B4',
-    },
-    {
-      id: 4,
-      title: translations.info_section_stis,
-      imageUrl: require('@/assets/images/stisIcon.png'),
-      color: '#32CD32',
-    },
-    {
-      id: 5,
-      title: translations.info_section_sexuality,
-      imageUrl: require('@/assets/images/sexualityIcon.png'),
-      color: '#FFD700',
-    },
-    {
-      id: 6,
-      title: translations.info_section_pregnancy,
-      imageUrl: require('@/assets/images/pregnancyIcon.png'),
-      color: '#1E90FF',
-    },
-    {
-      id: 7,
-      title: translations.info_section_miscarriage,
-      imageUrl: require('@/assets/images/miscarriageIcon.png'),
-      color: '#32CD32',
-    },
-  ];
+    return () => {
+      if (autoScrollInterval.current) {
+        clearInterval(autoScrollInterval.current);
+      }
+    };
+  }, [autoScrollDirection, handleAutoScroll]);
+
+  // Función para manejar el scroll manual
+  const handleManualScroll = useCallback(() => {
+    if (!scrollViewRef.current || !isDragging || autoScrollSpeed === 0) return;
+
+    const newOffset = Math.max(0, scrollOffset + autoScrollSpeed);
+    scrollViewRef.current.scrollTo({ y: newOffset, animated: false });
+    setScrollOffset(newOffset);
+
+    // Obtener los valores actuales
+    const currentX = pan.x.__getValue();
+    const currentY = pan.y.__getValue();
+    
+    // Ajustar la posición del pan para mantener la tarjeta con el dedo
+    requestAnimationFrame(() => {
+      pan.setValue({
+        x: currentX,
+        y: currentY - autoScrollSpeed
+      });
+    });
+  }, [isDragging, autoScrollSpeed, scrollOffset, pan]);
+
+  // Configurar/limpiar el intervalo de scroll
+  useEffect(() => {
+    if (autoScrollSpeed !== 0) {
+      autoScrollInterval.current = setInterval(handleManualScroll, 16); // ~60fps
+    } else if (autoScrollInterval.current) {
+      clearInterval(autoScrollInterval.current);
+    }
+
+    return () => {
+      if (autoScrollInterval.current) {
+        clearInterval(autoScrollInterval.current);
+      }
+    };
+  }, [autoScrollSpeed, handleManualScroll]);
+
+  const panResponder = useMemo(() => 
+    PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
+      onMoveShouldSetPanResponder: () => true,
+      onPanResponderTerminationRequest: () => false,
+      onPanResponderGrant: (evt, gestureState) => {
+        if (isLoading || menuItems.length === 0) return;
+
+        const { pageX, pageY } = evt.nativeEvent;
+        
+        gridRefs.current.forEach((ref, index) => {
+          if (!ref) return;
+          
+          const item = menuItems[index];
+          if (!item?.isVisible) return;
+          
+          ref.measureInWindow((x, y, width, height) => {
+            const isInBounds = 
+              pageX >= x && 
+              pageX <= x + width && 
+              pageY >= y && 
+              pageY <= y + height;
+
+            if (isInBounds) {
+              setDraggingIndex(index);
+              setIsDragging(true);
+              
+              // Calcular el offset desde el centro de la tarjeta
+              const centerOffsetX = pageX - (x + width / 2);
+              const centerOffsetY = pageY - (y + height / 2);
+              
+              setClonedCard({
+                index,
+                position: { x, y },
+                size: { width, height },
+                touchOffset: { x: centerOffsetX, y: centerOffsetY }
+              });
+            }
+          });
+        });
+      },
+      onPanResponderMove: (evt, gestureState) => {
+        if (!isDragging || draggingIndex === null || !scrollViewRef.current || !clonedCard) return;
+
+        const { moveX, moveY } = gestureState;
+        
+        // Calcular la nueva posición manteniendo el offset desde el centro
+        const newPosition = {
+          x: moveX - clonedCard.size.width / 2 - clonedCard.touchOffset.x,
+          y: (moveY - clonedCard.size.height / 2 - clonedCard.touchOffset.y) - 60
+        };
+
+        setClonedCard(prev => ({
+          ...prev!,
+          position: newPosition
+        }));
+
+        // Hacer scroll cuando la tarjeta se acerca a los bordes
+        if (moveY < scrollThreshold) {
+          const newScrollOffset = Math.max(0, scrollOffset - 15);
+          scrollViewRef.current.scrollTo({ y: newScrollOffset, animated: false });
+          setScrollOffset(newScrollOffset);
+        } else if (moveY > Dimensions.get('window').height - scrollThreshold) {
+          const newScrollOffset = scrollOffset + 15;
+          scrollViewRef.current.scrollTo({ y: newScrollOffset, animated: false });
+          setScrollOffset(newScrollOffset);
+        }
+
+        // Solo detectar colisiones cada 100ms
+        if (!lastCollisionCheck.current || Date.now() - lastCollisionCheck.current > 100) {
+          gridRefs.current.forEach((ref, index) => {
+            if (!ref || index === draggingIndex) return;
+            
+            const item = menuItems[index];
+            if (!item?.isVisible) return;
+
+            ref.measureInWindow((x, y, width, height) => {
+              const centerX = moveX;
+              const centerY = moveY;
+              
+              // Requerimos que el centro de la tarjeta arrastrada esté más adentro de la zona de la tarjeta objetivo
+              const OVERLAP_THRESHOLD = 0.15; // Reducimos a 15% para hacer más flexible el intercambio
+              const horizontalOverlap = Math.min(x + width - centerX, centerX - x) / width;
+              const verticalOverlap = Math.min(y + height - centerY, centerY - y) / height;
+              
+              const isOverlapping = 
+                centerX >= x + (width * OVERLAP_THRESHOLD) && 
+                centerX <= x + width - (width * OVERLAP_THRESHOLD) && 
+                centerY >= y + (height * OVERLAP_THRESHOLD) && 
+                centerY <= y + height - (height * OVERLAP_THRESHOLD);
+
+              if (isOverlapping && index !== draggingIndex) {
+                LayoutAnimation.configureNext({
+                  duration: 400,
+                  update: {
+                    type: LayoutAnimation.Types.easeInEaseOut,
+                    property: LayoutAnimation.Properties.scaleXY
+                  }
+                });
+
+                setMenuItems(prev => {
+                  const newArr = [...prev];
+                  const [removed] = newArr.splice(draggingIndex, 1);
+                  newArr.splice(index, 0, removed);
+                  return newArr.map((item, idx) => ({
+                    ...item,
+                    order: idx + 1
+                  }));
+                });
+
+                setDraggingIndex(index);
+              }
+            });
+          });
+
+          lastCollisionCheck.current = Date.now();
+        }
+      },
+      onPanResponderRelease: () => {
+        setIsDragging(false);
+        setDraggingIndex(null);
+        setClonedCard(null);
+      }
+    }), [isDragging, draggingIndex, menuItems, isLoading, clonedCard]);
+
+  // Cargar al montar
+  useEffect(() => {
+    const initializeItems = async () => {
+      if (isInitializedRef.current) return;
+      
+      try {
+        const loaded = await loadMenuItemsFromStorage();
+        
+        if (loaded) {
+          const restoredItems = loaded.map(restoreImageUrl);
+          setMenuItems(restoredItems);
+          setIsLoading(false);
+        } else {
+          const defaultItems = [
+            {
+              id: 1,
+              title: translations.menstruation,
+              imageUrl: require('@/assets/images/menstruacionIcon.png'),
+              color: '#FF6347',
+              isVisible: true,
+              order: 1,
+            },
+            {
+              id: 2,
+              title: translations.abortion,
+              imageUrl: require('@/assets/images/abortionIcon.png'),
+              color: '#90EE90',
+              isVisible: true,
+              order: 2,
+            },
+            {
+              id: 3,
+              title: translations.contraception,
+              imageUrl: require('@/assets/images/contraceptionIcon.png'),
+              color: '#4682B4',
+              isVisible: true,
+              order: 3,
+            },
+            {
+              id: 4,
+              title: translations.stis,
+              imageUrl: require('@/assets/images/stisIcon.png'),
+              color: '#32CD32',
+              isVisible: true,
+              order: 4,
+            },
+            {
+              id: 5,
+              title: translations.sexuality,
+              imageUrl: require('@/assets/images/sexualityIcon.png'),
+              color: '#FFD700',
+              isVisible: true,
+              order: 5,
+            },
+            {
+              id: 6,
+              title: translations.pregnancy_options,
+              imageUrl: require('@/assets/images/pregnancyIcon.png'),
+              color: '#1E90FF',
+              isVisible: true,
+              order: 6,
+            },
+            {
+              id: 7,
+              title: translations.miscarriage,
+              imageUrl: require('@/assets/images/miscarriageIcon.png'),
+              color: '#32CD32',
+              isVisible: true,
+              order: 7,
+            },
+          ];
+          setMenuItems(defaultItems);
+          setIsLoading(false);
+        }
+        
+        isInitializedRef.current = true;
+      } catch (error) {
+        setIsLoading(false);
+      }
+    };
+
+    initializeItems();
+  }, []);
+
+  // Efecto para monitorear cambios en el estado
+  useEffect(() => {
+  }, [menuItems, isLoading, isDragging, draggingIndex]);
+
+  // Inicializar las posiciones cuando los items cambian
+  useEffect(() => {
+    if (menuItems.length > 0) {
+      // Inicializar posiciones vacías para cada item
+      const initialPositions: Positions = {};
+      menuItems.forEach((_, index) => {
+        initialPositions[index] = { x: 0, y: 0 };
+      });
+      setPositions(initialPositions);
+    }
+  }, [menuItems]);
+
+  const getIndexFromYPosition = (y: number): number => {
+    const itemHeight = 205; // Altura de tu tarjeta
+    const scrollOffset = (scrollY as any)._value;
+    const touchY = y - scrollOffset;
+    const index = Math.floor(touchY / itemHeight);
+    return index >= 0 && index < menuItems.length ? index : -1;
+  };
+
+  const swapItems = (fromIndex: number, toIndex: number) => {
+    const newItems = [...menuItems];
+    const item = newItems[fromIndex];
+    newItems.splice(fromIndex, 1);
+    newItems.splice(toIndex, 0, item);
+    
+    // Actualizar órdenes
+    newItems.forEach((item, index) => {
+      item.order = index + 1;
+    });
+    
+    setMenuItems(newItems);
+  };
+
+  const toggleItemVisibility = (itemId: number) => {
+    // Configurar la animación
+    LayoutAnimation.configureNext({
+      duration: 600,
+      create: {
+        type: LayoutAnimation.Types.easeInEaseOut,
+        property: LayoutAnimation.Properties.opacity,
+      },
+      update: {
+        type: LayoutAnimation.Types.easeInEaseOut,
+      },
+      delete: {
+        type: LayoutAnimation.Types.easeInEaseOut,
+        property: LayoutAnimation.Properties.opacity,
+      },
+    });
+
+    setMenuItems(prevItems => {
+      const items = [...prevItems];
+      const itemIndex = items.findIndex(item => item.id === itemId);
+      const item = items[itemIndex];
+      
+      if (item.isVisible) {
+        // Si se está ocultando (X), mover al final de la lista
+        const maxOrder = Math.max(...items.map(i => i.order));
+        items[itemIndex] = {
+          ...item,
+          isVisible: false,
+          order: maxOrder + 1
+        };
+      } else {
+        // Si se está mostrando (+), mover al final de los items visibles
+        const visibleItems = items.filter(i => i.isVisible);
+        const maxVisibleOrder = visibleItems.length > 0 
+          ? Math.max(...visibleItems.map(i => i.order))
+          : 0;
+        
+        items[itemIndex] = {
+          ...item,
+          isVisible: true,
+          order: maxVisibleOrder + 1
+        };
+      }
+      
+      return items.sort((a, b) => a.order - b.order);
+    });
+  };
+
+  const handleEditButtonPress = () => {
+    if (isEditMode) {
+      // Animación suave al salir del modo edición
+      LayoutAnimation.configureNext({
+        duration: 600,
+        update: {
+          type: LayoutAnimation.Types.easeInEaseOut,
+        },
+        create: {
+          type: LayoutAnimation.Types.easeInEaseOut,
+          property: LayoutAnimation.Properties.opacity,
+        },
+        delete: {
+          type: LayoutAnimation.Types.easeInEaseOut,
+          property: LayoutAnimation.Properties.opacity,
+        },
+      });
+      // Guardar cambios al salir del modo edición
+      saveMenuItemsToStorage(menuItems);
+    }
+    setIsEditMode(!isEditMode);
+  };
+
+  useFocusEffect(
+    React.useCallback(() => {
+      if (NativeModules.EukiNavigation) {
+        NativeModules.EukiNavigation.setNavBarVisible(true);
+
+        return () => {
+          NativeModules.EukiNavigation.setNavBarVisible(false);
+        };
+      }
+      return undefined;
+    }, [])
+  );
+
+  // Habilitar LayoutAnimation en Android
+  useEffect(() => {
+    if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
+      UIManager.setLayoutAnimationEnabledExperimental(true);
+    }
+  }, []);
 
   const handleCardPress = (itemId: number) => {
-    if (itemId === 1) { 
+    console.log('🎯 Card Press - Edit Mode:', isEditMode, 'Item ID:', itemId);
+    
+    if (isEditMode) {
+      const cardToEdit = menuItems.find(item => item.id === itemId);
+      console.log('📝 Card to Edit:', cardToEdit);
+      
+      if (cardToEdit) {
+        console.log('✨ Setting up modal with:', {
+          title: cardToEdit.title,
+          id: cardToEdit.id
+        });
+        setSelectedCardForEdit(cardToEdit);
+        setNewCardName(cardToEdit.title);
+        setIsEditNameModalVisible(true);
+        console.log('🔓 Modal should be visible now');
+      }
+      return;
+    }
+
+    if (itemId === 1) {
       navigation.navigate('Menstruation');
-    } else if (itemId === 2) { 
+    } else if (itemId === 2) {
       navigation.navigate('AbortionSection');
-    } else if (itemId === 3) { 
+    } else if (itemId === 3) {
       navigation.navigate('Contraception');
-    }else if (itemId === 4) {
+    } else if (itemId === 4) {
       navigation.navigate('SectionDetail', {
         headerTitle: 'stis',
-        backTitle: 'nav_info',
-        mainImage: require('@/assets/images/stisIcon.png'),
+        backTitle: 'i_had_unprotected_sex',
+        mainImage: '@/assets/images/stisIcon.png',
         description: 'stis_description',
         items: [
           {
@@ -124,7 +624,7 @@ useFocusEffect(
             routeParams: {
               headerTitle: 'preventing_sti',
               backTitle: 'back_button',
-              mainImage: require('@/assets/images/stisIcon.png'),
+              mainImage: '@/assets/images/stisIcon.png',
               description: 'preventing_sti_content',
               source: 'Centers for Disease Control',
             }
@@ -138,7 +638,7 @@ useFocusEffect(
             routeParams: {
               headerTitle: 'getting_tested',
               backTitle: 'back_button',
-              mainImage: require('@/assets/images/stisIcon.png'),
+              mainImage: '@/assets/images/stisIcon.png',
               description: 'getting_tested_content',
               links: [
                 {
@@ -169,7 +669,7 @@ useFocusEffect(
             routeParams: {
               headerTitle: 'talking_to_partner',
               backTitle: 'back_button',
-              mainImage: require('@/assets/images/stisIcon.png'),
+              mainImage: '@/assets/images/stisIcon.png',
               description: 'talking_to_partner_content',
               source: 'Get Yourself Tested Campaign'
             }
@@ -182,7 +682,7 @@ useFocusEffect(
             routeParams: {
               headerTitle: 'stis_faqs',
               backTitle: 'back_button',
-              mainImage: require('@/assets/images/stisIcon.png'),
+              mainImage: '@/assets/images/stisIcon.png',
               description: 'stis_faqs_content',
               items: [
                 {
@@ -220,7 +720,7 @@ useFocusEffect(
             routeParams: {
               headerTitle: 'sexuality_resources',
               backTitle: 'back_button',
-              mainImage: require('@/assets/images/stisIcon.png'),
+              mainImage: '@/assets/images/stisIcon.png',
               description: 'resources_content',
               links: [
                 {
@@ -240,12 +740,11 @@ useFocusEffect(
           }
         ]
       });
-    } 
-    else if (itemId === 5) { 
+    } else if (itemId === 5) {
       navigation.navigate('ScreenInfo', {
         headerTitle: 'sexuality',
         backTitle: 'nav_info',
-        mainImage: require('@/assets/images/sexualityIcon.png'),
+        mainImage: '@/assets/images/sexualityIcon.png',
         description: 'sexuality_content',
         items: [
           {
@@ -257,7 +756,7 @@ useFocusEffect(
             routeParams: {
               headerTitle: 'sexuality_101',
               backTitle: 'sexuality',
-              mainImage: require('@/assets/images/sexualityIcon.png'),
+              mainImage: '@/assets/images/sexualityIcon.png',
               description: 'sexuality_101_content',
               links: [
                 {
@@ -267,7 +766,7 @@ useFocusEffect(
                     params: {
                       headerTitle: 'sexuality_resources',
                       backTitle: 'back_button',
-                      mainImage: require('@/assets/images/sexualityIcon.png'),
+                      mainImage: '@/assets/images/sexualityIcon.png',
                       links: [
                         {
                           text: 'Pregúntale a Alicia',
@@ -376,7 +875,7 @@ useFocusEffect(
                     params: {
                       headerTitle: 'sexuality_resources',
                       backTitle: 'back_button',
-                      mainImage: require('@/assets/images/sexualityIcon.png'),
+                      mainImage: '@/assets/images/sexualityIcon.png',
                       links: [
                         {
                           text: 'Pregúntale a Alicia',
@@ -495,7 +994,7 @@ useFocusEffect(
                   url: 'https://sexetc.org/sex-ed/sex-terms/'
                 },
                 {
-                  text: 'Check out Sex Etc’s glossary',
+                  text: "Check out Sex Etc's glossary",
                   url: 'https://sexetc.org/sex-ed/sex-terms/'
                 },
               ],
@@ -542,7 +1041,7 @@ useFocusEffect(
             routeParams: {
               headerTitle: 'sexuality_consent',
               backTitle: 'sexuality',
-              mainImage: require('@/assets/images/sexualityIcon.png'),
+              mainImage: '@/assets/images/sexualityIcon.png',
               description: 'sexuality_consent_content',
             }
           },
@@ -555,7 +1054,7 @@ useFocusEffect(
             routeParams: {
               headerTitle: 'sexuality_practicing_abstinence',
               backTitle: 'sexuality',
-              mainImage: require('@/assets/images/sexualityIcon.png'),
+              mainImage: '@/assets/images/sexualityIcon.png',
               description: 'sexuality_practicing_abstinence_content',
             }
           },
@@ -569,7 +1068,7 @@ useFocusEffect(
             routeParams: {
               headerTitle: 'sexuality_improving_sex_life',
               backTitle: 'sexuality',
-              mainImage: require('@/assets/images/sexualityIcon.png'),
+              mainImage: '@/assets/images/sexualityIcon.png',
               description: 'sexuality_improving_sex_life_content',
               links: [
                 {
@@ -601,7 +1100,7 @@ useFocusEffect(
             routeParams: {
               headerTitle: 'resources',
               backTitle: 'sexuality',
-              mainImage: require('@/assets/images/sexualityIcon.png'),
+              mainImage: '@/assets/images/sexualityIcon.png',
               links: [
                 {
                   text: 'Pregúntale a Alicia',
@@ -704,12 +1203,11 @@ useFocusEffect(
           }
         ]
       });
-    }
-    else if (itemId === 6) {
+    } else if (itemId === 6) {
       navigation.navigate('ScreenInfo', {
-        headerTitle: 'info_section_pregnancy',
+        headerTitle: 'pregnancy_options',
           backTitle: 'back_button',
-          mainImage: require('@/assets/images/pregnancyIcon.png'),
+          mainImage: '@/assets/images/pregnancyIcon.png',
           description: 'pregnancy_options_content',
           items: [
             {
@@ -719,8 +1217,8 @@ useFocusEffect(
               route: 'ScreenInfo',
               routeParams: {
                 headerTitle: 'pregnancy_parenting',
-                backTitle: 'info_section_pregnancy',
-                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                backTitle: 'pregnancy_options',
+                mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_parenting_content',
                 links: [
                   {
@@ -745,8 +1243,8 @@ useFocusEffect(
               route: 'ScreenInfo',
               routeParams: {
                 headerTitle: 'pregnancy_adoption',
-                backTitle: 'info_section_pregnancy',
-                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                backTitle: 'pregnancy_options',
+                mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_adoption_content',
                 links: [
                   {
@@ -787,8 +1285,8 @@ useFocusEffect(
               route: 'ScreenInfo',
               routeParams: {
                 headerTitle: 'pregnancy_abortion',
-                backTitle: 'info_section_pregnancy',
-                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                backTitle: 'pregnancy_options',
+                mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_abortion_content'
               }
             },
@@ -799,8 +1297,8 @@ useFocusEffect(
               route: 'ScreenInfo',
               routeParams: {
                 headerTitle: 'pregnancy_im_unsure',
-                backTitle: 'info_section_pregnancy',
-                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                backTitle: 'pregnancy_options',
+                mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_im_unsure_content',
                 links: [
                   {
@@ -821,31 +1319,30 @@ useFocusEffect(
               route: 'ScreenInfo',
               routeParams: {
                 headerTitle: 'pregnancy_more_info',
-                backTitle: 'info_section_pregnancy',
-                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                backTitle: 'pregnancy_options',
+                mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_more_info_content',
               }
             }
           ]
       });
-    }
-    else if (itemId === 7) {
+    } else if (itemId === 7) {
       navigation.navigate('ScreenInfo', {
         headerTitle: 'miscarriage',
         backTitle: 'nav_info',
-        mainImage: require('@/assets/images/miscarriageIcon.png'),
+        mainImage: '@/assets/images/miscarriageIcon.png',
         description: 'miscarriage_content',
         items: [
           {
             id: 1,
-            title: 'miscarriage',
+            title: 'treatment_options',
             content: 'sexuality_101_content',
             isExpandable: false,
             route: 'ScreenInfo',
             routeParams: {
               headerTitle: 'treatment_options',
               backTitle: 'miscarriage',
-              mainImage: require('@/assets/images/sexualityIcon.png'),
+              mainImage: '@/assets/images/sexualityIcon.png',
               description: 'treatment_options_content',
               source: 'American Family Physician',
               boldTexts: [
@@ -867,7 +1364,7 @@ useFocusEffect(
             routeParams: {
               headerTitle: 'emotional_care',
               backTitle: 'miscarriage',
-              mainImage: require('@/assets/images/miscarriageIcon.png'),
+              mainImage: '@/assets/images/miscarriageIcon.png',
               description: 'emotional_care_content',
               source: 'Everyday Feminism',
             }
@@ -881,7 +1378,7 @@ useFocusEffect(
             routeParams: {
               headerTitle: 'shared_stories',
               backTitle: 'miscarriage',
-              mainImage: require('@/assets/images/miscarriageIcon.png'),
+              mainImage: '@/assets/images/miscarriageIcon.png',
               links: [
                 {
                   text: 'Sue',
@@ -977,7 +1474,7 @@ useFocusEffect(
             routeParams: {
               headerTitle: 'miscarriage_faqs',
               backTitle: 'miscarriage',
-              mainImage: require('@/assets/images/miscarriageIcon.png'),
+              mainImage: '@/assets/images/miscarriageIcon.png',
               description: 'miscarriage_faqs_content',
               source: 'Parents Magazine, the Miscarriage Association',
               links: [
@@ -1013,12 +1510,6 @@ useFocusEffect(
                 },
                 {
                   id: 5,
-                  title: 'miscarriage_faqs_heading_5',
-                  content: 'miscarriage_faqs_content_5',
-                  isExpandable: true,
-                },
-                {
-                  id: 6,
                   title: 'miscarriage_faqs_heading_6',
                   content: 'miscarriage_faqs_content_6',
                   isExpandable: true,
@@ -1035,7 +1526,7 @@ useFocusEffect(
             routeParams: {
               headerTitle: 'resources',
               backTitle: 'miscarriage',
-              mainImage: require('@/assets/images/miscarriageIcon.png'),
+              mainImage: '@/assets/images/miscarriageIcon.png',
               description: 'miscarriage_resources_content',
               links: [
                 {
@@ -1062,90 +1553,256 @@ useFocusEffect(
     }
   };
 
-  return (
-    <View style={styles.mainContainer}>
-      <View style={Platform.OS === 'ios' ? styles.appBarIOS : styles.appBarAndroid}>
-        <View style={styles.logo}></View>
-        <ShapeIcon width={24} height={24} color="#4A3880" />
-      </View>
-      <ScrollView>
-        <View style={[styles.gridContainer, { padding: MARGIN }]}>
-          {menuItems.map(item => (
-            <Pressable
-              key={item.id}
-              style={[
-                styles.gridItem,
-                {
-                  backgroundColor: 'white',
-                  width: cardWidth,
-                },
-              ]}
-              onPress={() => handleCardPress(item.id)}
-            >
-              <Image source={item.imageUrl} style={styles.icon} />
-              <Text style={styles.itemTitle}>{item.title}</Text>
-            </Pressable>
-          ))}
-        </View>
-        <View style={styles.favoritesContainer}>
-          <BookmarkIcon width={34} height={34} color="#4A3880" />
-          <Text style={styles.favoritesText}>{translations.info_section_favorites}</Text>
-        </View>
-
-        <View style={styles.buttonContainer}>
-          <Button
-            style={styles.button}
-            onPress={() => {}}
-            color="primaryInverse">
-            <Text color={Colors.light.primary}>
-              {translations.info_section_edit_page}
-            </Text>
-          </Button>
-        </View>
-      </ScrollView>
+  const handleSaveNewName = () => {
+    console.log('💾 Saving new name:', {
+      cardId: selectedCardForEdit?.id,
+      newName: newCardName
+    });
+    
+    if (selectedCardForEdit && newCardName.trim()) {
+      setMenuItems(prevItems => {
+        const updatedItems = prevItems.map(item => 
+          item.id === selectedCardForEdit.id 
+            ? { ...item, title: newCardName.trim() }
+            : item
+        );
+        
+        // Guardar en AsyncStorage
+        saveMenuItemsToStorage(updatedItems)
+          .then(() => console.log('✅ Cambios guardados en storage'))
+          .catch(error => console.error('❌ Error guardando en storage:', error));
+        
+        return updatedItems;
+      });
       
-    </View>
+      setIsEditNameModalVisible(false);
+      setSelectedCardForEdit(null);
+      setNewCardName('');
+      console.log('✅ Name updated successfully');
+    }
+  };
+
+  const handleFavoritesPress = () => {
+    navigation.navigate('Bookmarks');
+  };
+
+  return (
+    <>
+      <View style={styles.mainContainer}>
+        <View style={Platform.OS === 'ios' ? styles.appBarIOS : styles.appBarAndroid}>
+          <View style={styles.logo}></View>
+          <Pressable onPress={() => navigation.navigate('InfoSectionSearchPage')} hitSlop={10}>
+            <ShapeIcon width={24} height={24} color="#4A3880" />
+          </Pressable>
+        </View>
+        <ScrollView
+          ref={scrollViewRef}
+          scrollEventThrottle={16}
+          onScroll={handleScroll}
+          scrollEnabled={!isDragging}
+        >
+          <View style={[styles.gridContainer, { padding: layout.MARGIN }]}> 
+            {menuItems
+              .filter(item => isEditMode || item.isVisible)
+              .map((item, index) => {
+                const isBeingDragged = index === draggingIndex;
+                
+                return (
+                  <Animated.View
+                    key={item.id}
+                    ref={ref => {
+                      gridRefs.current[index] = ref as View;
+                    }}
+                    style={[
+                      styles.gridItem,
+                      {
+                        backgroundColor: 'white',
+                        width: layout.cardWidth,
+                        opacity: isBeingDragged ? 0 : 1,
+                        transform: [],
+                        zIndex: 1,
+                        elevation: 3,
+                      }
+                    ]}
+                    {...(isEditMode ? panResponder.panHandlers : {})}
+                  >
+                    <Pressable
+                      style={styles.pressableContent}
+                      onPress={() => {
+                        console.log('🔥 Pressable pressed', {
+                          isEditMode,
+                          itemId: item.id,
+                          title: item.title
+                        });
+                        if (isEditMode) {
+                          console.log('📝 Edit mode active, showing modal');
+                          const cardToEdit = menuItems.find(i => i.id === item.id);
+                          if (cardToEdit) {
+                            setSelectedCardForEdit(cardToEdit);
+                            setNewCardName(cardToEdit.title);
+                            setIsEditNameModalVisible(true);
+                          }
+                        } else {
+                          handleCardPress(item.id);
+                        }
+                      }}
+                      onLongPress={() => {
+                        console.log('⏱️ Long press detected');
+                        setIsEditMode(true);
+                      }}
+                      delayLongPress={500}
+                    >
+                      {isEditMode && (
+                        <Pressable
+                          style={[
+                            styles.visibilityToggle,
+                            { backgroundColor: item.isVisible ? '#4A3880' : '#32CD32' }
+                          ]}
+                          onPress={(e) => {
+                            e.stopPropagation();
+                            toggleItemVisibility(item.id);
+                          }}
+                        >
+                          <Text style={styles.visibilityToggleText}>
+                            {item.isVisible ? 'X' : '+'}
+                          </Text>
+                        </Pressable>
+                      )}
+                      <Image source={item.imageUrl} style={styles.icon} />
+                      <Text style={styles.itemTitle}>{item.title}</Text>
+                    </Pressable>
+                  </Animated.View>
+                );
+              })}
+          </View>
+          <Pressable 
+            style={styles.favoritesContainer}
+            onPress={handleFavoritesPress}
+          >
+            <BookmarkIcon width={28} height={24} color="#614FC2" />
+            <Text style={styles.favoritesText}>{translations.bookmarks}</Text>
+          </Pressable>
+          <View style={styles.buttonContainer}>
+            <Button
+              style={styles.button}
+              onPress={handleEditButtonPress}
+              color="primaryInverse">
+              <Text color={Colors.light.primary}>
+                {isEditMode ? translations.done : translations.edit_tiles}
+              </Text>
+            </Button>
+          </View>
+        </ScrollView>
+
+        {/* Clon de la tarjeta arrastrada */}
+        {clonedCard && draggingIndex !== null && (
+          <Animated.View
+            style={[
+              styles.gridItem,
+              {
+                position: 'absolute',
+                left: clonedCard.position.x,
+                top: clonedCard.position.y,
+                width: clonedCard.size.width,
+                height: clonedCard.size.height,
+                backgroundColor: 'white',
+                zIndex: 1000,
+                elevation: 5,
+                shadowColor: '#000',
+                shadowOffset: { width: 0, height: 2 },
+                shadowOpacity: 0.25,
+                shadowRadius: 3.84,
+                margin: 0,
+                padding: 20,
+              }
+            ]}
+          >
+            <Pressable style={[styles.pressableContent, { width: '100%', height: '100%' }]}>
+              <Image source={menuItems[draggingIndex].imageUrl} style={styles.icon} />
+              <Text style={styles.itemTitle}>{menuItems[draggingIndex].title}</Text>
+            </Pressable>
+          </Animated.View>
+        )}
+      </View>
+
+      {/* Modal para editar nombre */}
+      <Modal
+        visible={isEditNameModalVisible}
+        transparent
+        animationType="fade"
+        onRequestClose={() => {
+          setIsEditNameModalVisible(false);
+        }}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <Text style={styles.modalTitle}>
+              {translations.change_name}
+            </Text>
+            <TextInput
+              style={styles.input}
+              value={newCardName}
+              onChangeText={setNewCardName}
+              autoFocus
+            />
+            <View style={styles.modalButtons}>
+              <Pressable
+                style={[styles.modalButton, styles.cancelButton]}
+                onPress={() => {
+                  setIsEditNameModalVisible(false);
+                  setSelectedCardForEdit(null);
+                  setNewCardName('');
+                }}
+              >
+                <Text style={[styles.buttonText, styles.cancelButtonText]}>{translations.cancel}</Text>
+              </Pressable>
+              <Pressable
+                style={[styles.modalButton, styles.okButton]}
+                onPress={handleSaveNewName}
+              >
+                <Text style={[styles.buttonText, styles.okButtonText]}>OK</Text>
+              </Pressable>
+            </View>
+          </View>
+        </View>
+      </Modal>
+    </>
   );
 };
 
 const styles = StyleSheet.create({
   mainContainer: {
     flex: 1,
-    backgroundColor: '#f3f5f6',
+    backgroundColor: '#f0f6f5',
   },
   appBarIOS: {
     paddingTop: 5,
-    height: 30,
+    height: 35,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     padding: 10,
-    backgroundColor: '#f3f5f6',
+    backgroundColor: '#f1f7f6',
     elevation: 8,
-    borderBottomWidth: 2,
-    borderBottomColor: '#e0e0e0',
+    borderBottomWidth: 1,
+    borderBottomColor: '#000000',
   },
   appBarAndroid: {
-    paddingTop: 35,
-    height: 80,
+    paddingTop: 5,
+    height: 50,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 10,
-    backgroundColor: '#f3f5f6',
+    paddingHorizontal: 10,
+    backgroundColor: '#f1f7f6',
     elevation: 8,
-    borderBottomWidth: 2,
-    borderBottomColor: '#e0e0e0',
+    borderBottomWidth: 0.5,
+    borderBottomColor: '#f1f7f6',
   },
   logo: {
     width: 80,
     height: 40,
     resizeMode: 'contain',
-  },
-  searchIcon: {
-    width: 24,
-    height: 24,
-    marginRight: 5,
   },
   gridContainer: {
     flexDirection: 'row',
@@ -1153,7 +1810,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   gridItem: {
-    height: 220,
+    width: 168,
+    height: 205,
     marginBottom: 12,
     borderRadius: 5,
     padding: 20,
@@ -1166,7 +1824,7 @@ const styles = StyleSheet.create({
     shadowRadius: 5,
   },
   icon: {
-    width: 100,
+    width: 120,
     height: 120,
     resizeMode: 'cover',
     borderRadius: 50,
@@ -1174,9 +1832,12 @@ const styles = StyleSheet.create({
   },
   itemTitle: {
     fontSize: 16,
-    textAlign: 'center',
+    fontFamily: 'SF Pro',
+    fontWeight: 'bold',
+    lineHeight: 20,
+    textAlign: 'center', 
     marginTop: 10,
-    color: '#4B0082',
+    color: '#45359D',
   },
   favoritesContainer: {
     height: 80,
@@ -1198,8 +1859,11 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   favoritesText: {
+    fontFamily: 'SFProText-Medium',
+    fontWeight: '500',
+    lineHeight: 20,
     fontSize: 16,
-    color: '#4B0082',
+    color: '45359D',
   },
   buttonContainer: {
     width: '100%',
@@ -1213,7 +1877,90 @@ const styles = StyleSheet.create({
     backgroundColor: '#f3f5f6',
     flex: 1,
   },
-  
+  visibilityToggle: {
+    position: 'absolute',
+    top: -18,
+    left: -18,
+    width: 30,
+    height: 30,
+    borderRadius: 50,
+    backgroundColor: '#4A3880',
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 1,
+  },
+  visibilityToggleText: {
+    color: 'white',
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  pressableContent: {
+    width: '100%',
+    height: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+  },
+  modalContent: {
+    backgroundColor: 'white',
+    borderRadius: 8,
+    width: '80%',
+    maxWidth: 328,
+    paddingTop: 24,
+    paddingHorizontal: 24,
+    paddingBottom: 16,
+  },
+  modalTitle: {
+    fontSize: 20,
+    color: '#000000',
+    marginBottom: 20,
+    textAlign: 'left',
+    fontWeight: '400',
+  },
+  input: {
+    borderBottomWidth: 1,
+    borderBottomColor: '#4A3880',
+    paddingBottom: 8,
+    fontSize: 16,
+    marginBottom: 24,
+    color: '#000000',
+  },
+  modalButtons: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+  },
+  modalButton: {
+    paddingVertical: 8,
+    paddingHorizontal: 0,
+  },
+  cancelButton: {
+    marginRight: 16,
+  },
+  okButton: {
+    marginRight: 0,
+  },
+  buttonText: {
+    fontSize: 14,
+    fontWeight: '500',
+    textTransform: 'uppercase',
+  },
+  cancelButtonText: {
+    color: '#4A3880',
+  },
+  okButtonText: {
+    color: '#4A3880',
+  },
 });
 
 export default InfoSectionPage;

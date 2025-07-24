@@ -9,6 +9,7 @@ import {
   useColorScheme,
   StyleSheet,
   Platform,
+  View,
 } from 'react-native';
 import '../global.css';
 
@@ -53,6 +54,13 @@ import { ScreenInfoPage } from '@/pages/ScreenInfoPage';
 import HelloWorldPage from './pages/HelloWorldPage';
 import AbortionSectionPage from './pages/AbortionSectionPage';
 import AbortionTypesPage from './pages/AbortionTypesPage';
+import MedinfoPage from './pages/MedinfoPage';
+import MedinfoDetail from './pages/MedinfoPageDeatil';
+import MediClinicPage from './pages/MediClinicPage';
+import MediClinicPageDetail from './pages/MediClinicPageDetatil';
+import MenstruationSurvey from './pages/menstruation_survey';
+import { BookmarksPage } from '@/pages/BookmarksPage';
+import InfoSectionSearchPage from '@/pages/InfoSectionSearchPage';
 
 const Stack = createNativeStackNavigator<AppRootShema>();
 const queryClient = new QueryClient();
@@ -134,25 +142,22 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
     loadInitialData();
   }, [getByKey, saveWithKey]);
 
-  useEffect(() => {
-    console.log('isOnSpecificScreen--->', navigationRef.getCurrentRoute()?.name);
-  }, [navigationRef]);
-
   const getStatusBarStyle = useCallback(() => {
     if (Platform.OS === 'ios') {
-      return isDarkMode ? 'light-content' : 'dark-content';
+      return  'dark-content';
     }
     if (Platform.OS === 'android') {
-      return 'dark-content';
+      return 'light-content';
     }
     return 'light-content';
   }, [isDarkMode]);
 
   const getStatusBarBackgroundColor = useCallback(() => {
     if (Platform.OS === 'ios') {
-      return Colors.white;
+      return '#ff0000';
+    }else{
+      return 'black';
     }
-    return 'transparent';
   }, [currentScreen]);
 
   useEffect(() => {
@@ -165,21 +170,16 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
   return (
     <>
       <StatusBar
-        translucent
-        backgroundColor="transparent"
-        barStyle="dark-content"
+        barStyle={getStatusBarStyle()}
+        backgroundColor={getStatusBarBackgroundColor()}
       />
       <QueryClientProvider client={queryClient}>
         <RootContext.Provider value={{ latestBleedingTracking }}>
           <LocalizationProvider>
             <SafeAreaView style={{ 
               flex: 1, 
-              backgroundColor: currentScreen === 'InfoSection' ? '#f3f5f6' : 'white' 
+              backgroundColor: 'pink'
             }}>
-              <StatusBar
-                barStyle={getStatusBarStyle()}
-                backgroundColor={getStatusBarBackgroundColor()}
-              />
               <NavigationContainer
                 ref={navigationRef}
                 onStateChange={() => {
@@ -191,6 +191,7 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                 }}
               >
                 <Stack.Navigator>
+                
                   <Stack.Screen
                     name="InfoSection"
                     component={InfoSectionPage}
@@ -201,6 +202,12 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                     component={HomeScreen}
                     options={{ ...pagesOption, title: 'Find care' }}
                   />
+                  <Stack.Screen
+                    name="Bookmarks"
+                    component={BookmarksPage}
+                    options={{ ...pagesOption, title: 'Bookmarks' }}
+                  />
+                
                   <Stack.Screen
                     name="welcomeForm"
                     component={WelcomeFormPage}
@@ -367,6 +374,46 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                     options={{
                       headerShown: false
                     }}
+                  />
+                  <Stack.Screen
+                    name="Medinfo"
+                    component={MedinfoPage}
+                    options={{
+                      headerShown: false
+                    }}
+                  />
+                  <Stack.Screen
+                    name="MedinfoDetail"
+                    component={MedinfoDetail}
+                    options={{
+                      headerShown: false
+                    }}
+                  />
+                  <Stack.Screen
+                    name="MediClinicPage"
+                    component={MediClinicPage}
+                    options={{
+                      headerShown: false
+                    }}
+                  />
+                  <Stack.Screen
+                    name="MediClinicPageDetail"
+                    component={MediClinicPageDetail}
+                    options={{
+                      headerShown: false
+                    }}
+                  />
+                  <Stack.Screen
+                    name="MenstruationSurvey"
+                    component={MenstruationSurvey}
+                    options={{
+                      headerShown: false
+                    }}
+                  />
+                  <Stack.Screen
+                    name="InfoSectionSearchPage"
+                    component={InfoSectionSearchPage}
+                    options={{ headerShown: false, title: 'Buscar' }}
                   />
                 </Stack.Navigator>
               </NavigationContainer>

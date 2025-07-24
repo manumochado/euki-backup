@@ -9,6 +9,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import NavigableItemList from '@/components/ui/NavigableItemList';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
+import { getImageRequire } from '@/utils/imageMapper';
 
 const BACKGROUND_COLOR = '#ffffff';
 
@@ -52,9 +53,9 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
         title: subsection.title,
         route: subsection.id === 3 || subsection.id === 4 ? 'ScreenInfo'  : 'SectionDetail' as keyof AppRootShema,
         params: subsection.id === 3 ? {
-          headerTitle: 'info_section_pregnancy',
+          headerTitle: 'pregnancy_options',
           backTitle: 'back_button',
-          mainImage: require('@/assets/images/pregnancyIcon.png'),
+          mainImage: '@/assets/images/pregnancyIcon.png',
           description: 'pregnancy_options_content',
           items: [
             {
@@ -64,8 +65,8 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               route: 'ScreenInfo',
               routeParams: {
                 headerTitle: 'pregnancy_parenting',
-                backTitle: 'info_section_pregnancy',
-                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                backTitle: 'pregnancy_options',
+                mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_parenting_content',
                 links: [
                   {
@@ -90,8 +91,8 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               route: 'ScreenInfo',
               routeParams: {
                 headerTitle: 'pregnancy_adoption',
-                backTitle: 'info_section_pregnancy',
-                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                backTitle: 'pregnancy_options',
+                mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_adoption_content',
                 links: [
                   {
@@ -132,8 +133,8 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               route: 'ScreenInfo',
               routeParams: {
                 headerTitle: 'pregnancy_abortion',
-                backTitle: 'info_section_pregnancy',
-                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                backTitle: 'pregnancy_options',
+                mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_abortion_content'
               }
             },
@@ -144,8 +145,8 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               route: 'ScreenInfo',
               routeParams: {
                 headerTitle: 'pregnancy_im_unsure',
-                backTitle: 'info_section_pregnancy',
-                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                backTitle: 'pregnancy_options',
+                mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_im_unsure_content',
                 links: [
                   {
@@ -166,8 +167,8 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               route: 'ScreenInfo',
               routeParams: {
                 headerTitle: 'pregnancy_more_info',
-                backTitle: 'info_section_pregnancy',
-                mainImage: require('@/assets/images/pregnancyIcon.png'),
+                backTitle: 'pregnancy_options',
+                mainImage: '@/assets/images/pregnancyIcon.png',
                 description: 'pregnancy_more_info_content',
               }
             }
@@ -175,7 +176,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
         } : subsection.id === 4 ? {
           headerTitle: 'prepare_clinic_visit',
           backTitle: 'prepare_clinic_visit',
-          mainImage: require('@/assets/images/contraceptionIcon.png'),
+          mainImage: '@/assets/images/contraceptionIcon.png',
           items: [
             {
               id: 1,
@@ -184,7 +185,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               params: {
                 headerTitle: 'prepare_clinic_heading_1',
                 backTitle: 'prepare_clinic_visit',
-                mainImage: require('@/assets/images/contraceptionIcon.png'),
+                mainImage: '@/assets/images/contraceptionIcon.png',
                 items: [
                   {
                     id: 1,
@@ -258,7 +259,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
             },
             {
               id: 8,
-              title: 'who_shouldnt_use_it',
+              title: 'who_shouldnt_use_it_masc',
               isExpandable: true,
               content: 'learn_ec_content_8'
             }
@@ -278,7 +279,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               routeParams: {
                 headerTitle: 'preventing_sti',
                 backTitle: 'back_button',
-                mainImage: require('@/assets/images/stisIcon.png'),
+                mainImage: '@/assets/images/stisIcon.png',
                 description: 'preventing_sti_content',
                 source: 'Centers for Disease Control',
               }
@@ -292,7 +293,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               routeParams: {
                 headerTitle: 'getting_tested',
                 backTitle: 'back_button',
-                mainImage: require('@/assets/images/stisIcon.png'),
+                mainImage: '@/assets/images/stisIcon.png',
                 description: 'getting_tested_content',
                 links: [
                   {
@@ -323,7 +324,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               routeParams: {
                 headerTitle: 'talking_to_partner',
                 backTitle: 'back_button',
-                mainImage: require('@/assets/images/stisIcon.png'),
+                mainImage: '@/assets/images/stisIcon.png',
                 description: 'talking_to_partner_content',
                 source: 'Get Yourself Tested Campaign'
               }
@@ -336,7 +337,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               routeParams: {
                 headerTitle: 'stis_faqs',
                 backTitle: 'back_button',
-                mainImage: require('@/assets/images/stisIcon.png'),
+                mainImage: '@/assets/images/stisIcon.png',
                 description: 'stis_faqs_content',
                 items: [
                   {
@@ -374,7 +375,7 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
               routeParams: {
                 headerTitle: 'sexuality_resources',
                 backTitle: 'back_button',
-                mainImage: require('@/assets/images/stisIcon.png'),
+                mainImage: '@/assets/images/stisIcon.png',
                 description: 'resources_content',
                 links: [
                   {
@@ -407,15 +408,25 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
   
   if (!data) return null;
 
-  const handleBookmarkPress = () => {
-    // Implementar lógica de bookmark aquí
-  };
-
   return (
     <View style={styles.container}>
+      <StatusBar 
+        backgroundColor={BACKGROUND_COLOR}
+        barStyle="dark-content"
+      />
       <HeaderWithBookmark 
         title={getTranslation(translations, 'back_button')}
-        onBookmarkPress={handleBookmarkPress}
+        bookmarkData={{
+          title: data.title,
+          description: '',
+          route: 'ContraceptionSection',
+          params: {
+            type,
+            headerTitle: data.headerTitle,
+            mainImage: data.mainImage,
+            items: data.items
+          }
+        }}
       />
 
       <ScrollView>
@@ -425,10 +436,12 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
           </Text>
 
           {data.mainImage && (
-            <Image 
-              source={data.mainImage}
-              style={styles.mainImage}
-            />
+            <View style={styles.imageContainer}>
+              <Image 
+                source={getImageRequire(data.mainImage)}
+                style={styles.mainImage}
+              />
+            </View>
           )}
 
           <NavigableItemList sections={data.items.map(item => ({
@@ -453,6 +466,10 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontFamily: 'System',
     color: '#000000',
+    marginBottom: 16,
+  },
+  imageContainer: {
+    alignItems: 'center',
     marginBottom: 16,
   },
   mainImage: {

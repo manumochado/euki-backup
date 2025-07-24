@@ -1,10 +1,12 @@
-import { FC, useCallback, useContext, useState } from 'react';
+import React, { FC, useCallback, useContext, useState } from 'react';
 import {
   Image,
   ImageSourcePropType,
   View,
   StyleSheet,
   ScrollView,
+  StatusBar,
+  Platform,
 } from 'react-native';
 import {
   NavigationProp,
@@ -60,128 +62,134 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
   );
 
   return (
-    <ScrollView>
-      <AppHeader
-        navLink="backToNative"
-        title={translations.abortion}
-        showBookMark={false}
+    <>
+      <StatusBar 
+        backgroundColor={Colors.black}
+        barStyle={Platform.OS === 'ios' ? 'dark-content' : 'light-content'}
       />
-      <View style={styles.container}>
-        <View className="flex-row justify-between">
-          <Text size={20}>{translations.carenav_intro_header}</Text>
-          {/* <Pressable>
-            <Icon color={Colors.light.primary} size={25} name="book-mark" />
-          </Pressable> */}
-        </View>
-        <View style={styles.containerCenter}>
-          <Image style={{ width: 216, height: 200 }} source={imageUrl} />
-        </View>
-        <View>
-          <HTMLView
-            renderNode={RenderNodeSize16}
-            value={`<p>${translations.carenav_intro_body_1}</p>`}
-          />
-        </View>
-      </View>
-
-      <View style={styles.container}>
-        <Button onPress={handlePress}>
-          <Text color={Colors.white}>
-            {isUserDataRecolected
-              ? translations.see_results_button
-              : translations.carenav_intro_button}
-          </Text>
-        </Button>
-      </View>
-
-      <View style={styles.container}>
-        <Text size={20} style={styles.paragraph}>
-          {translations.carenav_intro_body_2}
-        </Text>
-        <HTMLView
-          renderNode={RenderNodeSize16}
-          value={`<p>${translations.carenav_intro_body_3}</p>`}
+      <ScrollView>
+        <AppHeader
+          navLink="backToNative"
+          title={translations.abortion}
+          showBookMark={false}
         />
-      </View>
+        <View style={styles.container}>
+          <View className="flex-row justify-between">
+            <Text size={20}>{translations.carenav_intro_header}</Text>
+            {/* <Pressable>
+              <Icon color={Colors.light.primary} size={25} name="book-mark" />
+            </Pressable> */}
+          </View>
+          <View style={styles.containerCenter}>
+            <Image style={{ width: 216, height: 200 }} source={imageUrl} />
+          </View>
+          <View>
+            <HTMLView
+              renderNode={RenderNodeSize16}
+              value={`<p>${translations.carenav_intro_body_1}</p>`}
+            />
+          </View>
+        </View>
 
-      <View>
-        <ExpandedText
-          style={styles.expandedText}
-          label={translations.carenav_intro_lower_level_header_1}
-          labelProps={{
-            weight: 700,
-            color: Colors.light.primary,
-          }}
-          isExpanded={expandedId === 1}
-          onExpand={() => handleExpand(1)}
-          icon={{ size: 16 }}>
-          <HTMLView
-            style={styles.HTMLView}
-            renderNode={RenderNodeSize16}
-            value={`<p>${translations.carenav_intro_lower_level_body_1}</p>`}
-            onLinkPress={url => {
-              navigation.navigate('WebViewPage', {
-                url: url,
-              });
-            }}
-          />
-        </ExpandedText>
+        <View style={styles.container}>
+          <Button onPress={handlePress}>
+            <Text color={Colors.white}>
+              {isUserDataRecolected
+                ? translations.see_results_button
+                : translations.carenav_intro_button}
+            </Text>
+          </Button>
+        </View>
 
-        <ExpandedText
-          style={styles.expandedText}
-          label={translations.carenav_intro_lower_level_header_2}
-          labelProps={{
-            weight: 700,
-            color: Colors.light.primary,
-          }}
-          isExpanded={expandedId === 2}
-          onExpand={() => handleExpand(2)}
-          icon={{ size: 16 }}>
-          <HTMLView
-            style={styles.HTMLView}
-            renderNode={RenderNodeSize16}
-            value={`<p>${translations.carenav_intro_lower_level_body_2}</p>`}
-            onLinkPress={url =>
-              navigation.navigate('WebViewPage', {
-                url: url,
-              })
-            }
-          />
-        </ExpandedText>
-
-        <ExpandedText
-          style={styles.expandedText}
-          label={translations.carenav_intro_lower_level_header_3}
-          labelProps={{
-            weight: 700,
-            color: Colors.light.primary,
-          }}
-          isExpanded={expandedId === 3}
-          onExpand={() => handleExpand(3)}
-          icon={{ size: 16 }}>
-          <HTMLView
-            style={styles.HTMLView}
-            renderNode={RenderNodeSize16}
-            value={`<p>${translations.carenav_intro_lower_level_body_3}</p>`}
-            onLinkPress={url =>
-              navigation.navigate('WebViewPage', {
-                url: url,
-              })
-            }
-          />
-        </ExpandedText>
-      </View>
-
-      <View style={styles.container}>
-        <Button onPress={handlePress}>
-          <Text color={Colors.white}>
-            {isUserDataRecolected
-              ? translations.see_results_button
-              : translations.carenav_intro_button}
+        <View style={styles.container}>
+          <Text size={20} style={styles.paragraph}>
+            {translations.carenav_intro_body_2}
           </Text>
-        </Button>
-      </View>
-    </ScrollView>
+          <HTMLView
+            renderNode={RenderNodeSize16}
+            value={`<p>${translations.carenav_intro_body_3}</p>`}
+          />
+        </View>
+
+        <View>
+          <ExpandedText
+            style={styles.expandedText}
+            label={translations.carenav_intro_lower_level_header_1}
+            labelProps={{
+              weight: 700,
+              color: Colors.light.primary,
+            }}
+            isExpanded={expandedId === 1}
+            onExpand={() => handleExpand(1)}
+            icon={{ size: 16 }}>
+            <HTMLView
+              style={styles.HTMLView}
+              renderNode={RenderNodeSize16}
+              value={`<p>${translations.carenav_intro_lower_level_body_1}</p>`}
+              onLinkPress={url => {
+                navigation.navigate('WebViewPage', {
+                  url: url,
+                });
+              }}
+            />
+          </ExpandedText>
+
+          <ExpandedText
+            style={styles.expandedText}
+            label={translations.carenav_intro_lower_level_header_2}
+            labelProps={{
+              weight: 700,
+              color: Colors.light.primary,
+            }}
+            isExpanded={expandedId === 2}
+            onExpand={() => handleExpand(2)}
+            icon={{ size: 16 }}>
+            <HTMLView
+              style={styles.HTMLView}
+              renderNode={RenderNodeSize16}
+              value={`<p>${translations.carenav_intro_lower_level_body_2}</p>`}
+              onLinkPress={url =>
+                navigation.navigate('WebViewPage', {
+                  url: url,
+                })
+              }
+            />
+          </ExpandedText>
+
+          <ExpandedText
+            style={styles.expandedText}
+            label={translations.carenav_intro_lower_level_header_3}
+            labelProps={{
+              weight: 700,
+              color: Colors.light.primary,
+            }}
+            isExpanded={expandedId === 3}
+            onExpand={() => handleExpand(3)}
+            icon={{ size: 16 }}>
+            <HTMLView
+              style={styles.HTMLView}
+              renderNode={RenderNodeSize16}
+              value={`<p>${translations.carenav_intro_lower_level_body_3}</p>`}
+              onLinkPress={url =>
+                navigation.navigate('WebViewPage', {
+                  url: url,
+                })
+              }
+            />
+          </ExpandedText>
+        </View>
+
+        <View style={styles.container}>
+          <Button onPress={handlePress}>
+            <Text color={Colors.white}>
+              {isUserDataRecolected
+                ? translations.see_results_button
+                : translations.carenav_intro_button}
+            </Text>
+          </Button>
+        </View>
+      </ScrollView>
+    </>
   );
 };
 

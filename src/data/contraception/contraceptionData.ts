@@ -38,7 +38,7 @@ export type ContraceptionKeys =
   | 'pregnancy_prevention_effectiveness'
   | 'positive_negative_effect'
   | 'how_where_get_it'
-  | 'who_shouldnt_use_it'
+  | 'who_shouldnt_use_it_masc'
   | 'more_information'
   | 'iud_content_1'
   | 'iud_content_2'
@@ -68,7 +68,6 @@ export type ContraceptionKeys =
   | 'shot_content_4'
   | 'shot_content_5'
   | 'shot_content_6'
-  | 'shot_content_7'
   | 'practicing_abstinence_content_7'
   | 'practicing_abstinence_content'
   | 'bedsider_association'
@@ -243,7 +242,7 @@ export const contraceptionData: {
   title: 'contraception',
   introduction: {
     text: 'contraception_content',
-    image: require('@/assets/images/contraceptionIcon.png')
+    image: '@/assets/images/contraceptionIcon.png'
   },
   sections: [
     {
@@ -260,12 +259,12 @@ export const contraceptionData: {
       details: {
         headerTitle: 'contraception',
         sectionTitle: 'method_information',
-        image: require('@/assets/images/contraceptionIcon.png'),
+        image: '@/assets/images/contraceptionIcon.png',
         products: [
           {
             id: 1,
             title: 'iud',
-            image: require('@/assets/images/diu.png'),
+            image: '@/assets/images/diu.png',
             details: {
               subSections: [
                 {
@@ -300,7 +299,7 @@ export const contraceptionData: {
                 },
                 {
                   id: 6,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'iud_content_6',
                   isExpandable: true
                 },
@@ -317,7 +316,7 @@ export const contraceptionData: {
           {
             id: 2,
             title: 'copper_uid',
-            image: require('@/assets/images/copper_diu.png'),
+            image: '@/assets/images/copper_diu.png',
             details: {
               subSections: [
                 {
@@ -352,7 +351,7 @@ export const contraceptionData: {
                 },
                 {
                   id: 6,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'copper_uid_content_6',
                   isExpandable: true
                 },
@@ -369,7 +368,7 @@ export const contraceptionData: {
           {
             id: 3,
             title: 'implant',
-            image: require('@/assets/images/implante.png'),
+            image: '@/assets/images/implante.png',
             details: {
               subSections: [
                 {
@@ -404,7 +403,7 @@ export const contraceptionData: {
                 },
                 {
                   id: 6,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'implant_content_6',
                   isExpandable: true
                 },
@@ -421,7 +420,7 @@ export const contraceptionData: {
           {
             id: 4,
             title: 'shot',
-            image: require('@/assets/images/shot.png'),
+            image: '@/assets/images/shot.png',
             details: {
               subSections: [
                 {
@@ -456,14 +455,8 @@ export const contraceptionData: {
                 },
                 {
                   id: 6,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'shot_content_6',
-                  isExpandable: true
-                },
-                {
-                  id: 7,
-                  title: 'more_information',
-                  content: 'shot_content_7',
                   isExpandable: true
                 }
               ],
@@ -473,7 +466,7 @@ export const contraceptionData: {
           {
             id: 5,
             title: 'patch',
-            image: require('@/assets/images/path.png'),
+            image: '@/assets/images/path.png',
             details: {
               subSections: [
                 {
@@ -508,7 +501,7 @@ export const contraceptionData: {
                 },
                 {
                   id: 6,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'patch_content_6',
                   isExpandable: true
                 },
@@ -525,7 +518,7 @@ export const contraceptionData: {
           {
             id: 6,
             title: 'pill',
-            image: require('@/assets/images/pill.png'),
+            image: '@/assets/images/pill.png',
             details: {
               subSections: [
                 {
@@ -560,7 +553,7 @@ export const contraceptionData: {
                 },
                 {
                   id: 6,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'pill_content_6',
                   isExpandable: true
                 },
@@ -577,7 +570,7 @@ export const contraceptionData: {
           {
             id: 7,
             title: 'ring',
-            image: require('@/assets/images/ring.png'),
+            image: '@/assets/images/ring.png',
             details: {
               subSections: [
                 {
@@ -612,7 +605,7 @@ export const contraceptionData: {
                 },
                 {
                   id: 6,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'ring_content_6',
                   isExpandable: true
                 },
@@ -629,7 +622,7 @@ export const contraceptionData: {
           {
             id: 8,
             title: 'other_barriers',
-            image: require('@/assets/images/other_barriers.png'),
+            image: '@/assets/images/other_barriers.png',
             details: {
               subSections: [
                 {
@@ -664,7 +657,7 @@ export const contraceptionData: {
                 },
                 {
                   id: 6,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'other_barriers_content_6',
                   isExpandable: true
                 },
@@ -681,7 +674,7 @@ export const contraceptionData: {
           {
             id: 9,
             title: 'condom',
-            image: require('@/assets/images/condom.png'),
+            image: '@/assets/images/condom.png',
             details: {
               subSections: [
                 {
@@ -716,7 +709,7 @@ export const contraceptionData: {
                 },
                 {
                   id: 6,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'condom_content_6',
                   isExpandable: true
                 },
@@ -733,7 +726,7 @@ export const contraceptionData: {
           {
             id: 10,
             title: 'pull_out',
-            image: require('@/assets/images/pull_out.png'),
+            image: '@/assets/images/pull_out.png',
             details: {
               subSections: [
                 {
@@ -762,20 +755,14 @@ export const contraceptionData: {
                 },
                 {
                   id: 5,
-                  title: 'how_where_get_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'pull_out_content_5',
                   isExpandable: true
                 },
                 {
                   id: 6,
-                  title: 'who_shouldnt_use_it',
-                  content: 'pull_out_content_6',
-                  isExpandable: true
-                },
-                {
-                  id: 7,
                   title: 'more_information',
-                  content: 'pull_out_content_7',
+                  content: 'pull_out_content_6',
                   isExpandable: true
                 }
               ],
@@ -785,7 +772,7 @@ export const contraceptionData: {
           {
             id: 11,
             title: 'tubes_tied',
-            image: require('@/assets/images/trompes.png'),
+            image: '@/assets/images/trompes.png',
             details: {
               subSections: [
                 {
@@ -820,7 +807,7 @@ export const contraceptionData: {
                 },
                 {
                   id: 6,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'tubes_tied_content_6',
                   isExpandable: true
                 },
@@ -837,7 +824,7 @@ export const contraceptionData: {
           {
             id: 12,
             title: 'rhythm',
-            image: require('@/assets/images/observation.png'),
+            image: '@/assets/images/observation.png',
             details: {
               subSections: [
                 {
@@ -867,7 +854,7 @@ export const contraceptionData: {
                 
                 {
                   id: 5,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'rhythm_content_5',
                   isExpandable: true
                 },
@@ -884,7 +871,7 @@ export const contraceptionData: {
           {
             id: 13,
             title: 'practicing_abstinence',
-            image: require('@/assets/images/abstinence.png'),
+            image: '@/assets/images/abstinence.png',
             details: {
               description: 'practicing_abstinence_content',
               source: 'bedsider_association'
@@ -901,7 +888,7 @@ export const contraceptionData: {
       details: {
         headerTitle: 'i_had_unprotected_sex',
         sectionTitle: 'i_had_unprotected_sex',
-        image: require('@/assets/images/contraceptionIcon.png'),
+        image: '@/assets/images/contraceptionIcon.png',
         description: 'emergency_contraception',
         subSections: [
           {
@@ -910,13 +897,13 @@ export const contraceptionData: {
             content: 'emergency_contraception_content_1',
             isExpandable: false,
             image: {
-              source: require('@/assets/images/contraceptionIcon.png'),
+              source: '@/assets/images/contraceptionIcon.png',
               caption: 'learn_ec'
             },
             details: {
               headerTitle: 'contraception',
               sectionTitle: 'learn_ec',
-              image: require('@/assets/images/contraceptionIcon.png'),
+              image: '@/assets/images/contraceptionIcon.png',
               subSections: [
                 {
                   id: 1,
@@ -962,7 +949,7 @@ export const contraceptionData: {
                 },
                 {
                   id: 8,
-                  title: 'who_shouldnt_use_it',
+                  title: 'who_shouldnt_use_it_masc',
                   content: 'learn_ec_content_8',
                   isExpandable: true
                 }
@@ -975,13 +962,13 @@ export const contraceptionData: {
             content: 'sti_short_info',
             isExpandable: false,
             image: {
-              source: require('@/assets/images/stisIcon.png'),
+              source: '@/assets/images/stisIcon.png',
               caption: 'concerned_sti_hiv'
             },
             details: {
               headerTitle: 'back_button',
               sectionTitle: 'concerned_sti_hiv',
-              image: require('@/assets/images/stisIcon.png'),
+              image: '@/assets/images/stisIcon.png',
               description: 'stis_description',
               subSections: [
                 {
@@ -1023,13 +1010,13 @@ export const contraceptionData: {
             content: 'concerned_pregnancy',
             isExpandable: false,
             image: {
-              source: require('@/assets/images/contraceptionIcon.png'),
+              source: '@/assets/images/contraceptionIcon.png',
               caption: 'concerned_pregnancy'
             },
             details: {
               headerTitle: 'contraception',
               sectionTitle: 'concerned_pregnancy',
-              image: require('@/assets/images/contraceptionIcon.png')
+              image: '@/assets/images/contraceptionIcon.png'
             }
           }
         ]

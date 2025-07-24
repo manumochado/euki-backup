@@ -1,15 +1,19 @@
-import { FC } from 'react';
-import { StyleSheet, View } from 'react-native';
+import React, { FC } from 'react';
+import { StyleSheet, View, StatusBar, Platform } from 'react-native';
 import { NavigationProp, ParamListBase } from '@react-navigation/native';
 
 import InitialForm from '@/components/complex/initialForm/InitialForm';
 import Colors from '@/lib/constants/Colors';
+import { useFetchProvidersAndTeleProviders } from '@/adapters/providersAdapters';
 
 type WelcomeFormPageProps = {
   navigation: NavigationProp<ParamListBase>;
 };
 
 const WelcomeFormPage: FC<WelcomeFormPageProps> = ({ navigation }) => {
+  // Iniciamos la carga mientras el usuario llena el formulario
+  useFetchProvidersAndTeleProviders();
+
   const onCancel = (): void => {
     navigation.navigate('welcome');
   };
@@ -17,9 +21,15 @@ const WelcomeFormPage: FC<WelcomeFormPageProps> = ({ navigation }) => {
     navigation.navigate('providers');
   };
   return (
-    <View style={stylesWelcomeFormPage.container}>
-      <InitialForm onNotNow={onNotNow} onCancel={onCancel} />
-    </View>
+    <>
+      <StatusBar 
+        backgroundColor={Colors.black}
+        barStyle={Platform.OS === 'ios' ? 'dark-content' : 'light-content'}
+      />
+      <View style={stylesWelcomeFormPage.container}>
+        <InitialForm onNotNow={onNotNow} onCancel={onCancel} />
+      </View>
+    </>
   );
 };
 

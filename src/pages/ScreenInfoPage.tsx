@@ -1,5 +1,5 @@
 import React, { useContext, useRef } from 'react';
-import { View, ScrollView, Image, StyleSheet, Linking } from 'react-native';
+import { View, ScrollView, Image, StyleSheet, Linking, Pressable } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AppRootShema } from '../schemas/appRouterShemas';
 import { Text } from '../components/ui/CustomText';
@@ -8,6 +8,8 @@ import { getTranslation } from '../utils/translations';
 import { HeaderWithBookmark } from '../components/ui/HeaderWithBookmark';
 import ExpandableItemList from '../components/ui/ExpandableItemList';
 import NavigableItemList from '../components/ui/NavigableItemList';
+import { getImageRequire } from '@/utils/imageMapper';
+import { HtmlRender } from '@/components/ui/HtmlReader';
 
 const BACKGROUND_COLOR = '#ffffff';
 
@@ -18,6 +20,7 @@ interface ItemType {
   isExpandable: boolean;
   route?: keyof AppRootShema;
   routeParams?: Record<string, any>;
+  mainImage?: any;
 }
 
 interface LinkType {
@@ -38,6 +41,9 @@ interface ScreenInfoParams {
   links?: Array<LinkType>;
   boldTexts?: Array<string>;
   items?: Array<ItemType>;
+  cards?: boolean;
+  cardsTwo?: boolean;
+  expandedItemId?: string;
 }
 
 type Props = NativeStackScreenProps<AppRootShema, 'ScreenInfo'>;
@@ -52,10 +58,14 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
     source, 
     links, 
     boldTexts = [], 
-    items 
+    items,
+    cards = false,
+    cardsTwo = false,
+    expandedItemId = ''
   }: ScreenInfoParams = route.params;
   const currentLanguage = translations.getLanguage();
   const scrollViewRef = useRef<ScrollView>(null);
+  const routeParams = route.params as any;
   
   const handleLinkPress = (link: LinkType) => {
     if (link.internalRoute) {
@@ -71,11 +81,15 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
   };
 
   const handleItemLayout = (event: any) => {
-    const { pageY } = event.nativeEvent.layout;
     if (scrollViewRef.current) {
-      scrollViewRef.current.scrollTo({
-        y: pageY - 100,
-        animated: true
+      const { pageY } = event.nativeEvent.layout;
+      const offset = Math.max(0, pageY - 120);
+      
+      requestAnimationFrame(() => {
+        scrollViewRef.current?.scrollTo({
+          y: offset,
+          animated: true
+        });
       });
     }
   };
@@ -112,7 +126,12 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
     return parts.length > 0 ? parts : text;
   };
 
-  const formatTextWithBullets = (text: string) => {
+  const formatTextWithBullets = (text: string | string[]): React.ReactNode => {
+    if (Array.isArray(text)) {
+      // Si es un array, manejar cada elemento por separado
+      return text.map((item, idx) => formatTextWithBullets(item));
+    }
+    
     if (!text) return null;
   
     const formatTextWithBold = (text: string, lineIndex: number) => {
@@ -190,7 +209,9 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
       }
   
       // Procesar números de teléfono al final
-      parts = parts.map(part => formatPhoneNumbers(part));
+      parts = parts.map(part => 
+        typeof part === 'string' ? formatPhoneNumbers(part) : part
+      ) as (string | JSX.Element)[];
   
       return <Text key={`formatted-text-${lineIndex}`} style={styles.paragraphText}>{parts}</Text>;
     };
@@ -210,11 +231,6 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
     });
   };
   
-
-  const handleBookmarkPress = () => {
-    // Implementar lógica de bookmark aquí
-  };
-
   const handleBackPress = () => {
     navigation.goBack();
   };
@@ -224,7 +240,6 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
 
     const expandableItems = items.filter(item => item.isExpandable);
     const navigableItems = items.filter(item => !item.isExpandable);
-
 
     return (
       <>
@@ -237,6 +252,30 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
             }))}
             formatContent={formatTextWithBullets}
             onItemLayout={handleItemLayout}
+            bookmarkData={{
+              title: headerTitle,
+              description: description || '',
+              route: 'ScreenInfo',
+              params: {
+                headerTitle,
+                backTitle,
+                mainImage: mainImage ? getImagePath(mainImage) : undefined,
+                description,
+                source,
+                links,
+                boldTexts,
+                items: items?.map(item => ({
+                  ...item,
+                  title: item.title,
+                  content: item.content,
+                  mainImage: item.mainImage ? getImagePath(item.mainImage) : undefined
+                })),
+                cards,
+                cardsTwo,
+              },
+              fromBookmark: routeParams?.fromBookmark,
+              expandedItemId: routeParams?.expandedItemId
+            }}
           />
         )}
         {navigableItems.length > 0 && (
@@ -255,12 +294,91 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
     );
   };
 
+  const imageNumberToPath: Record<number, string> = {
+    20: '@/assets/images/medication_abortion.png',
+    21: '@/assets/images/medication_abortion.png',
+    27: '@/assets/images/abortionIcon.png',
+  };
+
+  const imagePathToRequire: Record<string, any> = {
+    '@/assets/images/medication_abortion.png': require('@/assets/images/medication_abortion.png'),
+    '@/assets/images/abortionIcon.png': require('@/assets/images/abortionIcon.png'),
+  };
+
+  const restoreImage = (imageString: string | number | undefined) => {
+    console.log('🖼️ restoreImage recibió:', imageString, 'tipo:', typeof imageString);
+    if (!imageString) return undefined;
+    try {
+      if (typeof imageString === 'number') {
+        console.log('✅ restoreImage devolvió número:', imageString);
+        return imageString;
+      }
+      
+      let parsedImage;
+      try {
+        parsedImage = JSON.parse(imageString);
+        console.log('✅ restoreImage parseó JSON:', parsedImage, 'tipo:', typeof parsedImage);
+      } catch (jsonError) {
+        parsedImage = imageString;
+        console.log('✅ restoreImage usó string directamente:', parsedImage);
+      }
+      
+      if (typeof parsedImage === 'string' && imagePathToRequire[parsedImage]) {
+        console.log('✅ restoreImage convirtió ruta a require:', parsedImage);
+        return imagePathToRequire[parsedImage];
+      }
+      
+      if (typeof parsedImage === 'string') {
+        const numberImage = parseInt(parsedImage, 10);
+        if (!isNaN(numberImage)) {
+          console.log('✅ restoreImage convirtió string a número:', numberImage);
+          return numberImage;
+        }
+      }
+      
+      return parsedImage;
+    } catch (e) {
+      console.error('❌ Error en restoreImage:', e);
+      return undefined;
+    }
+  };
+
+  const getImagePath = (image: any): string | undefined => {
+    if (!image) return undefined;
+    if (typeof image === 'number') {
+      return imageNumberToPath[image];
+    }
+    return image;
+  };
+
   return (
     <View style={styles.container}>
       <HeaderWithBookmark 
         title={getTranslation(translations, backTitle)}
-        onBookmarkPress={handleBookmarkPress}
+        bookmarkData={{
+          title: headerTitle,
+          description: description || '',
+          route: 'ScreenInfo',
+          params: {
+            headerTitle,
+            backTitle,
+            mainImage: mainImage ? getImagePath(mainImage) : undefined,
+            description,
+            source,
+            links,
+            boldTexts,
+            items: items?.map(item => ({
+              ...item,
+              title: item.title,
+              content: item.content,
+              mainImage: item.mainImage ? getImagePath(item.mainImage) : undefined
+            })),
+            cards,
+            cardsTwo,
+          }
+        }}
       />
+
 
       <ScrollView ref={scrollViewRef}>
         <View style={styles.content}>
@@ -269,22 +387,138 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
           </Text>
 
           {mainImage && (
-            <View>
-              <Image source={mainImage} style={styles.mainImage} />
+            <View style={styles.imageContainer}>
+              <Image 
+                source={getImageRequire(getImagePath(routeParams?.fromBookmark ? routeParams?.mainImage : mainImage))}
+                style={
+                  getImagePath(routeParams?.fromBookmark ? routeParams?.mainImage : mainImage)?.includes('abortion_sec_1') 
+                    ? styles.mainImageTwo 
+                    : styles.mainImage
+                } 
+              />
             </View>
           )}
 
           {description && (
-            <View style={styles.description}>
-              {formatTextWithBullets(getTranslation(translations, description))}
-            </View>
+            <HtmlRender
+              htmlText={getTranslation(translations, description)}
+            />
           )}
 
-          {source && (
+          {/* {source && (
             <Text style={styles.sourceText}>
               {currentLanguage === 'en' ? 'Source' : 'Fuente'}: {source}
             </Text>
-          )}
+          )} */}
+
+          {cards && (
+            <View style={styles.cardsContainer}>
+            
+            <Pressable style={styles.card} onPress={() => {
+              navigation.push('Medinfo', {
+                title: 'mife_miso_12_weeks',
+                text1: 'mife_miso_12_text_1',
+                text2: 'mife_miso_12_text_2',
+                text3: 'mife_miso_12_text_3',
+                text4: 'mife_miso_12_text_4',
+                text5: 'mife_miso_12_text_5',
+                text6: 'mife_miso_12_text_6',
+                text7: 'mife_miso_12_text_7',
+                source: currentLanguage === 'en' ? 'Source: WHO' : 'Fuente: OMS',
+                image1: '@/assets/images/miso1.png',
+                image2: '@/assets/images/miso2.png',
+                image3: '@/assets/images/miso3.png',
+                image4: '@/assets/images/miso4.png',
+                image5: '@/assets/images/miso5.png',
+                image6: '@/assets/images/miso6.png',
+                buttonText: getTranslation(translations, 'set_reminders'),
+              });
+            }}>
+              <Image 
+                source={getImageRequire('@/assets/images/two_pen.png')}
+                style={styles.cardImage}
+              />
+              <Text style={styles.cardTitle}>{getTranslation(translations, 'mife_miso')}</Text>
+            </Pressable>
+            <Pressable style={styles.card} onPress={() => {
+              navigation.push('MedinfoDetail', {
+                title: 'misoprostol_12_weeks',
+                text1: 'misoprostol_12_text_1',
+                text2: 'misoprostol_12_text_2',
+                text3: 'misoprostol_12_text_3',
+                text4: 'misoprostol_12_text_4',
+                text5: 'misoprostol_12_text_5',
+                text6: 'misoprostol_12_text_6',
+                source: currentLanguage === 'en' ? 'Source: WHO' : 'Fuente: OMS',
+                image1: '@/assets/images/miso3.png',
+                image2: '@/assets/images/miso4.png',
+                image3: '@/assets/images/miso3.png',
+                image4: '@/assets/images/miso5.png',
+                image5: '@/assets/images/miso6.png',
+                buttonText: getTranslation(translations, 'set_reminders'),
+              });
+            }}>
+              <Image 
+                source={getImageRequire('@/assets/images/one_pen.png')}
+                style={styles.cardImageTwo}
+              />
+              <Text style={styles.cardTitle}>{getTranslation(translations, 'miso' )}</Text>
+            </Pressable>
+          </View>
+          )
+
+          }
+
+          {cardsTwo && (
+            <View style={styles.cardsContainer}>
+            
+            <Pressable style={styles.card} onPress={() => {
+              navigation.push('MediClinicPage', {
+                title: 'suction_or_vacuum',
+                text1: 'suction_or_vacuum_text_1',
+                text2: 'suction_or_vacuum_text_2',
+                text3: 'suction_or_vacuum_text_3',
+                text4: 'suction_or_vacuum_text_4',
+                source: currentLanguage === 'en' ? 'Source: WHO' : 'Fuente: OMS',
+                image1: '@/assets/images/exam.png',
+                image2: '@/assets/images/speculum.png',
+                image3: '@/assets/images/2030Min.png',
+                image4: '@/assets/images/aftercare.png',
+                buttonText: 'set_reminder'
+              });
+            }}>
+              <Image 
+                source={getImageRequire('@/assets/images/speculum.png')}
+                style={styles.cardImage}
+              />
+              <Text style={styles.cardTitle}>{getTranslation(translations, 'suction_or_vacuum')}</Text>
+            </Pressable>
+            <Pressable style={styles.card} onPress={() => {
+              navigation.push('MediClinicPageDetail', {
+                title: 'suction_abortion_subheading_2',
+                text1: 'dilation_evacuation_text_1',
+                text2: 'dilation_evacuation_text_2',
+                text3: 'dilation_evacuation_text_3',
+                text4: 'dilation_evacuation_text_4',
+                source: currentLanguage === 'en' ? 'Source: WHO' : 'Fuente: OMS',
+                image1: '@/assets/images/exam.png',
+                image2: '@/assets/images/speculum.png',
+                image3: '@/assets/images/2030Min.png',
+                image4: '@/assets/images/aftercare.png',
+                buttonText: 'set_reminder'
+              });
+            }}>
+              <Image 
+                source={getImageRequire('@/assets/images/rod.png')}
+                style={styles.cardImage}
+              />
+              <Text style={styles.cardTitle}>{getTranslation(translations, 'dilation_evacuation')}</Text>
+            </Pressable>
+          </View>
+          )
+
+          }
+          
 
           {renderItems()}
         </View>
@@ -296,30 +530,42 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: BACKGROUND_COLOR,
+    backgroundColor: '#F3F6F6',
   },
   content: {
     paddingVertical: 16,
     paddingHorizontal: 16
   },
   title: {
-    fontSize: 18,
-    fontFamily: 'System',
+    fontSize: 20,
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '400',
     color: '#000000',
-    marginBottom: 16,
+    marginBottom: 20,
     marginLeft: 0,
   },
   mainImage: {
-    width: '100%',
-    height: 180,
+    width: 166,
+    height: 200,
     resizeMode: 'contain',
-    marginBottom: 8,
+  },
+
+  mainImageTwo: {
+    width: 240,
+    height: 200,
+    resizeMode: 'contain',
+  },
+  imageContainer: {
+    alignItems: 'center',
+    marginBottom: 24,
   },
   sourceText: {
-    fontSize: 14,
-    color: '#666666',
+    fontFamily: 'SF Pro Text',
+    fontSize: 16,
+    lineHeight: 24,
+    fontWeight: '400',
+    color: '#000000',
     textAlign: 'left',
-    fontStyle: 'italic',
     marginBottom: 24,
     marginLeft: 0,
     marginTop: 10,
@@ -348,9 +594,12 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   paragraphText: {
+    fontFamily: 'SF Pro Text',
+    fontWeight: '400',
     fontSize: 16,
-    color: '#333333',
     lineHeight: 24,
+    letterSpacing: 0,
+    color: '#000000',
   },
   link: {
     color: '#f18285',
@@ -362,5 +611,50 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#333333',
     lineHeight: 24,
+  },
+  cardsContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+    marginTop: 24,
+    marginBottom: 14,
+    gap: 12,
+  },
+  card: {
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    padding: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flex: 1,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    height: 200,
+    flexDirection: 'column',
+    display: 'flex',
+  },
+  cardImage: {
+    width: 100,
+    height: 100,
+    resizeMode: 'contain',
+    flex: 1,
+    alignSelf: 'center',
+  },
+  cardImageTwo: {
+    width: 50,
+    height: 50,
+    resizeMode: 'contain',
+    flex: 1,
+    alignSelf: 'center',
+  },
+  cardTitle: {
+    fontSize: 14,
+    color: '#4a3993',
+    fontWeight: 'bold',
+    textAlign: 'center',
+    marginTop: 'auto',
   },
 }); 

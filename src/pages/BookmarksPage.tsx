@@ -1,0 +1,206 @@
+import React, { useEffect, useState, useContext } from 'react';
+import {
+  View,
+  StyleSheet,
+  ScrollView,
+  Image,
+  Pressable,
+} from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { AppRootShema } from '@/schemas/appRouterShemas';
+import { Text } from '@/components/ui/CustomText';
+import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
+import { LocalizationContext } from '@/components/ui/Translations';
+import { getTranslation } from '@/utils/translations';
+
+const BOOKMARKS_STORAGE_KEY = 'euki-bookmarks';
+
+interface BookmarkItem {
+  title: string;
+  description: string;
+  route: keyof AppRootShema;
+  params?: Record<string, any>;
+  timestamp: number;
+  expandedItemId?: number;
+}
+
+export const BookmarksPage = () => {
+  const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
+  const { translations } = useContext(LocalizationContext);
+  const [bookmarks, setBookmarks] = useState<Record<string, BookmarkItem>>({});
+
+  useEffect(() => {
+    loadBookmarks();
+  }, []);
+
+  const loadBookmarks = async () => {
+    try {
+      const stored = await AsyncStorage.getItem(BOOKMARKS_STORAGE_KEY);
+      if (stored) {
+        const parsedBookmarks = JSON.parse(stored);
+        setBookmarks(parsedBookmarks);
+        console.log('📚 Bookmarks cargados:', parsedBookmarks);
+      }
+    } catch (error) {
+      console.error('Error cargando bookmarks:', error);
+    }
+  };
+
+  const handleBookmarkPress = (bookmark: BookmarkItem) => {
+
+    (navigation.navigate as any)(bookmark.route, {
+      ...bookmark.params,
+      headerTitle: bookmark.params?.headerTitle || bookmark.title,
+      backTitle: bookmark.params?.backTitle || 'back_button',
+      mainImage: bookmark.params?.mainImage,
+      expandedItemId: bookmark.expandedItemId?.toString() || null,
+      fromBookmark: true
+    });
+  };
+
+  return (
+    <View style={styles.container}>
+      <HeaderWithBookmark 
+        title={getTranslation(translations, "information")}
+        hideBackButton={false}
+        hideBookmarkButton={true}
+        bookmarkData={{
+            title: '',
+            description: '',
+            route: 'Bookmarks',
+            params: {
+                headerTitle: '',
+                backTitle: ''
+            }
+        }}
+      />
+      
+      <ScrollView style={styles.scrollView}>
+        <View style={styles.content}>
+          <Text style={styles.headerTitle}>
+            {getTranslation(translations, 'bookmarks')}
+          </Text>
+          <Image 
+            source={require('@/assets/images/icon_bookmark.png')} 
+            style={styles.headerImage}
+          />
+          
+          {Object.entries(bookmarks).length === 0 ? (
+              <>
+              <Text style={styles.emptyText}>
+                {getTranslation(translations, 'bookmarks_empty_title')}
+              </Text>
+              <Text style={styles.emptyContentText}>
+                {getTranslation(translations, 'bookmarks_empty_content')}
+              </Text>
+              </>
+          ) : (
+            Object.entries(bookmarks).map(([key, bookmark], index, array) => (
+              <Pressable
+                key={key}
+                style={[
+                  styles.bookmarkCard,
+                  index === 0 && styles.firstCard,
+                  index === array.length - 1 && styles.lastCard
+                ]}
+                onPress={() => handleBookmarkPress(bookmark)}
+              >
+                <Text style={styles.bookmarkTitle}>
+                  {getTranslation(translations, bookmark.title)}
+                </Text>
+                <Text style={styles.bookmarkDescription} numberOfLines={3}>
+                  {getTranslation(translations, bookmark.description)}
+                </Text>
+              </Pressable>
+            ))
+          )}
+        </View>
+      </ScrollView>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F3F6F6',
+  },
+  headerTitle: {
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '400',
+    lineHeight: 24,
+    marginLeft: 16,
+    marginTop: 5,
+  },
+  scrollView: {
+    flex: 1,
+  },
+  content: {
+    padding: 0,
+  },
+  headerImage: {
+    width: 166,
+    height: 200,
+    resizeMode: 'contain',
+    marginTop: 24,
+    marginBottom: 24,
+    alignSelf: 'center',
+  },
+  emptyText: {
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '500',
+    lineHeight: 24,
+    textAlign: 'center',
+    fontSize: 16,
+    color: '#000000',
+    marginTop: 70,
+    paddingHorizontal: 16,
+  },
+  emptyContentText: {
+    fontFamily: 'SFProText-Regular',
+    fontSize: 14,
+    fontWeight: '400',
+    lineHeight: 24,
+    textAlign: 'center',
+    color: '#000000',
+    paddingHorizontal: 16,
+    marginTop: 5,
+  },
+  bookmarkCard: {
+    backgroundColor: '#FFFFFF',
+    width: '100%',
+    padding: 16,
+    marginBottom: 0,
+    borderTopWidth: 0,
+    borderBottomWidth: 1,
+    borderTopColor: '#000000',
+    borderBottomColor: '#000000',
+    elevation: 0,
+    shadowColor: 'transparent',
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0,
+    shadowRadius: 0,
+  },
+  bookmarkTitle: {
+    fontSize: 16,
+    fontWeight: '500',
+    fontFamily: 'SFProText-Medium',
+    color: '#4A3880',
+    marginBottom: 8,
+  },
+  bookmarkDescription: {
+    fontSize: 14,
+    fontWeight: '400',
+    fontFamily: 'SFProText-Medium',
+    color: '#000000',
+    lineHeight: 20,
+  },
+  firstCard: {
+    borderTopWidth: 1,
+  },
+  lastCard: {
+    borderBottomWidth: 1,
+  },
+}); 

@@ -3,7 +3,6 @@ import {
   ReactElement,
   useCallback,
   useContext,
-  useEffect,
   useRef,
   useState,
 } from 'react';
@@ -28,6 +27,7 @@ import { Text } from '@/components/ui/CustomText';
 
 import useLocalStorage, { StorageSchema } from '@/lib/hooks/useLocalStorage';
 import { LocalizationContext } from '@/components/ui/Translations';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const { width } = Dimensions.get('window');
 
@@ -41,26 +41,34 @@ const InitialForm: FC<InitialFormProps> = ({
   onNotNow,
 }: InitialFormProps) => {
   const { translations } = useContext(LocalizationContext);
-
-  const [currentPosition, setCurrentPosition] = useState(0);
-  const [formResponses, setFormResponses] = useState<
-    StorageSchema['userResponse']
-  >({});
-
-  useFocusEffect(
-    useCallback(() => {
-      setCurrentPosition(0);
-    }, []),
-  );
-
   const scrollRef = useRef<SwiperFlatList>(null);
   const navigation = useNavigation<any>();
-  const { saveStorageData, dataStorage, getStoredData } = useLocalStorage();
+  
+  const [currentPosition, setCurrentPosition] = useState(0);
+  const [formResponses, setFormResponses] = useState<StorageSchema['userResponse']>({});
+  const [progress, setProgress] = useState(0);
+  const [formKey, setFormKey] = useState(Date.now());
 
-  useEffect(() => {
-    getStoredData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const { saveStorageData } = useLocalStorage();
+
+  const addDataToForm = async (stepValue: KeyValueType): Promise<void> => {
+    const newFormData = { ...formResponses, ...stepValue };
+    setFormResponses(newFormData);
+    
+    if (isLastSlider) {
+      const newStorageData: StorageSchema = {
+        userResponse: newFormData,
+        filters: {
+          providerDistance: newFormData.howFarCanTravel,
+        },
+      };
+      
+      const saveResult = await saveStorageData(newStorageData);
+      if (saveResult?.result) {
+        navigation.navigate('providers');
+      }
+    }
+  };
 
   const goToPrev = (): void => {
     const currentIndex: number = scrollRef.current?.getCurrentIndex() as number;
@@ -83,26 +91,6 @@ const InitialForm: FC<InitialFormProps> = ({
     stepValue && addDataToForm(stepValue);
   };
 
-  const addDataToForm = async (stepValue: KeyValueType): Promise<void> => {
-    const newFormData = { ...formResponses, ...stepValue };
-    setFormResponses(newFormData);
-    if (isLastSlider) {
-      const newStorageData: StorageSchema = {
-        ...dataStorage,
-        userResponse: newFormData,
-        filters: {
-          // ...dataStorage?.filters,
-          providerDistance: newFormData.howFarCanTravel,
-        },
-      };
-      const saveResult = await saveStorageData(newStorageData);
-
-      if (saveResult?.result) {
-        navigation.navigate('providers');
-      }
-    }
-  };
-
   const handleCancel = (): void => {
     if (onCancel) {
       onCancel();
@@ -116,24 +104,42 @@ const InitialForm: FC<InitialFormProps> = ({
   };
 
   const sliders: ReactElement[] = [
-    <InitialFormQ0 onNextPage={goToNext} handleNotNow={handleNotNow} />,
-    <InitialFormQ1 onNextPage={goToNext} />,
-    <InitialFormQ2 onNextPage={goToNext} />,
-    <InitialFormQ3 onNextPage={goToNext} />,
-    <InitialFormQ4 onNextPage={goToNext} />,
-    <InitialFormQ5 onNextPage={goToNext} />,
+    <InitialFormQ0 key="q0" onNextPage={goToNext} handleNotNow={handleNotNow} />,
+    <InitialFormQ1 key="q1" onNextPage={goToNext} />,
+    <InitialFormQ2 key="q2" onNextPage={goToNext} />,
+    <InitialFormQ3 key="q3" onNextPage={goToNext} />,
+    <InitialFormQ4 key="q4" onNextPage={goToNext} />,
+    <InitialFormQ5 key="q5" onNextPage={goToNext} />,
   ];
   const isLastSlider = currentPosition === sliders.length - 1;
 
-  const [progress, setProgress] = useState(0);
-
   const handleOnChangeIndex = (index: number): void => {
     setCurrentPosition(index);
-    setProgress((currentPosition * 100) / (sliders.length - 1));
+    setProgress((index * 100) / (sliders.length - 1));
   };
 
+  useFocusEffect(
+    useCallback(() => {
+      const checkAndReset = async () => {
+        try {
+          const value = await AsyncStorage.getItem('euky-storage');
+          if (!value) {
+            console.log('🔄 Reseteando formulario completamente');
+            setFormKey(Date.now());
+            setCurrentPosition(0);
+            setFormResponses({});
+            setProgress(0);
+          }
+        } catch (error) {
+          console.error('❌ Error checking storage:', error);
+        }
+      };
+      checkAndReset();
+    }, [])
+  );
+
   return (
-    <View style={styles.container}>
+    <View style={styles.container} key={formKey}>
       <View style={styles.headerContainer}>
         <View style={styles.headerContainerActions}>
           <Pressable
@@ -161,13 +167,14 @@ const InitialForm: FC<InitialFormProps> = ({
         disableGesture={true}
         ref={scrollRef}
         showPagination={false}
-        onChangeIndex={({ index }) => handleOnChangeIndex(index)}>
-        {sliders.map((slider, index) => (
+        data={sliders}
+        renderItem={({ item, index }) => (
           <View style={styles.child} key={index}>
-            {slider}
+            {item}
           </View>
-        ))}
-      </SwiperFlatList>
+        )}
+        onChangeIndex={({ index }) => handleOnChangeIndex(index)}
+      />
     </View>
   );
 };

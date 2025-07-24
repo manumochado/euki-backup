@@ -5,35 +5,94 @@ import { Icon } from '@/components/icons/Icon';
 import { IconPaths } from '@/constants/iconPaths';
 import Colors from '@/lib/constants/Colors';
 import { useNavigation } from '@react-navigation/native';
-import { menstruationData } from '@/data/menstruation/menstruationData';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { menstruationData, MenstruationKeys } from '@/data/menstruation/menstruationData';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { getTranslation } from '@/utils/translations';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
+import { AppRootShema } from '@/schemas/appRouterShemas';
+
+type NavigationProp = NativeStackNavigationProp<AppRootShema>;
+
+interface BookmarkParams {
+  headerTitle?: string;
+  backTitle?: string;
+  mainImage?: any;
+  source?: string;
+  description?: string;
+  sections?: Array<{
+    id: number;
+    title: string;
+    content?: any;
+  }>;
+  [key: string]: any;
+}
+
+interface BookmarkData {
+  title: string;
+  description: string;
+  route: keyof AppRootShema;
+  params: BookmarkParams;
+}
+
+interface Product {
+  id: number;
+  title: MenstruationKeys;
+  description?: MenstruationKeys;
+  image: any;
+}
+
+interface SectionDetails {
+  title?: MenstruationKeys;
+  sectionTitle?: MenstruationKeys;
+  headerTitle?: MenstruationKeys;
+  image?: any;
+  description?: MenstruationKeys;
+  products?: Product[];
+}
 
 const MenstrualProductsPage = () => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<NavigationProp>();
   const { translations } = useContext(LocalizationContext);
-  const sectionData = menstruationData.sections[3].details;
+  const sectionData = menstruationData.sections[3].details as SectionDetails;
+  const currentLanguage = translations.getLanguage();
   
   if (!sectionData || !sectionData.headerTitle || !sectionData.sectionTitle || !sectionData.products) return null;
   
-  const products = sectionData.products;
+  const products = sectionData.products as Product[];
 
   const handleProductPress = (productId: number) => {
+    console.log('productId', productId);
     navigation.navigate('MenstrualProductDetail', { productId });
+  };
+
+  const getBookmarkData = (): BookmarkData => {
+    return {
+      title: 'menstrual_products',
+      description: '',
+      route: 'MenstrualProducts' as const,
+      params: {
+        headerTitle: 'menstrual_products',
+        backTitle: 'menstruation',
+        mainImage: sectionData.image,
+        description: '',
+        translationKey: 'menstrual_products',
+        sections: products.map(product => ({
+          id: product.id,
+          title: product.title,
+          content: product.description || ''
+        }))
+      }
+    };
   };
 
   return (
     <View style={styles.container}>
-      
-      {/* Header */}
       <HeaderWithBookmark
         title={getTranslation(translations, sectionData.headerTitle)}
-        onBookmarkPress={() => {}}
+        bookmarkData={getBookmarkData()}
       />
-      
 
-      {/* Content */}
       <ScrollView style={styles.content}>
         <Text style={styles.sectionTitle}>{getTranslation(translations, sectionData.sectionTitle)}</Text>
         <View style={styles.grid}>
@@ -60,7 +119,7 @@ const MenstrualProductsPage = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#F3F6F6',
   },
   header: {
     flexDirection: 'row',
@@ -88,6 +147,9 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 20,
+    fontFamily: 'SF Pro',
+    fontWeight: '500',
+    lineHeight: 20,
     color: '#000',
     marginVertical: 16,
     paddingHorizontal: 16,
@@ -96,10 +158,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     paddingHorizontal: 16,
+    justifyContent: 'space-between',
   },
   productCard: {
-    width: '45%',
-    marginHorizontal: 8,
+    width: '48%',
+    height: 200,
     marginBottom: 16,
     alignItems: 'center',
     backgroundColor: '#ffffff',
@@ -117,15 +180,14 @@ const styles = StyleSheet.create({
   imageContainer: {
     width: 120,
     height: 120,
-    backgroundColor: '#E8E8E8',
     borderRadius: 60,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 6,
   },
   productImage: {
-    width: 70,
-    height: 70,
+    width: 100,
+    height: 100,
     resizeMode: 'contain',
   },
   productTitle: {

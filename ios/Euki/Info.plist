@@ -49,6 +49,9 @@
 	<false/>
 	<key>UIAppFonts</key>
 	<array>
+		<string>SFProText-Regular.ttf</string>
+		<string>SFProText-Medium.ttf</string>
+		<string>Lobster-Regular.ttf</string>
 		<string>icomoon.ttf</string>
 	</array>
 </dict>

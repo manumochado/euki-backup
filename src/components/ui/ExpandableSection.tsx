@@ -1,10 +1,15 @@
-import React, { useState, useContext } from 'react';
+import React, { useState, useContext, useEffect } from 'react';
 import { View, StyleSheet, Pressable, Image, ScrollView, Dimensions } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
 import { Icon } from '@/components/icons/Icon';
 import { IconPaths } from '@/constants/iconPaths';
 import { LocalizationContext } from '@/components/ui/Translations';
+import { getTranslation } from '@/utils/translations';
 import BulletText from './BulletText';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { AppRootShema } from '@/schemas/appRouterShemas';
+import { isBookmarkInStorage, toggleBookmarkInStorage } from '@/utils/bookmarksHelpers';
+import { HtmlRender } from './HtmlReader';
 
 const { width: screenWidth } = Dimensions.get('window');
 const HORIZONTAL_PADDING = 16;
@@ -17,22 +22,86 @@ interface ExpandableSectionProps {
     source: any;
     caption: string;
   };
+  id: string;
+  bookmarkData?: {
+    title: string;
+    description: string;
+    route: keyof AppRootShema;
+    params?: Record<string, any>;
+    fromBookmark?: boolean;
+    expandedItemId?: string;
+  };
   isExpanded: boolean;
-  onExpand: () => void;
+  onExpand: (id: string) => void;
+  titleKey?: string;
+  contentKey?: string;
+  expandedItemId?: string;
+  withoutChanges?: boolean;
+  sectionTitle?: string;
+  isFirst?: boolean;
 }
 
 const ExpandableSection = ({ 
   title, 
   content, 
   image, 
+  bookmarkData,
   isExpanded,
-  onExpand 
+  id,
+  onExpand,
+  titleKey,
+  contentKey,
+  sectionTitle,
+  isFirst
 }: ExpandableSectionProps) => {
   const { translations } = useContext(LocalizationContext);
   const currentLanguage = translations.getLanguage();
   const [currentPage, setCurrentPage] = useState(0);
+  const BOOKMARKS_STORAGE_KEY = 'euki-bookmarks';
+  const [isBookmarked, setIsBookmarked] = useState(false);
+  const SECTIONS_WITHOUT_BULLETS = 'Observación de la fertilidad';
+  const SUBSECTION_WITH_BULLETS_KEY = 'positive_negative_effect';
 
-  const items = content.split('\n')
+
+  useEffect(() => {
+    if (!bookmarkData?.route) return;
+    if(!isExpanded) return;
+    const checkBookmark = async () => {
+      const exists = await isBookmarkInStorage({
+        route: bookmarkData.route,
+        params: bookmarkData.params,
+        expandedItemId: id
+      });
+      setIsBookmarked(exists);
+    };
+    checkBookmark();
+  }, [bookmarkData, isExpanded]);
+
+  const handleBookmarkToggle = async () => {
+
+    if (!bookmarkData) {
+      console.error('❌ No se puede guardar bookmark sin datos', {
+        title,
+        bookmarkData
+      });
+      return;
+    }
+    try {
+      const bookmarkDataToSend = {
+        title: titleKey || title,
+        description: contentKey || content,
+        route: bookmarkData.route,
+        params: bookmarkData.params,
+        expandedItemId: id
+      };
+      const newIsBookmarked = await toggleBookmarkInStorage(bookmarkDataToSend, isBookmarked);
+      setIsBookmarked(newIsBookmarked);
+    } catch (error) {
+      console.error('❌ Error al manejar bookmark:', error);
+    }
+  };
+
+  const items = contentKey ? getTranslation(translations, contentKey).split('\n') : content.split('\n')
     .map(line => line.trim())
     .filter(line => line.length > 0)
     .map(line => line.replace(/^[-•]\s*/, ''));
@@ -58,58 +127,55 @@ const ExpandableSection = ({
     }
   ];
 
-  const onScroll = (event: any) => {
-    const contentOffset = event.nativeEvent.contentOffset.x;
-    const currentIndex = Math.round(contentOffset / screenWidth);
-    setCurrentPage(currentIndex);
-  };
-
   return (
     <View style={styles.container}>
-      <View style={styles.separator} />
+      {isFirst && <View style={styles.separator} />}
       <Pressable 
         style={styles.header} 
-        onPress={onExpand}
+        onPress={() => onExpand(id)}
       >
-        <Text style={styles.title}>{title}</Text>
-        {!isExpanded ? (
-          <Icon 
-            path={IconPaths.down}
-            size={28}
-            color="#4A3880"
-          />
+        <Text style={styles.title}>{ titleKey ? getTranslation(translations, titleKey) : title}</Text>
+        {isExpanded ? (
+          <Pressable style={styles.bookmarkButton} hitSlop={8} onPress={handleBookmarkToggle}>
+            <Icon 
+                path={isBookmarked ? IconPaths.bookmarkFilled : IconPaths.bookmark}
+                size={20}
+                color={isBookmarked ? '#614FC2' : '#CCCCCC'}
+                fill={isBookmarked ? '#614FC2' : 'none'}
+                strokeWidth={isBookmarked ? 0 : 2}
+              />
+          </Pressable>
         ) : (
-          <Icon 
-            path={IconPaths.bookmark}
-            size={20}
-            color="#4A3880"
-          />
+          <Icon path={IconPaths.down} size={25} color="#4A3880" />
         )}
       </Pressable>
-      {isExpanded && (
+      {(isExpanded) && (
         <View style={styles.expandedContent}>
-          <BulletText 
-            items={items} 
-            showBullets={title === "Efectos secundarios positivos y negativos"}
+          <HtmlRender
+            htmlText={content || ''}
           />
+          {/* <BulletText 
+            items={items} 
+            showBullets={
+              title === getTranslation(translations, SUBSECTION_WITH_BULLETS_KEY) && 
+              sectionTitle != SECTIONS_WITHOUT_BULLETS
+            }
+          /> */}
           {image && (
-            <View>
+            <View style={styles.carouselWrapper}>
               <ScrollView 
                 horizontal 
                 pagingEnabled
                 showsHorizontalScrollIndicator={false}
                 style={styles.carousel}
-                contentContainerStyle={styles.carouselContent}
-                onScroll={onScroll}
                 scrollEventThrottle={16}
                 snapToInterval={screenWidth}
                 decelerationRate="fast"
                 snapToAlignment="center"
                 bounces={false}
-                contentOffset={{ x: currentPage * screenWidth, y: 0 }}
               >
                 {carouselData.map((item, index) => (
-                  <View key={index} style={styles.imageContainer}>
+                  <View key={index} style={styles.slideContainer}>
                     <View style={styles.card}>
                       <View style={styles.imageWrapper}>
                         <Image 
@@ -148,12 +214,12 @@ const styles = StyleSheet.create({
   container: {
     width: '100%',
     backgroundColor: '#ffffff',
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
+    borderBottomWidth: 0.5,
+    borderBottomColor: '#000000',
   },
   separator: {
-    height: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.15)',
+    height: 0.5,
+    backgroundColor: '#000000',
     width: '100%',
   },
   header: {
@@ -163,46 +229,58 @@ const styles = StyleSheet.create({
     padding: 16,
     paddingVertical: 20,
     width: '100%',
+    minHeight: 80,
   },
   title: {
     fontSize: 16,
-    color: '#4A3880',
+    fontFamily: 'SFProText-Medium',
+    fontWeight: '500',
+    lineHeight: 24,
+    color: '#45359D',
     flex: 1,
     marginRight: 16,
   },
   expandedContent: {
+    backgroundColor: 'white',
     paddingVertical: 16,
+    paddingHorizontal: 16,
+  },
+  carouselWrapper: {
+    width: '100%',
+    alignItems: 'center',
+    marginTop: 16,
   },
   carousel: {
     width: screenWidth,
   },
-  carouselContent: {
-    alignItems: 'center',
-  },
-  imageContainer: {
+  slideContainer: {
     width: screenWidth,
     alignItems: 'center',
     justifyContent: 'center',
   },
   card: {
-    width: screenWidth - (HORIZONTAL_PADDING * 2),
-    marginHorizontal: HORIZONTAL_PADDING,
+    width: screenWidth - 8,
     backgroundColor: '#ffffff',
-    borderRadius: 8,
+    borderRadius: 12,
     overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 3,
+    elevation: 3,
   },
   imageWrapper: {
     width: '100%',
     height: IMAGE_HEIGHT,
-    backgroundColor: '#2B1B1C',
-    justifyContent: 'center',
-    alignItems: 'center',
+    backgroundColor: '#1F1F1F',
     overflow: 'hidden',
   },
   image: {
     width: '100%',
     height: '100%',
-    resizeMode: 'cover',
   },
   captionContainer: {
     backgroundColor: '#ffffff',
@@ -246,6 +324,9 @@ const styles = StyleSheet.create({
     height: 10,
     borderRadius: 5,
     marginHorizontal: 4,
+  },
+  bookmarkButton: {
+    padding: 4,
   },
 });
 

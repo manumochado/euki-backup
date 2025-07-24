@@ -19,6 +19,9 @@ import { contraceptionData, ContraceptionKeys } from '@/data/contraception/contr
 import { LocalizationContext } from '@/components/ui/Translations';
 import { getTranslation } from '@/utils/translations';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
+import { useRoute } from '@react-navigation/native';
+import { getImageRequire } from '@/utils/imageMapper';
+import { HtmlRender } from '@/components/ui/HtmlReader';
 
 interface SubSection {
   id: number;
@@ -90,6 +93,9 @@ const BACKGROUND_COLOR = '#ffffff';
 const ContraceptionPage: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
   const { translations } = useContext(LocalizationContext);
+  const route = useRoute();
+  const routeParams = route.params as any;
+  const fromBookmark = routeParams?.fromBookmark;
 
   const handleSectionPress = (sectionId: number) => {
     const section = contraceptionData.sections.find(s => s.id === sectionId);
@@ -98,14 +104,8 @@ const ContraceptionPage: React.FC = () => {
     if (sectionId === 4) { // Prepararse para visitar una clínica
       navigation.navigate('ScreenInfo', {
         headerTitle: 'preparing_for_clinic',
-        backTitle: 'info_section_contraceptives',
-        mainImage: require('@/assets/images/contraceptionIcon.png'),
-        boldTexts: [
-          'Si tienes seguro médico:',
-          'Si no tienes seguro médico:',
-          'If you have insurance:',
-          'If you do not have insurance:'
-        ],
+        backTitle: 'contraception',
+        mainImage: '@/assets/images/contraceptionIcon.png',
         items: [
           {
             id: 1,
@@ -116,15 +116,13 @@ const ContraceptionPage: React.FC = () => {
           {
             id: 2,
             title: 'prepare_clinic_heading_2',
-            content: [
-              'prepare_clinic_content_2',
-            ],
+            content: 'prepare_clinic_content_2',
             isExpandable: true
           },
           {
             id: 3,
             title: 'prepare_clinic_heading_3',
-            content: ['prepare_clinic_content_3'],
+            content: 'prepare_clinic_content_3',
             isExpandable: true
           }
         ]
@@ -135,8 +133,8 @@ const ContraceptionPage: React.FC = () => {
     if (sectionId === 5) { // Hablar sobre anticonceptivos
       navigation.navigate('ScreenInfo', {
         headerTitle: 'talking_contraception_title',
-        backTitle: 'info_section_contraceptives',
-        mainImage: require('@/assets/images/contraceptionIcon.png'),
+        backTitle: 'contraception',
+        mainImage: '@/assets/images/contraceptionIcon.png',
         description: 'talking_contraception_content',
         links: [
           {
@@ -159,8 +157,8 @@ const ContraceptionPage: React.FC = () => {
     if (sectionId === 6) { // Coerción
       navigation.navigate('ScreenInfo', {
         headerTitle: 'coercion_title',
-        backTitle: 'info_section_contraceptives',
-        mainImage: require('@/assets/images/contraceptionIcon.png'),
+        backTitle: 'contraception',
+        mainImage: '@/assets/images/contraceptionIcon.png',
         description: 'coercion_content',
 
       });
@@ -170,18 +168,18 @@ const ContraceptionPage: React.FC = () => {
     if (sectionId === 7) { // No funciona ningún método
       navigation.navigate('ScreenInfo', {
         headerTitle: 'what_if_no_method_works',
-        backTitle: 'info_section_contraceptives',
-        mainImage: require('@/assets/images/contraceptionIcon.png'),
+        backTitle: 'contraception',
+        mainImage: '@/assets/images/contraceptionIcon.png',
         description: 'what_if_no_method_works_content',
       });
       return;
     }
 
-    if (sectionId === 8) { // Recursos sobre anticonceptivos
+    if (sectionId === 8) { 
       navigation.navigate('ScreenInfo', {
         headerTitle: 'resources',
-        backTitle: 'info_section_contraceptives',
-        mainImage: require('@/assets/images/contraceptionIcon.png'),
+        backTitle: 'contraception',
+        mainImage: '@/assets/images/contraceptionIcon.png',
         description: 'contraception_resources_content',
         links: [
           {
@@ -256,6 +254,17 @@ const ContraceptionPage: React.FC = () => {
       />
       <HeaderWithBookmark
         title={getTranslation(translations, contraceptionData.headerTitle)}
+        bookmarkData={{
+          title: contraceptionData.headerTitle,
+          description: contraceptionData.introduction.text,
+          route: 'Contraception',
+          params: {
+            headerTitle: contraceptionData.headerTitle,
+            title: contraceptionData.title,
+            introduction: contraceptionData.introduction,
+            sections: contraceptionData.sections
+          }
+        }}
       />
       
 
@@ -265,18 +274,22 @@ const ContraceptionPage: React.FC = () => {
             {getTranslation(translations, contraceptionData.title)}
           </Text>
 
-          <Image
-            source={contraceptionData.introduction.image}
-            style={styles.headerImage}
-          />
+          <View style={styles.imageContainer}>
+            <Image
+              source={getImageRequire(contraceptionData.introduction.image)}
+              style={styles.headerImage}
+            />
+          </View>
 
-          <Text style={styles.introText}>
-            {getTranslation(translations, contraceptionData.introduction.text)}
-          </Text>
+          <HtmlRender
+            style={styles.introText}
+            htmlText={getTranslation(translations, contraceptionData.introduction.text)}
+          />
           {contraceptionData.subheader && (
-            <Text style={styles.subheader}>
-              {getTranslation(translations, contraceptionData.subheader)}
-            </Text>
+            <HtmlRender
+              style={styles.subheader}
+              htmlText={getTranslation(translations, contraceptionData.subheader)}
+            />
           )}
 
           <View style={styles.sectionsContainer}>
@@ -306,7 +319,7 @@ const ContraceptionPage: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: BACKGROUND_COLOR,
+    backgroundColor: '#f3f6f6',
   },
   headerAndroid: {
     paddingTop: 35,
@@ -356,25 +369,27 @@ const styles = StyleSheet.create({
     backgroundColor: BACKGROUND_COLOR,
   },
   contentContainer: {
+    backgroundColor: '#f3f6f6',
     padding: 16,
   },
   title: {
     fontSize: 20,
-    fontFamily: 'System',
-    color: '#000',
-    marginBottom: 16,
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '400',
+    lineHeight: 30,
+    color: '#000000',
   },
   headerImage: {
-    width: '100%',
-    height: 180,
+    width: 166,
+    height: 200,
     resizeMode: 'contain',
     marginTop: 25,
     marginBottom: 16,
   },
   introText: {
-    fontSize: 15,
-    fontFamily: 'System',
-    lineHeight: 20,
+    fontSize: 16,
+    fontFamily: 'SF Pro',
+    lineHeight: 24,
     color: '#333',
     marginBottom: 16,
   },
@@ -389,26 +404,31 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     borderRadius: 8,
     overflow: 'hidden',
-    marginHorizontal: -16,
-    borderTopWidth: 1.5,
-    borderTopColor: 'rgba(0, 0, 0, 0.15)',
+    marginHorizontal: -25,
+    borderTopWidth: 0.5,
+    borderTopColor: '#000000',
   },
   sectionButton: {
+    height: 80,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingVertical: 24,
-    paddingHorizontal: 16,
+    paddingHorizontal: 24,
     backgroundColor: 'white',
-    borderBottomWidth: 1.5,
-    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
+    borderBottomWidth: 0.5,
+    borderBottomColor: '#000000',
   },
   sectionTitle: {
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '500',
     fontSize: 16,
-    fontFamily: 'System',
-    color: '#4A3880',
-    flex: 1,
-    letterSpacing: -0.3,
+    lineHeight: 24,
+    color: '#45369d',
+  },
+  imageContainer: {
+    alignItems: 'center',
+    marginBottom: 12,
   },
 });
 

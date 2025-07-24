@@ -47,7 +47,7 @@ const ContentLayout = ({
   const renderContent = () => {
     switch (type) {
       case 'expandable':
-        return sections ? <ExpandableItemList sections={sections} formatContent={formatContent} /> : null;
+        return sections ? <ExpandableItemList sections={sections} formatContent={formatContent} name={'ContentLayout'} /> : null;
       case 'mixed':
         return items ? <NavigableItemList sections={items} /> : null;
       case 'basic':

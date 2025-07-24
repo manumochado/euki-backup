@@ -4,42 +4,108 @@ import {
   ScrollView,
   StyleSheet,
   Image,
-  Pressable,
   StatusBar,
   StyleProp,
   TextStyle,
 } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
-import { Icon } from '@/components/icons/Icon';
-import { IconPaths } from '@/constants/iconPaths';
-import Colors from '@/lib/constants/Colors';
-import { useNavigation } from '@react-navigation/native';
-import HTMLView from 'react-native-htmlview';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
 import { LocalizationContext } from '../components/ui/Translations';
+import { AppRootShema } from '@/schemas/appRouterShemas';
+import { getImageRequire } from '@/utils/imageMapper';
+
+interface BookmarkParams {
+  headerTitle?: string;
+  backTitle?: string;
+  mainImage?: any;
+  source?: string;
+  description?: string;
+  sections?: Array<{
+    id: number;
+    title: string;
+    content?: any;
+  }>;
+  [key: string]: any;
+  expandedItemId?: string;
+}
+
+interface BookmarkData {
+  title: string;
+  description: string;
+  route: keyof AppRootShema;
+  params: BookmarkParams;
+  fromBookmark?: boolean;
+}
 
 interface MenstruationLayoutProps {
   title: string;
   sectionTitle: string;
   mainImage?: any;
+  source?: string;
   description?: React.ReactNode;
   children?: React.ReactNode;
   descriptionStyle?: StyleProp<TextStyle>;
   scrollViewRef?: React.RefObject<ScrollView>;
+  bookmarkData?: BookmarkData;
+  customBookmarkParams?: BookmarkParams;
+  fromSurvey?: boolean;
 }
 
 const MenstruationLayout = ({ 
   title,
   sectionTitle,
   mainImage,
+  source,
   description,
   children,
   descriptionStyle,
-  scrollViewRef 
+  scrollViewRef,
+  bookmarkData,
+  fromSurvey
 }: MenstruationLayoutProps) => {
-  const navigation = useNavigation();
   const { translations } = useContext(LocalizationContext);
   const currentLanguage = translations.getLanguage();
+
+  const serializeImage = (img: any) => {
+    if (!img) return undefined;
+    try {
+      if (typeof img === 'string') {
+        return img;
+      }
+      return JSON.stringify(img);
+    } catch (e) {
+      console.error('Error serializando imagen:', e);
+      return undefined;
+    }
+  };
+
+  const deserializeImage = (img: any) => {
+    if (!img) return undefined;
+    try {
+      if (typeof img === 'string') {
+        return JSON.parse(img);
+      }
+      return img;
+    } catch (e) {
+      console.error('Error deserializando imagen:', e);
+      return img;
+    }
+  };
+
+  const getMainImage = () => {
+    if (sectionTitle === 'Conceptos básicos del ciclo menstrual' || sectionTitle === 'Menstrual cycle 101') {
+      return currentLanguage === 'es'
+        ? require('@/assets/images/mainImage_ES.png')
+        : require('@/assets/images/mainImage_EN.png');
+    }
+    return mainImage;
+  };
+
+  const escapeSymbols = (text: string) => {
+    return text.replace('%@', '');
+  }
+  
+
 
   return (
     <View style={styles.container}>
@@ -49,27 +115,34 @@ const MenstruationLayout = ({
       />
       <HeaderWithBookmark
         title={title}
+        bookmarkData={bookmarkData}
+        fromSurvey={fromSurvey}
       />
 
       <ScrollView 
         ref={scrollViewRef}
         style={styles.scrollContainer}
       >
-        <View style={styles.contentContainer}>
+        <View >
           <Text style={styles.sectionTitle}>{sectionTitle}</Text>
           <Image 
-            source={sectionTitle === 'Conceptos básicos del ciclo menstrual' || sectionTitle === 'Menstrual cycle 101'
-              ? currentLanguage === 'es'
-                ? require('@/assets/images/mainImage_ES.png')
-                : require('@/assets/images/mainImage_EN.png')
-              : mainImage
-            }
+            source={sectionTitle === 'Conceptos básicos del ciclo menstrual' || sectionTitle === 'Menstrual cycle 101'?
+             getMainImage() : getImageRequire(mainImage) || deserializeImage(mainImage)}
             style={styles.mainImage}
           />
-          <Text style={[sectionTitle === 'Resources' || sectionTitle === 'Recursos' ? styles.descriptionResourse : styles.description, {
-            listStyleType: 'disc',
-            listStyleSize: '1.2em'
-          }]}>
+
+          {source && (
+            <Text style={styles.source}>
+              {escapeSymbols(source)}
+            </Text>
+          )}
+          
+          <Text style={[
+            sectionTitle === 'Resources' || sectionTitle === 'Recursos' 
+              ? styles.descriptionResourse 
+              : styles.description,
+            descriptionStyle
+          ]}>
             {description}
           </Text>
           {children}
@@ -84,65 +157,52 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#ffffff',
   },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: 24,
-    paddingHorizontal: 16,
-    backgroundColor: 'white',
-    borderBottomWidth: 1.5,
-    borderBottomColor: 'rgba(0, 0, 0, 0.15)',
-  },
-  headerLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-  },
-  
-  headerTitle: {
-    fontSize: 16,
-    fontFamily: 'System',
-    color: '#4A3880',
-  },
-  bookmarkContainer: {
-    padding: 0,
-  },
   scrollContainer: {
     flex: 1,
+    backgroundColor: '#F3F6F6',
   },
-  contentContainer: {
-    paddingVertical: 16,
+  
+  sectionTitle: {
+    paddingTop: 16,
+    paddingHorizontal: 16,
+    fontSize: 20,
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '400',
+    lineHeight: 30,
+    color: '#000',
+    marginBottom: 16,
   },
   mainImage: {
-    width: '100%',
+    width: 166,
     height: 200,
     resizeMode: 'contain',
     marginBottom: 16,
-    paddingHorizontal: 16,
+    alignSelf: 'center',
   },
-  description: {
-    fontSize: 16,
+  source: {
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '400',
     lineHeight: 24,
-    marginBottom: 24,
     paddingHorizontal: 16,
-  },
-  descriptionResourse: {
-    marginTop: 200,
     fontSize: 16,
-    lineHeight: 24,
-    marginBottom: 24,
-    paddingHorizontal: 16,
-  },
-  sectionTitle: {
-    fontSize: 20,
-    fontFamily: 'System',
     color: '#000',
     marginBottom: 16,
-    paddingHorizontal: 16,
   },
-  backButton: {
-    padding: 4,
+  description: {
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '400',
+    paddingHorizontal: 16,
+    fontSize: 16,
+    lineHeight: 24,
+    color: '#000',
+    marginBottom: 16,
+  },
+  descriptionResourse: {
+    fontSize: 16,
+    lineHeight: 24,
+    color: '#333',
+    marginBottom: 16,
+    fontStyle: 'italic',
   },
 });
 

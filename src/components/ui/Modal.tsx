@@ -7,12 +7,14 @@ type ModalProps = {
   children?: React.ReactNode;
   isVisible?: boolean;
   onClose?: () => void;
+  hideCloseButton?: boolean;
 };
 
 const ModalComponent: FC<ModalProps> = ({
   children,
   isVisible = false,
   onClose,
+  hideCloseButton = false,
 }) => {
   const handleOnClose = (): void => {
     console.log('handleOnClose');
@@ -29,9 +31,11 @@ const ModalComponent: FC<ModalProps> = ({
       onRequestClose={handleOnClose}>
       <View style={styles.centeredView}>
         <View style={styles.modalView}>
-          <Pressable style={[styles.closeButton]} onPress={handleOnClose}>
-            <Icon color={Colors.light.primary} size={20} name="close-x" />
-          </Pressable>
+          {!hideCloseButton && (
+            <Pressable style={[styles.closeButton]} onPress={handleOnClose}>
+              <Icon color={Colors.light.primary} size={20} name="close-x" />
+            </Pressable>
+          )}
           {children}
         </View>
       </View>
