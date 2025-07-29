@@ -146,7 +146,7 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
                   path={isBookmarked  ? IconPaths.bookmarkFilled : IconPaths.bookmark}
                   width={28}
                   height={24}
-                  color={isBookmarked  ? '#614FC2' : '#CCCCCC'}
+                  color={'#614FC2'}
                   fill={isBookmarked  ? '#614FC2' : 'none'}
                   strokeWidth={isBookmarked  ? 0 : 2}
                 />
@@ -221,7 +221,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   titleText: {
-    fontFamily: 'SF Pro',
+    fontFamily: 'SFProText-Regular',
     fontWeight: '500',
     lineHeight: 24,
     fontSize: 16,
@@ -239,7 +239,7 @@ const styles = StyleSheet.create({
     zIndex: -1,
   },
   titleTextCentered: {
-    fontFamily: 'SF Pro',
+    fontFamily: 'SFProText-Regular',
     fontWeight: '500',
     lineHeight: 24,
     fontSize: 16,

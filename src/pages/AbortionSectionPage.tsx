@@ -22,9 +22,9 @@ const AbortionSectionPage = () => {
 
   const handleFindCarePress = () => {
     if (dataStorage) {
-      navigation.navigate('providers', { from: 'AbortionSection' });
+      navigation.navigate('welcome');
     } else {
-      navigation.navigate('welcomeForm');
+      navigation.navigate('welcome');
     }
   };
 
@@ -909,7 +909,7 @@ const AbortionSectionPage = () => {
   return (
     <View style={styles.container}>
       <HeaderWithBookmark 
-        title={getTranslation(translations, 'back_button')}
+        title={getTranslation(translations, 'information')}
         bookmarkData={{
           title: 'abortion',
           description: '',
@@ -927,21 +927,23 @@ const AbortionSectionPage = () => {
           <Text style={styles.title}>{getTranslation(translations, 'abortion')}</Text>
         </View>
 
-        <Pressable style={styles.card} onPress={handleFindCarePress}>
-          <Image 
-            source={require('@/assets/images/abortion_sec_0.png')}
-            style={styles.cardImage}
-          />
-          <Text style={styles.cardTitle}>{getTranslation(translations, 'carenav_intro_button')}</Text>
-        </Pressable>
+        <View style={{ alignItems: 'center' }}>
+          <Pressable style={styles.card} onPress={handleFindCarePress}>
+            <Image 
+              source={require('@/assets/images/abortion_sec_0.png')}
+              style={styles.cardImage}
+            />
+            <Text style={styles.cardTitle}>{getTranslation(translations, 'carenav_intro_button')}</Text>
+          </Pressable>
 
-        <Pressable style={styles.card} onPress={handleInformationPress}>
-          <Image 
-            source={require('@/assets/images/abortion_sec_1.png')}
-            style={styles.cardImage}
-          />
-          <Text style={styles.cardTitle}>{getTranslation(translations, 'information')}</Text>
-        </Pressable>
+          <Pressable style={styles.card} onPress={handleInformationPress}>
+            <Image 
+              source={require('@/assets/images/abortion_sec_1.png')}
+              style={styles.cardImage}
+            />
+            <Text style={styles.cardTitle}>{getTranslation(translations, 'information')}</Text>
+          </Pressable>
+        </View>
       </View>
     </View>
   );
@@ -950,7 +952,7 @@ const AbortionSectionPage = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#F3F6F6',
   },
   content: {
     flex: 1,
@@ -958,9 +960,9 @@ const styles = StyleSheet.create({
     paddingTop: Platform.OS === 'ios' ? 20 : 40,
   },
   titleContainer: {
+    marginTop: -15,
     marginBottom: 24,
     paddingVertical: 0,
-    paddingHorizontal: 8,
   },
   title: {
     fontSize: 24,
@@ -969,6 +971,8 @@ const styles = StyleSheet.create({
     lineHeight: 32,
   },
   card: {
+    width: 324,
+    height: 284,
     backgroundColor: '#ffffff',
     borderRadius: 8,
     padding: 16,

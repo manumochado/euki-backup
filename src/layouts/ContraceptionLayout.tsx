@@ -147,9 +147,9 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 20,
-    fontFamily: 'SF Pro',
-    fontWeight: '500',
-    lineHeight: 20,
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '400',
+    lineHeight: 30,
     color: '#000',
     marginBottom: 16,
     paddingHorizontal: 16,

@@ -529,7 +529,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
   };
 
   const handleProductPress = (productId: number) => {
-    navigation.navigate('ContraceptionMethodDetail', { methodId: productId });
+    navigation.navigate('ContraceptionMethodDetail', { methodId: productId, fromQuiz: true });
   };
 
 
@@ -668,7 +668,6 @@ const styles = StyleSheet.create({
   },
   carouselContainer: {
     height: 280,
-    marginBottom: 20,
   },
   cardContainer: {
     height: 300,
@@ -709,7 +708,7 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     alignSelf: 'flex-start',
     width: '100%',
-    textAlign: 'left',
+    textAlign: 'center',
   },
   questionText: {
     fontSize: 16,
@@ -853,8 +852,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     textAlign: 'center',
     color: '#333',
-    lineHeight: 20,
-    paddingHorizontal: 10,
+    lineHeight: 18,
     maxWidth: '95%',
   },
 });

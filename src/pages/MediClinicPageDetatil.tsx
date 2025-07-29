@@ -136,7 +136,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   description: {
-    fontFamily: 'SF Pro Text',
+    fontFamily: 'SFProText-Regular',
     fontWeight: '400',
     fontSize: 16,
     lineHeight: 24,
@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
     height: 120,
   },
   stepText: {
-    fontFamily: 'SF Pro Text',
+    fontFamily: 'SFProText-Regular',
     fontWeight: '400',
     fontSize: 16,
     lineHeight: 24,

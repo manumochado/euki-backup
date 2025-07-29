@@ -190,11 +190,12 @@ const styles = StyleSheet.create({
     padding: 16
   },
   title: {
-    fontSize: 18,
-    fontFamily: 'System',
+    fontSize: 20,
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '400',
+    lineHeight: 30,
     color: '#000000',
     marginBottom: 16,
-    marginLeft: 8,
   },
   imageContainer: {
     alignItems: 'center',
@@ -239,7 +240,7 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   paragraphText: {
-    fontFamily: 'SF Pro',
+    fontFamily: 'SFProText-Regular',
     fontWeight: '400',
     fontSize: 16,
     lineHeight: 24,

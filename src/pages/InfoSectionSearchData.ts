@@ -527,7 +527,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "26",
-    "titleKey": "how_is_it_used_p",
+    "titleKey": "how_is_it_used_plural",
     "descriptionKey": "reusable_pad_content_2",
     "route": "MenstrualProductDetail",
     "params": {
@@ -560,7 +560,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "29",
-    "titleKey": "how_does_it_feel",
+    "titleKey": "how_does_it_feel_plural",
     "descriptionKey": "reusable_pad_content_5",
     "route": "MenstrualProductDetail",
     "params": {
@@ -614,7 +614,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "34",
-    "titleKey": "how_is_it_used_p",
+    "titleKey": "how_is_it_used_plural",
     "descriptionKey": "disposable_pad_content_2",
     "route": "MenstrualProductDetail",
     "params": {
@@ -647,7 +647,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "37",
-    "titleKey": "how_does_it_feel",
+    "titleKey": "how_does_it_feel_plural",
     "descriptionKey": "disposable_pad_content_5",
     "route": "MenstrualProductDetail",
     "params": {
@@ -701,7 +701,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "42",
-    "titleKey": "how_is_it_used_p",
+    "titleKey": "how_is_it_used_plural",
     "descriptionKey": "tampon_content_2",
     "route": "MenstrualProductDetail",
     "params": {
@@ -734,7 +734,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "45",
-    "titleKey": "how_does_it_feel",
+    "titleKey": "how_does_it_feel_plural",
     "descriptionKey": "tampon_content_5",
     "route": "MenstrualProductDetail",
     "params": {
@@ -788,7 +788,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "50",
-    "titleKey": "how_is_it_used_p",
+    "titleKey": "how_is_it_used_plural",
     "descriptionKey": "menstrual_cup_content_2",
     "route": "MenstrualProductDetail",
     "params": {
@@ -821,7 +821,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "53",
-    "titleKey": "how_does_it_feel",
+    "titleKey": "how_does_it_feel_plural",
     "descriptionKey": "menstrual_cup_content_5",
     "route": "MenstrualProductDetail",
     "params": {
@@ -875,7 +875,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "58",
-    "titleKey": "how_is_it_used_p",
+    "titleKey": "how_is_it_used_plural",
     "descriptionKey": "menstrual_disc_content_2",
     "route": "MenstrualProductDetail",
     "params": {
@@ -908,7 +908,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "61",
-    "titleKey": "how_does_it_feel",
+    "titleKey": "how_does_it_feel_plural",
     "descriptionKey": "menstrual_disc_content_5",
     "route": "MenstrualProductDetail",
     "params": {
@@ -962,7 +962,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "66",
-    "titleKey": "how_is_it_used_p",
+    "titleKey": "how_is_it_used_plural",
     "descriptionKey": "period_underwear_content_2",
     "route": "MenstrualProductDetail",
     "params": {
@@ -995,7 +995,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "69",
-    "titleKey": "how_does_it_feel",
+    "titleKey": "how_does_it_feel_plural",
     "descriptionKey": "period_underwear_content_5",
     "route": "MenstrualProductDetail",
     "params": {
@@ -1049,7 +1049,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "74",
-    "titleKey": "how_is_it_used_p",
+    "titleKey": "how_is_it_used_plural",
     "descriptionKey": "liner_content_2",
     "route": "MenstrualProductDetail",
     "params": {
@@ -1082,7 +1082,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "77",
-    "titleKey": "how_does_it_feel",
+    "titleKey": "how_does_it_feel_plural",
     "descriptionKey": "liner_content_5",
     "route": "MenstrualProductDetail",
     "params": {
@@ -11062,7 +11062,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "206",
-    "titleKey": "who_shouldnt_use_it",
+    "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "patch_content_6",
     "route": "ContraceptionMethodDetail",
     "params": {
@@ -11165,7 +11165,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "214",
-    "titleKey": "who_shouldnt_use_it",
+    "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "pill_content_6",
     "route": "ContraceptionMethodDetail",
     "params": {
@@ -11268,7 +11268,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "222",
-    "titleKey": "who_shouldnt_use_it",
+    "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "ring_content_6",
     "route": "ContraceptionMethodDetail",
     "params": {
@@ -11371,7 +11371,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "230",
-    "titleKey": "who_shouldnt_use_it",
+    "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "other_barriers_content_6",
     "route": "ContraceptionMethodDetail",
     "params": {
@@ -11474,7 +11474,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "238",
-    "titleKey": "who_shouldnt_use_it",
+    "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "condom_content_6",
     "route": "ContraceptionMethodDetail",
     "params": {
@@ -11564,7 +11564,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "245",
-    "titleKey": "who_shouldnt_use_it",
+    "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "pull_out_content_5",
     "route": "ContraceptionMethodDetail",
     "params": {
@@ -11667,7 +11667,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "253",
-    "titleKey": "who_shouldnt_use_it",
+    "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "tubes_tied_content_6",
     "route": "ContraceptionMethodDetail",
     "params": {
@@ -11757,7 +11757,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "260",
-    "titleKey": "who_shouldnt_use_it",
+    "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "rhythm_content_5",
     "route": "ContraceptionMethodDetail",
     "params": {
@@ -11852,7 +11852,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 6,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "iud_content_6",
                       "isExpandable": true
                     },
@@ -11904,7 +11904,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 6,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "copper_uid_content_6",
                       "isExpandable": true
                     },
@@ -11956,7 +11956,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 6,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "implant_content_6",
                       "isExpandable": true
                     },
@@ -12008,7 +12008,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 6,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "shot_content_6",
                       "isExpandable": true
                     }
@@ -12054,7 +12054,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 6,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "patch_content_6",
                       "isExpandable": true
                     },
@@ -12106,7 +12106,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 6,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "pill_content_6",
                       "isExpandable": true
                     },
@@ -12158,7 +12158,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 6,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "ring_content_6",
                       "isExpandable": true
                     },
@@ -12210,7 +12210,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 6,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "other_barriers_content_6",
                       "isExpandable": true
                     },
@@ -12262,7 +12262,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 6,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "condom_content_6",
                       "isExpandable": true
                     },
@@ -12308,7 +12308,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 5,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "pull_out_content_5",
                       "isExpandable": true
                     },
@@ -12360,7 +12360,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 6,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "tubes_tied_content_6",
                       "isExpandable": true
                     },
@@ -12406,7 +12406,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 5,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "rhythm_content_5",
                       "isExpandable": true
                     },
@@ -12503,7 +12503,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                     },
                     {
                       "id": 8,
-                      "title": "who_shouldnt_use_it",
+                      "title": "who_shouldnt_use_it_masc",
                       "content": "learn_ec_content_8",
                       "isExpandable": true
                     }
@@ -12695,7 +12695,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
               },
               {
                 "id": 8,
-                "title": "who_shouldnt_use_it",
+                "title": "who_shouldnt_use_it_masc",
                 "isExpandable": true,
                 "content": "learn_ec_content_8"
               }
@@ -13026,7 +13026,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 8,
-          "title": "who_shouldnt_use_it",
+          "title": "who_shouldnt_use_it_masc",
           "isExpandable": true,
           "content": "learn_ec_content_8"
         }
@@ -13088,7 +13088,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 8,
-          "title": "who_shouldnt_use_it",
+          "title": "who_shouldnt_use_it_masc",
           "isExpandable": true,
           "content": "learn_ec_content_8"
         }
@@ -13151,7 +13151,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 8,
-          "title": "who_shouldnt_use_it",
+          "title": "who_shouldnt_use_it_masc",
           "isExpandable": true,
           "content": "learn_ec_content_8"
         }
@@ -13214,7 +13214,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 8,
-          "title": "who_shouldnt_use_it",
+          "title": "who_shouldnt_use_it_masc",
           "isExpandable": true,
           "content": "learn_ec_content_8"
         }
@@ -13277,7 +13277,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 8,
-          "title": "who_shouldnt_use_it",
+          "title": "who_shouldnt_use_it_masc",
           "isExpandable": true,
           "content": "learn_ec_content_8"
         }
@@ -13340,7 +13340,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 8,
-          "title": "who_shouldnt_use_it",
+          "title": "who_shouldnt_use_it_masc",
           "isExpandable": true,
           "content": "learn_ec_content_8"
         }
@@ -13403,7 +13403,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 8,
-          "title": "who_shouldnt_use_it",
+          "title": "who_shouldnt_use_it_masc",
           "isExpandable": true,
           "content": "learn_ec_content_8"
         }
@@ -13466,7 +13466,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 8,
-          "title": "who_shouldnt_use_it",
+          "title": "who_shouldnt_use_it_masc",
           "isExpandable": true,
           "content": "learn_ec_content_8"
         }
@@ -13477,7 +13477,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "273",
-    "titleKey": "who_shouldnt_use_it",
+    "titleKey": "who_shouldnt_use_it_masc",
     "descriptionKey": "learn_ec_content_8",
     "route": "SectionDetail",
     "params": {
@@ -13529,7 +13529,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
         },
         {
           "id": 8,
-          "title": "who_shouldnt_use_it",
+          "title": "who_shouldnt_use_it_masc",
           "isExpandable": true,
           "content": "learn_ec_content_8"
         }

@@ -473,7 +473,7 @@ const MenstruationSurvey = ({ navigation }: Props) => {
     <SafeAreaView style={styles.container}>
       <HeaderWithBookmark 
         title={getTranslation(translations, 'back_button')}
-        centerTitle={getTranslation(translations, 'product_quiz')}
+        centerTitle={getTranslation(translations, 'quiz')}
         hideBookmarkButton={true}
         onDonePress={() => navigation.goBack()}
       />
@@ -544,7 +544,6 @@ const styles = StyleSheet.create({
   },
   carouselContainer: {
     height: 280, 
-    marginBottom: 20,
   },
   cardContainer: {
     height: 280,
@@ -585,7 +584,7 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     alignSelf: 'flex-start',
     width: '100%',
-    textAlign: 'left',
+    textAlign: 'center',
   },
   questionText: {
     fontSize: 16,

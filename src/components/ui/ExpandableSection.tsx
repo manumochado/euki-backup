@@ -139,8 +139,8 @@ const ExpandableSection = ({
           <Pressable style={styles.bookmarkButton} hitSlop={8} onPress={handleBookmarkToggle}>
             <Icon 
                 path={isBookmarked ? IconPaths.bookmarkFilled : IconPaths.bookmark}
-                size={20}
-                color={isBookmarked ? '#614FC2' : '#CCCCCC'}
+                size={24}
+                color={'#614FC2'}
                 fill={isBookmarked ? '#614FC2' : 'none'}
                 strokeWidth={isBookmarked ? 0 : 2}
               />
@@ -259,7 +259,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   card: {
-    width: screenWidth - 8,
+    width: screenWidth - 16,
     backgroundColor: '#ffffff',
     borderRadius: 12,
     overflow: 'hidden',
@@ -274,13 +274,17 @@ const styles = StyleSheet.create({
   },
   imageWrapper: {
     width: '100%',
-    height: IMAGE_HEIGHT,
     backgroundColor: '#1F1F1F',
-    overflow: 'hidden',
+    alignSelf: 'center',
+    borderRadius: 12,
+    // Sin height ni aspectRatio aquí
   },
   image: {
     width: '100%',
-    height: '100%',
+    aspectRatio: 0.75, // Ajusta esto si la imagen tiene otra relación
+    resizeMode: 'contain',
+    height: undefined,
+    alignSelf: 'center',
   },
   captionContainer: {
     backgroundColor: '#ffffff',

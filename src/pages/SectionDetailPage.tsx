@@ -126,7 +126,7 @@ const SectionDetailPage = () => {
         barStyle="dark-content"
       />
       <HeaderWithBookmark 
-        title={getTranslation(translations, data.headerTitle)}
+        title={routeParams?.backTitle && routeParams?.backTitle != 'i_had_unprotected_sex' ? getTranslation(translations, routeParams?.backTitle) : getTranslation(translations, 'information')}
         bookmarkData={{
           title: data.backTitle,
           description: data.description || '',
@@ -246,7 +246,7 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   descriptionText: {
-    fontFamily: 'SF Pro',
+    fontFamily: 'SFProText-Regular',
     fontWeight: '400',
     fontSize: 16,
     lineHeight: 24,
@@ -272,7 +272,7 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   paragraphText: {
-    fontFamily: 'SF Pro',
+    fontFamily: 'SFProText-Regular',
     fontWeight: '400',
     fontSize: 16,
     lineHeight: 24,

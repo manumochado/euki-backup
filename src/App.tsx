@@ -178,7 +178,7 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
           <LocalizationProvider>
             <SafeAreaView style={{ 
               flex: 1, 
-              backgroundColor: 'pink'
+              backgroundColor: '#f1f7f6'
             }}>
               <NavigationContainer
                 ref={navigationRef}

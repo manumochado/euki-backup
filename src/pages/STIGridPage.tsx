@@ -406,10 +406,7 @@ const STIGridPage: React.FC<Props> = ({ navigation }) => {
             {getTranslation(translations, 'sti_information')}
           </Text>
           <View style={styles.imageContainer}>
-          <Image 
-            source={require('@/assets/images/stisIcon.png')}
-            style={styles.mainImage}
-          />
+          
           </View>
           <View style={styles.grid}>
             {stiList.map((sti) => (
@@ -496,9 +493,9 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 20,
-    fontFamily: 'SF Pro',
-    fontWeight: '500',
-    lineHeight: 20,
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '400',
+    lineHeight: 25,
     color: '#000000', 
     marginBottom: 16,
   },
@@ -549,10 +546,10 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   cardTitle: {
-    fontFamily: 'SF Pro',
+    fontFamily: 'SFProText-Medium',
     fontSize: 16,
     fontWeight: '500',
-    color: Colors.light.primary,
+    color: '#45359D',
     textAlign: 'center',
     width: '100%',
   }

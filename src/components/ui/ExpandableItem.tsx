@@ -130,8 +130,8 @@ const ExpandableItem = ({
           <Pressable style={styles.bookmarkButton} hitSlop={8} onPress={handleBookmarkToggle}>
             <Icon 
                 path={isBookmarked ? IconPaths.bookmarkFilled : IconPaths.bookmark}
-                size={20}
-                color={isBookmarked ? '#614FC2' : '#CCCCCC'}
+                size={24}
+                color={isBookmarked ? '#614FC2' : '#614FC2'}
                 fill={isBookmarked ? '#614FC2' : 'none'}
                 strokeWidth={isBookmarked ? 0 : 2}
               />

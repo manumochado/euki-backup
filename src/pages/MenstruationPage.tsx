@@ -7,10 +7,11 @@ import {
   Pressable,
   Platform,
   StatusBar,
+  NativeModules,
 } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
 import Colors from '@/lib/constants/Colors';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import { Icon } from '@/components/icons/Icon';
@@ -72,6 +73,13 @@ const deserializeImage = (img: any) => {
 const MenstruationPage: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
   const { translations } = useContext(LocalizationContext);
+
+  React.useEffect(() => {
+    console.log('MenstruationPage-----<<<<');
+    if (NativeModules.EukiNavigation) {
+      NativeModules.EukiNavigation.setNavBarVisible(true);
+    }
+  }, []);
 
   const handleSectionPress = (sectionId: number) => {
     switch (sectionId) {
@@ -281,10 +289,10 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   title: {
-    fontSize: 16,
-    fontFamily: 'SFProText-Medium',
-    fontWeight: '500',
-    lineHeight: 24,
+    fontSize: 20,
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '400',
+    lineHeight: 30,
     color: '#000000',
   },
   headerImage: {

@@ -26,6 +26,7 @@ const ContraceptionInfoPage = () => {
     
     navigation.navigate('ContraceptionMethodDetail', { 
       methodId,
+      fromQuiz: false,
       bookmarkData: {
         title: method.title,
         description: method.details?.description || '',
@@ -60,7 +61,7 @@ const ContraceptionInfoPage = () => {
             style={[
               styles.gridItem,
               {
-                width: cardWidth,
+                width: 170,
               },
             ]}
             onPress={() => handleMethodPress(method.id)}
@@ -83,7 +84,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   gridItem: {
-    height: 180,
+    height: 194,
     marginBottom: 12,
     borderRadius: 4,
     padding: 16,
@@ -106,12 +107,12 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   methodTitle: {
-    fontFamily: 'SF Pro',
+    fontFamily: 'SFProText-Medium',
     fontSize: 16,
     fontWeight: '500',
     lineHeight: 20,
     textAlign: 'center',
-    color: '#4A3880',
+    color: '#45359D',
   },
 });
 

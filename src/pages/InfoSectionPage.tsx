@@ -31,7 +31,8 @@ import { Button } from '@/components/ui/Button';
 import Colors from '@/lib/constants/Colors';
 import React from 'react';
 import ShapeIcon from '@/assets/images/svg/shapeIcon.svg';
-import BookmarkIcon from '@/assets/images/svg/BookmarkIcon.svg';
+import { Icon } from '@/components/icons/Icon';
+import { IconPaths } from '@/constants/iconPaths';
 
 interface InfoSectionPageProps {
   onFinished?: () => void;
@@ -110,6 +111,16 @@ interface Positions {
   [key: number]: Position;
 }
 
+const getDefaultTitles = (translations: any) => ({
+  1: translations.menstruation,
+  2: translations.abortion,
+  3: translations.contraception,
+  4: translations.stis,
+  5: translations.sexuality,
+  6: translations.pregnancy_options,
+  7: translations.miscarriage,
+});
+
 const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
   const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
   const { translations } = useContext(LocalizationContext);
@@ -150,6 +161,30 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
   const [isEditNameModalVisible, setIsEditNameModalVisible] = useState(false);
   const [selectedCardForEdit, setSelectedCardForEdit] = useState<MenuItem | null>(null);
   const [newCardName, setNewCardName] = useState('');
+  const [gestureStartTime, setGestureStartTime] = useState<number | null>(null);
+  const MIN_GESTURE_TIME = Platform.OS === 'android' ? 300 : 100; // 300ms para Android, 100ms para iOS
+
+  // Función para validar y corregir las posiciones de las cards
+  const validateAndCorrectPositions = useCallback(() => {
+    setMenuItems(prevItems => {
+      const visibleItems = prevItems.filter(item => item.isVisible);
+      const hiddenItems = prevItems.filter(item => !item.isVisible);
+      
+      // Reordenar los items visibles
+      const correctedVisibleItems = visibleItems.map((item, index) => ({
+        ...item,
+        order: index + 1
+      }));
+      
+      // Reordenar los items ocultos
+      const correctedHiddenItems = hiddenItems.map((item, index) => ({
+        ...item,
+        order: correctedVisibleItems.length + index + 1
+      }));
+      
+      return [...correctedVisibleItems, ...correctedHiddenItems];
+    });
+  }, []);
 
   // Calcular dimensiones de la cuadrícula
   const layout = useMemo(() => {
@@ -211,8 +246,8 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
     setScrollOffset(newOffset);
 
     // Obtener los valores actuales
-    const currentX = pan.x.__getValue();
-    const currentY = pan.y.__getValue();
+    const currentX = (pan.x as any)._value || 0;
+    const currentY = (pan.y as any)._value || 0;
     
     // Ajustar la posición del pan para mantener la tarjeta con el dedo
     requestAnimationFrame(() => {
@@ -240,10 +275,15 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
 
   const panResponder = useMemo(() => 
     PanResponder.create({
-      onStartShouldSetPanResponder: () => true,
-      onMoveShouldSetPanResponder: () => true,
+      onStartShouldSetPanResponder: () => Platform.OS === 'ios' ? true : false,
+      onMoveShouldSetPanResponder: (evt, gestureState) => {
+        const { dx, dy } = gestureState;
+        const moveThreshold = Platform.OS === 'android' ? 25 : 5;
+        return Math.abs(dx) > moveThreshold || Math.abs(dy) > moveThreshold;
+      },
       onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: (evt, gestureState) => {
+        setGestureStartTime(Date.now());
         if (isLoading || menuItems.length === 0) return;
 
         const { pageX, pageY } = evt.nativeEvent;
@@ -265,29 +305,34 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
               setDraggingIndex(index);
               setIsDragging(true);
               
-              // Calcular el offset desde el centro de la tarjeta
-              const centerOffsetX = pageX - (x + width / 2);
-              const centerOffsetY = pageY - (y + height / 2);
+              // Calcular el offset desde donde tocaste exactamente
+              const touchOffsetX = pageX - x;
+              const touchOffsetY = pageY - y + (Platform.OS === 'ios' ? 0 : 0); // Asegurar compatibilidad iOS
               
               setClonedCard({
                 index,
                 position: { x, y },
                 size: { width, height },
-                touchOffset: { x: centerOffsetX, y: centerOffsetY }
+                touchOffset: { x: touchOffsetX, y: touchOffsetY }
               });
             }
           });
         });
       },
       onPanResponderMove: (evt, gestureState) => {
+        // Verificar que haya pasado el tiempo mínimo antes de permitir el drag
+        if (gestureStartTime && Date.now() - gestureStartTime < MIN_GESTURE_TIME) {
+          return;
+        }
+        
         if (!isDragging || draggingIndex === null || !scrollViewRef.current || !clonedCard) return;
 
         const { moveX, moveY } = gestureState;
         
-        // Calcular la nueva posición manteniendo el offset desde el centro
+        // Calcular la nueva posición manteniendo el dedo en la misma posición relativa
         const newPosition = {
-          x: moveX - clonedCard.size.width / 2 - clonedCard.touchOffset.x,
-          y: (moveY - clonedCard.size.height / 2 - clonedCard.touchOffset.y) - 60
+          x: moveX - clonedCard.touchOffset.x,
+          y: moveY - clonedCard.touchOffset.y
         };
 
         setClonedCard(prev => ({
@@ -357,9 +402,14 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
         }
       },
       onPanResponderRelease: () => {
+        setGestureStartTime(null);
         setIsDragging(false);
         setDraggingIndex(null);
         setClonedCard(null);
+        // Corregir posiciones al soltar para evitar cards en posiciones incorrectas
+        setTimeout(() => {
+          validateAndCorrectPositions();
+        }, 100);
       }
     }), [isDragging, draggingIndex, menuItems, isLoading, clonedCard]);
 
@@ -447,14 +497,33 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
     initializeItems();
   }, []);
 
-  // Efecto para monitorear cambios en el estado
+  // Actualizar títulos al cambiar el idioma SOLO cuando la pantalla es visible
+  useFocusEffect(
+    React.useCallback(() => {
+      if (menuItems.length === 0) return;
+      const defaultTitles = getDefaultTitles(translations);
+      setMenuItems(prevItems =>
+        prevItems.map(item => {
+          if (Object.keys(defaultTitles).includes(item.id.toString())) {
+            const newTitle = defaultTitles[item.id as keyof typeof defaultTitles];
+            if (
+              item.title === undefined ||
+              Object.values(getDefaultTitles(translations)).includes(item.title)
+            ) {
+              return { ...item, title: newTitle };
+            }
+          }
+          return item;
+        })
+      );
+    }, [translations])
+  );
+
   useEffect(() => {
   }, [menuItems, isLoading, isDragging, draggingIndex]);
 
-  // Inicializar las posiciones cuando los items cambian
   useEffect(() => {
     if (menuItems.length > 0) {
-      // Inicializar posiciones vacías para cada item
       const initialPositions: Positions = {};
       menuItems.forEach((_, index) => {
         initialPositions[index] = { x: 0, y: 0 };
@@ -535,39 +604,22 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
 
   const handleEditButtonPress = () => {
     if (isEditMode) {
-      // Animación suave al salir del modo edición
-      LayoutAnimation.configureNext({
-        duration: 600,
-        update: {
-          type: LayoutAnimation.Types.easeInEaseOut,
-        },
-        create: {
-          type: LayoutAnimation.Types.easeInEaseOut,
-          property: LayoutAnimation.Properties.opacity,
-        },
-        delete: {
-          type: LayoutAnimation.Types.easeInEaseOut,
-          property: LayoutAnimation.Properties.opacity,
-        },
-      });
       // Guardar cambios al salir del modo edición
       saveMenuItemsToStorage(menuItems);
     }
     setIsEditMode(!isEditMode);
   };
 
-  useFocusEffect(
-    React.useCallback(() => {
-      if (NativeModules.EukiNavigation) {
-        NativeModules.EukiNavigation.setNavBarVisible(true);
+  useEffect(() => {
+    if (NativeModules.EukiNavigation) {
+      NativeModules.EukiNavigation.setNavBarVisible(true);
 
-        return () => {
-          NativeModules.EukiNavigation.setNavBarVisible(false);
-        };
-      }
-      return undefined;
-    }, [])
-  );
+      return () => {
+        NativeModules.EukiNavigation.setNavBarVisible(false);
+      };
+    }
+    return undefined;
+  }, []);
 
   // Habilitar LayoutAnimation en Android
   useEffect(() => {
@@ -1206,7 +1258,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
     } else if (itemId === 6) {
       navigation.navigate('ScreenInfo', {
         headerTitle: 'pregnancy_options',
-          backTitle: 'back_button',
+          backTitle: 'nav_info',
           mainImage: '@/assets/images/pregnancyIcon.png',
           description: 'pregnancy_options_content',
           items: [
@@ -1617,7 +1669,6 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
                       styles.gridItem,
                       {
                         backgroundColor: 'white',
-                        width: layout.cardWidth,
                         opacity: isBeingDragged ? 0 : 1,
                         transform: [],
                         zIndex: 1,
@@ -1646,24 +1697,58 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
                           handleCardPress(item.id);
                         }
                       }}
-                      onLongPress={() => {
+                      onLongPress={(evt) => {
                         console.log('⏱️ Long press detected');
                         setIsEditMode(true);
+                        // Iniciar drag and drop inmediatamente para esta card
+                        const { pageX, pageY } = evt.nativeEvent;
+                        
+                        gridRefs.current.forEach((ref, index) => {
+                          if (!ref) return;
+                          
+                          const item = menuItems[index];
+                          if (!item?.isVisible) return;
+                          
+                          ref.measureInWindow((x, y, width, height) => {
+                            const isInBounds = 
+                              pageX >= x && 
+                              pageX <= x + width && 
+                              pageY >= y && 
+                              pageY <= y + height;
+
+                            if (isInBounds) {
+                              setDraggingIndex(index);
+                              setIsDragging(true);
+                              
+                              // Calcular el offset desde donde tocaste exactamente
+                              const touchOffsetX = pageX - x;
+                              const touchOffsetY = pageY - y + (Platform.OS === 'ios' ? 0 : 0); // Asegurar compatibilidad iOS
+                              
+                              setClonedCard({
+                                index,
+                                position: { x, y },
+                                size: { width, height },
+                                touchOffset: { x: touchOffsetX, y: touchOffsetY }
+                              });
+                            }
+                          });
+                        });
                       }}
-                      delayLongPress={500}
+                      delayLongPress={1000}
                     >
                       {isEditMode && (
                         <Pressable
-                          style={[
-                            styles.visibilityToggle,
-                            { backgroundColor: item.isVisible ? '#4A3880' : '#32CD32' }
-                          ]}
+                          style={[styles.visibilityToggle, {
+                            backgroundColor: item.isVisible ? '#D6B9FF' : '#B5FABC'
+                          }]}
                           onPress={(e) => {
                             e.stopPropagation();
                             toggleItemVisibility(item.id);
                           }}
                         >
-                          <Text style={styles.visibilityToggleText}>
+                          <Text style={[styles.visibilityToggleText, {
+                            color: item.isVisible ? '#614FC2' : '#018464'
+                          }]}>
                             {item.isVisible ? 'X' : '+'}
                           </Text>
                         </Pressable>
@@ -1679,7 +1764,14 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
             style={styles.favoritesContainer}
             onPress={handleFavoritesPress}
           >
-            <BookmarkIcon width={28} height={24} color="#614FC2" />
+            <Icon 
+                  path={IconPaths.bookmark}
+                  width={28}
+                  height={24}
+                  color={'#614FC2'}
+                  fill={'none'}
+                  strokeWidth={2}
+                />
             <Text style={styles.favoritesText}>{translations.bookmarks}</Text>
           </Pressable>
           <View style={styles.buttonContainer}>
@@ -1688,7 +1780,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
               onPress={handleEditButtonPress}
               color="primaryInverse">
               <Text color={Colors.light.primary}>
-                {isEditMode ? translations.done : translations.edit_tiles}
+                {isEditMode ? translations.done.toUpperCase() : translations.edit_tiles.toUpperCase()}
               </Text>
             </Button>
           </View>
@@ -1810,7 +1902,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   gridItem: {
-    width: 168,
+    width: '48%',
     height: 205,
     marginBottom: 12,
     borderRadius: 5,
@@ -1832,8 +1924,8 @@ const styles = StyleSheet.create({
   },
   itemTitle: {
     fontSize: 16,
-    fontFamily: 'SF Pro',
-    fontWeight: 'bold',
+    fontFamily: 'SFProText-Medium',
+    fontWeight: '500',
     lineHeight: 20,
     textAlign: 'center', 
     marginTop: 10,
@@ -1863,12 +1955,12 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     lineHeight: 20,
     fontSize: 16,
-    color: '45359D',
+    color: '#45359D',
   },
   buttonContainer: {
     width: '100%',
     alignItems: 'center',
-    marginTop: 50,
+    marginTop: 20,
     marginBottom: 100,
   },
   button: {
@@ -1881,18 +1973,18 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: -18,
     left: -18,
-    width: 30,
-    height: 30,
-    borderRadius: 50,
-    backgroundColor: '#4A3880',
+    width: 36,
+    height: 36,
+    borderRadius: 18,
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: 1,
   },
   visibilityToggleText: {
-    color: 'white',
     fontSize: 18,
     fontWeight: 'bold',
+    textAlign: 'center',
+    textAlignVertical: 'center',
   },
   pressableContent: {
     width: '100%',
@@ -1903,13 +1995,14 @@ const styles = StyleSheet.create({
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
     alignItems: 'center',
     position: 'absolute',
     top: 0,
     left: 0,
     right: 0,
     bottom: 0,
+    paddingTop: 100,
   },
   modalContent: {
     backgroundColor: 'white',

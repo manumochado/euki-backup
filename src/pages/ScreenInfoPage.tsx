@@ -354,7 +354,7 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
   return (
     <View style={styles.container}>
       <HeaderWithBookmark 
-        title={getTranslation(translations, backTitle)}
+        title={getTranslation(translations, backTitle == 'nav_info' ? 'information' : backTitle)}
         bookmarkData={{
           title: headerTitle,
           description: description || '',
@@ -538,6 +538,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 20,
+    lineHeight: 30,
     fontFamily: 'SFProText-Regular',
     fontWeight: '400',
     color: '#000000',
@@ -560,9 +561,9 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   sourceText: {
-    fontFamily: 'SF Pro Text',
+    fontFamily: 'SFProText-Regular',
     fontSize: 16,
-    lineHeight: 24,
+    lineHeight: 30,
     fontWeight: '400',
     color: '#000000',
     textAlign: 'left',
@@ -594,7 +595,7 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   paragraphText: {
-    fontFamily: 'SF Pro Text',
+    fontFamily: 'SFProText-Regular',
     fontWeight: '400',
     fontSize: 16,
     lineHeight: 24,

@@ -81,7 +81,11 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({
     const processedLines = lines
       .map((line, index) => {
         const trimmedLine = line.trim();
-        if (!trimmedLine) return null;
+        
+        // Preservar líneas vacías para mantener espacios entre párrafos
+        if (!trimmedLine) {
+          return '<br/>';
+        }
         
         if (trimmedLine.startsWith('-')) {
           const content = trimmedLine.substring(1).trim();
@@ -90,8 +94,7 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({
           return `<p>${trimmedLine}</p>`;
         }
         return trimmedLine;
-      })
-      .filter(line => line !== null);
+      });
     
     return processedLines.join('');
   };
@@ -104,9 +107,20 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({
     defaultRenderer: any,
   ) => {
     if (node.name === 'p') {
+      // Divide el texto por saltos de línea y renderiza cada línea como un <Text> hijo
+      const lines = node.children
+        .map((child: any) => (typeof child === 'string' ? child : child.data || ''))
+        .join('')
+        .split('\n');
+
       return (
         <Text style={styles.paragraphText} key={index}>
-          {defaultRenderer(node.children, parent)}
+          {lines.map((line: string, i: number) => (
+            <Text key={i} style={styles.paragraphText}>
+              {line}
+              {i < lines.length - 1 ? '\n' : ''}
+            </Text>
+          ))}
         </Text>
       );
     }
@@ -184,6 +198,9 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({
           {defaultRenderer(node.children, parent)}
         </View>
       );
+    }
+    if (node.name === 'br') {
+      return <View key={index} style={{ height: 25 }} />;
     }
   };
 

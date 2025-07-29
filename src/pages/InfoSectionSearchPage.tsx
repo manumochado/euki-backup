@@ -25,6 +25,13 @@ const InfoSectionSearchPage = () => {
   const [results, setResults] = useState<SearchDataItem[]>([]);
   const [jsonOutput, setJsonOutput] = useState('');
 
+  // Función para limpiar texto removiendo etiquetas HTML
+  const cleanText = (text: string) => {
+    if (!text) return '';
+    // Remover etiquetas HTML y contenido entre <>
+    return text.replace(/<[^>]*>/g, '').trim();
+  };
+
   const handleSearch = (text: string) => {
     setQuery(text);
     if (text.trim() === '') {
@@ -79,7 +86,7 @@ const InfoSectionSearchPage = () => {
         (navigation.navigate as any)(item.route, {
           ...item.params,
           headerTitle: item.params?.headerTitle || title,
-          backTitle: item.params?.backTitle || 'back_button',
+          backTitle: 'back_button',
           mainImage: item.params?.mainImage,
           expandedItemId: item.expandedItemId?.toString() || null,
           fromBookmark: true
@@ -103,7 +110,7 @@ const InfoSectionSearchPage = () => {
         ]}>{title}</Text>
         {hasDescription ? (
           <Text style={styles.resultDescription} numberOfLines={3} ellipsizeMode="clip">
-            {description}
+            {cleanText(description)}
           </Text>
         ) : null}
       </TouchableOpacity>
@@ -189,7 +196,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 16,
-    paddingVertical: 8,
+    paddingVertical: 16,
     borderBottomWidth: 1,
     borderBottomColor: '#eee',
   },
@@ -197,7 +204,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     flex: 1,
-    height: 45,
+    height: 60,
     borderRadius: 3,
     backgroundColor: '#fafafa',
     paddingRight: 10,

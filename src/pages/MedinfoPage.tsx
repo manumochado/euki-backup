@@ -125,7 +125,7 @@ const MedinfoPage: FC = () => {
               htmlText={getTranslation(translations, text7)}
             />
           
-          <Text style={styles.source}>{source}</Text>
+          {/* <Text style={styles.source}>{source}</Text> */}
 
           {/* <Button
             style={styles.button}
@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   description: {
-    fontFamily: 'SF Pro Text',
+    fontFamily: 'SFProText-Regular',
     fontWeight: '400',
     fontSize: 16,
     lineHeight: 24,
@@ -174,7 +174,7 @@ const styles = StyleSheet.create({
     height: 200,
   },
   stepText: {
-    fontFamily: 'SF Pro Text',
+    fontFamily: 'SFProText-Regular',
     fontWeight: '400',
     fontSize: 16,
     lineHeight: 24,

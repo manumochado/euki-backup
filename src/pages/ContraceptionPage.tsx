@@ -101,7 +101,7 @@ const ContraceptionPage: React.FC = () => {
     const section = contraceptionData.sections.find(s => s.id === sectionId);
     if (!section || !section.route) return;
 
-    if (sectionId === 4) { // Prepararse para visitar una clínica
+    if (sectionId === 4) { 
       navigation.navigate('ScreenInfo', {
         headerTitle: 'preparing_for_clinic',
         backTitle: 'contraception',
@@ -130,7 +130,7 @@ const ContraceptionPage: React.FC = () => {
       return;
     }
 
-    if (sectionId === 5) { // Hablar sobre anticonceptivos
+    if (sectionId === 5) { 
       navigation.navigate('ScreenInfo', {
         headerTitle: 'talking_contraception_title',
         backTitle: 'contraception',
@@ -165,7 +165,7 @@ const ContraceptionPage: React.FC = () => {
       return;
     }
 
-    if (sectionId === 7) { // No funciona ningún método
+    if (sectionId === 7) { 
       navigation.navigate('ScreenInfo', {
         headerTitle: 'what_if_no_method_works',
         backTitle: 'contraception',
@@ -203,7 +203,7 @@ const ContraceptionPage: React.FC = () => {
       return;
     }
 
-    if (sectionId === 3) { // Tuve relaciones sexuales sin protección
+    if (sectionId === 3) {
       navigation.navigate('ContraceptionSection', {
         type: 'unprotected_sex'
       });
@@ -253,7 +253,7 @@ const ContraceptionPage: React.FC = () => {
         barStyle="dark-content"
       />
       <HeaderWithBookmark
-        title={getTranslation(translations, contraceptionData.headerTitle)}
+        title={getTranslation(translations, 'information')}
         bookmarkData={{
           title: contraceptionData.headerTitle,
           description: contraceptionData.introduction.text,
@@ -388,14 +388,14 @@ const styles = StyleSheet.create({
   },
   introText: {
     fontSize: 16,
-    fontFamily: 'SF Pro',
+    fontFamily: 'SFProText-Regular',
     lineHeight: 24,
     color: '#333',
     marginBottom: 16,
   },
   subheader: {
     fontSize: 15,
-    fontFamily: 'System',
+    fontFamily: 'SFProText-Regular',
     lineHeight: 20,
     color: '#333',
     marginBottom: 24,

@@ -73,6 +73,8 @@ const styles = StyleSheet.create({
     marginTop: 16,
   },
   periodCard: {
+    width: 170,
+    height: 194,
     flex: 1,
     marginHorizontal: 8,
     alignItems: 'center',

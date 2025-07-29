@@ -15,7 +15,7 @@ export const SectionTitle: React.FC<SectionTitleProps> = ({ children, style, ...
 
 const styles = StyleSheet.create({
   title: {
-    fontFamily: 'SF Pro Text',
+    fontFamily: 'SFProText-Regular',
     fontWeight: '400',
     fontSize: 20,
     lineHeight: 30,

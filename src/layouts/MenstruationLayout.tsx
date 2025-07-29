@@ -113,6 +113,7 @@ const MenstruationLayout = ({
         backgroundColor="#ffffff"
         barStyle="dark-content"
       />
+      
       <HeaderWithBookmark
         title={title}
         bookmarkData={bookmarkData}
@@ -140,7 +141,7 @@ const MenstruationLayout = ({
           <Text style={[
             sectionTitle === 'Resources' || sectionTitle === 'Recursos' 
               ? styles.descriptionResourse 
-              : styles.description,
+              : [styles.description, description!.toString().length > 0 ? styles.ifDescription : {}],
             descriptionStyle
           ]}>
             {description}
@@ -195,15 +196,17 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 24,
     color: '#000',
-    marginBottom: 16,
   },
   descriptionResourse: {
     fontSize: 16,
     lineHeight: 24,
     color: '#333',
-    marginBottom: 16,
     fontStyle: 'italic',
   },
+
+  ifDescription: {
+    marginBottom: 16,
+  }
 });
 
 export default MenstruationLayout; 

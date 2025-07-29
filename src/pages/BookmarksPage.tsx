@@ -1,13 +1,16 @@
-import React, { useEffect, useState, useContext } from 'react';
+import React, { useEffect, useState, useContext, useRef } from 'react';
 import {
   View,
   StyleSheet,
   ScrollView,
   Image,
   Pressable,
+  Animated,
+  PanResponder,
+  Dimensions,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import { Text } from '@/components/ui/CustomText';
@@ -16,6 +19,8 @@ import { LocalizationContext } from '@/components/ui/Translations';
 import { getTranslation } from '@/utils/translations';
 
 const BOOKMARKS_STORAGE_KEY = 'euki-bookmarks';
+const SWIPE_THRESHOLD = 80;
+const DELETE_BUTTON_WIDTH = 130;
 
 interface BookmarkItem {
   title: string;
@@ -26,14 +31,37 @@ interface BookmarkItem {
   expandedItemId?: number;
 }
 
+interface SwipeableBookmarkItem {
+  key: string;
+  bookmark: BookmarkItem;
+  translateX: Animated.Value;
+  isOpen: boolean;
+}
+
 export const BookmarksPage = () => {
   const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
   const { translations } = useContext(LocalizationContext);
   const [bookmarks, setBookmarks] = useState<Record<string, BookmarkItem>>({});
+  const [swipeableItems, setSwipeableItems] = useState<SwipeableBookmarkItem[]>([]);
+  const scrollViewRef = useRef<ScrollView>(null);
+
+  // Cargar marcadores cada vez que la pantalla obtiene el foco
+  useFocusEffect(
+    React.useCallback(() => {
+      loadBookmarks();
+    }, [])
+  );
 
   useEffect(() => {
-    loadBookmarks();
-  }, []);
+    // Crear items swipeables cuando cambian los bookmarks
+    const items = Object.entries(bookmarks).map(([key, bookmark]) => ({
+      key,
+      bookmark,
+      translateX: new Animated.Value(0),
+      isOpen: false,
+    }));
+    setSwipeableItems(items);
+  }, [bookmarks]);
 
   const loadBookmarks = async () => {
     try {
@@ -49,21 +77,89 @@ export const BookmarksPage = () => {
   };
 
   const handleBookmarkPress = (bookmark: BookmarkItem) => {
-
     (navigation.navigate as any)(bookmark.route, {
       ...bookmark.params,
       headerTitle: bookmark.params?.headerTitle || bookmark.title,
-      backTitle: bookmark.params?.backTitle || 'back_button',
+      backTitle: 'back_button',
       mainImage: bookmark.params?.mainImage,
       expandedItemId: bookmark.expandedItemId?.toString() || null,
       fromBookmark: true
     });
   };
 
+  const handleDeleteBookmark = async (bookmarkKey: string) => {
+    try {
+      const updatedBookmarks = { ...bookmarks };
+      delete updatedBookmarks[bookmarkKey];
+      
+      await AsyncStorage.setItem(BOOKMARKS_STORAGE_KEY, JSON.stringify(updatedBookmarks));
+      setBookmarks(updatedBookmarks);
+      
+    } catch (error) {
+    }
+  };
+
+  const createPanResponder = (item: SwipeableBookmarkItem) => {
+    return PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
+      onMoveShouldSetPanResponder: (_, gestureState) => {
+        return Math.abs(gestureState.dx) > Math.abs(gestureState.dy) && Math.abs(gestureState.dx) > 10;
+      },
+      onPanResponderGrant: () => {
+        setSwipeableItems(prev => 
+          prev.map(otherItem => {
+            if (otherItem.key !== item.key && otherItem.isOpen) {
+              Animated.spring(otherItem.translateX, {
+                toValue: 0,
+                useNativeDriver: true,
+              }).start();
+              return { ...otherItem, isOpen: false };
+            }
+            return otherItem;
+          })
+        );
+      },
+      onPanResponderMove: (_, gestureState) => {
+        const newValue = Math.min(0, Math.max(-DELETE_BUTTON_WIDTH, gestureState.dx));
+        item.translateX.setValue(newValue);
+      },
+      onPanResponderRelease: (_, gestureState) => {
+        const shouldOpen = gestureState.dx < -SWIPE_THRESHOLD;
+        const shouldClose = gestureState.dx > -SWIPE_THRESHOLD / 2;
+        
+        if (shouldOpen) {
+          Animated.spring(item.translateX, {
+            toValue: -DELETE_BUTTON_WIDTH,
+            useNativeDriver: true,
+          }).start();
+          setSwipeableItems(prev => 
+            prev.map(otherItem => 
+              otherItem.key === item.key 
+                ? { ...otherItem, isOpen: true }
+                : otherItem
+            )
+          );
+        } else if (shouldClose) {
+          Animated.spring(item.translateX, {
+            toValue: 0,
+            useNativeDriver: true,
+          }).start();
+          setSwipeableItems(prev => 
+            prev.map(otherItem => 
+              otherItem.key === item.key 
+                ? { ...otherItem, isOpen: false }
+                : otherItem
+            )
+          );
+        }
+      },
+    });
+  };
+
   return (
     <View style={styles.container}>
       <HeaderWithBookmark 
-        title={getTranslation(translations, "information")}
+        title={getTranslation(translations, "nav_info")}
         hideBackButton={false}
         hideBookmarkButton={true}
         bookmarkData={{
@@ -77,7 +173,11 @@ export const BookmarksPage = () => {
         }}
       />
       
-      <ScrollView style={styles.scrollView}>
+      <ScrollView 
+        ref={scrollViewRef}
+        style={styles.scrollView}
+        scrollEnabled={swipeableItems.every(item => !item.isOpen)}
+      >
         <View style={styles.content}>
           <Text style={styles.headerTitle}>
             {getTranslation(translations, 'bookmarks')}
@@ -97,23 +197,45 @@ export const BookmarksPage = () => {
               </Text>
               </>
           ) : (
-            Object.entries(bookmarks).map(([key, bookmark], index, array) => (
-              <Pressable
-                key={key}
-                style={[
-                  styles.bookmarkCard,
-                  index === 0 && styles.firstCard,
-                  index === array.length - 1 && styles.lastCard
-                ]}
-                onPress={() => handleBookmarkPress(bookmark)}
-              >
-                <Text style={styles.bookmarkTitle}>
-                  {getTranslation(translations, bookmark.title)}
-                </Text>
-                <Text style={styles.bookmarkDescription} numberOfLines={3}>
-                  {getTranslation(translations, bookmark.description)}
-                </Text>
-              </Pressable>
+            swipeableItems.map((item, index, array) => (
+              <View key={item.key} style={styles.swipeableContainer}>
+                {/* Botón DELETE detrás del contenido */}
+                <View style={styles.deleteButtonContainer}>
+                  <Pressable
+                    style={styles.deleteButton}
+                    onPress={() => handleDeleteBookmark(item.key)}
+                  >
+                    <Text style={styles.deleteButtonText}>
+                      {getTranslation(translations, 'delete')}
+                    </Text>
+                  </Pressable>
+                </View>
+                
+                {/* Contenido del bookmark */}
+                <Animated.View
+                  style={[
+                    styles.bookmarkCard,
+                    index === 0 && styles.firstCard,
+                    index === array.length - 1 && styles.lastCard,
+                    {
+                      transform: [{ translateX: item.translateX }],
+                    },
+                  ]}
+                  {...createPanResponder(item).panHandlers}
+                >
+                  <Pressable
+                    style={styles.bookmarkContent}
+                    onPress={() => handleBookmarkPress(item.bookmark)}
+                  >
+                    <Text style={styles.bookmarkTitle}>
+                      {getTranslation(translations, item.bookmark.title)}
+                    </Text>
+                    <Text style={styles.bookmarkDescription} numberOfLines={3}>
+                      {getTranslation(translations, item.bookmark.description)}
+                    </Text>
+                  </Pressable>
+                </Animated.View>
+              </View>
             ))
           )}
         </View>
@@ -168,6 +290,33 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     marginTop: 5,
   },
+  swipeableContainer: {
+    position: 'relative',
+  },
+  deleteButtonContainer: {
+    position: 'absolute',
+    right: 0,
+    top: 0,
+    bottom: 0,
+    width: DELETE_BUTTON_WIDTH,
+    backgroundColor: '#D6B9FF',
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 1,
+  },
+  deleteButton: {
+    width: '100%',
+    height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  deleteButtonText: {
+    fontSize: 16,
+    fontWeight: '500',
+    fontFamily: 'SFProText-Medium',
+    color: '#614FC2',
+    textTransform: 'uppercase',
+  },
   bookmarkCard: {
     backgroundColor: '#FFFFFF',
     width: '100%',
@@ -182,6 +331,10 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 0 },
     shadowOpacity: 0,
     shadowRadius: 0,
+    zIndex: 2,
+  },
+  bookmarkContent: {
+    width: '100%',
   },
   bookmarkTitle: {
     fontSize: 16,

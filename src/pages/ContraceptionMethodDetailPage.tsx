@@ -8,7 +8,7 @@ import { getTranslation } from '@/utils/translations';
 
 const ContraceptionMethodDetailPage = () => {
   const route = useRoute();
-  const routeParams = route.params as { methodId: number; fromBookmark?: boolean; expandedItemId?: string; fromQuiz?: boolean };
+  const routeParams = route.params as { methodId: number; fromBookmark?: boolean; expandedItemId?: string; fromQuiz?: boolean; backTitle?: string };
   const methodId = routeParams.methodId;
   const { translations } = useContext(LocalizationContext);
   
@@ -27,7 +27,7 @@ const ContraceptionMethodDetailPage = () => {
 
     return (
       <ExpandableSectionsLayout
-        title={routeParams.fromQuiz ? getTranslation(translations, 'information') : getTranslation(translations, 'quiz')}
+        title={routeParams.fromQuiz ? getTranslation(translations, 'quiz') : routeParams.backTitle ? getTranslation(translations, routeParams.backTitle) : getTranslation(translations, 'information')}
         sectionTitle={getTranslation(translations, method.title)}
         mainImage={method.image}
         source={getTranslation(translations, 'source_format') + getTranslation(translations, method.details?.source || '')}
@@ -58,7 +58,7 @@ const ContraceptionMethodDetailPage = () => {
 
   return (
     <ContraceptionLayout
-      title={getTranslation(translations, 'information')}
+      title={routeParams.backTitle ? getTranslation(translations, routeParams.backTitle) : getTranslation(translations, 'information')}
       sectionTitle={getTranslation(translations, method.title)}
       mainImage={method.image}
       description={method.details?.description ? getTranslation(translations, method.details.description) : ''}

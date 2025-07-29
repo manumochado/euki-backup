@@ -147,9 +147,9 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 20,
-    fontFamily: 'SF Pro',
-    fontWeight: '500',
-    lineHeight: 20,
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '400',
+    lineHeight: 30,
     color: '#000',
     marginVertical: 16,
     paddingHorizontal: 16,
@@ -161,8 +161,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   productCard: {
-    width: '48%',
-    height: 200,
+    width: 170,
+    height: 194,
     marginBottom: 16,
     alignItems: 'center',
     backgroundColor: '#ffffff',
@@ -191,8 +191,10 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   productTitle: {
+    fontFamily: 'SFProText-Medium',
     fontSize: 16,
-    color: '#4A3880',
+    lineHeight: 20,
+    color: '#45359D',
     textAlign: 'center',
     fontWeight: '500'
   },
