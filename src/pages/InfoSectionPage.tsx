@@ -163,27 +163,36 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
   const [newCardName, setNewCardName] = useState('');
   const [gestureStartTime, setGestureStartTime] = useState<number | null>(null);
   const [hasLongPressed, setHasLongPressed] = useState(false);
-  const MIN_GESTURE_TIME = Platform.OS === 'android' ? 300 : 100; // 300ms para Android, 100ms para iOS
+  const MIN_GESTURE_TIME = Platform.OS === 'android' ? 50 : 50; // Reducido para respuesta más rápida
 
   // Función para validar y corregir las posiciones de las cards
   const validateAndCorrectPositions = useCallback(() => {
     setMenuItems(prevItems => {
+      // Solo corregir si hay inconsistencias en el orden
       const visibleItems = prevItems.filter(item => item.isVisible);
       const hiddenItems = prevItems.filter(item => !item.isVisible);
       
-      // Reordenar los items visibles
-      const correctedVisibleItems = visibleItems.map((item, index) => ({
-        ...item,
-        order: index + 1
-      }));
+      // Verificar si el orden es secuencial
+      const isOrderSequential = visibleItems.every((item, index) => item.order === index + 1);
       
-      // Reordenar los items ocultos
-      const correctedHiddenItems = hiddenItems.map((item, index) => ({
-        ...item,
-        order: correctedVisibleItems.length + index + 1
-      }));
-      
-      return [...correctedVisibleItems, ...correctedHiddenItems];
+              if (!isOrderSequential) {
+          // Reordenar los items visibles
+          const correctedVisibleItems = visibleItems.map((item, index) => ({
+            ...item,
+            order: index + 1
+          }));
+          
+          // Reordenar los items ocultos
+          const correctedHiddenItems = hiddenItems.map((item, index) => ({
+            ...item,
+            order: correctedVisibleItems.length + index + 1
+          }));
+          
+          const result = [...correctedVisibleItems, ...correctedHiddenItems];
+          return result;
+        } else {
+          return prevItems;
+        }
     });
   }, []);
 
@@ -195,14 +204,36 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
     setClonedCard(null);
     setAutoScrollDirection(null);
     setAutoScrollSpeed(0);
-    setHasLongPressed(false);
+    
+    // NO limpiar hasLongPressed aquí para evitar problemas de sincronización
     
     // Limpiar intervalos
     if (autoScrollInterval.current) {
       clearInterval(autoScrollInterval.current);
       autoScrollInterval.current = null;
     }
+
+    // Forzar re-render en Android para asegurar que las cards se muestren correctamente
+    if (Platform.OS === 'android') {
+      // Limpiar estado inmediatamente
+      setIsDragging(false);
+      setDraggingIndex(null);
+      setClonedCard(null);
+      
+      // Forzar re-render después de un pequeño delay
+      setTimeout(() => {
+        setMenuItems(prev => [...prev]);
+      }, 100);
+    }
   }, []);
+
+  // Función para limpiar completamente todo el estado (incluyendo hasLongPressed)
+  const clearAllDragState = useCallback(() => {
+    clearDragState();
+    setHasLongPressed(false);
+  }, [clearDragState]);
+
+
 
   // Calcular dimensiones de la cuadrícula
   const layout = useMemo(() => {
@@ -238,7 +269,20 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
 
     scrollViewRef.current.scrollTo({ y: newOffset, animated: false });
     setScrollOffset(newOffset);
-  }, [isDragging, autoScrollDirection, scrollOffset]);
+    
+    // Ajustar la posición de la card para mantenerla con el dedo
+    if (clonedCard) {
+      setClonedCard(prev => ({
+        ...prev!,
+        position: {
+          x: prev!.position.x,
+          y: autoScrollDirection === 'up' 
+            ? prev!.position.y - SCROLL_SPEED 
+            : prev!.position.y + SCROLL_SPEED
+        }
+      }));
+    }
+  }, [isDragging, autoScrollDirection, scrollOffset, clonedCard]);
 
   // Configurar/limpiar el intervalo de scroll
   useEffect(() => {
@@ -263,18 +307,17 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
     scrollViewRef.current.scrollTo({ y: newOffset, animated: false });
     setScrollOffset(newOffset);
 
-    // Obtener los valores actuales
-    const currentX = (pan.x as any)._value || 0;
-    const currentY = (pan.y as any)._value || 0;
-    
-    // Ajustar la posición del pan para mantener la tarjeta con el dedo
-    requestAnimationFrame(() => {
-      pan.setValue({
-        x: currentX,
-        y: currentY - autoScrollSpeed
-      });
-    });
-  }, [isDragging, autoScrollSpeed, scrollOffset, pan]);
+    // Ajustar la posición de la card para mantenerla con el dedo
+    if (clonedCard) {
+      setClonedCard(prev => ({
+        ...prev!,
+        position: {
+          x: prev!.position.x,
+          y: prev!.position.y - autoScrollSpeed
+        }
+      }));
+    }
+  }, [isDragging, autoScrollSpeed, scrollOffset, clonedCard]);
 
   // Configurar/limpiar el intervalo de scroll
   useEffect(() => {
@@ -301,6 +344,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
       },
       onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: (evt, gestureState) => {
+        console.log('🎯 PanResponder Grant - hasLongPressed:', hasLongPressed, 'isDragging:', isDragging);
         setGestureStartTime(Date.now());
         if (isLoading || menuItems.length === 0) return;
         
@@ -309,6 +353,8 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
           console.log('❌ Drag bloqueado - no se hizo long press');
           return;
         }
+        
+        console.log('✅ Drag permitido - long press detectado');
 
         const { pageX, pageY } = evt.nativeEvent;
         
@@ -329,15 +375,18 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
               setDraggingIndex(index);
               setIsDragging(true);
               
-              // Calcular el offset desde donde tocaste exactamente
+              // Calcular la posición final de la card
+              const finalY = Platform.OS === 'ios' ? y - 58 : y;
+              
+              // Calcular el offset desde donde tocaste exactamente, considerando la posición final
               const touchOffsetX = pageX - x;
-              const touchOffsetY = pageY - y + (Platform.OS === 'ios' ? 0 : 0); // Asegurar compatibilidad iOS
+              const touchOffsetY = pageY - finalY;
               
               setClonedCard({
                 index,
                 position: { 
                   x, 
-                  y: Platform.OS === 'ios' ? y - 10 : y 
+                  y: finalY
                 },
                 size: { width, height },
                 touchOffset: { x: touchOffsetX, y: touchOffsetY }
@@ -347,7 +396,23 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
         });
       },
       onPanResponderMove: (evt, gestureState) => {
-        // Verificar que haya pasado el tiempo mínimo antes de permitir el drag
+        // Si ya estamos arrastrando, responder inmediatamente
+        if (isDragging && draggingIndex !== null && clonedCard) {
+          const { moveX, moveY } = gestureState;
+          
+          // Calcular la nueva posición manteniendo el dedo en la misma posición relativa
+          const newPosition = {
+            x: moveX - clonedCard.touchOffset.x,
+            y: moveY - clonedCard.touchOffset.y
+          };
+
+          setClonedCard(prev => ({
+            ...prev!,
+            position: newPosition
+          }));
+        }
+        
+        // Verificar que haya pasado el tiempo mínimo antes de permitir el drag inicial
         if (gestureStartTime && Date.now() - gestureStartTime < MIN_GESTURE_TIME) {
           return;
         }
@@ -355,31 +420,43 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
         if (!isDragging || draggingIndex === null || !scrollViewRef.current || !clonedCard) return;
 
         const { moveX, moveY } = gestureState;
-        
-        // Calcular la nueva posición manteniendo el dedo en la misma posición relativa
-        const newPosition = {
-          x: moveX - clonedCard.touchOffset.x,
-          y: moveY - clonedCard.touchOffset.y
-        };
-
-        setClonedCard(prev => ({
-          ...prev!,
-          position: newPosition
-        }));
 
         // Hacer scroll cuando la tarjeta se acerca a los bordes
         if (moveY < scrollThreshold) {
           const newScrollOffset = Math.max(0, scrollOffset - 15);
           scrollViewRef.current.scrollTo({ y: newScrollOffset, animated: false });
           setScrollOffset(newScrollOffset);
+          
+          // Ajustar la posición de la card para mantenerla con el dedo
+          if (clonedCard) {
+            setClonedCard(prev => ({
+              ...prev!,
+              position: {
+                x: prev!.position.x,
+                y: prev!.position.y - 15
+              }
+            }));
+          }
         } else if (moveY > Dimensions.get('window').height - scrollThreshold) {
           const newScrollOffset = scrollOffset + 15;
           scrollViewRef.current.scrollTo({ y: newScrollOffset, animated: false });
           setScrollOffset(newScrollOffset);
+          
+          // Ajustar la posición de la card para mantenerla con el dedo
+          if (clonedCard) {
+            setClonedCard(prev => ({
+              ...prev!,
+              position: {
+                x: prev!.position.x,
+                y: prev!.position.y + 15
+              }
+            }));
+          }
         }
 
         // Solo detectar colisiones cada 100ms
         if (!lastCollisionCheck.current || Date.now() - lastCollisionCheck.current > 100) {
+          
           gridRefs.current.forEach((ref, index) => {
             if (!ref || index === draggingIndex) return;
             
@@ -388,12 +465,10 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
 
             ref.measureInWindow((x, y, width, height) => {
               const centerX = moveX;
-              const centerY = moveY;
+              const centerY = moveY; // Usar moveY directamente para mayor precisión
               
-              // Requerimos que el centro de la tarjeta arrastrada esté más adentro de la zona de la tarjeta objetivo
-              const OVERLAP_THRESHOLD = 0.15; // Reducimos a 15% para hacer más flexible el intercambio
-              const horizontalOverlap = Math.min(x + width - centerX, centerX - x) / width;
-              const verticalOverlap = Math.min(y + height - centerY, centerY - y) / height;
+              // Configuración específica por plataforma - hacer más preciso para Android
+              const OVERLAP_THRESHOLD = Platform.OS === 'android' ? 0.25 : 0.3; // 25% para Android, más preciso
               
               const isOverlapping = 
                 centerX >= x + (width * OVERLAP_THRESHOLD) && 
@@ -402,25 +477,48 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
                 centerY <= y + height - (height * OVERLAP_THRESHOLD);
 
               if (isOverlapping && index !== draggingIndex) {
+                if (Platform.OS === 'android') {
+                  console.log('🎯 inzone - Android:', draggingIndex, '->', index, 'center:', centerX.toFixed(1), centerY.toFixed(1), 'card:', x.toFixed(1), y.toFixed(1));
+                } else {
+                  console.log('🎯 Colisión detectada:', draggingIndex, '->', index);
+                }
+                
                 LayoutAnimation.configureNext({
-                  duration: 400,
+                  duration: 300,
                   update: {
                     type: LayoutAnimation.Types.easeInEaseOut,
                     property: LayoutAnimation.Properties.scaleXY
                   }
                 });
 
+                // Reordenar usando splice para mantener la integridad del array
                 setMenuItems(prev => {
-                  const newArr = [...prev];
-                  const [removed] = newArr.splice(draggingIndex, 1);
-                  newArr.splice(index, 0, removed);
-                  return newArr.map((item, idx) => ({
-                    ...item,
-                    order: idx + 1
-                  }));
+                  const newItems = [...prev];
+                  
+                  // Obtener el elemento que se está arrastrando
+                  const draggingItem = newItems[draggingIndex];
+                  
+                  if (draggingItem) {
+                    // Remover el elemento de su posición actual
+                    newItems.splice(draggingIndex, 1);
+                    
+                    // Insertarlo en la nueva posición
+                    newItems.splice(index, 0, draggingItem);
+                    
+                    // Reasignar órdenes secuencialmente
+                    newItems.forEach((item, idx) => {
+                      item.order = idx + 1;
+                    });
+                    
+                    console.log('🔄 Reordenando array:', draggingIndex, '->', index);
+                  }
+                  
+                  return newItems;
                 });
 
+                // Actualizar el índice de arrastre
                 setDraggingIndex(index);
+                lastCollisionCheck.current = Date.now();
               }
             });
           });
@@ -429,8 +527,9 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
         }
       },
       onPanResponderRelease: () => {
-        // Usar la función de limpieza centralizada
-        clearDragState();
+        
+        // Usar la función de limpieza completa
+        clearAllDragState();
         
         // Corregir posiciones al soltar para evitar cards en posiciones incorrectas
         setTimeout(() => {
@@ -439,7 +538,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
       },
       onPanResponderTerminate: () => {
         // También limpiar cuando el sistema termina el gesture
-        clearDragState();
+        clearAllDragState();
       }
     }), [isDragging, draggingIndex, menuItems, isLoading, clonedCard]);
 
@@ -1679,11 +1778,15 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
           bouncesZoom={false}
           scrollsToTop={false}
           showsVerticalScrollIndicator={false}
+          nestedScrollEnabled={false}
         >
           <View style={[styles.gridContainer, { padding: layout.MARGIN }]}> 
-            {menuItems
-              .filter(item => isEditMode || item.isVisible)
-              .map((item, index) => {
+            {(() => {
+              const sortedItems = menuItems
+                .filter(item => isEditMode || item.isVisible)
+                .sort((a, b) => a.order - b.order);
+              
+              return sortedItems.map((item, index) => {
                 const isBeingDragged = index === draggingIndex;
                 
                 return (
@@ -1692,16 +1795,16 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
                     ref={ref => {
                       gridRefs.current[index] = ref as View;
                     }}
-                    style={[
-                      styles.gridItem,
-                      {
-                        backgroundColor: 'white',
-                        opacity: isBeingDragged ? 0 : 1,
-                        transform: [],
-                        zIndex: 1,
-                        elevation: 3,
-                      }
-                    ]}
+                                                                  style={[
+                          styles.gridItem,
+                          {
+                            backgroundColor: 'white',
+                            opacity: (isBeingDragged && isDragging) ? 0 : 1,
+                            transform: [],
+                            zIndex: isBeingDragged ? 0 : 1,
+                            elevation: isBeingDragged ? 0 : 3,
+                          }
+                        ]}
                     {...(isEditMode ? panResponder.panHandlers : {})}
                   >
                     <Pressable
@@ -1725,54 +1828,60 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
                         }
                       }}
                       onLongPress={(evt) => {
-                        console.log('⏱️ Long press detected');
+                        console.log('⏱️ Long press detected - INICIANDO DRAG');
+                        
+                        // Establecer el estado inmediatamente
                         setHasLongPressed(true);
                         setIsEditMode(true);
+                        
                         // Iniciar drag and drop inmediatamente para esta card
                         const { pageX, pageY } = evt.nativeEvent;
                         
+                        // Usar un timeout para asegurar que el estado se establezca correctamente
+                        setTimeout(() => {
+                          gridRefs.current.forEach((ref, index) => {
+                            if (!ref) return;
+                            
+                            const item = menuItems[index];
+                            if (!item?.isVisible) return;
+                            
+                            ref.measureInWindow((x, y, width, height) => {
+                              const isInBounds = 
+                                pageX >= x && 
+                                pageX <= x + width && 
+                                pageY >= y && 
+                                pageY <= y + height;
 
-                        
-                        gridRefs.current.forEach((ref, index) => {
-                          if (!ref) return;
-                          
-                          const item = menuItems[index];
-                          if (!item?.isVisible) return;
-                          
-                          ref.measureInWindow((x, y, width, height) => {
-                            const isInBounds = 
-                              pageX >= x && 
-                              pageX <= x + width && 
-                              pageY >= y && 
-                              pageY <= y + height;
-
-                            if (isInBounds) {
-                              setDraggingIndex(index);
-                              setIsDragging(true);
-                              
-                              // Calcular el offset desde donde tocaste exactamente
-                              const touchOffsetX = pageX - x;
-                              const touchOffsetY = pageY - y;
-                              
-                              setClonedCard({
-                                index,
-                                position: { 
-                                  x, 
-                                  y: Platform.OS === 'ios' ? y - 58 : y 
-                                },
-                                size: { width, height },
-                                touchOffset: { x: touchOffsetX, y: touchOffsetY }
-                              });
-                            }
+                              if (isInBounds) {
+                                console.log('🎯 Card encontrada para drag:', index);
+                                setDraggingIndex(index);
+                                setIsDragging(true);
+                                
+                                // Calcular el offset desde donde tocaste exactamente
+                                const touchOffsetX = pageX - x;
+                                const touchOffsetY = pageY - y;
+                                
+                                setClonedCard({
+                                  index,
+                                  position: { 
+                                    x, 
+                                    y: Platform.OS === 'ios' ? y - 58 : y // Compensar offset de iOS
+                                  },
+                                  size: { width, height },
+                                  touchOffset: { x: touchOffsetX, y: touchOffsetY }
+                                });
+                              }
+                            });
                           });
-                        });
+                        }, 50);
                       }}
                       onTouchEnd={() => {
-                        // Cuando se suelta el dedo, limpiar el estado del drag
+                        // Solo limpiar el estado si realmente se estaba arrastrando
                         if (isDragging) {
-                          console.log('🔄 Touch end detectado, limpiando estado');
                           clearDragState();
                         }
+                        
+                        // NO limpiar hasLongPressed aquí para evitar interferir con el longpress
                       }}
                       delayLongPress={200}
                     >
@@ -1806,7 +1915,8 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
                     </Pressable>
                   </Animated.View>
                 );
-              })}
+              });
+            })()}
           </View>
           <Pressable 
             style={styles.favoritesContainer}
