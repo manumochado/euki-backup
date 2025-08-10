@@ -80,11 +80,12 @@ const styles = StyleSheet.create({
   },
   sliderItemHeader: {},
   sliderItemBody: {
-    marginTop: '50%',
+    marginTop: '40%',
     flex: 1,
   },
   sliderItemFooter: {
     gap: 12,
+    marginBottom: 60,
   },
   paragraph: {
     marginTop: 12,

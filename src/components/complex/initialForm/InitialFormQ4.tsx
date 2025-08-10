@@ -143,6 +143,7 @@ const styles = StyleSheet.create({
   },
   sliderItemFooter: {
     gap: 12,
+    marginBottom: 60,
   },
   paragraph: {
     marginLeft: 30,

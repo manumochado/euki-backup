@@ -223,7 +223,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: '#fbfbfb',
+    backgroundColor: 'transparent',
   },
   topBorder: {
     height: 1,
@@ -235,6 +235,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'space-around',
     alignItems: 'center',
+    backgroundColor: '#fbfbfb',
   },
   tabItem: {
     flex: 1,

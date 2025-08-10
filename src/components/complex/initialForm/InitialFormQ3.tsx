@@ -80,6 +80,7 @@ const styles = StyleSheet.create({
     flex: 2,
   },
   sliderItemFooter: {
+    marginBottom: 60,
     gap: 12,
   },
   paragraph: {

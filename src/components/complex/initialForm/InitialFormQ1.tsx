@@ -277,6 +277,7 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   sliderItemFooter: {
+    marginBottom: 60,
     gap: 12,
   },
   paragraph: {

@@ -296,6 +296,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   sliderItemFooter: {
+    marginBottom: 60,
     gap: 12,
   },
   inputContainer: {

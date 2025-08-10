@@ -442,42 +442,12 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                     options={{ headerShown: false, title: 'Buscar' }}
                   />
                   <Stack.Screen
-                    name="InitialFormQ0Ref"
-                    component={InitialFormQ0Ref}
-                    options={{ headerShown: false }}
-                  />
-                  <Stack.Screen
-                    name="InitialFormQ1Ref"
-                    component={InitialFormQ1Ref}
-                    options={{ headerShown: false }}
-                  />
-                  <Stack.Screen
-                    name="InitialFormQ2Ref"
-                    component={InitialFormQ2Ref}
-                    options={{ headerShown: false }}
-                  />
-                  <Stack.Screen
-                    name="InitialFormQ3Ref"
-                    component={InitialFormQ3Ref}
-                    options={{ headerShown: false }}
-                  />
-                  <Stack.Screen
-                    name="InitialFormQ4Ref"
-                    component={InitialFormQ4Ref}
-                    options={{ headerShown: false }}
-                  />
-                  <Stack.Screen
-                    name="InitialFormQ5Ref"
-                    component={InitialFormQ5Ref}
-                    options={{ headerShown: false }}
-                  />
-                  <Stack.Screen
-                    name="welcomePage"
-                    component={WelcomePage}
+                    name="WelcomeForm"
+                    component={WelcomeFormPage}
                     options={{ headerShown: false }}
                   />
                 </Stack.Navigator>
-                <CustomTabBar activeTab="info" />
+                {Platform.OS === 'android' && <CustomTabBar activeTab="info" />}
               </NavigationContainer>
             </SafeAreaView>
           </LocalizationProvider>

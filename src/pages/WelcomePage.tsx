@@ -99,7 +99,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
     if (formComplete) {
       navigation.navigate('providers');
     } else {
-      navigation.navigate('InitialFormQ0Ref');
+      navigation.navigate('WelcomeForm');
     }
   }, [userFormData, isFormComplete, navigation]);
 
