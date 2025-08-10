@@ -2,7 +2,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 
 function cleanParams(obj: Record<string, any>) {
-  return Object.fromEntries(Object.entries(obj).filter(([_, v]) => v !== undefined));
+  const cleaned = Object.fromEntries(Object.entries(obj).filter(([_, v]) => v !== undefined));
+  // Remover backTitle de la comparación para hacerla más flexible
+  const { backTitle, ...paramsWithoutBackTitle } = cleaned;
+  return paramsWithoutBackTitle;
 }
 
 export async function isBookmarkInStorage(

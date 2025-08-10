@@ -3,17 +3,22 @@ import { View, Text, StyleSheet, Image, Pressable, ScrollView } from 'react-nati
 import { getTranslation } from '@/utils/translations';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 
 const AbortionTypesPage = () => {
   const { translations } = useContext(LocalizationContext);
   const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
+  const route = useRoute();
+  const routeParams = route.params as { backTitle?: string };
+
+  console.log(routeParams);
+
   return (
     <View style={styles.container}>
       <HeaderWithBookmark
-        title={getTranslation(translations, 'nav_info')}
+        title={getTranslation(translations, routeParams?.backTitle ? routeParams?.backTitle : 'nav_info')}
         bookmarkData={{
           title: 'abortion_types',
           description: 'abortion_types_content',
@@ -26,7 +31,13 @@ const AbortionTypesPage = () => {
           }
         }}
       />
-      <ScrollView>
+      <ScrollView
+        contentContainerStyle={styles.scrollContentContainer}
+        showsVerticalScrollIndicator={false}
+        bounces={true}
+        alwaysBounceVertical={false}
+        keyboardShouldPersistTaps="handled"
+      >
         <View style={styles.scrollContent}>
           <Text style={styles.title}>{getTranslation(translations, 'abortion_types')}</Text>
           <Image
@@ -177,16 +188,22 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 16,
   },
+  scrollContentContainer: {
+    paddingBottom: 120,
+  },
   mainImage: {
     width: 320,
     height: 320,
     resizeMode: 'contain',
   },
   title: {
+    fontFamily: 'SFProText-Regular',
+    lineHeight: 30,
     fontSize: 20,
-    fontWeight: 'bold',
+    fontWeight: '500',
     color: '#000',
     alignSelf: 'flex-start',
+    marginTop: 8,
     marginBottom: 12,
   },
   description: {

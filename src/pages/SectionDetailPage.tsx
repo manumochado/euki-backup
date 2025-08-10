@@ -14,6 +14,7 @@ import { AppRootShema } from '@/schemas/appRouterShemas';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
 import { getImageRequire } from '@/utils/imageMapper';
 import { HtmlRender } from '@/components/ui/HtmlReader';
+import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 
 const BACKGROUND_COLOR = '#ffffff';
 
@@ -119,32 +120,69 @@ const SectionDetailPage = () => {
     return `Tipo desconocido: ${typeof image}`;
   };
 
+  console.log('routeParams---->', routeParams);
+
   return (
     <View style={styles.container}>
       <StatusBar 
-        backgroundColor={BACKGROUND_COLOR}
-        barStyle="dark-content"
+        backgroundColor={Platform.OS === 'android' ? 'black' : 'white'}
+        barStyle={Platform.OS === 'android' ? 'light-content' : 'dark-content'}
       />
       <HeaderWithBookmark 
-        title={routeParams?.backTitle && routeParams?.backTitle != 'i_had_unprotected_sex' ? getTranslation(translations, routeParams?.backTitle) : getTranslation(translations, 'information')}
+          title={
+            routeParams?.backTitle == 'back_button'
+              ? getTranslation(translations, 'back_button')
+              :
+            routeParams?.headerTitle == getTranslation(translations, 'info_section_stis') ? getTranslation(translations, 'i_had_unprotected_sex') : getTranslation(translations, routeParams?.headerTitle)}
         bookmarkData={{
-          title: data.backTitle,
+          title: routeParams?.backTitle && routeParams?.backTitle != 'i_had_unprotected_sex'  ? routeParams?.backTitle : 'nav_info',
           description: data.description || '',
           route: 'SectionDetail',
           params: {
-            headerTitle: data.headerTitle,
-            backTitle: data.backTitle,
+            headerTitle: routeParams?.headerTitle
+            ? routeParams?.backTitle == 'symptom_management' 
+              ? 'symptom_management'
+            : routeParams?.backTitle == 'menstruation_related_disorders'
+              ? 'menstruation_related_disorders'
+            : routeParams?.backTitle == 'menstruation_faqs'
+              ? 'menstruation_faqs'
+
+            : routeParams?.headerTitle == 'info_section_stis' 
+               ? 'i_had_unprotected_sex' 
+               : routeParams?.headerTitle
+            : data.backTitle,
+            backTitle: 'back_button',
             mainImage: getImagePath(data.mainImage),
             description: data.description,
-            items: data.items
-          }
+            items: data.items,
+          },
         }}
       />
 
-      <ScrollView>
+      <ScrollView 
+        contentContainerStyle={styles.scrollContentContainer}
+        showsVerticalScrollIndicator={false}
+        bounces={true}
+        alwaysBounceVertical={false}
+        keyboardShouldPersistTaps="handled"
+      >
         <View style={styles.content}>
           <Text style={styles.title}>
-            {getTranslation(translations, data.backTitle)}
+            {getTranslation(translations, (
+              routeParams?.headerTitle
+                ? routeParams?.backTitle == 'symptom_management' 
+                  ? 'symptom_management'
+                : routeParams?.backTitle == 'menstruation_related_disorders'
+                  ? 'menstruation_related_disorders'
+                : routeParams?.backTitle == 'menstruation_faqs'
+                  ? 'menstruation_faqs'
+
+                : routeParams?.headerTitle == 'info_section_stis' 
+                   ? 'i_had_unprotected_sex' 
+                   : routeParams?.headerTitle
+                : data.backTitle
+            ))
+            }
           </Text>
 
           {data.mainImage && (
@@ -201,6 +239,9 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#F3F6F6',
+  },
+  scrollContentContainer: {
+    paddingBottom: 120,
   },
 
   

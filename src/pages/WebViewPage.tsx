@@ -1,3 +1,4 @@
+import React, { useState } from 'react';
 import {
   StyleSheet,
   View,
@@ -20,9 +21,7 @@ type WebViewPageProps = {
 const WebViewPage = ({ route }: WebViewPageProps) => {
   const { url } = route.params;
   const navigation = useNavigation();
-
-  console.log('WebViewPage');
-  console.log(url);
+  const [loading, setLoading] = useState(true);
 
   const handleGoBack = () => {
     navigation.goBack();
@@ -39,17 +38,21 @@ const WebViewPage = ({ route }: WebViewPageProps) => {
         </Text>
       </View>
 
-      <WebView
-        source={{ uri: url }}
-        startInLoadingState={true}
-        renderLoading={() => (
+      <View style={{ flex: 1 }}>
+        {loading && (
           <ActivityIndicator
             color="blue"
             size="large"
             style={styles.loadingIndicator}
           />
         )}
-      />
+        <WebView
+          source={{ uri: url }}
+          onLoadStart={() => setLoading(true)}
+          onLoadEnd={() => setLoading(false)}
+          style={{ flex: 1, opacity: loading ? 0 : 1 }}
+        />
+      </View>
     </View>
   );
 };
@@ -85,6 +88,9 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: '50%',
     left: '50%',
+    marginLeft: -20,
+    marginTop: -20,
+    zIndex: 2,
   },
 });
 

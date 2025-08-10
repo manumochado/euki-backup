@@ -88,7 +88,7 @@ interface Section {
   };
 }
 
-const BACKGROUND_COLOR = '#ffffff';
+const BACKGROUND_COLOR = 'black';
 
 const ContraceptionPage: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
@@ -246,14 +246,16 @@ const ContraceptionPage: React.FC = () => {
     return Object.keys(navigation.getState().routeNames).includes(route);
   };
 
+
   return (
+    
     <View style={styles.container}>
       <StatusBar
-        backgroundColor={BACKGROUND_COLOR}
-        barStyle="dark-content"
+        backgroundColor={Platform.OS === 'android' ? BACKGROUND_COLOR : 'white'}
+        barStyle={Platform.OS === 'android' ? 'light-content' : 'dark-content'}
       />
       <HeaderWithBookmark
-        title={getTranslation(translations, 'information')}
+        title={getTranslation(translations, routeParams?.backTitle ? 'back_button' : 'nav_info')}
         bookmarkData={{
           title: contraceptionData.headerTitle,
           description: contraceptionData.introduction.text,
@@ -268,7 +270,11 @@ const ContraceptionPage: React.FC = () => {
       />
       
 
-      <ScrollView style={styles.scrollContainer}>
+      <ScrollView 
+        style={styles.scrollContainer}
+        contentContainerStyle={styles.scrollContentContainer}
+        showsVerticalScrollIndicator={false}
+      >
         <View style={styles.contentContainer}>
           <Text style={styles.title}>
             {getTranslation(translations, contraceptionData.title)}
@@ -366,7 +372,11 @@ const styles = StyleSheet.create({
   },
   scrollContainer: {
     flex: 1,
-    backgroundColor: BACKGROUND_COLOR,
+    backgroundColor: '#F3F6F6',
+  },
+  scrollContentContainer: {
+    flexGrow: 1,
+    paddingBottom: 80,
   },
   contentContainer: {
     backgroundColor: '#f3f6f6',

@@ -354,7 +354,7 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
   return (
     <View style={styles.container}>
       <HeaderWithBookmark 
-        title={getTranslation(translations, backTitle == 'nav_info' ? 'information' : backTitle)}
+        title={getTranslation(translations, backTitle == 'nav_info' ? 'nav_info' : backTitle)}
         bookmarkData={{
           title: headerTitle,
           description: description || '',
@@ -380,7 +380,11 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
       />
 
 
-      <ScrollView ref={scrollViewRef}>
+      <ScrollView 
+        ref={scrollViewRef}
+        contentContainerStyle={{ flexGrow: 1 }}
+        showsVerticalScrollIndicator={false}
+      >
         <View style={styles.content}>
           <Text style={styles.title}>
             {getTranslation(translations, headerTitle)}
@@ -534,7 +538,8 @@ const styles = StyleSheet.create({
   },
   content: {
     paddingVertical: 16,
-    paddingHorizontal: 16
+    paddingHorizontal: 16,
+    paddingBottom: 100
   },
   title: {
     fontSize: 20,

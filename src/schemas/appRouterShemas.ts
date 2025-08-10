@@ -113,6 +113,7 @@ export type AppRootShema = {
     image5: any;
     image6: any;
     buttonText: string;
+    backTitle: string;
   };
   MedinfoDetail: {
     title: string;
@@ -129,6 +130,7 @@ export type AppRootShema = {
     image4: any;
     image5: any;
     buttonText: string;
+    backTitle: string;
   };
   MediClinicPage: {
     title: string;
@@ -142,6 +144,7 @@ export type AppRootShema = {
     image3: any;
     image4: any;
     buttonText: string;
+    backTitle: string;
   };
   MediClinicPageDetail: {
     title: string;
@@ -155,6 +158,7 @@ export type AppRootShema = {
     image3: any;
     image4: any;
     buttonText: string;
+    backTitle: string;
   };
   MenstruationSurvey: undefined;
   Bookmarks: undefined;

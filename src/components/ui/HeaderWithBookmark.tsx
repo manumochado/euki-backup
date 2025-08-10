@@ -30,6 +30,7 @@ interface HeaderWithBookmarkProps {
   hideBookmarkButton?: boolean;
   centerTitle?: string;
   fromSurvey?: boolean;
+  fromSearch?: boolean;
 }
 
 export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
@@ -41,7 +42,8 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
   onDonePress,
   hideBookmarkButton = false,
   centerTitle,
-  fromSurvey
+  fromSurvey,
+  fromSearch
 }) => {
   const navigation = useNavigation();
   const { translations } = useContext(LocalizationContext);
@@ -112,7 +114,9 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
             style={[styles.headerTitle, hideBackButton && styles.headerTitleWithoutBack]}
           >
             <Text numberOfLines={1} ellipsizeMode="tail" style={styles.titleText}>
-              {fromSurvey ? getTranslation(translations, 'quiz') : title}
+              {fromSurvey 
+                ? getTranslation(translations, 'quiz') 
+                : fromSearch ? getTranslation(translations, 'back_button') : title}
             </Text>
           </Pressable>
         </View>
@@ -202,6 +206,7 @@ const styles = StyleSheet.create({
     height: 40,
     justifyContent: 'center',
     alignItems: 'center',
+    marginBottom: 5,
   },
   bookmarkButton: {
     width: 40,

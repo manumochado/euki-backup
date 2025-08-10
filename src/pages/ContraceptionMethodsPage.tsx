@@ -601,7 +601,13 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
         hideBookmarkButton={true}
         onDonePress={() => navigation.goBack()}
       />
-      <View style={styles.content}>
+      <ScrollView 
+        style={styles.content}
+        contentContainerStyle={styles.scrollContentContainer}
+        showsVerticalScrollIndicator={false}
+        bounces={true}
+        alwaysBounceVertical={false}
+      >
         <View style={styles.carouselContainer}>
           <FlatList
             ref={flatListRef}
@@ -652,7 +658,7 @@ const ContraceptionMethodsPage = ({ navigation }: Props) => {
             </TouchableOpacity>
           ))}
         </View>
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 };
@@ -665,6 +671,9 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     paddingVertical: 0,
+  },
+  scrollContentContainer: {
+    paddingBottom: 120,
   },
   carouselContainer: {
     height: 280,

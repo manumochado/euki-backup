@@ -7,12 +7,15 @@ import {
   StatusBar,
   StyleProp,
   TextStyle,
+  Platform,
 } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
 import { LocalizationContext } from '../components/ui/Translations';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import { getImageRequire } from '@/utils/imageMapper';
+import { useRoute } from '@react-navigation/native';
+import { getTranslation } from '@/utils/translations';
 
 interface BookmarkParams {
   headerTitle?: string;
@@ -49,6 +52,7 @@ interface MenstruationLayoutProps {
   bookmarkData?: BookmarkData;
   customBookmarkParams?: BookmarkParams;
   fromSurvey?: boolean;
+  fromSearch?: boolean;
 }
 
 const MenstruationLayout = ({ 
@@ -61,11 +65,13 @@ const MenstruationLayout = ({
   descriptionStyle,
   scrollViewRef,
   bookmarkData,
-  fromSurvey
+  fromSurvey,
+  fromSearch
 }: MenstruationLayoutProps) => {
   const { translations } = useContext(LocalizationContext);
   const currentLanguage = translations.getLanguage();
-
+  const route = useRoute();
+  
   const serializeImage = (img: any) => {
     if (!img) return undefined;
     try {
@@ -105,24 +111,28 @@ const MenstruationLayout = ({
     return text.replace('%@', '');
   }
   
-
+  console.log('params', route.params)
 
   return (
     <View style={styles.container}>
       <StatusBar 
-        backgroundColor="#ffffff"
-        barStyle="dark-content"
+        backgroundColor={Platform.OS === 'android' ? 'black' : 'white'}
+        barStyle={Platform.OS === 'android' ? 'light-content' : 'dark-content'}
       />
-      
       <HeaderWithBookmark
-        title={title}
+        title={getTranslation(translations, (route.params as any)?.backTitle) || title}
         bookmarkData={bookmarkData}
         fromSurvey={fromSurvey}
+        fromSearch={fromSearch}
       />
 
       <ScrollView 
         ref={scrollViewRef}
         style={styles.scrollContainer}
+        contentContainerStyle={styles.scrollContentContainer}
+        showsVerticalScrollIndicator={false}
+        bounces={true}
+        alwaysBounceVertical={false}
       >
         <View >
           <Text style={styles.sectionTitle}>{sectionTitle}</Text>
@@ -161,6 +171,9 @@ const styles = StyleSheet.create({
   scrollContainer: {
     flex: 1,
     backgroundColor: '#F3F6F6',
+  },
+  scrollContentContainer: {
+    paddingBottom: 150,
   },
   
   sectionTitle: {

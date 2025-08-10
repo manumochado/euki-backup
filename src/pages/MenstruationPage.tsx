@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
 import Colors from '@/lib/constants/Colors';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import { Icon } from '@/components/icons/Icon';
@@ -20,6 +20,7 @@ import { menstruationData } from '@/data/menstruation/menstruationData';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { getTranslation } from '@/utils/translations';
 import { HeaderWithBookmark } from '@/components/ui/HeaderWithBookmark';
+
 
 const BACKGROUND_COLOR = '#f3f6f6';
 
@@ -73,13 +74,10 @@ const deserializeImage = (img: any) => {
 const MenstruationPage: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
   const { translations } = useContext(LocalizationContext);
+  const route = useRoute();
+  const routeParams = route.params as { backTitle?: string };
 
-  React.useEffect(() => {
-    console.log('MenstruationPage-----<<<<');
-    if (NativeModules.EukiNavigation) {
-      NativeModules.EukiNavigation.setNavBarVisible(true);
-    }
-  }, []);
+  
 
   const handleSectionPress = (sectionId: number) => {
     switch (sectionId) {
@@ -182,7 +180,7 @@ const MenstruationPage: React.FC = () => {
       route: 'Menstruation',
       params: {
         headerTitle: title,
-        backTitle: 'information',
+        backTitle: 'nav_info',
         mainImage: serializeImage(menstruationData.introduction.image),
         description,
         sections: menstruationData.sections.map(section => ({
@@ -202,11 +200,15 @@ const MenstruationPage: React.FC = () => {
     <View style={styles.container}>
       
       <HeaderWithBookmark
-        title={getTranslation(translations, 'information')}
+        title={getTranslation(translations, routeParams?.backTitle == 'back_button' ? 'back_button' : routeParams?.backTitle || 'nav_info')}
         bookmarkData={getBookmarkData()}
       />
 
-      <ScrollView style={styles.scrollContainer}>
+      <ScrollView 
+        style={styles.scrollContainer}
+        contentContainerStyle={styles.scrollContentContainer}
+        showsVerticalScrollIndicator={false}
+      >
         <View style={styles.contentContainer}>
           <Text style={styles.title}>
             {getTranslation(translations, menstruationData.title)}
@@ -219,7 +221,7 @@ const MenstruationPage: React.FC = () => {
             />
           </View>
           
-          <Text style={styles.introText}>
+                    <Text style={styles.introText}>
             {getTranslation(translations, menstruationData.introduction.text)}
           </Text>
          
@@ -283,6 +285,10 @@ const styles = StyleSheet.create({
   scrollContainer: {
     flex: 1,
     backgroundColor: BACKGROUND_COLOR,
+  },
+  scrollContentContainer: {
+    flexGrow: 1,
+    paddingBottom: 80,
   },
   contentContainer: {
     backgroundColor: '#f3f6f6',

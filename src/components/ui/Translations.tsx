@@ -1,4 +1,4 @@
-import { createContext, useState, useEffect } from 'react';
+import { createContext, useState, useEffect, useCallback, useMemo } from 'react';
 import LocalizedStrings from 'react-native-localization';
 import * as RNLocalize from 'react-native-localize';
 import en from '@/lib/lang/en.json';
@@ -12,7 +12,7 @@ const translations = new LocalizedStrings(languages);
 
 export const LocalizationContext = createContext({
   translations,
-  setAppLanguage: () => {},
+  setAppLanguage: (language: string) => {},
   appLanguage: DEFAULT_LANGUAGE,
   initializeAppLanguage: () => {},
 });
@@ -23,13 +23,18 @@ export const LocalizationProvider = ({
   children: React.ReactNode;
 }) => {
   const [appLanguage, setAppLanguage] = useState(DEFAULT_LANGUAGE);
+  const [isInitialized, setIsInitialized] = useState(false);
 
-  const setLanguage = (language: string) => {
+  const setLanguage = useCallback((language: string) => {
     translations.setLanguage(language);
     setAppLanguage(language);
-  };
+  }, []);
 
-  const initializeAppLanguage = async () => {
+  const initializeAppLanguage = useCallback(async () => {
+    if (isInitialized) {
+      return;
+    }
+    
     let localeCode = DEFAULT_LANGUAGE;
     const supportedLocaleCodes = translations.getAvailableLanguages();
     const phoneLocaleCodes = RNLocalize.getLocales().map(
@@ -41,21 +46,27 @@ export const LocalizationProvider = ({
         return true;
       }
     });
-    setLanguage(localeCode);
-  };
+    
+    if (localeCode !== appLanguage) {
+      translations.setLanguage(localeCode);
+      setAppLanguage(localeCode);
+    }
+    setIsInitialized(true);
+  }, [appLanguage, isInitialized]);
 
   useEffect(() => {
     initializeAppLanguage();
-  }, []);
+  }, [initializeAppLanguage]);
+
+  const contextValue = useMemo(() => ({
+    translations,
+    setAppLanguage: setLanguage,
+    appLanguage,
+    initializeAppLanguage,
+  }), [appLanguage, setLanguage, initializeAppLanguage]);
 
   return (
-    <LocalizationContext.Provider
-      value={{
-        translations,
-        setAppLanguage: setLanguage,
-        appLanguage,
-        initializeAppLanguage,
-      }}>
+    <LocalizationContext.Provider value={contextValue}>
       {children}
     </LocalizationContext.Provider>
   );

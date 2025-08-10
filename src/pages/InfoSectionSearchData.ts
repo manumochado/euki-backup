@@ -18,7 +18,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "Menstruation",
     "params": {
       "headerTitle": "menstruation_period",
-      "backTitle": "information",
+      "backTitle": "back_button",
       "mainImage": "11",
       "description": "menstruation_content",
       "sections": [
@@ -123,7 +123,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "MenstrualCycle",
     "params": {
       "headerTitle": "menstrual_cycle_101",
-      "backTitle": "menstruation",
+      "backTitle": "back_button",
       "mainImage": 20,
       "description": "menstrual_cycle_101_content"
     },
@@ -136,7 +136,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "MenstrualCycle",
     "params": {
       "headerTitle": "menstrual_cycle_101",
-      "backTitle": "menstruation",
+      "backTitle": "back_button",
       "mainImage": 20,
       "description": "menstrual_cycle_101_content"
     },
@@ -150,7 +150,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "MenstrualCycle",
     "params": {
       "headerTitle": "menstrual_cycle_101",
-      "backTitle": "menstruation",
+      "backTitle": "back_button",
       "mainImage": 20,
       "description": "menstrual_cycle_101_content"
     },
@@ -164,7 +164,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "MenstrualCycle",
     "params": {
       "headerTitle": "menstrual_cycle_101",
-      "backTitle": "menstruation",
+      "backTitle": "back_button",
       "mainImage": 20,
       "description": "menstrual_cycle_101_content"
     },
@@ -178,7 +178,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "MenstrualCycle",
     "params": {
       "headerTitle": "menstrual_cycle_101",
-      "backTitle": "menstruation",
+      "backTitle": "back_button",
       "mainImage": 20,
       "description": "menstrual_cycle_101_content"
     },
@@ -192,7 +192,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "MenstrualCycle",
     "params": {
       "headerTitle": "menstrual_cycle_101",
-      "backTitle": "menstruation",
+      "backTitle": "back_button",
       "mainImage": 20,
       "description": "menstrual_cycle_101_content"
     },
@@ -206,7 +206,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "MenstrualCycle",
     "params": {
       "headerTitle": "menstrual_cycle_101",
-      "backTitle": "menstruation",
+      "backTitle": "back_button",
       "mainImage": 20,
       "description": "menstrual_cycle_101_content"
     },
@@ -220,7 +220,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "MenstrualCycle",
     "params": {
       "headerTitle": "menstrual_cycle_101",
-      "backTitle": "menstruation",
+      "backTitle": "back_button",
       "mainImage": 20,
       "description": "menstrual_cycle_101_content"
     },
@@ -234,7 +234,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "MenstruationPeriods",
     "params": {
       "headerTitle": "first_period_to_last_period",
-      "backTitle": "menstruation",
+      "backTitle": "back_button",
       "mainImage": 11,
       "description": "first_period_to_last_period_content"
     },
@@ -247,7 +247,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "Menarquia",
     "params": {
       "route": "Menarquia",
-      "backTitle": "first_period_to_last_period",
+      "backTitle": "back_button",
       "headerTitle": "menarche",
       "description": "menarche_content",
       "title": "menarche",
@@ -264,7 +264,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "Menarquia",
     "params": {
       "route": "Menarquia",
-      "backTitle": "first_period_to_last_period",
+      "backTitle": "back_button",
       "headerTitle": "menarche",
       "description": "menarche_content",
       "title": "menarche",
@@ -282,7 +282,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "Menarquia",
     "params": {
       "route": "Menarquia",
-      "backTitle": "first_period_to_last_period",
+      "backTitle": "back_button",
       "headerTitle": "menarche",
       "description": "menarche_content",
       "title": "menarche",
@@ -300,7 +300,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "Menarquia",
     "params": {
       "route": "Menarquia",
-      "backTitle": "first_period_to_last_period",
+      "backTitle": "back_button",
       "headerTitle": "menarche",
       "description": "menarche_content",
       "title": "menarche",
@@ -318,7 +318,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "Menarquia",
     "params": {
       "route": "Menarquia",
-      "backTitle": "first_period_to_last_period",
+      "backTitle": "back_button",
       "headerTitle": "menarche",
       "description": "menarche_content",
       "title": "menarche",
@@ -336,7 +336,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "Menarquia",
     "params": {
       "route": "Menarquia",
-      "backTitle": "first_period_to_last_period",
+      "backTitle": "back_button",
       "headerTitle": "menarche",
       "description": "menarche_content",
       "title": "menarche",
@@ -354,7 +354,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "Menopausia",
     "params": {
       "route": "Menopausia",
-      "backTitle": "first_period_to_last_period",
+      "backTitle": "back_button",
       "headerTitle": "menopause",
       "description": "menopause_content",
       "title": "menopause",
@@ -371,7 +371,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "Menopausia",
     "params": {
       "route": "Menopausia",
-      "backTitle": "first_period_to_last_period",
+      "backTitle": "back_button",
       "headerTitle": "menopause",
       "description": "menopause_content",
       "title": "menopause",
@@ -389,7 +389,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "Menopausia",
     "params": {
       "route": "Menopausia",
-      "backTitle": "first_period_to_last_period",
+      "backTitle": "back_button",
       "headerTitle": "menopause",
       "description": "menopause_content",
       "title": "menopause",
@@ -407,7 +407,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "Menopausia",
     "params": {
       "route": "Menopausia",
-      "backTitle": "first_period_to_last_period",
+      "backTitle": "back_button",
       "headerTitle": "menopause",
       "description": "menopause_content",
       "title": "menopause",
@@ -425,7 +425,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "Menopausia",
     "params": {
       "route": "Menopausia",
-      "backTitle": "first_period_to_last_period",
+      "backTitle": "back_button",
       "headerTitle": "menopause",
       "description": "menopause_content",
       "title": "menopause",
@@ -443,7 +443,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "Menopausia",
     "params": {
       "route": "Menopausia",
-      "backTitle": "first_period_to_last_period",
+      "backTitle": "back_button",
       "headerTitle": "menopause",
       "description": "menopause_content",
       "title": "menopause",
@@ -461,7 +461,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "MenstrualProducts",
     "params": {
       "headerTitle": "menstrual_products",
-      "backTitle": "menstruation",
+      "backTitle": "back_button",
       "description": "",
       "translationKey": "menstrual_products",
       "sections": [
@@ -510,7 +510,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 1
+      "productId": 1,
+      "fromSearch": true
     },
     "timestamp": 1751738100246
   },
@@ -520,7 +521,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "what_is_it_reusable_pad_content_1",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 1
+      "productId": 1,
+      "fromSearch": true
     },
     "expandedItemId": "0",
     "timestamp": 1751738103774
@@ -531,7 +533,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "reusable_pad_content_2",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 1
+      "productId": 1,
+      "fromSearch": true
     },
     "expandedItemId": "1",
     "timestamp": 1751738106139
@@ -542,7 +545,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "reusable_pad_content_3",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 1
+      "productId": 1,
+      "fromSearch": true
     },
     "expandedItemId": "2",
     "timestamp": 1751738108095
@@ -553,7 +557,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "reusable_pad_content_4",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 1
+      "productId": 1,
+      "fromSearch": true
     },
     "expandedItemId": "3",
     "timestamp": 1751738109760
@@ -564,7 +569,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "reusable_pad_content_5",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 1
+      "productId": 1,
+      "fromSearch": true
     },
     "expandedItemId": "4",
     "timestamp": 1751738111959
@@ -575,7 +581,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "reusable_pad_content_6",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 1
+      "productId": 1,
+      "fromSearch": true
     },
     "expandedItemId": "5",
     "timestamp": 1751738114024
@@ -586,7 +593,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "reusable_pad_content_7",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 1
+      "productId": 1,
+      "fromSearch": true
     },
     "expandedItemId": "6",
     "timestamp": 1751738115839
@@ -597,7 +605,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 2
+      "productId": 2,
+      "fromSearch": true
     },
     "timestamp": 1751738123798
   },
@@ -607,7 +616,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "disposable_pad_content_1",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 2
+      "productId": 2,
+      "fromSearch": true
     },
     "expandedItemId": "0",
     "timestamp": 1751738125895
@@ -618,7 +628,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "disposable_pad_content_2",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 2
+      "productId": 2,
+      "fromSearch": true
     },
     "expandedItemId": "1",
     "timestamp": 1751738128238
@@ -629,7 +640,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "disposable_pad_content_3",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 2
+      "productId": 2,
+      "fromSearch": true
     },
     "expandedItemId": "2",
     "timestamp": 1751738130174
@@ -640,7 +652,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "disposable_pad_content_4",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 2
+      "productId": 2,
+      "fromSearch": true
     },
     "expandedItemId": "3",
     "timestamp": 1751738132108
@@ -651,7 +664,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "disposable_pad_content_5",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 2
+      "productId": 2,
+      "fromSearch": true
     },
     "expandedItemId": "4",
     "timestamp": 1751738134023
@@ -662,7 +676,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "disposable_pad_content_6",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 2
+      "productId": 2,
+      "fromSearch": true
     },
     "expandedItemId": "5",
     "timestamp": 1751738136000
@@ -673,7 +688,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "disposable_pad_content_7",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 2
+      "productId": 2,
+      "fromSearch": true
     },
     "expandedItemId": "6",
     "timestamp": 1751738138171
@@ -684,7 +700,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 3
+      "productId": 3,
+      "fromSearch": true
     },
     "timestamp": 1751738151359
   },
@@ -694,7 +711,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "tampon_content_1",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 3
+      "productId": 3,
+      "fromSearch": true
     },
     "expandedItemId": "0",
     "timestamp": 1751738153323
@@ -705,7 +723,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "tampon_content_2",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 3
+      "productId": 3,
+      "fromSearch": true
     },
     "expandedItemId": "1",
     "timestamp": 1751738155640
@@ -716,7 +735,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "tampon_content_3",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 3
+      "productId": 3,
+      "fromSearch": true
     },
     "expandedItemId": "2",
     "timestamp": 1751738160416
@@ -727,7 +747,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "tampon_content_4",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 3
+      "productId": 3,
+      "fromSearch": true
     },
     "expandedItemId": "3",
     "timestamp": 1751738165139
@@ -738,7 +759,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "tampon_content_5",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 3
+      "productId": 3,
+      "fromSearch": true
     },
     "expandedItemId": "4",
     "timestamp": 1751738167048
@@ -749,7 +771,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "tampon_content_6",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 3
+      "productId": 3,
+      "fromSearch": true
     },
     "expandedItemId": "5",
     "timestamp": 1751738168768
@@ -760,7 +783,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "tampon_content_7",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 3
+      "productId": 3,
+      "fromSearch": true
     },
     "expandedItemId": "6",
     "timestamp": 1751738170937
@@ -771,7 +795,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 4
+      "productId": 4,
+      "fromSearch": true
     },
     "timestamp": 1751738179464
   },
@@ -781,7 +806,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "menstrual_cup_content_1",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 4
+      "productId": 4,
+      "fromSearch": true
     },
     "expandedItemId": "0",
     "timestamp": 1751738181296
@@ -792,7 +818,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "menstrual_cup_content_2",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 4
+      "productId": 4,
+      "fromSearch": true
     },
     "expandedItemId": "1",
     "timestamp": 1751738183522
@@ -803,7 +830,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "menstrual_cup_content_3",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 4
+      "productId": 4,
+      "fromSearch": true
     },
     "expandedItemId": "2",
     "timestamp": 1751738185368
@@ -814,7 +842,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "menstrual_cup_content_4",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 4
+      "productId": 4,
+      "fromSearch": true
     },
     "expandedItemId": "3",
     "timestamp": 1751738187216
@@ -825,7 +854,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "menstrual_cup_content_5",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 4
+      "productId": 4,
+      "fromSearch": true
     },
     "expandedItemId": "4",
     "timestamp": 1751738189105
@@ -836,7 +866,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "menstrual_cup_content_6",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 4
+      "productId": 4,
+      "fromSearch": true
     },
     "expandedItemId": "5",
     "timestamp": 1751738191187
@@ -847,7 +878,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "menstrual_cup_content_7",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 4
+      "productId": 4,
+      "fromSearch": true
     },
     "expandedItemId": "6",
     "timestamp": 1751738193010
@@ -858,7 +890,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 5
+      "productId": 5,
+      "fromSearch": true
     },
     "timestamp": 1751738205649
   },
@@ -868,7 +901,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "menstrual_disc_content_1",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 5
+      "productId": 5,
+      "fromSearch": true
     },
     "expandedItemId": "0",
     "timestamp": 1751738207585
@@ -879,7 +913,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "menstrual_disc_content_2",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 5
+      "productId": 5,
+      "fromSearch": true
     },
     "expandedItemId": "1",
     "timestamp": 1751738209520
@@ -890,7 +925,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "menstrual_disc_content_3",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 5
+      "productId": 5,
+      "fromSearch": true
     },
     "expandedItemId": "2",
     "timestamp": 1751738212993
@@ -901,7 +937,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "menstrual_disc_content_4",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 5
+      "productId": 5,
+      "fromSearch": true
     },
     "expandedItemId": "3",
     "timestamp": 1751738215337
@@ -912,7 +949,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "menstrual_disc_content_5",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 5
+      "productId": 5,
+      "fromSearch": true
     },
     "expandedItemId": "4",
     "timestamp": 1751738217291
@@ -923,7 +961,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "menstrual_disc_content_6",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 5
+      "productId": 5,
+      "fromSearch": true
     },
     "expandedItemId": "5",
     "timestamp": 1751738219417
@@ -934,7 +973,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "menstrual_disc_content_7",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 5
+      "productId": 5,
+      "fromSearch": true
     },
     "expandedItemId": "6",
     "timestamp": 1751738221419
@@ -945,7 +985,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 6
+      "productId": 6,
+      "fromSearch": true
     },
     "timestamp": 1751738236945
   },
@@ -955,7 +996,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "period_underwear_content_1",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 6
+      "productId": 6,
+      "fromSearch": true
     },
     "expandedItemId": "0",
     "timestamp": 1751738238440
@@ -966,7 +1008,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "period_underwear_content_2",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 6
+      "productId": 6,
+      "fromSearch": true
     },
     "expandedItemId": "1",
     "timestamp": 1751738240105
@@ -977,7 +1020,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "period_underwear_content_3",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 6
+      "productId": 6,
+      "fromSearch": true
     },
     "expandedItemId": "2",
     "timestamp": 1751738241855
@@ -988,7 +1032,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "period_underwear_content_4",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 6
+      "productId": 6,
+      "fromSearch": true
     },
     "expandedItemId": "3",
     "timestamp": 1751738243888
@@ -999,7 +1044,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "period_underwear_content_5",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 6
+      "productId": 6,
+      "fromSearch": true
     },
     "expandedItemId": "4",
     "timestamp": 1751738245919
@@ -1010,7 +1056,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "period_underwear_content_6",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 6
+      "productId": 6,
+      "fromSearch": true
     },
     "expandedItemId": "5",
     "timestamp": 1751738247939
@@ -1021,7 +1068,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "period_underwear_content_7",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 6
+      "productId": 6,
+      "fromSearch": true
     },
     "expandedItemId": "6",
     "timestamp": 1751738249891
@@ -1032,7 +1080,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 7
+      "productId": 7,
+      "fromSearch": true
     },
     "timestamp": 1751738263514
   },
@@ -1042,7 +1091,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "liner_content_1",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 7
+      "productId": 7,
+      "fromSearch": true
     },
     "expandedItemId": "0",
     "timestamp": 1751738266642
@@ -1053,7 +1103,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "liner_content_2",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 7
+      "productId": 7,
+      "fromSearch": true
     },
     "expandedItemId": "1",
     "timestamp": 1751738269737
@@ -1064,7 +1115,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "liner_content_3",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 7
+      "productId": 7,
+      "fromSearch": true
     },
     "expandedItemId": "2",
     "timestamp": 1751738271507
@@ -1075,7 +1127,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "liner_content_4",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 7
+      "productId": 7,
+      "fromSearch": true
     },
     "expandedItemId": "3",
     "timestamp": 1751738273332
@@ -1086,7 +1139,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "liner_content_5",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 7
+      "productId": 7,
+      "fromSearch": true
     },
     "expandedItemId": "4",
     "timestamp": 1751738275235
@@ -1097,7 +1151,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "liner_content_6",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 7
+      "productId": 7,
+      "fromSearch": true
     },
     "expandedItemId": "5",
     "timestamp": 1751738277029
@@ -1108,7 +1163,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "liner_content_7",
     "route": "MenstrualProductDetail",
     "params": {
-      "productId": 7
+      "productId": 7,
+      "fromSearch": true
     },
     "expandedItemId": "6",
     "timestamp": 1751738280059
@@ -1119,8 +1175,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "symptom_management_content",
     "route": "SectionDetail",
     "params": {
-      "headerTitle": "menstruation",
-      "backTitle": "symptom_management",
+      "headerTitle": "symptom_management",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "symptom_management_content",
       "items": [
@@ -1183,7 +1239,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "menstruation",
-      "backTitle": "symptom_management",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "symptom_management_content",
       "items": [
@@ -1247,7 +1303,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "menstruation",
-      "backTitle": "symptom_management",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "symptom_management_content",
       "items": [
@@ -1311,7 +1367,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "menstruation",
-      "backTitle": "symptom_management",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "symptom_management_content",
       "items": [
@@ -1375,7 +1431,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "menstruation",
-      "backTitle": "symptom_management",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "symptom_management_content",
       "items": [
@@ -1439,7 +1495,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "menstruation",
-      "backTitle": "symptom_management",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "symptom_management_content",
       "items": [
@@ -1503,7 +1559,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "menstruation",
-      "backTitle": "symptom_management",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "symptom_management_content",
       "items": [
@@ -1567,7 +1623,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "menstruation",
-      "backTitle": "symptom_management",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "symptom_management_content",
       "items": [
@@ -1631,7 +1687,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "menstruation",
-      "backTitle": "symptom_management",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "symptom_management_content",
       "items": [
@@ -1694,8 +1750,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "menstruation_related_disorders_content",
     "route": "SectionDetail",
     "params": {
-      "headerTitle": "menstruation",
-      "backTitle": "menstruation_related_disorders",
+      "headerTitle": "menstruation_related_disorders",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "menstruation_related_disorders_content",
       "items": [
@@ -1742,7 +1798,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "menstruation",
-      "backTitle": "menstruation_related_disorders",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "menstruation_related_disorders_content",
       "items": [
@@ -1790,7 +1846,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "menstruation",
-      "backTitle": "menstruation_related_disorders",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "menstruation_related_disorders_content",
       "items": [
@@ -1838,7 +1894,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "menstruation",
-      "backTitle": "menstruation_related_disorders",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "menstruation_related_disorders_content",
       "items": [
@@ -1886,7 +1942,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "menstruation",
-      "backTitle": "menstruation_related_disorders",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "menstruation_related_disorders_content",
       "items": [
@@ -1933,8 +1989,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "",
     "route": "SectionDetail",
     "params": {
-      "headerTitle": "menstruation",
-      "backTitle": "menstruation_faqs",
+      "headerTitle": "menstruation_faqs",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "",
       "items": [
@@ -2021,7 +2077,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "menstruation",
-      "backTitle": "menstruation_faqs",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "",
       "items": [
@@ -2109,7 +2165,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "menstruation",
-      "backTitle": "menstruation_faqs",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "",
       "items": [
@@ -2197,7 +2253,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "menstruation",
-      "backTitle": "menstruation_faqs",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "",
       "items": [
@@ -2285,7 +2341,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "menstruation",
-      "backTitle": "menstruation_faqs",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "",
       "items": [
@@ -2373,7 +2429,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "menstruation",
-      "backTitle": "menstruation_faqs",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "",
       "items": [
@@ -2461,7 +2517,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "menstruation",
-      "backTitle": "menstruation_faqs",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "",
       "items": [
@@ -2548,8 +2604,8 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "menstruation_faqs_answer_7",
     "route": "SectionDetail",
     "params": {
-      "headerTitle": "menstruation",
-      "backTitle": "menstruation_faqs",
+      "headerTitle": "menstruation_",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "",
       "items": [
@@ -2637,7 +2693,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "menstruation",
-      "backTitle": "menstruation_faqs",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "",
       "items": [
@@ -2725,7 +2781,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "menstruation",
-      "backTitle": "menstruation_faqs",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/menstruacionIcon.png",
       "description": "",
       "items": [
@@ -2813,7 +2869,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "resources",
-      "backTitle": "menstruation",
+      "backTitle": "back_button",
       "description": "menstruation_resources_content",
       "links": [
         {
@@ -2858,7 +2914,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "knowledge_base_title",
-      "backTitle": "abortion",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "knowledge_base_content",
       "items": [
@@ -2869,7 +2925,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "AbortionTypes",
           "routeParams": {
             "headerTitle": "abortion_types",
-            "backTitle": "nav_info",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/abortion_sec_1.png",
             "description": "abortion_types_content",
             "source": "Centers for Disease Control"
@@ -2882,7 +2938,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "abortion_faqs",
-            "backTitle": "nav_info",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/abortion_sec_1.png",
             "description": "abortion_faqs_content",
             "source": "Federación Nacional del Aborto",
@@ -2965,7 +3021,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "getting_care_clinic_title",
-            "backTitle": "abortion",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/abortion_sec_1.png",
             "items": [
               {
@@ -3030,7 +3086,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "telehealth",
-            "backTitle": "nav_info",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/abortion_sec_1.png",
             "description": "telehealth_content"
           }
@@ -3042,7 +3098,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "self_managed_abortion_title",
-            "backTitle": "nav_info",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/abortion_sec_1.png",
             "description": "self_managed_abortion_content",
             "links": [
@@ -3072,7 +3128,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "abortion_stories_title",
-            "backTitle": "nav_info",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/abortion_sec_1.png",
             "description": "abortion_stories_content",
             "items": [
@@ -3172,7 +3228,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "payment_abortion",
-            "backTitle": "nav_info",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/abortion_sec_1.png",
             "items": [
               {
@@ -3233,7 +3289,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "post_abortion_care",
-            "backTitle": "nav_info",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/abortion_sec_1.png",
             "items": [
               {
@@ -3324,7 +3380,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "abortion_laws",
-            "backTitle": "nav_info",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/abortion_sec_1.png",
             "description": "abortion_laws_content",
             "source": "If/When/How",
@@ -3409,7 +3465,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "resources_title",
-            "backTitle": "nav_info",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/abortion_sec_1.png",
             "description": "resources_description",
             "items": [
@@ -3709,7 +3765,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "AbortionTypes",
     "params": {
       "headerTitle": "abortion_types",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "abortion_types_content"
     },
@@ -3722,7 +3778,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "medication_abortion_101_title",
-      "backTitle": "abortion_types",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/medication_abortion.png",
       "description": "medication_abortion_101_content",
       "links": [
@@ -3828,7 +3884,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "medication_abortion_101_title",
-      "backTitle": "abortion_types",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/medication_abortion.png",
       "description": "medication_abortion_101_content",
       "links": [
@@ -3887,7 +3943,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "medication_abortion_101_title",
-      "backTitle": "abortion_types",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/medication_abortion.png",
       "description": "medication_abortion_101_content",
       "links": [
@@ -3946,7 +4002,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "medication_abortion_101_title",
-      "backTitle": "abortion_types",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/medication_abortion.png",
       "description": "medication_abortion_101_content",
       "links": [
@@ -4005,7 +4061,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "suction_abortion_title",
-      "backTitle": "abortion_types",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/procedural_abortion.png",
       "description": "suction_abortion_content",
       "source": "NATIONAL ABORTION FEDERATION",
@@ -4094,7 +4150,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "suction_abortion_title",
-      "backTitle": "abortion_types",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/procedural_abortion.png",
       "description": "suction_abortion_content",
       "source": "NATIONAL ABORTION FEDERATION",
@@ -4164,7 +4220,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "suction_abortion_title",
-      "backTitle": "abortion_types",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/procedural_abortion.png",
       "description": "suction_abortion_content",
       "source": "NATIONAL ABORTION FEDERATION",
@@ -4254,7 +4310,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "abortion_faqs",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "abortion_faqs_content",
       "source": "Federación Nacional del Aborto",
@@ -4341,7 +4397,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "abortion_faqs",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "abortion_faqs_content",
       "source": "Federación Nacional del Aborto",
@@ -4429,7 +4485,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "abortion_faqs",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "abortion_faqs_content",
       "source": "Federación Nacional del Aborto",
@@ -4517,7 +4573,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "abortion_faqs",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "abortion_faqs_content",
       "source": "Federación Nacional del Aborto",
@@ -4605,7 +4661,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "abortion_faqs",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "abortion_faqs_content",
       "source": "Federación Nacional del Aborto",
@@ -4693,7 +4749,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "abortion_faqs",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "abortion_faqs_content",
       "source": "Federación Nacional del Aborto",
@@ -4781,7 +4837,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "abortion_faqs",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "abortion_faqs_content",
       "source": "Federación Nacional del Aborto",
@@ -4869,7 +4925,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "getting_care_clinic_title",
-      "backTitle": "abortion",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "links": [
         {
@@ -4938,7 +4994,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "getting_care_clinic_title",
-      "backTitle": "abortion",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "links": [
         {
@@ -5008,7 +5064,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "getting_care_clinic_title",
-      "backTitle": "abortion",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "links": [
         {
@@ -5078,7 +5134,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "getting_care_clinic_title",
-      "backTitle": "abortion",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "links": [
         {
@@ -5148,7 +5204,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "getting_care_clinic_title",
-      "backTitle": "abortion",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "links": [
         {
@@ -5218,7 +5274,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "getting_care_clinic_title",
-      "backTitle": "abortion",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "links": [
         {
@@ -5288,7 +5344,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "telehealth",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "telehealth_content",
       "boldTexts": [],
@@ -5304,7 +5360,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "self_managed_abortion_title",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "self_managed_abortion_content",
       "links": [
@@ -5338,7 +5394,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "abortion_stories_title",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "abortion_stories_content",
       "links": [
@@ -5442,7 +5498,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "abortion_stories_title",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "abortion_stories_content",
       "links": [
@@ -5547,7 +5603,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "abortion_stories_title",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "abortion_stories_content",
       "links": [
@@ -5652,7 +5708,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "abortion_stories_title",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "abortion_stories_content",
       "links": [
@@ -5757,7 +5813,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "abortion_stories_title",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "abortion_stories_content",
       "links": [
@@ -5862,7 +5918,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "abortion_stories_title",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "abortion_stories_content",
       "links": [
@@ -5967,7 +6023,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "abortion_stories_title",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "abortion_stories_content",
       "links": [
@@ -6072,7 +6128,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "payment_abortion",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "links": [
         {
@@ -6137,7 +6193,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "payment_abortion",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "links": [
         {
@@ -6203,7 +6259,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "payment_abortion",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "links": [
         {
@@ -6269,7 +6325,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "payment_abortion",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "links": [
         {
@@ -6335,7 +6391,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "post_abortion_care",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "links": [
         {
@@ -6430,7 +6486,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "post_abortion_care",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "links": [
         {
@@ -6526,7 +6582,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "post_abortion_care",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "links": [
         {
@@ -6622,7 +6678,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "post_abortion_care",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "links": [
         {
@@ -6718,7 +6774,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "post_abortion_care",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "links": [
         {
@@ -6814,7 +6870,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "post_abortion_care",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "links": [
         {
@@ -6910,7 +6966,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "post_abortion_care",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "links": [
         {
@@ -7006,7 +7062,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "abortion_laws",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "abortion_laws_content",
       "source": "If/When/How",
@@ -7095,7 +7151,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "abortion_laws",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "abortion_laws_content",
       "source": "If/When/How",
@@ -7185,7 +7241,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "abortion_laws",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "abortion_laws_content",
       "source": "If/When/How",
@@ -7275,7 +7331,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "abortion_laws",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "abortion_laws_content",
       "source": "If/When/How",
@@ -7365,7 +7421,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "abortion_laws",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "abortion_laws_content",
       "source": "If/When/How",
@@ -7455,7 +7511,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "abortion_laws",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "abortion_laws_content",
       "source": "If/When/How",
@@ -7545,7 +7601,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "abortion_laws",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "abortion_laws_content",
       "source": "If/When/How",
@@ -7635,7 +7691,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "resources_title",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "resources_description",
       "links": [
@@ -7935,7 +7991,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "resources_title",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "resources_description",
       "links": [
@@ -8236,7 +8292,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "resources_title",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "resources_description",
       "links": [
@@ -8537,7 +8593,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "resources_title",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "resources_description",
       "links": [
@@ -8838,7 +8894,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "resources_title",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "resources_description",
       "links": [
@@ -9139,7 +9195,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "resources_title",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "resources_description",
       "links": [
@@ -9440,7 +9496,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "resources_title",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abortion_sec_1.png",
       "description": "resources_description",
       "links": [
@@ -10579,7 +10635,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "",
     "route": "ContraceptionInfo",
     "params": {
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": 13
     },
     "timestamp": 1751738863981
@@ -10591,7 +10647,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 1,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/diu.png"
     },
     "timestamp": 1751738865989
@@ -10603,7 +10659,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 1,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/diu.png"
     },
     "expandedItemId": "0",
@@ -10616,7 +10672,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 1,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/diu.png"
     },
     "expandedItemId": "1",
@@ -10629,7 +10685,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 1,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/diu.png"
     },
     "expandedItemId": "2",
@@ -10642,7 +10698,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 1,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/diu.png"
     },
     "expandedItemId": "3",
@@ -10655,7 +10711,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 1,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/diu.png"
     },
     "expandedItemId": "4",
@@ -10668,7 +10724,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 1,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/diu.png"
     },
     "expandedItemId": "5",
@@ -10681,7 +10737,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 1,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/diu.png"
     },
     "expandedItemId": "6",
@@ -10694,7 +10750,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 2,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/copper_diu.png"
     },
     "timestamp": 1751738889111
@@ -10706,7 +10762,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 2,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/copper_diu.png"
     },
     "expandedItemId": "0",
@@ -10719,7 +10775,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 2,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/copper_diu.png"
     },
     "expandedItemId": "1",
@@ -10732,7 +10788,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 2,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/copper_diu.png"
     },
     "expandedItemId": "2",
@@ -10745,7 +10801,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 2,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/copper_diu.png"
     },
     "expandedItemId": "3",
@@ -10758,7 +10814,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 2,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/copper_diu.png"
     },
     "expandedItemId": "4",
@@ -10771,7 +10827,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 2,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/copper_diu.png"
     },
     "expandedItemId": "5",
@@ -10784,7 +10840,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 2,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/copper_diu.png"
     },
     "expandedItemId": "6",
@@ -10797,7 +10853,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 3,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/implante.png"
     },
     "timestamp": 1751738908455
@@ -10809,7 +10865,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 3,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/implante.png"
     },
     "expandedItemId": "0",
@@ -10822,7 +10878,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 3,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/implante.png"
     },
     "expandedItemId": "1",
@@ -10835,7 +10891,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 3,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/implante.png"
     },
     "expandedItemId": "2",
@@ -10848,7 +10904,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 3,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/implante.png"
     },
     "expandedItemId": "3",
@@ -10861,7 +10917,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 3,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/implante.png"
     },
     "expandedItemId": "4",
@@ -10874,7 +10930,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 3,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/implante.png"
     },
     "expandedItemId": "5",
@@ -10887,7 +10943,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 3,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/implante.png"
     },
     "expandedItemId": "6",
@@ -10900,7 +10956,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 4,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/shot.png"
     },
     "timestamp": 1751738928855
@@ -10912,7 +10968,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 4,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/shot.png"
     },
     "expandedItemId": "0",
@@ -10925,7 +10981,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 4,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/shot.png"
     },
     "expandedItemId": "1",
@@ -10938,7 +10994,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 4,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/shot.png"
     },
     "expandedItemId": "2",
@@ -10951,7 +11007,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 4,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/shot.png"
     },
     "expandedItemId": "3",
@@ -10964,7 +11020,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 4,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/shot.png"
     },
     "expandedItemId": "4",
@@ -10977,7 +11033,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 4,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/shot.png"
     },
     "expandedItemId": "5",
@@ -10990,7 +11046,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 5,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/path.png"
     },
     "timestamp": 1751738949633
@@ -11002,7 +11058,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 5,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/path.png"
     },
     "expandedItemId": "0",
@@ -11015,7 +11071,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 5,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/path.png"
     },
     "expandedItemId": "1",
@@ -11028,7 +11084,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 5,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/path.png"
     },
     "expandedItemId": "2",
@@ -11041,7 +11097,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 5,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/path.png"
     },
     "expandedItemId": "3",
@@ -11054,7 +11110,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 5,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/path.png"
     },
     "expandedItemId": "4",
@@ -11067,7 +11123,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 5,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/path.png"
     },
     "expandedItemId": "5",
@@ -11080,7 +11136,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 5,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/path.png"
     },
     "expandedItemId": "6",
@@ -11093,7 +11149,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 6,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/pill.png"
     },
     "timestamp": 1751738974075
@@ -11105,7 +11161,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 6,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/pill.png"
     },
     "expandedItemId": "0",
@@ -11118,7 +11174,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 6,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/pill.png"
     },
     "expandedItemId": "1",
@@ -11131,7 +11187,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 6,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/pill.png"
     },
     "expandedItemId": "2",
@@ -11144,7 +11200,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 6,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/pill.png"
     },
     "expandedItemId": "3",
@@ -11157,7 +11213,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 6,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/pill.png"
     },
     "expandedItemId": "4",
@@ -11170,7 +11226,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 6,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/pill.png"
     },
     "expandedItemId": "5",
@@ -11183,7 +11239,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 6,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/pill.png"
     },
     "expandedItemId": "6",
@@ -11196,7 +11252,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 7,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/ring.png"
     },
     "timestamp": 1751739001945
@@ -11208,7 +11264,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 7,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/ring.png"
     },
     "expandedItemId": "0",
@@ -11221,7 +11277,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 7,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/ring.png"
     },
     "expandedItemId": "1",
@@ -11234,7 +11290,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 7,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/ring.png"
     },
     "expandedItemId": "2",
@@ -11247,7 +11303,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 7,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/ring.png"
     },
     "expandedItemId": "3",
@@ -11260,7 +11316,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 7,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/ring.png"
     },
     "expandedItemId": "4",
@@ -11273,7 +11329,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 7,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/ring.png"
     },
     "expandedItemId": "5",
@@ -11286,7 +11342,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 7,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/ring.png"
     },
     "expandedItemId": "6",
@@ -11299,7 +11355,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 8,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/other_barriers.png"
     },
     "timestamp": 1751739025001
@@ -11311,7 +11367,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 8,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/other_barriers.png"
     },
     "expandedItemId": "0",
@@ -11324,7 +11380,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 8,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/other_barriers.png"
     },
     "expandedItemId": "1",
@@ -11337,7 +11393,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 8,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/other_barriers.png"
     },
     "expandedItemId": "2",
@@ -11350,7 +11406,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 8,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/other_barriers.png"
     },
     "expandedItemId": "3",
@@ -11363,7 +11419,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 8,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/other_barriers.png"
     },
     "expandedItemId": "4",
@@ -11376,7 +11432,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 8,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/other_barriers.png"
     },
     "expandedItemId": "5",
@@ -11389,7 +11445,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 8,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/other_barriers.png"
     },
     "expandedItemId": "6",
@@ -11402,7 +11458,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 9,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/condom.png"
     },
     "timestamp": 1751739083107
@@ -11414,7 +11470,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 9,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/condom.png"
     },
     "expandedItemId": "0",
@@ -11427,7 +11483,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 9,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/condom.png"
     },
     "expandedItemId": "1",
@@ -11440,7 +11496,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 9,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/condom.png"
     },
     "expandedItemId": "2",
@@ -11453,7 +11509,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 9,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/condom.png"
     },
     "expandedItemId": "3",
@@ -11466,7 +11522,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 9,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/condom.png"
     },
     "expandedItemId": "4",
@@ -11479,7 +11535,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 9,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/condom.png"
     },
     "expandedItemId": "5",
@@ -11492,7 +11548,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 9,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/condom.png"
     },
     "expandedItemId": "6",
@@ -11505,7 +11561,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 10,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/pull_out.png"
     },
     "timestamp": 1751739504083
@@ -11517,7 +11573,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 10,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/pull_out.png"
     },
     "expandedItemId": "0",
@@ -11530,7 +11586,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 10,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/pull_out.png"
     },
     "expandedItemId": "1",
@@ -11543,7 +11599,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 10,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/pull_out.png"
     },
     "expandedItemId": "2",
@@ -11556,7 +11612,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 10,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/pull_out.png"
     },
     "expandedItemId": "3",
@@ -11569,7 +11625,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 10,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/pull_out.png"
     },
     "expandedItemId": "4",
@@ -11582,7 +11638,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 10,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/pull_out.png"
     },
     "expandedItemId": "5",
@@ -11595,7 +11651,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 11,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/trompes.png"
     },
     "timestamp": 1751739522681
@@ -11607,7 +11663,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 11,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/trompes.png"
     },
     "expandedItemId": "0",
@@ -11620,7 +11676,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 11,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/trompes.png"
     },
     "expandedItemId": "1",
@@ -11633,7 +11689,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 11,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/trompes.png"
     },
     "expandedItemId": "2",
@@ -11646,7 +11702,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 11,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/trompes.png"
     },
     "expandedItemId": "3",
@@ -11659,7 +11715,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 11,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/trompes.png"
     },
     "expandedItemId": "4",
@@ -11672,7 +11728,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 11,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/trompes.png"
     },
     "expandedItemId": "5",
@@ -11685,7 +11741,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 11,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/trompes.png"
     },
     "expandedItemId": "6",
@@ -11698,7 +11754,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 12,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/observation.png"
     },
     "timestamp": 1751739546760
@@ -11710,7 +11766,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 12,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/observation.png"
     },
     "expandedItemId": "0",
@@ -11723,7 +11779,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 12,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/observation.png"
     },
     "expandedItemId": "1",
@@ -11736,7 +11792,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 12,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/observation.png"
     },
     "expandedItemId": "2",
@@ -11749,7 +11805,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 12,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/observation.png"
     },
     "expandedItemId": "3",
@@ -11762,7 +11818,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 12,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/observation.png"
     },
     "expandedItemId": "4",
@@ -11775,7 +11831,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 12,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/observation.png"
     },
     "expandedItemId": "5",
@@ -12627,7 +12683,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ContraceptionMethodDetail",
     "params": {
       "methodId": 13,
-      "backTitle": "contraception",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/abstinence.png"
     },
     "timestamp": 1751740399081
@@ -12648,7 +12704,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "SectionDetail",
           "params": {
             "headerTitle": "contraception",
-            "backTitle": "learn_ec",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/contraceptionIcon.png",
             "items": [
               {
@@ -12708,7 +12764,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "SectionDetail",
           "params": {
             "headerTitle": "back_button",
-            "backTitle": "stis",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/stisIcon.png",
             "description": "stis_description",
             "items": [
@@ -12858,7 +12914,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                 "route": "ScreenInfo",
                 "routeParams": {
                   "headerTitle": "pregnancy_parenting",
-                  "backTitle": "pregnancy_options",
+                  "backTitle": "back_button",
                   "mainImage": "@/assets/images/pregnancyIcon.png",
                   "description": "pregnancy_parenting_content",
                   "links": [
@@ -12884,7 +12940,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                 "route": "ScreenInfo",
                 "routeParams": {
                   "headerTitle": "pregnancy_adoption",
-                  "backTitle": "pregnancy_options",
+                  "backTitle": "back_button",
                   "mainImage": "@/assets/images/pregnancyIcon.png",
                   "description": "pregnancy_adoption_content",
                   "links": [
@@ -12926,7 +12982,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                 "route": "ScreenInfo",
                 "routeParams": {
                   "headerTitle": "pregnancy_abortion",
-                  "backTitle": "pregnancy_options",
+                  "backTitle": "back_button",
                   "mainImage": "@/assets/images/pregnancyIcon.png",
                   "description": "pregnancy_abortion_content"
                 }
@@ -12938,7 +12994,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                 "route": "ScreenInfo",
                 "routeParams": {
                   "headerTitle": "pregnancy_im_unsure",
-                  "backTitle": "pregnancy_options",
+                  "backTitle": "back_button",
                   "mainImage": "@/assets/images/pregnancyIcon.png",
                   "description": "pregnancy_im_unsure_content",
                   "links": [
@@ -12960,7 +13016,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
                 "route": "ScreenInfo",
                 "routeParams": {
                   "headerTitle": "pregnancy_more_info",
-                  "backTitle": "pregnancy_options",
+                  "backTitle": "back_button",
                   "mainImage": "@/assets/images/pregnancyIcon.png",
                   "description": "pregnancy_more_info_content"
                 }
@@ -12979,7 +13035,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "contraception",
-      "backTitle": "learn_ec",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/contraceptionIcon.png",
       "items": [
         {
@@ -13041,7 +13097,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "contraception",
-      "backTitle": "learn_ec",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/contraceptionIcon.png",
       "items": [
         {
@@ -13104,7 +13160,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "contraception",
-      "backTitle": "learn_ec",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/contraceptionIcon.png",
       "items": [
         {
@@ -13167,7 +13223,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "contraception",
-      "backTitle": "learn_ec",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/contraceptionIcon.png",
       "items": [
         {
@@ -13230,7 +13286,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "contraception",
-      "backTitle": "learn_ec",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/contraceptionIcon.png",
       "items": [
         {
@@ -13293,7 +13349,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "contraception",
-      "backTitle": "learn_ec",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/contraceptionIcon.png",
       "items": [
         {
@@ -13356,7 +13412,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "contraception",
-      "backTitle": "learn_ec",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/contraceptionIcon.png",
       "items": [
         {
@@ -13419,7 +13475,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "contraception",
-      "backTitle": "learn_ec",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/contraceptionIcon.png",
       "items": [
         {
@@ -13482,7 +13538,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "contraception",
-      "backTitle": "learn_ec",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/contraceptionIcon.png",
       "items": [
         {
@@ -13545,7 +13601,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "back_button",
-      "backTitle": "stis",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/stisIcon.png",
       "description": "stis_description",
       "items": [
@@ -13697,7 +13753,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "bacterial_vaginosis",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "bacterial_vaginosis_content_1",
       "mainImage": 1,
       "items": [
@@ -13737,7 +13793,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "bacterial_vaginosis",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "bacterial_vaginosis_content_1",
       "mainImage": 1,
       "items": [
@@ -13778,7 +13834,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "bacterial_vaginosis",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "bacterial_vaginosis_content_1",
       "mainImage": 1,
       "items": [
@@ -13819,7 +13875,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "bacterial_vaginosis",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "bacterial_vaginosis_content_1",
       "mainImage": 1,
       "items": [
@@ -13860,7 +13916,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "bacterial_vaginosis",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "bacterial_vaginosis_content_1",
       "mainImage": 1,
       "items": [
@@ -13901,7 +13957,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "bacterial_vaginosis",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "bacterial_vaginosis_content_1",
       "mainImage": 1,
       "items": [
@@ -13942,7 +13998,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "chlamydia",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "chlamydia_content_1",
       "mainImage": 2,
       "items": [
@@ -13982,7 +14038,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "chlamydia",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "chlamydia_content_1",
       "mainImage": 2,
       "items": [
@@ -14023,7 +14079,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "chlamydia",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "chlamydia_content_1",
       "mainImage": 2,
       "items": [
@@ -14064,7 +14120,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "chlamydia",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "chlamydia_content_1",
       "mainImage": 2,
       "items": [
@@ -14105,7 +14161,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "chlamydia",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "chlamydia_content_1",
       "mainImage": 2,
       "items": [
@@ -14146,7 +14202,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "chlamydia",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "chlamydia_content_1",
       "mainImage": 2,
       "items": [
@@ -14187,7 +14243,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "herpes",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "herpes_content_1",
       "mainImage": 3,
       "items": [
@@ -14227,7 +14283,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "herpes",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "herpes_content_1",
       "mainImage": 3,
       "items": [
@@ -14268,7 +14324,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "herpes",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "herpes_content_1",
       "mainImage": 3,
       "items": [
@@ -14309,7 +14365,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "herpes",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "herpes_content_1",
       "mainImage": 3,
       "items": [
@@ -14350,7 +14406,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "herpes",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "herpes_content_1",
       "mainImage": 3,
       "items": [
@@ -14391,7 +14447,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "herpes",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "herpes_content_1",
       "mainImage": 3,
       "items": [
@@ -14432,7 +14488,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "gonorrhea",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "gonorrhea_content_1",
       "mainImage": 4,
       "items": [
@@ -14472,7 +14528,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "gonorrhea",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "gonorrhea_content_1",
       "mainImage": 4,
       "items": [
@@ -14513,7 +14569,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "gonorrhea",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "gonorrhea_content_1",
       "mainImage": 4,
       "items": [
@@ -14554,7 +14610,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "gonorrhea",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "gonorrhea_content_1",
       "mainImage": 4,
       "items": [
@@ -14595,7 +14651,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "gonorrhea",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "gonorrhea_content_1",
       "mainImage": 4,
       "items": [
@@ -14636,7 +14692,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "gonorrhea",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "gonorrhea_content_1",
       "mainImage": 4,
       "items": [
@@ -14677,7 +14733,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "hiv_aids",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "hiv_aids_content_1",
       "mainImage": 5,
       "items": [
@@ -14717,7 +14773,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "hiv_aids",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "hiv_aids_content_1",
       "mainImage": 5,
       "items": [
@@ -14758,7 +14814,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "hiv_aids",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "hiv_aids_content_1",
       "mainImage": 5,
       "items": [
@@ -14799,7 +14855,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "hiv_aids",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "hiv_aids_content_1",
       "mainImage": 5,
       "items": [
@@ -14840,7 +14896,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "hiv_aids",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "hiv_aids_content_1",
       "mainImage": 5,
       "items": [
@@ -14881,7 +14937,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "hiv_aids",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "hiv_aids_content_1",
       "mainImage": 5,
       "items": [
@@ -14922,7 +14978,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "hpv",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "hpv_content_1",
       "mainImage": 6,
       "items": [
@@ -14962,7 +15018,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "hpv",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "hpv_content_1",
       "mainImage": 6,
       "items": [
@@ -15003,7 +15059,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "hpv",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "hpv_content_1",
       "mainImage": 6,
       "items": [
@@ -15044,7 +15100,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "hpv",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "hpv_content_1",
       "mainImage": 6,
       "items": [
@@ -15085,7 +15141,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "hpv",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "hpv_content_1",
       "mainImage": 6,
       "items": [
@@ -15126,7 +15182,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "hpv",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "hpv_content_1",
       "mainImage": 6,
       "items": [
@@ -15167,7 +15223,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "syphilis",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "syphilis_content_1",
       "mainImage": 7,
       "items": [
@@ -15207,7 +15263,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "syphilis",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "syphilis_content_1",
       "mainImage": 7,
       "items": [
@@ -15248,7 +15304,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "syphilis",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "syphilis_content_1",
       "mainImage": 7,
       "items": [
@@ -15289,7 +15345,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "syphilis",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "syphilis_content_1",
       "mainImage": 7,
       "items": [
@@ -15330,7 +15386,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "syphilis",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "syphilis_content_1",
       "mainImage": 7,
       "items": [
@@ -15371,7 +15427,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "syphilis",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "syphilis_content_1",
       "mainImage": 7,
       "items": [
@@ -15412,7 +15468,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "trichomoniasis",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "trichomoniasis_content_1",
       "mainImage": 8,
       "items": [
@@ -15452,7 +15508,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "trichomoniasis",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "trichomoniasis_content_1",
       "mainImage": 8,
       "items": [
@@ -15493,7 +15549,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "trichomoniasis",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "trichomoniasis_content_1",
       "mainImage": 8,
       "items": [
@@ -15534,7 +15590,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "trichomoniasis",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "trichomoniasis_content_1",
       "mainImage": 8,
       "items": [
@@ -15575,7 +15631,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "trichomoniasis",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "trichomoniasis_content_1",
       "mainImage": 8,
       "items": [
@@ -15616,7 +15672,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "STIDetail",
     "params": {
       "title": "trichomoniasis",
-      "backTitle": "sti_short_info",
+      "backTitle": "back_button",
       "content": "trichomoniasis_content_1",
       "mainImage": 8,
       "items": [
@@ -15981,7 +16037,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "pregnancy_parenting",
-            "backTitle": "pregnancy_options",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/pregnancyIcon.png",
             "description": "pregnancy_parenting_content",
             "links": [
@@ -16007,7 +16063,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "pregnancy_adoption",
-            "backTitle": "pregnancy_options",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/pregnancyIcon.png",
             "description": "pregnancy_adoption_content",
             "links": [
@@ -16049,7 +16105,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "pregnancy_abortion",
-            "backTitle": "pregnancy_options",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/pregnancyIcon.png",
             "description": "pregnancy_abortion_content"
           }
@@ -16061,7 +16117,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "pregnancy_im_unsure",
-            "backTitle": "pregnancy_options",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/pregnancyIcon.png",
             "description": "pregnancy_im_unsure_content",
             "links": [
@@ -16083,7 +16139,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "pregnancy_more_info",
-            "backTitle": "pregnancy_options",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/pregnancyIcon.png",
             "description": "pregnancy_more_info_content"
           }
@@ -16101,7 +16157,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "pregnancy_parenting",
-      "backTitle": "pregnancy_options",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/pregnancyIcon.png",
       "description": "pregnancy_parenting_content",
       "links": [
@@ -16131,7 +16187,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "pregnancy_adoption",
-      "backTitle": "pregnancy_options",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/pregnancyIcon.png",
       "description": "pregnancy_adoption_content",
       "links": [
@@ -16177,7 +16233,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "pregnancy_abortion",
-      "backTitle": "pregnancy_options",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/pregnancyIcon.png",
       "description": "pregnancy_abortion_content",
       "boldTexts": [],
@@ -16193,7 +16249,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "pregnancy_im_unsure",
-      "backTitle": "pregnancy_options",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/pregnancyIcon.png",
       "description": "pregnancy_im_unsure_content",
       "links": [
@@ -16219,7 +16275,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "pregnancy_more_info",
-      "backTitle": "pregnancy_options",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/pregnancyIcon.png",
       "description": "pregnancy_more_info_content",
       "boldTexts": [],
@@ -16235,7 +16291,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "preparing_for_clinic",
-      "backTitle": "info_section_contraceptives",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/contraceptionIcon.png",
       "boldTexts": [],
       "items": [
@@ -16270,7 +16326,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "preparing_for_clinic",
-      "backTitle": "info_section_contraceptives",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/contraceptionIcon.png",
       "boldTexts": [],
       "items": [
@@ -16306,7 +16362,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "preparing_for_clinic",
-      "backTitle": "info_section_contraceptives",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/contraceptionIcon.png",
       "boldTexts": [],
       "items": [
@@ -16342,7 +16398,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "preparing_for_clinic",
-      "backTitle": "info_section_contraceptives",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/contraceptionIcon.png",
       "boldTexts": [],
       "items": [
@@ -16378,7 +16434,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "talking_contraception_title",
-      "backTitle": "info_section_contraceptives",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/contraceptionIcon.png",
       "description": "talking_contraception_content",
       "links": [
@@ -16408,7 +16464,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "coercion_title",
-      "backTitle": "info_section_contraceptives",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/contraceptionIcon.png",
       "description": "coercion_content",
       "boldTexts": [],
@@ -16424,7 +16480,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "what_if_no_method_works",
-      "backTitle": "info_section_contraceptives",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/contraceptionIcon.png",
       "description": "what_if_no_method_works_content",
       "boldTexts": [],
@@ -16440,7 +16496,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "resources",
-      "backTitle": "info_section_contraceptives",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/contraceptionIcon.png",
       "description": "contraception_resources_content",
       "links": [
@@ -16474,7 +16530,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "SectionDetail",
     "params": {
       "headerTitle": "info_section_stis",
-      "backTitle": "i_had_unprotected_sex",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/stisIcon.png",
       "description": "stis_description",
       "items": [
@@ -16615,7 +16671,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "sexuality",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/sexualityIcon.png",
       "description": "sexuality_content",
       "boldTexts": [],
@@ -16628,7 +16684,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "sexuality_101",
-            "backTitle": "sexuality",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/sexualityIcon.png",
             "description": "sexuality_101_content",
             "links": [
@@ -16913,7 +16969,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "sexuality_consent",
-            "backTitle": "sexuality",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/sexualityIcon.png",
             "description": "sexuality_consent_content"
           }
@@ -16926,7 +16982,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "sexuality_practicing_abstinence",
-            "backTitle": "sexuality",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/sexualityIcon.png",
             "description": "sexuality_practicing_abstinence_content"
           }
@@ -16939,7 +16995,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "sexuality_improving_sex_life",
-            "backTitle": "sexuality",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/sexualityIcon.png",
             "description": "sexuality_improving_sex_life_content",
             "links": [
@@ -16970,7 +17026,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "resources",
-            "backTitle": "sexuality",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/sexualityIcon.png",
             "links": [
               {
@@ -17085,7 +17141,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "sexuality_101",
-      "backTitle": "sexuality",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/sexualityIcon.png",
       "description": "sexuality_101_content",
       "links": [
@@ -17373,7 +17429,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "sexuality_101",
-      "backTitle": "sexuality",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/sexualityIcon.png",
       "description": "sexuality_101_content",
       "links": [
@@ -17662,7 +17718,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "sexuality_101",
-      "backTitle": "sexuality",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/sexualityIcon.png",
       "description": "sexuality_101_content",
       "links": [
@@ -17951,7 +18007,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "sexuality_101",
-      "backTitle": "sexuality",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/sexualityIcon.png",
       "description": "sexuality_101_content",
       "links": [
@@ -18240,7 +18296,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "sexuality_101",
-      "backTitle": "sexuality",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/sexualityIcon.png",
       "description": "sexuality_101_content",
       "links": [
@@ -18529,7 +18585,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "sexuality_101",
-      "backTitle": "sexuality",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/sexualityIcon.png",
       "description": "sexuality_101_content",
       "links": [
@@ -18818,7 +18874,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "sexuality_consent",
-      "backTitle": "sexuality",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/sexualityIcon.png",
       "description": "sexuality_consent_content",
       "boldTexts": [],
@@ -18834,7 +18890,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "sexuality_practicing_abstinence",
-      "backTitle": "sexuality",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/sexualityIcon.png",
       "description": "sexuality_practicing_abstinence_content",
       "boldTexts": [],
@@ -18850,7 +18906,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "sexuality_improving_sex_life",
-      "backTitle": "sexuality",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/sexualityIcon.png",
       "description": "sexuality_improving_sex_life_content",
       "links": [
@@ -18884,7 +18940,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "miscarriage",
-      "backTitle": "nav_info",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/miscarriageIcon.png",
       "description": "miscarriage_content",
       "boldTexts": [],
@@ -18897,7 +18953,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "treatment_options",
-            "backTitle": "miscarriage",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/sexualityIcon.png",
             "description": "treatment_options_content",
             "source": "American Family Physician",
@@ -18919,7 +18975,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "emotional_care",
-            "backTitle": "miscarriage",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/miscarriageIcon.png",
             "description": "emotional_care_content",
             "source": "Everyday Feminism"
@@ -18933,7 +18989,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "shared_stories",
-            "backTitle": "miscarriage",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/miscarriageIcon.png",
             "links": [
               {
@@ -19029,7 +19085,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "miscarriage_faqs",
-            "backTitle": "miscarriage",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/miscarriageIcon.png",
             "description": "miscarriage_faqs_content",
             "source": "Parents Magazine, the Miscarriage Association",
@@ -19081,7 +19137,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
           "route": "ScreenInfo",
           "routeParams": {
             "headerTitle": "resources",
-            "backTitle": "miscarriage",
+            "backTitle": "back_button",
             "mainImage": "@/assets/images/miscarriageIcon.png",
             "description": "miscarriage_resources_content",
             "links": [
@@ -19117,7 +19173,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "treatment_options",
-      "backTitle": "miscarriage",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/sexualityIcon.png",
       "description": "treatment_options_content",
       "source": "American Family Physician",
@@ -19141,7 +19197,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "emotional_care",
-      "backTitle": "miscarriage",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/miscarriageIcon.png",
       "description": "emotional_care_content",
       "source": "Everyday Feminism",
@@ -19158,7 +19214,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "shared_stories",
-      "backTitle": "miscarriage",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/miscarriageIcon.png",
       "links": [
         {
@@ -19257,7 +19313,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "shared_stories",
-      "backTitle": "miscarriage",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/miscarriageIcon.png",
       "links": [
         {
@@ -19357,7 +19413,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "shared_stories",
-      "backTitle": "miscarriage",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/miscarriageIcon.png",
       "links": [
         {
@@ -19457,7 +19513,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "shared_stories",
-      "backTitle": "miscarriage",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/miscarriageIcon.png",
       "links": [
         {
@@ -19557,7 +19613,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "shared_stories",
-      "backTitle": "miscarriage",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/miscarriageIcon.png",
       "links": [
         {
@@ -19657,7 +19713,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "shared_stories",
-      "backTitle": "miscarriage",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/miscarriageIcon.png",
       "links": [
         {
@@ -19757,7 +19813,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "shared_stories",
-      "backTitle": "miscarriage",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/miscarriageIcon.png",
       "links": [
         {
@@ -19857,7 +19913,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "shared_stories",
-      "backTitle": "miscarriage",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/miscarriageIcon.png",
       "links": [
         {
@@ -19957,7 +20013,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "shared_stories",
-      "backTitle": "miscarriage",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/miscarriageIcon.png",
       "links": [
         {
@@ -20057,7 +20113,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "miscarriage_faqs",
-      "backTitle": "miscarriage",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/miscarriageIcon.png",
       "description": "miscarriage_faqs_content",
       "source": "Parents Magazine, the Miscarriage Association",
@@ -20112,7 +20168,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "miscarriage_faqs",
-      "backTitle": "miscarriage",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/miscarriageIcon.png",
       "description": "miscarriage_faqs_content",
       "source": "Parents Magazine, the Miscarriage Association",
@@ -20168,7 +20224,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "miscarriage_faqs",
-      "backTitle": "miscarriage",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/miscarriageIcon.png",
       "description": "miscarriage_faqs_content",
       "source": "Parents Magazine, the Miscarriage Association",
@@ -20224,7 +20280,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "miscarriage_faqs",
-      "backTitle": "miscarriage",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/miscarriageIcon.png",
       "description": "miscarriage_faqs_content",
       "source": "Parents Magazine, the Miscarriage Association",
@@ -20280,7 +20336,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "miscarriage_faqs",
-      "backTitle": "miscarriage",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/miscarriageIcon.png",
       "description": "miscarriage_faqs_content",
       "source": "Parents Magazine, the Miscarriage Association",
@@ -20336,7 +20392,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "miscarriage_faqs",
-      "backTitle": "miscarriage",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/miscarriageIcon.png",
       "description": "miscarriage_faqs_content",
       "source": "Parents Magazine, the Miscarriage Association",
@@ -20392,7 +20448,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "route": "ScreenInfo",
     "params": {
       "headerTitle": "resources",
-      "backTitle": "miscarriage",
+      "backTitle": "back_button",
       "mainImage": "@/assets/images/miscarriageIcon.png",
       "description": "miscarriage_resources_content",
       "links": [

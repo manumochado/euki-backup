@@ -71,8 +71,8 @@ const STIDetailPage: React.FC<STIDetailProps> = ({ route }) => {
   return (
     <View style={styles.container}>
       <StatusBar 
-        backgroundColor={BACKGROUND_COLOR}
-        barStyle="dark-content"
+        backgroundColor={Platform.OS === 'android' ? 'black' : 'white'}
+        barStyle={Platform.OS === 'android' ? 'light-content' : 'dark-content'}
       />
 
       <HeaderWithBookmark 
@@ -91,7 +91,14 @@ const STIDetailPage: React.FC<STIDetailProps> = ({ route }) => {
         }}
       />
 
-      <ScrollView ref={scrollViewRef}>
+      <ScrollView 
+        ref={scrollViewRef}
+        contentContainerStyle={styles.scrollContentContainer}
+        showsVerticalScrollIndicator={false}
+        bounces={true}
+        alwaysBounceVertical={false}
+        keyboardShouldPersistTaps="handled"
+      >
         <View style={styles.content}>
           <Text style={styles.title}>
             {getTranslation(translations, title)}
@@ -188,6 +195,9 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: 16
+  },
+  scrollContentContainer: {
+    paddingBottom: 120,
   },
   title: {
     fontSize: 20,

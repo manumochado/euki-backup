@@ -8,6 +8,7 @@ import {
   StatusBar,
   StyleProp,
   TextStyle,
+  Platform,
 } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
 import { Icon } from '@/components/icons/Icon';
@@ -52,8 +53,8 @@ const ContraceptionLayout = ({
   return (
     <View style={styles.container}>
       <StatusBar 
-        backgroundColor="#ffffff"
-        barStyle="dark-content"
+        backgroundColor={Platform.OS === 'android' ? 'black' : 'white'}
+        barStyle={Platform.OS === 'android' ? 'light-content' : 'dark-content'}
       />
       <HeaderWithBookmark
         title={title}
@@ -63,6 +64,10 @@ const ContraceptionLayout = ({
       <ScrollView 
         ref={scrollViewRef}
         style={styles.scrollContainer}
+        contentContainerStyle={styles.scrollContentContainer}
+        showsVerticalScrollIndicator={false}
+        bounces={true}
+        alwaysBounceVertical={false}
       >
         <View style={styles.contentContainer}>
           <Text style={styles.sectionTitle}>{sectionTitle}</Text>
@@ -119,6 +124,9 @@ const styles = StyleSheet.create({
   },
   scrollContainer: {
     flex: 1,
+  },
+  scrollContentContainer: {
+    paddingBottom: 120,
   },
   contentContainer: {
     paddingVertical: 16,

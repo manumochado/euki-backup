@@ -83,6 +83,15 @@ const InfoSectionSearchPage = () => {
 
     const handleItemPress = () => {
       if (item.route) {
+        console.log('🚀 Navegando a:', item.route);
+        console.log('🚀 Parámetros:', {
+          ...item.params,
+          headerTitle: item.params?.headerTitle || title,
+          backTitle: 'back_button',
+          mainImage: item.params?.mainImage,
+          expandedItemId: item.expandedItemId?.toString() || null,
+          fromBookmark: true
+        } );
         (navigation.navigate as any)(item.route, {
           ...item.params,
           headerTitle: item.params?.headerTitle || title,
@@ -104,10 +113,16 @@ const InfoSectionSearchPage = () => {
         onPress={handleItemPress}
         activeOpacity={0.7}
       >
-        <Text style={[
-          styles.resultTitle,
-          !hasDescription && { marginBottom: 0 }
-        ]}>{title}</Text>
+        <Text 
+          style={[
+            styles.resultTitle,
+            !hasDescription && { marginBottom: 0 }
+          ]}
+          numberOfLines={2}
+          ellipsizeMode="tail"
+        >
+          {title}
+        </Text>
         {hasDescription ? (
           <Text style={styles.resultDescription} numberOfLines={3} ellipsizeMode="clip">
             {cleanText(description)}
@@ -160,13 +175,18 @@ const InfoSectionSearchPage = () => {
           />
         </View>
       </View>
+      <View style={styles.resultsListContainer}>
       <FlatList
         data={results}
         keyExtractor={item => item.id}
         renderItem={({ item, index }) => renderItem({ item, index })}
         contentContainerStyle={styles.resultsList}
         keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+        bounces={true}
+        alwaysBounceVertical={false}
       />
+      </View>
     </SafeAreaView>
   );
 };
@@ -197,8 +217,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 16,
     paddingVertical: 16,
-    borderBottomWidth: 1,
+    borderBottomWidth: 0,
     borderBottomColor: '#eee',
+    backgroundColor: 'white',
   },
   searchInputContainer: {
     flexDirection: 'row',
@@ -209,6 +230,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#fafafa',
     paddingRight: 10,
     paddingTop: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: '#4A3880',
   },
   searchIcon: {
     marginRight: 8,
@@ -217,11 +240,13 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 16,
     color: '#6C5BA0',
-    borderBottomWidth: 2,
+    borderBottomWidth: 0,
     borderBottomColor: '#4A3880',
   },
   resultsList: {
+    paddingTop: 10,
     padding: 0,
+    paddingBottom: 120,
   },
   resultItem: {
     borderTopWidth: 0.5,
@@ -249,6 +274,10 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     paddingBottom: 2,
     paddingRight: 16,
+  },
+  resultsListContainer: {
+    flex: 1,
+    backgroundColor: 'white',
   },
 });
 

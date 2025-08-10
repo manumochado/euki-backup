@@ -39,6 +39,7 @@ interface ExpandableSectionProps {
   withoutChanges?: boolean;
   sectionTitle?: string;
   isFirst?: boolean;
+  isLast?: boolean;
 }
 
 const ExpandableSection = ({ 
@@ -52,7 +53,8 @@ const ExpandableSection = ({
   titleKey,
   contentKey,
   sectionTitle,
-  isFirst
+  isFirst,
+  isLast
 }: ExpandableSectionProps) => {
   const { translations } = useContext(LocalizationContext);
   const currentLanguage = translations.getLanguage();
@@ -129,9 +131,8 @@ const ExpandableSection = ({
 
   return (
     <View style={styles.container}>
-      {isFirst && <View style={styles.separator} />}
       <Pressable 
-        style={styles.header} 
+        style={[styles.header, isExpanded && styles.headerExpanded]} 
         onPress={() => onExpand(id)}
       >
         <Text style={styles.title}>{ titleKey ? getTranslation(translations, titleKey) : title}</Text>
@@ -146,7 +147,7 @@ const ExpandableSection = ({
               />
           </Pressable>
         ) : (
-          <Icon path={IconPaths.down} size={25} color="#4A3880" />
+          <Icon path={IconPaths.down} size={20} color="#614FC2" />
         )}
       </Pressable>
       {(isExpanded) && (
@@ -214,13 +215,10 @@ const styles = StyleSheet.create({
   container: {
     width: '100%',
     backgroundColor: '#ffffff',
-    borderBottomWidth: 0.5,
+    borderTopWidth: 0.25,
+    borderTopColor: '#000000',
+    borderBottomWidth: 0.25,
     borderBottomColor: '#000000',
-  },
-  separator: {
-    height: 0.5,
-    backgroundColor: '#000000',
-    width: '100%',
   },
   header: {
     flexDirection: 'row',
@@ -231,6 +229,10 @@ const styles = StyleSheet.create({
     width: '100%',
     minHeight: 80,
   },
+  headerExpanded: {
+    // Sin cambios cuando está expandido
+  },
+  
   title: {
     fontSize: 16,
     fontFamily: 'SFProText-Medium',
@@ -244,6 +246,8 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     paddingVertical: 16,
     paddingHorizontal: 16,
+    position: 'relative',
+    zIndex: 1,
   },
   carouselWrapper: {
     width: '100%',
@@ -332,6 +336,7 @@ const styles = StyleSheet.create({
   bookmarkButton: {
     padding: 4,
   },
+
 });
 
 export default ExpandableSection; 

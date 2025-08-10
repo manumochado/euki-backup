@@ -94,6 +94,8 @@ const ExpandableItemList = ({ sections, formatContent, onItemLayout, bookmarkDat
               }}
               bookmarkData={bookmarkData}
               id={index.toString()}
+              isFirst={index === 0}
+              isLast={index === sections.length - 1}
             />
           ))}
         </View>
@@ -112,7 +114,9 @@ const styles = StyleSheet.create({
   },
   container: {
     borderTopWidth: 0.4,
+    borderBottomWidth: 0.4,
     borderTopColor: '#000000',
+    borderBottomColor: '#000000',
     backgroundColor: '#fff',
   },
 });

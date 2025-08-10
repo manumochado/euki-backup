@@ -151,11 +151,13 @@ const MenstruationSectionPage = ({ type }: Props) => {
       contentKey: section.content,
       expandedItemId: section.id.toString() || routeParams?.expandedItemId
     })) || [];
-    
+    console.log('params', routeParams)
 
     return (
       <ExpandableSectionsLayout
-        title={getTranslation(translations, 'menstruation_period')}
+        title={getTranslation(translations, 
+          routeParams?.backTitle ? 'back_button' : 
+          'menstruation_period')}
         sectionTitle={getTranslation(translations, menstruationData.sections[0].title)}
         mainImage={cycleData.image}
         description={getTranslation(translations, cycleData.description || '')}
@@ -278,6 +280,7 @@ const MenstruationSectionPage = ({ type }: Props) => {
             titleKey={section.titleKey}
             contentKey={section.contentKey}
             isFirst={index === 0}
+            isLast={index === sections.length - 1}
           />
         </View>
       ))}

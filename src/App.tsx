@@ -16,6 +16,7 @@ import '../global.css';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import HomeScreen from '@/pages/WelcomePage';
 import WelcomeFormPage from '@/pages/WelcomeFormPage';
+import CustomTabBar from '@/components/ui/CustomTabBar';
 import ProvidersPage from '@/pages/ProvidersPage';
 import ProviderDetailPage from '@/pages/ProviderDetailPage';
 import InfoSectionPage from '@/pages/InfoSectionPage';
@@ -61,6 +62,13 @@ import MediClinicPageDetail from './pages/MediClinicPageDetatil';
 import MenstruationSurvey from './pages/menstruation_survey';
 import { BookmarksPage } from '@/pages/BookmarksPage';
 import InfoSectionSearchPage from '@/pages/InfoSectionSearchPage';
+import InitialFormQ0Ref from './components/complex/initialForm/InitialFormQ0Ref';
+import InitialFormQ1Ref from './components/complex/initialForm/InitialFormQ1Ref';
+import InitialFormQ2Ref from './components/complex/initialForm/InitialFormQ2Ref';
+import InitialFormQ3Ref from './components/complex/initialForm/InitialFormQ3Ref';
+import InitialFormQ4Ref from './components/complex/initialForm/InitialFormQ4Ref';
+import InitialFormQ5Ref from './components/complex/initialForm/InitialFormQ5Ref';
+import WelcomePage from '@/pages/WelcomePage';
 
 const Stack = createNativeStackNavigator<AppRootShema>();
 const queryClient = new QueryClient();
@@ -115,31 +123,49 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
 
   useEffect(() => {
     const loadInitialData = async () => {
-      if (
-        (await getByKey('waitingPeriods')) === undefined ||
-        (await getByKey('waitingPeriods')) === null
-      ) {
-        const waitingPeriods = await getWaitingPeriods();
-        await saveWithKey('waitingPeriods', waitingPeriods);
-      }
+      try {
+        // ✅ Realizar todas las consultas en paralelo para reducir tiempo de carga
+        const [waitingPeriods, policyMinors, gestationalLimits] = await Promise.all([
+          getByKey('waitingPeriods'),
+          getByKey('policyMinors'),
+          getByKey('gestationalLimits')
+        ]);
 
-      if (
-        (await getByKey('policyMinors')) === undefined ||
-        (await getByKey('policyMinors')) === null
-      ) {
-        const policyMinors = await getPolicyMinors();
-        await saveWithKey('policyMinors', policyMinors);
-      }
+        // ✅ Solo cargar datos que falten
+        const loadPromises: Promise<void>[] = [];
 
-      if (
-        (await getByKey('gestationalLimits')) === undefined ||
-        (await getByKey('gestationalLimits')) === null
-      ) {
-        const gestationalLimits = await getGestationalLimits();
-        await saveWithKey('gestationalLimits', gestationalLimits);
+        if (waitingPeriods === undefined || waitingPeriods === null) {
+          loadPromises.push(
+            getWaitingPeriods().then(data => saveWithKey('waitingPeriods', data))
+          );
+        }
+
+        if (policyMinors === undefined || policyMinors === null) {
+          loadPromises.push(
+            getPolicyMinors().then(data => saveWithKey('policyMinors', data))
+          );
+        }
+
+        if (gestationalLimits === undefined || gestationalLimits === null) {
+          loadPromises.push(
+            getGestationalLimits().then(data => saveWithKey('gestationalLimits', data))
+          );
+        }
+
+        // ✅ Ejecutar todas las cargas en paralelo
+        if (loadPromises.length > 0) {
+          console.log('📡 [App] Cargando datos iniciales faltantes...');
+          await Promise.all(loadPromises);
+          console.log('✅ [App] Datos iniciales cargados');
+        } else {
+          console.log('✅ [App] Todos los datos iniciales ya están disponibles');
+        }
+      } catch (error) {
+        console.error('❌ [App] Error loading initial data:', error);
       }
     };
-    loadInitialData();
+    
+    // loadInitialData();
   }, [getByKey, saveWithKey]);
 
   const getStatusBarStyle = useCallback(() => {
@@ -415,7 +441,43 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                     component={InfoSectionSearchPage}
                     options={{ headerShown: false, title: 'Buscar' }}
                   />
+                  <Stack.Screen
+                    name="InitialFormQ0Ref"
+                    component={InitialFormQ0Ref}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="InitialFormQ1Ref"
+                    component={InitialFormQ1Ref}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="InitialFormQ2Ref"
+                    component={InitialFormQ2Ref}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="InitialFormQ3Ref"
+                    component={InitialFormQ3Ref}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="InitialFormQ4Ref"
+                    component={InitialFormQ4Ref}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="InitialFormQ5Ref"
+                    component={InitialFormQ5Ref}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="welcomePage"
+                    component={WelcomePage}
+                    options={{ headerShown: false }}
+                  />
                 </Stack.Navigator>
+                <CustomTabBar activeTab="info" />
               </NavigationContainer>
             </SafeAreaView>
           </LocalizationProvider>

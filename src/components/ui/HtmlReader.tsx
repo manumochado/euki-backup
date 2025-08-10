@@ -1,27 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import HTMLView from 'react-native-htmlview';
 import { useNavigation } from '@react-navigation/native';
+import { INTERNAL_LINKS } from '@/constants/internalLinks';
+import { findInfoTextForContext } from '@/constants/infoSymbols';
+import { InfoPopup } from '@/components/ui/InfoPopup';
 
 interface HtmlRenderProps {
   htmlText: string;
   style?: any;
-}
-
-function splitContentAndSource(text: string) {
-  if (!text) return { content: '', source: null };
-  const lines = text.split('\n');
-  const fuenteIndex = lines.findIndex(line =>
-    line.trim().toLowerCase().startsWith('fuente:') ||
-    line.trim().toLowerCase().startsWith('source:')
-  );
-  if (fuenteIndex !== -1) {
-    return {
-      content: lines.slice(0, fuenteIndex).join('\n').trim(),
-      source: lines.slice(fuenteIndex).join('\n').trim()
-    };
-  }
-  return { content: text, source: null };
 }
 
 export const HtmlRender: React.FC<HtmlRenderProps> = ({ 
@@ -29,63 +16,132 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({
   style,
 }) => {
   const navigation = useNavigation();
+  const [popupVisible, setPopupVisible] = useState(false);
+  const [popupText, setPopupText] = useState('');
 
-  const handleInternalLinkPress = (route: string) => {
-    console.log('🔗 Enlace interno detectado:', route);
+  // Función para normalizar texto (remover tildes y símbolos)
+  const normalizeText = (text: string): string => {
+    return text
+      .toLowerCase()
+      .trim()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '') // Remover tildes
+      .replace(/[^\w\s-]/g, '') // Remover símbolos excepto guiones y espacios
+      .replace(/\s+/g, ' '); // Normalizar espacios
+  };
+
+  // Función para encontrar la ruta basada en el texto y contexto
+  const findLinkForText = (text: string, context?: string): { path: string; params?: any } | null => {
+    if (!text || typeof text !== 'string') {
+      return null;
+    }
     
-    // Mapear enlaces internos a rutas de la app
-    switch (route.toLowerCase()) {
-      case 'recursos':
-      case 'resources':
-        console.log('📍 Navegando a Resources');
-        (navigation as any).navigate('Resources');
-        break;
-      case 'infosection':
-      case 'info_section':
-        console.log('📍 Navegando a InfoSection');
-        (navigation as any).navigate('InfoSection');
-        break;
-      case 'abortionsection':
-      case 'abortion_section':
-        console.log('📍 Navegando a AbortionSection');
-        (navigation as any).navigate('AbortionSection');
-        break;
-      case 'menstruation':
-        console.log('📍 Navegando a Menstruation');
-        (navigation as any).navigate('Menstruation');
-        break;
-      case 'contraception':
-        console.log('📍 Navegando a Contraception');
-        (navigation as any).navigate('Contraception');
-        break;
-      case 'support':
-        console.log('📍 Navegando a support');
-        (navigation as any).navigate('support');
-        break;
-      default:
-        console.log('❌ Ruta no encontrada, abriendo WebView:', route);
-        // Si no es una ruta conocida, tratar como enlace externo
-        (navigation as any).navigate('WebViewPage', { url: route });
-        break;
+    const normalizedText = normalizeText(text);
+    const normalizedContext = context ? normalizeText(context) : '';
+    
+    
+    
+    // Primero buscar frases específicas (isPhrase: true)
+    const phraseLink = INTERNAL_LINKS.find((link: any) => {
+      if (!link || !link.text || typeof link.text !== 'string') return false;
+      
+      if (link.isPhrase) {
+        const linkNormalized = normalizeText(link.text);
+        
+        // Si tenemos contexto, simplemente verificar si la frase está contenida
+        if (normalizedContext) {
+          const isContained = normalizedContext.includes(linkNormalized);
+          return isContained;
+        }
+        
+        // Fallback: verificar si el texto está contenido en la frase
+        return linkNormalized.includes(normalizedText);
+      }
+      return false;
+    });
+    
+    if (phraseLink) {
+      return { path: phraseLink.path, params: phraseLink.params };
+    }
+    
+    // Luego buscar palabras únicas (coincidencia exacta)
+    const wordLink = INTERNAL_LINKS.find((link: any) => {
+      if (!link || !link.text || typeof link.text !== 'string') return false;
+      return !link.isPhrase && normalizeText(link.text) === normalizedText;
+    });
+    
+    if (wordLink) {
+      return { path: wordLink.path, params: wordLink.params };
+    }
+    
+    return null;
+  };
+
+  // ✅ Función para manejar símbolos de información
+  const handleInfoSymbol = (context: string) => {
+    console.log('🔍 [HtmlReader] Buscando info para contexto:', context);
+    
+    const infoText = findInfoTextForContext(context);
+    
+    if (infoText) {
+      console.log('✅ [HtmlReader] Texto de info encontrado');
+      setPopupText(infoText);
+      setPopupVisible(true);
+    } else {
+      console.log('❌ [HtmlReader] No se encontró texto de info para el contexto');
+      // Fallback: mostrar mensaje genérico
+      setPopupText('Información adicional no disponible en este momento.');
+      setPopupVisible(true);
     }
   };
 
   const processHtmlWithBullets = (htmlText: string) => {
     if (!htmlText) return '';
     
-    let processedText = htmlText
+    // ARREGLAR NÚMERO DIVIDIDO ANTES QUE NADA
+    let processedText = htmlText;
+    
+    
+    // Múltiples patrones para capturar números de teléfono divididos
+    const beforeReplace = processedText;
+    
+    // Patrones para (510) 674-1414
+    processedText = processedText.replace(/<u>\(510\)\s*674<\/u>\s*1414/g, '<u>(510) 674-1414</u>');
+    processedText = processedText.replace(/<u>\(510\)\s*674<\/u>1414/g, '<u>(510) 674-1414</u>');
+    processedText = processedText.replace(/\(510\)\s*674\s*1414/g, '<u>(510) 674-1414</u>');
+    processedText = processedText.replace(/\(510\)\s*674.*?1414/g, '<u>(510) 674-1414</u>');
+    
+    // Patrones para 1-800-772-9100 (formato largo)
+    processedText = processedText.replace(/1[\s\-]?800[\s\-]?772[\s\-]?9100/g, '<u>1-800-772-9100</u>');
+    processedText = processedText.replace(/<u>1[\s\-]?800[\s\-]?772<\/u>[\s\-]?9100/g, '<u>1-800-772-9100</u>');
+    
+    // Patrón general para números 1-XXX-XXX-XXXX
+    processedText = processedText.replace(/1[\s\-](\d{3})[\s\-](\d{3})[\s\-](\d{4})/g, '<u>1-$1-$2-$3</u>');
+    
+    // ✅ PROCESAR SÍMBOLOS ⓘ - Convertir a elementos clickeables
+    processedText = processedText.replace(/ⓘ/g, '<span class="info-symbol">ⓘ</span>');
+
+    
+    processedText = processedText
       .replace(/\\n-/g, '\n<li>')
       .replace(/\\n/g, '\n');
+    
+    // Convertir marcadores -palabra- en etiquetas <u> (SOLO marcadores aislados, no palabras como day-to-day)
+    const beforeMarkersReplace = processedText;
+    processedText = processedText.replace(/\s-([^-\n\s]{1,30})-\s/g, (match, content) => {
+      
+      return ` <u>${content}</u> `;
+    });
+    
+    if (beforeMarkersReplace !== processedText) {
+      
+    }
     
     const lines = processedText.split('\n');
     const processedLines = lines
       .map((line, index) => {
         const trimmedLine = line.trim();
-        
-        // Preservar líneas vacías para mantener espacios entre párrafos
-        if (!trimmedLine) {
-          return '<br/>';
-        }
+        if (!trimmedLine) return null;
         
         if (trimmedLine.startsWith('-')) {
           const content = trimmedLine.substring(1).trim();
@@ -94,7 +150,8 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({
           return `<p>${trimmedLine}</p>`;
         }
         return trimmedLine;
-      });
+      })
+      .filter(line => line !== null);
     
     return processedLines.join('');
   };
@@ -107,20 +164,9 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({
     defaultRenderer: any,
   ) => {
     if (node.name === 'p') {
-      // Divide el texto por saltos de línea y renderiza cada línea como un <Text> hijo
-      const lines = node.children
-        .map((child: any) => (typeof child === 'string' ? child : child.data || ''))
-        .join('')
-        .split('\n');
-
       return (
         <Text style={styles.paragraphText} key={index}>
-          {lines.map((line: string, i: number) => (
-            <Text key={i} style={styles.paragraphText}>
-              {line}
-              {i < lines.length - 1 ? '\n' : ''}
-            </Text>
-          ))}
+          {defaultRenderer(node.children, parent)}
         </Text>
       );
     }
@@ -143,14 +189,123 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({
           .join('');
       }
       
-      console.log('🔍 Etiqueta <u> encontrada, texto:', textContent);
+      
+      
+      // 🚨 DETECTAR NÚMEROS PRIMERO
+      if (/\d/.test(textContent)) {
+        
+        
+        // Si parece incompleto, buscar el resto en el contexto
+        let fullNumber = textContent;
+        if (textContent.length < 12) { // Número muy corto, buscar más
+          
+          
+          // Obtener todo el texto del párrafo
+          const extractAllText = (node: any): string => {
+            if (!node) return '';
+            if (typeof node === 'string') return node;
+            if (node.data) return node.data;
+            if (node.children && Array.isArray(node.children)) {
+              return node.children.map(extractAllText).join('');
+            }
+            return '';
+          };
+          
+          let contextText = '';
+          if (parent) {
+            contextText = extractAllText(parent);
+          } else if (siblings) {
+            contextText = siblings.map(extractAllText).join(' ');
+          }
+          
+          
+          
+                      // Buscar números completos en contexto
+            if (contextText.includes('510') && contextText.includes('674') && contextText.includes('1414')) {
+              fullNumber = '(510) 674-1414';
+            } else if (contextText.includes('1-800') || contextText.includes('1 800')) {
+              // Buscar patrón 1-800-XXX-XXXX
+              const match = contextText.match(/1[\s\-]?800[\s\-]?\d{3}[\s\-]?\d{4}/);
+              if (match) {
+                fullNumber = match[0].replace(/[\s]/g, '-').replace(/--+/g, '-');
+              }
+            }
+        }
+        
+        return (
+          <Text
+            key={index}
+            style={[styles.paragraphText, styles.link]}
+            onPress={() => {
+              
+              const cleanPhone = fullNumber.replace(/[^\d]/g, '');
+              const Linking = require('react-native').Linking;
+              Linking.openURL(`tel:${cleanPhone}`);
+            }}
+          >
+            {fullNumber}
+          </Text>
+        );
+      }
+      
+      
+      
+      // Obtener el contexto del párrafo padre para hacer matching con frases
+      let contextText = '';
+      
+      // Función recursiva para extraer todo el texto de un nodo
+      const extractAllText = (node: any): string => {
+        if (!node) return '';
+        
+        if (typeof node === 'string') return node;
+        if (node.data) return node.data;
+        
+        if (node.children && Array.isArray(node.children)) {
+          return node.children.map(extractAllText).join('');
+        }
+        
+        return '';
+      };
+      
+      // Buscar el contexto en el parent o sus hermanos
+      if (parent) {
+        contextText = extractAllText(parent);
+        
+      }
+      
+      // Si no hay contexto del parent, buscar en los hermanos (siblings)
+      if (!contextText && siblings && Array.isArray(siblings)) {
+        contextText = siblings.map(extractAllText).join(' ');
+        
+      }
+      
+      
+      
+      // Buscar la ruta correspondiente al texto con contexto
+      const foundLink = findLinkForText(textContent, contextText);
+      
+
       
       return (
         <Text
           onPress={() => {
-            console.log('👆 Click en etiqueta <u>, texto:', textContent);
-            console.log('👆 Llamando handleInternalLinkPress con:', textContent);
-            handleInternalLinkPress(textContent);
+            
+            
+            if (foundLink) {
+              try {
+                
+                if (foundLink.params) {
+                  (navigation as any).navigate(foundLink.path, foundLink.params);
+                } else {
+                  (navigation as any).navigate(foundLink.path);
+                }
+                
+              } catch (error) {
+                console.error('❌ Error en navegación:', error);
+              }
+            } else {
+              
+            }
           }}
           style={[styles.paragraphText, styles.link]}
           key={index}>
@@ -160,21 +315,15 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({
     }
     if (node.name === 'a') {
       const href = node.attribs.href;
-      const isInternalLink = href && (href.startsWith('app://') || href.startsWith('internal://'));
       
       return (
         <Text
           onPress={() => {
-            if (isInternalLink && handleInternalLinkPress) {
-              const route = href.replace(/^(app:\/\/|internal:\/\/)/, '');
-              handleInternalLinkPress(route);
-            } else if (handleInternalLinkPress) {
-              handleInternalLinkPress(href);
-            } else {
-              (navigation as any).navigate('WebViewPage', {
-                url: href,
-              });
-            }
+            
+            // Para enlaces <a> seguimos usando WebView (enlaces externos)
+            (navigation as any).navigate('WebViewPage', {
+              url: href,
+            });
           }}
           style={[styles.paragraphText, styles.link]}
           key={index}>
@@ -199,23 +348,87 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({
         </View>
       );
     }
-    if (node.name === 'br') {
-      return <View key={index} style={{ height: 25 }} />;
+    // ✅ Manejar símbolos de información
+    if (node.name === 'span' && node.attribs && node.attribs.class === 'info-symbol') {
+      // Obtener el contexto del párrafo padre
+      let contextText = '';
+      
+      // Función recursiva mejorada para extraer todo el texto de un nodo
+      const extractAllText = (node: any): string => {
+        if (!node) return '';
+        
+        // Si es un string directo
+        if (typeof node === 'string') return node;
+        
+        // Si tiene propiedad data (nodos de texto)
+        if (node.data && typeof node.data === 'string') return node.data;
+        
+        // Si tiene children, procesarlos recursivamente
+        if (node.children && Array.isArray(node.children)) {
+          return node.children.map(extractAllText).join('');
+        }
+        
+        // Si es un nodo con type='text'
+        if (node.type === 'text' && node.data) return node.data;
+        
+        return '';
+      };
+      
+      // 🔍 Buscar contexto en múltiples niveles
+      console.log('🧪 [HtmlReader] Analizando nodo:', { 
+        parentName: parent?.name, 
+        siblingsLength: siblings?.length,
+        nodeInfo: node 
+      });
+      
+      // Intentar extraer contexto del parent
+      if (parent) {
+        contextText = extractAllText(parent);
+        console.log('👨‍👩‍👧‍👦 [HtmlReader] Contexto desde parent:', contextText);
+      }
+      
+      // Si no hay contexto, intentar con siblings
+      if (!contextText && siblings && Array.isArray(siblings)) {
+        contextText = siblings.map(extractAllText).join(' ');
+        console.log('👫 [HtmlReader] Contexto desde siblings:', contextText);
+      }
+      
+      // Si aún no hay contexto, usar un contexto más amplio
+      if (!contextText) {
+        // Intentar buscar en el nodo raíz de toda la estructura
+        console.log('🌐 [HtmlReader] No se encontró contexto, buscando más amplio...');
+        contextText = 'telesalud'; // Fallback temporal para debugging
+      }
+      
+      console.log('✅ [HtmlReader] Contexto final para ⓘ:', `"${contextText}"`);
+      
+      return (
+        <Text
+          key={index}
+          style={[styles.paragraphText, styles.infoSymbol]}
+          onPress={() => {
+            console.log('👆 [HtmlReader] Símbolo ⓘ presionado, contexto:', `"${contextText}"`);
+            handleInfoSymbol(contextText);
+          }}
+        >
+          ⓘ
+        </Text>
+      );
     }
   };
-
-  const { content: mainContent, source } = splitContentAndSource(htmlText);
 
   return (
     <>
       <HTMLView
         style={[styles.container, style]}
-        value={processHtmlWithBullets(mainContent)}
+        value={processHtmlWithBullets(htmlText)}
         renderNode={renderHtmlAsText}
       />
-      {source && (
-        <Text style={styles.sourceText}>{source}</Text>
-      )}
+      <InfoPopup
+        visible={popupVisible}
+        infoText={popupText}
+        onClose={() => setPopupVisible(false)}
+      />
     </>
   );
 };
@@ -223,8 +436,6 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({
 const styles = StyleSheet.create({
   container: {
     marginHorizontal: 0,
-    backgroundColor: '',
-    marginBottom: 24,
   },
   bulletItem: {
     flexDirection: 'row',
@@ -255,7 +466,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 24,
     letterSpacing: 0,
-    color: '#000',
+    color: '#000000',
   },
   link: {
     fontFamily: 'SFProText-Regular',
@@ -263,10 +474,12 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 24,
   },
-  sourceText: {
+  infoSymbol: {
     fontFamily: 'SFProText-Regular',
-    lineHeight: 24,
+    fontWeight: 'bold',
     fontSize: 16,
-    color: '#000',
+    lineHeight: 24,
+    letterSpacing: 0,
+    color: '#f18285',
   },
 }); 

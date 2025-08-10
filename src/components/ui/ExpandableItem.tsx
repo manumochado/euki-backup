@@ -19,6 +19,8 @@ interface ExpandableItemProps {
   formatContent: (text: string | string[]) => React.ReactNode;
   onLayout?: (event: any) => void;
   id?: string;
+  isFirst?: boolean;
+  isLast?: boolean;
   bookmarkData?: {
     title: string;
     description: string;
@@ -37,6 +39,8 @@ const ExpandableItem = ({
   formatContent,
   onLayout,
   id,
+  isFirst,
+  isLast,
   bookmarkData,
 }: ExpandableItemProps) => {
   const { translations } = useContext(LocalizationContext);
@@ -118,7 +122,12 @@ const ExpandableItem = ({
   return (
     <View ref={viewRef} style={styles.fullWidth}>
       <Pressable
-        style={[styles.item, isExpanded && styles.itemExpanded]}
+        style={[
+          styles.item, 
+          isExpanded && styles.itemExpanded,
+          isFirst && styles.firstItem,
+          isLast && styles.lastItem
+        ]}
         onPress={onPress}
       >
         <View style={styles.itemContent}>
@@ -175,12 +184,21 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     padding: 16,
     minHeight: 72,
+    borderTopWidth: 0.4,
+    borderTopColor: '#000000',
     borderBottomWidth: 0.4,
     borderBottomColor: '#000000',
     backgroundColor: '#fff',
     width: '100%',
   },
   itemExpanded: {
+    borderBottomWidth: 0,
+  },
+  firstItem: {
+    borderTopWidth: 0.4,
+    borderTopColor: '#000000',
+  },
+  lastItem: {
     borderBottomWidth: 0,
   },
   itemContent: {

@@ -9,7 +9,7 @@ import { AppRootShema } from '@/schemas/appRouterShemas';
 const MenstrualProductDetailPage = () => {
   const route = useRoute();
   const routeParams = route.params as any;
-  const { productId, fromSurvey } = route.params as { productId: number, fromSurvey: boolean };
+  const { productId, fromSurvey, fromSearch } = route.params as { productId: number, fromSurvey: boolean, fromSearch?: boolean };
   const { translations } = useContext(LocalizationContext);
   
   const sectionData = menstruationData.sections[3].details;
@@ -44,6 +44,7 @@ const MenstrualProductDetailPage = () => {
       }))}
       bookmarkData={bookmarkData}
       fromSurvey={fromSurvey}
+      fromSearch={fromSearch}
     />
   );
 };

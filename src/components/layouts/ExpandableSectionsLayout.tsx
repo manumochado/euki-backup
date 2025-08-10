@@ -42,6 +42,7 @@ interface ExpandableSectionsLayoutProps {
   withoutChanges?: boolean;
   fromBookmark?: boolean;
   fromSurvey?: boolean;
+  fromSearch?: boolean;
 }
 
 
@@ -57,7 +58,8 @@ const ExpandableSectionsLayout = ({
   expandedItemId,
   withoutChanges,
   fromBookmark,
-  fromSurvey
+  fromSurvey,
+  fromSearch
 }: ExpandableSectionsLayoutProps) => {
   const [expandedIndex, setExpandedIndex] = useState<{isExpanded: boolean, id: string}>({isExpanded: false, id: ''});
   const scrollViewRef = useRef<ScrollView>(null);
@@ -106,14 +108,15 @@ const ExpandableSectionsLayout = ({
       source={source}
       bookmarkData={bookmarkData}
       fromSurvey={fromSurvey}
+      fromSearch={fromSearch}
     >
-      <View>
-        {sections.map((section, index) => (
-          <View
-            key={section.id}
-            ref={ref => (sectionRefs.current[index] = ref as View)}
-          >
-            <ExpandableSection
+            {sections.map((section, index) => (
+        <View
+          key={section.id}
+          ref={ref => (sectionRefs.current[index] = ref as View)}
+          style={{ margin: 0, padding: 0 }}
+        >
+          <ExpandableSection
               title={section.title}
               content={section.content}
               image={section.image}
@@ -127,10 +130,10 @@ const ExpandableSectionsLayout = ({
               withoutChanges={withoutChanges}
               sectionTitle={sectionTitle}
               isFirst={index === 0}
+              isLast={index === sections.length - 1}
             />
           </View>
         ))}
-      </View>
     </MenstruationLayout>
   );
 };

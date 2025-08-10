@@ -34,7 +34,8 @@ const MedinfoDetail: FC = () => {
         image3,
         image4,
         image5,
-        buttonText
+        buttonText,
+        backTitle: 'back_button'
       }
     };
     // Aquí deberías guardar el bookmarkData
@@ -45,7 +46,7 @@ const MedinfoDetail: FC = () => {
   return (
     <View style={styles.container}>
       <HeaderWithBookmark
-        title={getTranslation(translations, 'medication_abortion_101_title')}
+        title={route.params.backTitle ? getTranslation(translations,route.params.backTitle) : getTranslation(translations, 'medication_abortion_101_title')}
         onBookmarkPress={handleBookmark}
         bookmarkData={{
           title,
@@ -69,7 +70,14 @@ const MedinfoDetail: FC = () => {
           }
         }}
       />
-      <ScrollView style={styles.scrollView}>
+      <ScrollView 
+        style={styles.scrollView}
+        contentContainerStyle={styles.scrollContentContainer}
+        showsVerticalScrollIndicator={false}
+        bounces={true}
+        alwaysBounceVertical={false}
+        keyboardShouldPersistTaps="handled"
+      >
         <View style={styles.content}>
           
           <Text style={styles.title}>
@@ -157,6 +165,9 @@ const styles = StyleSheet.create({
   },
   scrollView: {
     flex: 1,
+  },
+  scrollContentContainer: {
+    paddingBottom: 120,
   },
   content: {
     padding: 16,

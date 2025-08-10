@@ -411,8 +411,8 @@ const ContraceptionSectionPage: React.FC<Props> = ({ route, navigation }) => {
   return (
     <View style={styles.container}>
       <StatusBar 
-        backgroundColor={BACKGROUND_COLOR}
-        barStyle="dark-content"
+        backgroundColor={Platform.OS === 'android' ? 'black' : 'white'}
+        barStyle={Platform.OS === 'android' ? 'light-content' : 'dark-content'}
       />
       <HeaderWithBookmark 
         title={getTranslation(translations, 'back_button')}

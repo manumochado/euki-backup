@@ -1,16 +1,17 @@
-import { FC, useContext, useState, useEffect, useCallback, useRef } from 'react';
-import { StyleSheet, View, Platform, ScrollView } from 'react-native';
+import { FC, useContext, useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import { StyleSheet, View, Platform, ScrollView, Text, Animated } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React from 'react';
 
 import Colors from '@/lib/constants/Colors';
-import { Text } from '@/components/ui/CustomText';
+import { Text as CustomText } from '@/components/ui/CustomText';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import Icon from '@/components/ui/Icon';
 import { KeyValueType } from '@/schemas/commonShemas';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { getZipCodeByZip } from '../../../lib/data/dbQueries';
+import FormContainer from '@/components/ui/FormContainer';
 import type { UserLocation } from '../../../lib/utils/types';
 import LawsBox from '../LawsBox';
 import useLocalStorage, { StorageSchema } from '@/lib/hooks/useLocalStorage';
@@ -28,8 +29,13 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
   const [zipCode, setZipCode] = useState('');
   const [userLocation, setUserLocation] = useState<UserLocation | null>(null);
   const [zipError, setZipError] = useState<string>('');
+  const [isLoading, setIsLoading] = useState(false);
   const { saveWithKey } = useLocalStorage();
   const mountedRef = useRef(true);
+  
+  // Animaciones para reducir parpadeo
+  const fadeAnim = useRef(new Animated.Value(1)).current;
+  const errorAnim = useRef(new Animated.Value(0)).current;
 
   // Cleanup al desmontar
   useEffect(() => {
@@ -38,9 +44,18 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
     };
   }, []);
 
-  // Validación de código postal
+  // Validación de código postal con debounce
   const validateZipCode = useCallback(async (zip: string) => {
     if (!mountedRef.current) return;
+    
+    // Animar fade out
+    Animated.timing(fadeAnim, {
+      toValue: 0.7,
+      duration: 150,
+      useNativeDriver: true,
+    }).start();
+    
+    setIsLoading(true);
     
     if (zip.length !== 5) {
       setUserLocation(null);
@@ -49,13 +64,24 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
           ? translations['enter_a_valid_us_zip_code_(5_digits)']
           : '',
       );
+      setIsLoading(false);
+      
+      // Animar fade in
+      Animated.timing(fadeAnim, {
+        toValue: 1,
+        duration: 150,
+        useNativeDriver: true,
+      }).start();
       return;
     }
 
     try {
       const location = await getZipCodeByZip(zip);
 
-      if (!mountedRef.current) return;
+      if (!mountedRef.current) {
+        setIsLoading(false);
+        return;
+      }
 
       if (!location) {
         setZipError(translations['enter_a_valid_us_zip_code_(5_digits)']);
@@ -66,21 +92,48 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
         setZipError('');
       }
     } catch (error) {
-      if (!mountedRef.current) return;
+      if (!mountedRef.current) {
+        setIsLoading(false);
+        return;
+      }
       setZipError(translations['enter_a_valid_us_zip_code_(5_digits)']);
       setUserLocation(null);
     }
-  }, [translations, saveWithKey, mountedRef]);
+    
+    setIsLoading(false);
+    
+    // Animar fade in
+    Animated.timing(fadeAnim, {
+      toValue: 1,
+      duration: 150,
+      useNativeDriver: true,
+    }).start();
+  }, [translations, saveWithKey, mountedRef, fadeAnim]);
 
-  // Efecto para validar código postal
+  // Debounce para validación
+  const debounceTimeout = useRef<NodeJS.Timeout>();
+  
+  // Efecto para validar código postal con debounce
   useEffect(() => {
-    const shouldValidate = zipCode.length === 5 && !userLocation;
+    if (debounceTimeout.current) {
+      clearTimeout(debounceTimeout.current);
+    }
+    
+    const shouldValidate = zipCode.length === 5 && !userLocation && !isLoading;
     if (shouldValidate) {
-      validateZipCode(zipCode);
+      debounceTimeout.current = setTimeout(() => {
+        validateZipCode(zipCode);
+      }, 300); // Debounce de 300ms
     } else if (zipCode.length < 5) {
       setUserLocation(null);
     }
-  }, [zipCode, validateZipCode, userLocation]);
+    
+    return () => {
+      if (debounceTimeout.current) {
+        clearTimeout(debounceTimeout.current);
+      }
+    };
+  }, [zipCode, validateZipCode, userLocation, isLoading]);
 
   // Limpiar estado si no hay datos en storage
   useEffect(() => {
@@ -109,16 +162,72 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
     onNextPage && onNextPage({ zipCode });
   }, [onNextPage, zipCode]);
 
-  const isValidZipCode = zipCode.length === 5 && userLocation;
+  // Memoizar valores computados para evitar re-cálculos
+  const isValidZipCode = useMemo(() => zipCode.length === 5 && userLocation, [zipCode.length, userLocation]);
+  
+  const showIcon = useMemo(() => zipCode.length > 0, [zipCode.length]);
+  
+  const iconName = useMemo(() => {
+    if (isLoading) return 'loading';
+    return isValidZipCode ? 'checkmark' : 'info';
+  }, [isValidZipCode, isLoading]);
+  
+  const iconColor = useMemo(() => {
+    if (isLoading) return 'gray';
+    return isValidZipCode ? 'green' : 'red';
+  }, [isValidZipCode, isLoading]);
+
+  // Memoizar el componente LawsBox para evitar re-renderizados
+  const lawsBoxComponent = useMemo(() => {
+    if (!isValidZipCode || !userLocation) return null;
+    return (
+      <Animated.View style={{ opacity: fadeAnim }}>
+        <LawsBox state={userLocation.state_name} fromZipCode={true} />
+        <View style={styles.separator} />
+      </Animated.View>
+    );
+  }, [isValidZipCode, userLocation, fadeAnim]);
+
+  // Optimizaciones específicas para Android
+  const isAndroid = Platform.OS === 'android';
+  const inputStyle = useMemo(() => [
+    styles.input,
+    isAndroid && styles.inputAndroid
+  ], [isAndroid]);
+
+  // Animar error cuando aparece
+  useEffect(() => {
+    if (zipError) {
+      Animated.timing(errorAnim, {
+        toValue: 1,
+        duration: 200,
+        useNativeDriver: true,
+      }).start();
+    } else {
+      Animated.timing(errorAnim, {
+        toValue: 0,
+        duration: 200,
+        useNativeDriver: true,
+      }).start();
+    }
+  }, [zipError, errorAnim]);
 
   return (
-    <View style={styles.sliderItem}>
+    <FormContainer style={styles.sliderItem}>
       <View style={styles.sliderItemHeader}>
-        <Text size={20}>{translations.carenav_question_3}</Text>
+        <CustomText size={20}>{translations.carenav_question_3}</CustomText>
       </View>
-      <ScrollView>
+      <ScrollView 
+        style={styles.scrollView}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+        removeClippedSubviews={isAndroid}
+        contentContainerStyle={styles.scrollContent}
+        bounces={false}
+        overScrollMode="never"
+      >
         <View style={styles.sliderItemBody}>
-          <View style={styles.inputContainer}>
+          <Animated.View style={[styles.inputContainer, { opacity: fadeAnim }]}>
             <Input
               value={zipCode}
               onChangeText={handleOnChange}
@@ -126,40 +235,44 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
               keyboardType={
                 Platform.OS === 'android' ? 'numeric' : 'number-pad'
               }
-              style={styles.input}
+              style={inputStyle}
               maxLength={5}
+              editable={!isLoading}
+              // Optimizaciones específicas para Android
+              {...(isAndroid && {
+                textAlignVertical: 'center',
+                includeFontPadding: false,
+                selectTextOnFocus: true,
+              })}
             />
-            {zipCode.length > 0 && (
+            {showIcon && (
               <Icon
-                name={isValidZipCode ? 'checkmark' : 'info'}
+                name={iconName}
                 size={24}
-                color={isValidZipCode ? 'green' : 'red'}
+                color={iconColor}
                 style={styles.icon}
               />
             )}
-          </View>
+          </Animated.View>
 
-          {zipError && (
-            <Text color={Colors.light.errorText} size={12}>
-              {zipError}
-            </Text>
-          )}
+          <Animated.View style={{ opacity: errorAnim }}>
+            {zipError && (
+              <CustomText color={Colors.light.errorText} size={12}>
+                {zipError}
+              </CustomText>
+            )}
+          </Animated.View>
 
-          {isValidZipCode && userLocation && (
-            <>
-              <LawsBox state={userLocation.state_name} fromZipCode={true} />
-              <View style={styles.separator} />
-            </>
-          )}
+          {lawsBoxComponent}
         </View>
       </ScrollView>
 
       <View style={styles.sliderItemFooter}>
-        <Button disabled={!isValidZipCode} onPress={handleNextClick}>
-          <Text color={'white'}>{translations.next.toLocaleUpperCase()}</Text>
+        <Button disabled={!isValidZipCode || isLoading} onPress={handleNextClick}>
+          <CustomText color={'white'}>{translations.next.toLocaleUpperCase()}</CustomText>
         </Button>
       </View>
-    </View>
+    </FormContainer>
   );
 }, (prevProps, nextProps) => {
   // Solo re-renderizar si las props realmente cambiaron
@@ -170,6 +283,12 @@ const styles = StyleSheet.create({
   sliderItem: {
     flex: 1,
     justifyContent: 'space-between',
+  },
+  scrollView: {
+    flex: 1,
+  },
+  scrollContent: {
+    flexGrow: 1,
   },
   sliderItemHeader: {},
   sliderItemBody: {
@@ -186,6 +305,16 @@ const styles = StyleSheet.create({
   input: {
     color: 'black',
     paddingRight: 40,
+  },
+  inputAndroid: {
+    // Optimizaciones específicas para Android
+    elevation: 0,
+    backgroundColor: 'transparent',
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#E0E0E0',
   },
   icon: {
     position: 'absolute',

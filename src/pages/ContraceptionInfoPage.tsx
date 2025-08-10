@@ -4,7 +4,7 @@ import { LocalizationContext } from '@/components/ui/Translations';
 import ContraceptionLayout from '@/layouts/ContraceptionLayout';
 import { contraceptionData } from '@/data/contraception/contraceptionData';
 import { Text } from '@/components/ui/CustomText';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AppRootShema } from '@/schemas/appRouterShemas';
 import { getTranslation } from '@/utils/translations';
@@ -18,7 +18,10 @@ const cardWidth = (screenWidth - MARGIN * (CARDS_PER_ROW + 1)) / CARDS_PER_ROW;
 const ContraceptionInfoPage = () => {
   const { translations } = useContext(LocalizationContext);
   const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
-  const methodsData = contraceptionData.sections[1]; // Sección de información de métodos
+  const methodsData = contraceptionData.sections[1]; 
+  const route = useRoute();
+  const params = route.params || {};
+  const backTitle = (params as {backTitle?: string}).backTitle;
 
   const handleMethodPress = (methodId: number) => {
     const method = methodsData.details?.products?.find(p => p.id === methodId);
@@ -42,7 +45,7 @@ const ContraceptionInfoPage = () => {
 
   return (
     <ContraceptionLayout
-      title={getTranslation(translations, contraceptionData.headerTitle)}
+      title={backTitle !== undefined ? getTranslation(translations, backTitle) : getTranslation(translations, contraceptionData.headerTitle)}
       sectionTitle={getTranslation(translations, 'method_information')}
       bookmarkData={{
         title: 'method_information',
@@ -61,7 +64,7 @@ const ContraceptionInfoPage = () => {
             style={[
               styles.gridItem,
               {
-                width: 170,
+                width: '48%',
               },
             ]}
             onPress={() => handleMethodPress(method.id)}

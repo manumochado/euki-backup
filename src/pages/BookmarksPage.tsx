@@ -38,6 +38,12 @@ interface SwipeableBookmarkItem {
   isOpen: boolean;
 }
 
+// Función para eliminar enlaces HTML y dejar solo el texto visible
+function stripHtmlLinks(text: string): string {
+  if (!text) return '';
+  return text.replace(/<a [^>]*>(.*?)<\/a>/gi, '$1');
+}
+
 export const BookmarksPage = () => {
   const navigation = useNavigation<NativeStackNavigationProp<AppRootShema>>();
   const { translations } = useContext(LocalizationContext);
@@ -176,6 +182,10 @@ export const BookmarksPage = () => {
       <ScrollView 
         ref={scrollViewRef}
         style={styles.scrollView}
+        contentContainerStyle={styles.scrollContentContainer}
+        showsVerticalScrollIndicator={false}
+        bounces={true}
+        alwaysBounceVertical={false}
         scrollEnabled={swipeableItems.every(item => !item.isOpen)}
       >
         <View style={styles.content}>
@@ -228,10 +238,10 @@ export const BookmarksPage = () => {
                     onPress={() => handleBookmarkPress(item.bookmark)}
                   >
                     <Text style={styles.bookmarkTitle}>
-                      {getTranslation(translations, item.bookmark.title)}
+                      {stripHtmlLinks(getTranslation(translations, item.bookmark.title))}
                     </Text>
                     <Text style={styles.bookmarkDescription} numberOfLines={3}>
-                      {getTranslation(translations, item.bookmark.description)}
+                      {stripHtmlLinks(getTranslation(translations, item.bookmark.description))}
                     </Text>
                   </Pressable>
                 </Animated.View>
@@ -258,6 +268,9 @@ const styles = StyleSheet.create({
   },
   scrollView: {
     flex: 1,
+  },
+  scrollContentContainer: {
+    paddingBottom: 150,
   },
   content: {
     padding: 0,

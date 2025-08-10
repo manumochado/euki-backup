@@ -1,4 +1,4 @@
-import { ReactNode, useCallback } from 'react';
+import React, { ReactNode, useCallback, memo } from 'react';
 import Colors from '@/lib/constants/Colors';
 import {
   GestureResponderEvent,
@@ -24,7 +24,7 @@ type ButtonProps = PressableProps & {
   linkingUrl?: string;
 };
 
-const Button = (props: ButtonProps) => {
+const Button = memo((props: ButtonProps) => {
   const {
     children,
     onPress,
@@ -68,7 +68,7 @@ const Button = (props: ButtonProps) => {
       {children && children}
     </Pressable>
   );
-};
+});
 
 const styles = StyleSheet.create({
   button: {

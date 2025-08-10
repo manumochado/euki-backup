@@ -4,7 +4,7 @@ import { Text } from '@/components/ui/CustomText';
 import { Icon } from '@/components/icons/Icon';
 import { IconPaths } from '@/constants/iconPaths';
 import Colors from '@/lib/constants/Colors';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { menstruationData, MenstruationKeys } from '@/data/menstruation/menstruationData';
 import { LocalizationContext } from '@/components/ui/Translations';
@@ -56,6 +56,8 @@ const MenstrualProductsPage = () => {
   const { translations } = useContext(LocalizationContext);
   const sectionData = menstruationData.sections[3].details as SectionDetails;
   const currentLanguage = translations.getLanguage();
+  const route = useRoute();
+  const routeParams = route.params as { backTitle?: string };
   
   if (!sectionData || !sectionData.headerTitle || !sectionData.sectionTitle || !sectionData.products) return null;
   
@@ -63,7 +65,7 @@ const MenstrualProductsPage = () => {
 
   const handleProductPress = (productId: number) => {
     console.log('productId', productId);
-    navigation.navigate('MenstrualProductDetail', { productId });
+    navigation.navigate('MenstrualProductDetail', { productId, fromSurvey: false });
   };
 
   const getBookmarkData = (): BookmarkData => {
@@ -72,8 +74,8 @@ const MenstrualProductsPage = () => {
       description: '',
       route: 'MenstrualProducts' as const,
       params: {
-        headerTitle: 'menstrual_products',
-        backTitle: 'menstruation',
+        headerTitle: 'back_button',
+        backTitle: routeParams?.backTitle || 'menstruation',
         mainImage: sectionData.image,
         description: '',
         translationKey: 'menstrual_products',
@@ -86,14 +88,22 @@ const MenstrualProductsPage = () => {
     };
   };
 
+  console.log('routeParams', routeParams);
+
   return (
     <View style={styles.container}>
       <HeaderWithBookmark
-        title={getTranslation(translations, sectionData.headerTitle)}
+        title={getTranslation(translations, routeParams?.backTitle == 'back_button' ? 'back_button' : routeParams?.backTitle || 'menstruation')}
         bookmarkData={getBookmarkData()}
       />
 
-      <ScrollView style={styles.content}>
+      <ScrollView 
+        style={styles.content}
+        contentContainerStyle={styles.scrollContentContainer}
+        showsVerticalScrollIndicator={false}
+        bounces={true}
+        alwaysBounceVertical={false}
+      >
         <Text style={styles.sectionTitle}>{getTranslation(translations, sectionData.sectionTitle)}</Text>
         <View style={styles.grid}>
           {products.map((product) => (
@@ -145,6 +155,9 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
   },
+  scrollContentContainer: {
+    paddingBottom: 120,
+  },
   sectionTitle: {
     fontSize: 20,
     fontFamily: 'SFProText-Regular',
@@ -161,7 +174,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   productCard: {
-    width: 170,
+    width: '48%',
     height: 194,
     marginBottom: 16,
     alignItems: 'center',

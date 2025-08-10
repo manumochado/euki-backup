@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, useEffect, useMemo } from 'react';
 import Colors from '@/lib/constants/Colors';
 import { StyleSheet, View, ViewStyle } from 'react-native';
 
@@ -13,7 +13,12 @@ export const ProgressBar: FC<ProgressBarProps> = ({
   containerStyle,
   barStyle,
 }) => {
-  const getWidth = () => {
+
+  useEffect(() => {
+    console.log('progress', progress);
+  });
+
+  const width = useMemo(() => {
     if (progress > 100) {
       return 100;
     }
@@ -23,12 +28,12 @@ export const ProgressBar: FC<ProgressBarProps> = ({
     }
 
     return progress;
-  };
+  }, [progress]);
 
   return (
     <View>
       <View style={[style.container, containerStyle]}>
-        <View style={[style.bar, barStyle, { width: `${getWidth()}%` }]} />
+        <View style={[style.bar, barStyle, { width: `${width}%` }]} />
       </View>
     </View>
   );

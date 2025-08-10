@@ -21,7 +21,7 @@ const MedinfoPage: FC = () => {
   return (
     <View style={styles.container}>
       <HeaderWithBookmark
-        title={getTranslation(translations, 'medication_abortion_101_title')}
+        title={route.params.backTitle ? getTranslation(translations, route.params.backTitle) : getTranslation(translations, 'medication_abortion_101_title')}
         bookmarkData={{
           title,
           description: text1,
@@ -42,11 +42,19 @@ const MedinfoPage: FC = () => {
             image4,
             image5,
             image6,
-            buttonText
+            buttonText,
+            backTitle: 'back_button'
           }
         }}
       />
-      <ScrollView style={styles.scrollView}>
+      <ScrollView 
+        style={styles.scrollView}
+        contentContainerStyle={styles.scrollContentContainer}
+        showsVerticalScrollIndicator={false}
+        bounces={true}
+        alwaysBounceVertical={false}
+        keyboardShouldPersistTaps="handled"
+      >
         <View style={styles.content}>
           
           <Text style={styles.title}>
@@ -146,6 +154,9 @@ const styles = StyleSheet.create({
   },
   scrollView: {
     flex: 1,
+  },
+  scrollContentContainer: {
+    paddingBottom: 120,
   },
   content: {
     padding: 16,

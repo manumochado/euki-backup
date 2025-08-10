@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import { View, StyleSheet, Pressable, Image, Platform } from 'react-native';
+import { View, StyleSheet, Pressable, Image, Platform, ScrollView } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
 import { LocalizationContext } from '@/components/ui/Translations';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
@@ -909,7 +909,7 @@ const AbortionSectionPage = () => {
   return (
     <View style={styles.container}>
       <HeaderWithBookmark 
-        title={getTranslation(translations, 'information')}
+        title={getTranslation(translations, 'nav_info')}
         bookmarkData={{
           title: 'abortion',
           description: '',
@@ -922,29 +922,35 @@ const AbortionSectionPage = () => {
         }}
       />
 
-      <View style={styles.content}>
-        <View style={styles.titleContainer}>
-          <Text style={styles.title}>{getTranslation(translations, 'abortion')}</Text>
-        </View>
+      <ScrollView 
+        style={styles.scrollContainer}
+        contentContainerStyle={styles.scrollContentContainer}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.content}>
+          <View style={styles.titleContainer}>
+            <Text style={styles.title}>{getTranslation(translations, 'abortion')}</Text>
+          </View>
 
-        <View style={{ alignItems: 'center' }}>
-          <Pressable style={styles.card} onPress={handleFindCarePress}>
-            <Image 
-              source={require('@/assets/images/abortion_sec_0.png')}
-              style={styles.cardImage}
-            />
-            <Text style={styles.cardTitle}>{getTranslation(translations, 'carenav_intro_button')}</Text>
-          </Pressable>
+          <View style={{ alignItems: 'center' }}>
+            <Pressable style={styles.card} onPress={handleFindCarePress}>
+              <Image 
+                source={require('@/assets/images/abortion_sec_0.png')}
+                style={styles.cardImage}
+              />
+              <Text style={styles.cardTitle}>{getTranslation(translations, 'carenav_intro_button')}</Text>
+            </Pressable>
 
-          <Pressable style={styles.card} onPress={handleInformationPress}>
-            <Image 
-              source={require('@/assets/images/abortion_sec_1.png')}
-              style={styles.cardImage}
-            />
-            <Text style={styles.cardTitle}>{getTranslation(translations, 'information')}</Text>
-          </Pressable>
+            <Pressable style={styles.card} onPress={handleInformationPress}>
+              <Image 
+                source={require('@/assets/images/abortion_sec_1.png')}
+                style={styles.cardImage}
+              />
+              <Text style={styles.cardTitle}>{getTranslation(translations, 'information')}</Text>
+            </Pressable>
+          </View>
         </View>
-      </View>
+      </ScrollView>
     </View>
   );
 };
@@ -954,25 +960,33 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F3F6F6',
   },
+  scrollContainer: {
+    flex: 1,
+  },
+  scrollContentContainer: {
+    flexGrow: 1,
+    paddingBottom: 32,
+  },
   content: {
     flex: 1,
     padding: 16,
     paddingTop: Platform.OS === 'ios' ? 20 : 40,
   },
   titleContainer: {
-    marginTop: -15,
-    marginBottom: 24,
+    marginTop: Platform.OS === 'ios' ? -10 : -30,
+    marginBottom: 15,
     paddingVertical: 0,
   },
   title: {
-    fontSize: 24,
-    fontFamily: 'System',
+    fontSize: 20,
+    fontFamily: 'SFProText-Regular',
+    fontWeight: '400',
+    lineHeight: 30,
     color: '#000000',
-    lineHeight: 32,
   },
   card: {
-    width: 324,
-    height: 284,
+    width: '100%',
+    height: 280,
     backgroundColor: '#ffffff',
     borderRadius: 8,
     padding: 16,

@@ -162,6 +162,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
   const [selectedCardForEdit, setSelectedCardForEdit] = useState<MenuItem | null>(null);
   const [newCardName, setNewCardName] = useState('');
   const [gestureStartTime, setGestureStartTime] = useState<number | null>(null);
+  const [hasLongPressed, setHasLongPressed] = useState(false);
   const MIN_GESTURE_TIME = Platform.OS === 'android' ? 300 : 100; // 300ms para Android, 100ms para iOS
 
   // Función para validar y corregir las posiciones de las cards
@@ -184,6 +185,23 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
       
       return [...correctedVisibleItems, ...correctedHiddenItems];
     });
+  }, []);
+
+  // Función para limpiar completamente el estado de drag
+  const clearDragState = useCallback(() => {
+    setGestureStartTime(null);
+    setIsDragging(false);
+    setDraggingIndex(null);
+    setClonedCard(null);
+    setAutoScrollDirection(null);
+    setAutoScrollSpeed(0);
+    setHasLongPressed(false);
+    
+    // Limpiar intervalos
+    if (autoScrollInterval.current) {
+      clearInterval(autoScrollInterval.current);
+      autoScrollInterval.current = null;
+    }
   }, []);
 
   // Calcular dimensiones de la cuadrícula
@@ -275,7 +293,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
 
   const panResponder = useMemo(() => 
     PanResponder.create({
-      onStartShouldSetPanResponder: () => Platform.OS === 'ios' ? true : false,
+      onStartShouldSetPanResponder: () => false,
       onMoveShouldSetPanResponder: (evt, gestureState) => {
         const { dx, dy } = gestureState;
         const moveThreshold = Platform.OS === 'android' ? 25 : 5;
@@ -285,6 +303,12 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
       onPanResponderGrant: (evt, gestureState) => {
         setGestureStartTime(Date.now());
         if (isLoading || menuItems.length === 0) return;
+        
+        // Solo permitir drag si se hizo long press previamente
+        if (!hasLongPressed) {
+          console.log('❌ Drag bloqueado - no se hizo long press');
+          return;
+        }
 
         const { pageX, pageY } = evt.nativeEvent;
         
@@ -311,7 +335,10 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
               
               setClonedCard({
                 index,
-                position: { x, y },
+                position: { 
+                  x, 
+                  y: Platform.OS === 'ios' ? y - 10 : y 
+                },
                 size: { width, height },
                 touchOffset: { x: touchOffsetX, y: touchOffsetY }
               });
@@ -402,14 +429,17 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
         }
       },
       onPanResponderRelease: () => {
-        setGestureStartTime(null);
-        setIsDragging(false);
-        setDraggingIndex(null);
-        setClonedCard(null);
+        // Usar la función de limpieza centralizada
+        clearDragState();
+        
         // Corregir posiciones al soltar para evitar cards en posiciones incorrectas
         setTimeout(() => {
           validateAndCorrectPositions();
         }, 100);
+      },
+      onPanResponderTerminate: () => {
+        // También limpiar cuando el sistema termina el gesture
+        clearDragState();
       }
     }), [isDragging, draggingIndex, menuItems, isLoading, clonedCard]);
 
@@ -610,16 +640,7 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
     setIsEditMode(!isEditMode);
   };
 
-  useEffect(() => {
-    if (NativeModules.EukiNavigation) {
-      NativeModules.EukiNavigation.setNavBarVisible(true);
-
-      return () => {
-        NativeModules.EukiNavigation.setNavBarVisible(false);
-      };
-    }
-    return undefined;
-  }, []);
+ 
 
   // Habilitar LayoutAnimation en Android
   useEffect(() => {
@@ -1652,6 +1673,12 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
           scrollEventThrottle={16}
           onScroll={handleScroll}
           scrollEnabled={!isDragging}
+          bounces={false}
+          alwaysBounceVertical={false}
+          overScrollMode="never"
+          bouncesZoom={false}
+          scrollsToTop={false}
+          showsVerticalScrollIndicator={false}
         >
           <View style={[styles.gridContainer, { padding: layout.MARGIN }]}> 
             {menuItems
@@ -1699,9 +1726,12 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
                       }}
                       onLongPress={(evt) => {
                         console.log('⏱️ Long press detected');
+                        setHasLongPressed(true);
                         setIsEditMode(true);
                         // Iniciar drag and drop inmediatamente para esta card
                         const { pageX, pageY } = evt.nativeEvent;
+                        
+
                         
                         gridRefs.current.forEach((ref, index) => {
                           if (!ref) return;
@@ -1722,11 +1752,14 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
                               
                               // Calcular el offset desde donde tocaste exactamente
                               const touchOffsetX = pageX - x;
-                              const touchOffsetY = pageY - y + (Platform.OS === 'ios' ? 0 : 0); // Asegurar compatibilidad iOS
+                              const touchOffsetY = pageY - y;
                               
                               setClonedCard({
                                 index,
-                                position: { x, y },
+                                position: { 
+                                  x, 
+                                  y: Platform.OS === 'ios' ? y - 58 : y 
+                                },
                                 size: { width, height },
                                 touchOffset: { x: touchOffsetX, y: touchOffsetY }
                               });
@@ -1734,7 +1767,14 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
                           });
                         });
                       }}
-                      delayLongPress={1000}
+                      onTouchEnd={() => {
+                        // Cuando se suelta el dedo, limpiar el estado del drag
+                        if (isDragging) {
+                          console.log('🔄 Touch end detectado, limpiando estado');
+                          clearDragState();
+                        }
+                      }}
+                      delayLongPress={200}
                     >
                       {isEditMode && (
                         <Pressable
@@ -1746,11 +1786,19 @@ const InfoSectionPage: FC<InfoSectionPageProps> = ({ onFinished }) => {
                             toggleItemVisibility(item.id);
                           }}
                         >
-                          <Text style={[styles.visibilityToggleText, {
-                            color: item.isVisible ? '#614FC2' : '#018464'
-                          }]}>
-                            {item.isVisible ? 'X' : '+'}
-                          </Text>
+                          {item.isVisible ? (
+                            <Image 
+                              source={require('@/assets/images/x.png')} 
+                              style={{ width: 28, height: 28 }}
+                              resizeMode="contain"
+                            />
+                          ) : (
+                            <Image 
+                              source={require('@/assets/images/plus.png')} 
+                              style={{ width: 28, height: 28 }}
+                              resizeMode="contain"
+                            />
+                          )}
                         </Pressable>
                       )}
                       <Image source={item.imageUrl} style={styles.icon} />
@@ -1961,7 +2009,7 @@ const styles = StyleSheet.create({
     width: '100%',
     alignItems: 'center',
     marginTop: 20,
-    marginBottom: 100,
+    marginBottom: 200,
   },
   button: {
     width: '50%',
@@ -1971,20 +2019,29 @@ const styles = StyleSheet.create({
   },
   visibilityToggle: {
     position: 'absolute',
-    top: -18,
-    left: -18,
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    top: -20,
+    left: -20,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: 1,
   },
-  visibilityToggleText: {
-    fontSize: 18,
-    fontWeight: 'bold',
+  visibilityToggleTextPlus: {
+    fontSize: 32,
+    fontWeight: '300',
     textAlign: 'center',
     textAlignVertical: 'center',
+    lineHeight: 32,
+  },
+  visibilityToggleTextX: {
+    fontSize: 24,
+    fontWeight: '300',
+    textAlign: 'center',
+    textAlignVertical: 'center',
+    lineHeight: 40,
+    includeFontPadding: false,
   },
   pressableContent: {
     width: '100%',
