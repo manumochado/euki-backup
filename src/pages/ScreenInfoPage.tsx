@@ -415,6 +415,8 @@ export const ScreenInfoPage = ({ route, navigation }: Props) => {
             </Text>
           )} */}
 
+          <View style={styles.sourceContainer}></View>
+
           {cards && (
             <View style={styles.cardsContainer}>
             
@@ -662,5 +664,8 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     textAlign: 'center',
     marginTop: 'auto',
+  },
+  sourceContainer: {
+    marginTop: 24,
   },
 }); 

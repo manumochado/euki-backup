@@ -1,5 +1,5 @@
 import { FC, useContext, useState, useEffect, useRef, useCallback, useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, Platform } from 'react-native';
 import { DateType } from 'react-native-ui-datepicker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React from 'react';
@@ -272,12 +272,13 @@ const styles = StyleSheet.create({
   },
   sliderItemBody: {
     flex: 3,
+    marginTop: Platform.OS === 'ios' ? -40 : 0,
   },
   sliderItemBodyContent: {
     position: 'relative',
   },
   sliderItemFooter: {
-    marginBottom: 60,
+    marginBottom: Platform.OS === 'android' ? 60 : 0,
     gap: 12,
   },
   paragraph: {

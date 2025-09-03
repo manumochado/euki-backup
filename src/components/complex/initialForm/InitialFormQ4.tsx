@@ -1,5 +1,5 @@
 import { FC, useContext, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, Platform } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
 import { Button } from '@/components/ui/Button';
 import RadioButtons from '@/components/ui/RadioButtons';
@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
   },
   sliderItemFooter: {
     gap: 12,
-    marginBottom: 60,
+    marginBottom: Platform.OS === 'android' ? 60 : 0,
   },
   paragraph: {
     marginLeft: 30,

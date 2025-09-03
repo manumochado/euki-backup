@@ -6,9 +6,13 @@ import {
   Text,
   TouchableOpacity,
   Platform,
+  Linking,
+  Alert,
 } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { useNavigation } from '@react-navigation/native';
+
+
 
 type WebViewPageProps = {
   route: {
@@ -22,10 +26,57 @@ const WebViewPage = ({ route }: WebViewPageProps) => {
   const { url } = route.params;
   const navigation = useNavigation();
   const [loading, setLoading] = useState(true);
+  const [timeoutId, setTimeoutId] = useState<NodeJS.Timeout | null>(null);
+  const [hasError, setHasError] = useState(false);
+  const [isForbiddenError, setIsForbiddenError] = useState(false);
+  const [webViewKey, setWebViewKey] = useState(0);
+
+  // Detectar si es un PDF (incluyendo URLs con parámetros de consulta)
+  const isPdfUrl = url.toLowerCase().includes('.pdf');
+
+  // Convertir URL de PDF para usar Google Docs Viewer en Android
+  const getPdfUrl = () => {
+    if (Platform.OS === 'android' && isPdfUrl) {
+      // Usar Google Docs Viewer para mostrar PDFs inline en Android
+      const googleDocsUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(url)}&embedded=true`;
+      return googleDocsUrl;
+    }
+    return url;
+  };
 
   const handleGoBack = () => {
+    // Limpiar timeout si existe
+    if (timeoutId) {
+      clearTimeout(timeoutId);
+    }
     navigation.goBack();
   };
+
+  // Función para manejar timeout de carga
+  const startLoadingTimeout = () => {
+    // Limpiar timeout anterior si existe
+    if (timeoutId) {
+      clearTimeout(timeoutId);
+    }
+    
+    // Establecer timeout de 30 segundos
+    const newTimeoutId = setTimeout(() => {
+      setLoading(false);
+      setHasError(true);
+    }, 30000);
+    
+    setTimeoutId(newTimeoutId);
+  };
+
+  // Función para reintentar carga
+  const retryLoad = () => {
+    setHasError(false);
+    setIsForbiddenError(false);
+    setLoading(true);
+    setWebViewKey(prev => prev + 1);
+  };
+
+
 
   return (
     <View style={styles.container}>
@@ -39,18 +90,106 @@ const WebViewPage = ({ route }: WebViewPageProps) => {
       </View>
 
       <View style={{ flex: 1 }}>
-        {loading && (
+        {loading && !hasError && (
           <ActivityIndicator
             color="blue"
             size="large"
             style={styles.loadingIndicator}
           />
         )}
+        
+        {hasError && (
+          <View style={styles.errorContainer}>
+            <Text style={styles.errorText}>
+              {isForbiddenError ? 'Acceso denegado' : 'No se pudo cargar la página'}
+            </Text>
+            <Text style={styles.errorSubtext}>
+              {isForbiddenError ? (
+                `Este sitio web (${url}) ha bloqueado el acceso desde la aplicación.\n\n` +
+                'Esto es común en sitios que:\n' +
+                '• Detectan aplicaciones móviles\n' +
+                '• Tienen protección anti-bot\n' +
+                '• Restringen el acceso por seguridad\n\n' +
+                'La mejor opción es abrirlo en tu navegador web.'
+              ) : (
+                'Este sitio web no permite ser abierto desde la aplicación.\n\n' +
+                'Esto puede deberse a:\n' +
+                '• Restricciones de seguridad del sitio\n' +
+                '• El sitio detecta que es una aplicación móvil\n' +
+                '• Políticas anti-bot del sitio web\n\n' +
+                'Te recomendamos abrirlo en tu navegador web.'
+              )}
+            </Text>
+            <TouchableOpacity style={styles.retryButton} onPress={retryLoad}>
+              <Text style={styles.retryButtonText}>Reintentar</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.openExternalButton} onPress={() => {
+              Linking.openURL(url);
+            }}>
+              <Text style={styles.openExternalButtonText}>Abrir en navegador</Text>
+            </TouchableOpacity>
+          </View>
+        )}
+        
         <WebView
-          source={{ uri: url }}
-          onLoadStart={() => setLoading(true)}
-          onLoadEnd={() => setLoading(false)}
+          key={webViewKey}
+          source={{ uri: getPdfUrl() }}
+          onLoadStart={() => {
+            setLoading(true);
+            startLoadingTimeout();
+          }}
+          onLoadEnd={() => {
+            setLoading(false);
+            // Limpiar timeout si la carga fue exitosa
+            if (timeoutId) {
+              clearTimeout(timeoutId);
+              setTimeoutId(null);
+            }
+          }}
+          onError={(syntheticEvent) => {
+            const { nativeEvent } = syntheticEvent;
+            setLoading(false);
+            setHasError(true);
+          }}
+          onHttpError={(syntheticEvent) => {
+            const { nativeEvent } = syntheticEvent;
+            
+            // Fallback automático para errores 403 (Forbidden)
+            if (nativeEvent.statusCode === 403) {
+              setLoading(false);
+              setHasError(true);
+              setIsForbiddenError(true);
+            }
+          }}
+          onShouldStartLoadWithRequest={(request) => {
+            return true;
+          }}
+          onNavigationStateChange={(navState) => {
+            // Sin logging
+          }}
           style={{ flex: 1, opacity: loading ? 0 : 1 }}
+          javaScriptEnabled={true}
+          domStorageEnabled={true}
+          startInLoadingState={false}
+          scalesPageToFit={true}
+          userAgent="Mozilla/5.0 (Linux; Android 13; SM-G991B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
+          allowsInlineMediaPlayback={true}
+          mediaPlaybackRequiresUserAction={false}
+          mixedContentMode="compatibility"
+          allowsBackForwardNavigationGestures={false}
+          headers={{
+            'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8',
+            'Accept-Language': 'en-US,en;q=0.9,es;q=0.8',
+            'Accept-Encoding': 'gzip, deflate, br',
+            'DNT': '1',
+            'Connection': 'keep-alive',
+            'Upgrade-Insecure-Requests': '1',
+            'Sec-Fetch-Dest': 'document',
+            'Sec-Fetch-Mode': 'navigate',
+            'Sec-Fetch-Site': 'none',
+            'Sec-Fetch-User': '?1',
+            'Cache-Control': 'max-age=0',
+          }}
         />
       </View>
     </View>
@@ -92,6 +231,51 @@ const styles = StyleSheet.create({
     marginTop: -20,
     zIndex: 2,
   },
+  errorContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    backgroundColor: '#f8f9fa',
+  },
+  errorText: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#333',
+    textAlign: 'center',
+    marginBottom: 10,
+  },
+  errorSubtext: {
+    fontSize: 14,
+    color: '#666',
+    textAlign: 'center',
+    lineHeight: 20,
+    marginBottom: 30,
+  },
+  retryButton: {
+    backgroundColor: '#007AFF',
+    paddingHorizontal: 30,
+    paddingVertical: 12,
+    borderRadius: 8,
+    marginBottom: 15,
+  },
+  retryButtonText: {
+    color: 'white',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  openExternalButton: {
+    backgroundColor: '#34C759',
+    paddingHorizontal: 30,
+    paddingVertical: 12,
+    borderRadius: 8,
+  },
+  openExternalButtonText: {
+    color: 'white',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+
 });
 
 export default WebViewPage;

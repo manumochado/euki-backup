@@ -1,5 +1,5 @@
 import { FC, useContext, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, Platform } from 'react-native';
 import { Text } from '@/components/ui/CustomText';
 import { ExpandedText } from '@/components/ui/ExpandedText';
 import { Button } from '@/components/ui/Button';
@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
     flex: 2,
   },
   sliderItemFooter: {
-    marginBottom: 60,
+    marginBottom: Platform.OS === 'android' ? 60 : 0,
     gap: 12,
   },
   paragraph: {

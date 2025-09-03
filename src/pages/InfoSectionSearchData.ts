@@ -1123,7 +1123,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
   },
   {
     "id": "76",
-    "titleKey": "what_do_you_do_after_you_use_it_p",
+    "titleKey": "what_do_you_do_after_you_use_it_plural_fem",
     "descriptionKey": "liner_content_4",
     "route": "MenstrualProductDetail",
     "params": {
@@ -13034,7 +13034,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "",
     "route": "SectionDetail",
     "params": {
-      "headerTitle": "contraception",
+      "headerTitle": "learn_ec",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/contraceptionIcon.png",
       "items": [
@@ -13600,7 +13600,7 @@ export const INFO_SECTION_SEARCH_DATA: SearchDataItem[] = [
     "descriptionKey": "stis_description",
     "route": "SectionDetail",
     "params": {
-      "headerTitle": "back_button",
+      "headerTitle": "stis",
       "backTitle": "back_button",
       "mainImage": "@/assets/images/stisIcon.png",
       "description": "stis_description",

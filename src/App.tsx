@@ -3,6 +3,8 @@ import { NavigationContainer, createNavigationContainerRef } from '@react-naviga
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { LocalizationProvider } from '@/components/ui/Translations';
+
+
 import {
   SafeAreaView,
   StatusBar,
@@ -69,6 +71,7 @@ import InitialFormQ3Ref from './components/complex/initialForm/InitialFormQ3Ref'
 import InitialFormQ4Ref from './components/complex/initialForm/InitialFormQ4Ref';
 import InitialFormQ5Ref from './components/complex/initialForm/InitialFormQ5Ref';
 import WelcomePage from '@/pages/WelcomePage';
+import Reminder from './pages/Reminder';
 
 const Stack = createNativeStackNavigator<AppRootShema>();
 const queryClient = new QueryClient();
@@ -120,6 +123,9 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
 
     initializeDatabase();
   }, []);
+
+
+
 
   useEffect(() => {
     const loadInitialData = async () => {
@@ -444,6 +450,11 @@ const App: React.FC<AppProps> = (props): React.JSX.Element => {
                   <Stack.Screen
                     name="WelcomeForm"
                     component={WelcomeFormPage}
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="Reminder"
+                    component={Reminder}
                     options={{ headerShown: false }}
                   />
                 </Stack.Navigator>

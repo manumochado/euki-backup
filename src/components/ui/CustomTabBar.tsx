@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import {
   View,
   TouchableOpacity,
@@ -10,6 +10,7 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import { IconPaths } from '@/constants/iconPaths';
 import Svg, { Path } from 'react-native-svg';
+import { LocalizationContext } from '@/components/ui/Translations';
 
 const { EukiNavigationBridge } = NativeModules;
 
@@ -29,6 +30,7 @@ interface CustomTabBarProps {
 
 const CustomTabBar: React.FC<CustomTabBarProps> = ({ activeTab }) => {
   const navigation = useNavigation();
+  const { translations } = useContext(LocalizationContext);
   
   // console.log('🎯 [CustomTabBar] Rendering with activeTab:', activeTab);
   // console.log('🎯 [CustomTabBar] EukiNavigationBridge available:', !!EukiNavigationBridge);
@@ -37,34 +39,34 @@ const CustomTabBar: React.FC<CustomTabBarProps> = ({ activeTab }) => {
     {
       id: 'cycle',
       icon: 'cycle.png',
-      label: 'Ciclo',
+      label: translations.nav_cycle,
       nativeTab: 0,
       onPress: () => EukiNavigationBridge?.navigateToCycle(),
     },
     {
       id: 'calendar',
       icon: 'calendar.png',
-      label: 'Calendario',
+      label: translations.nav_calendar,
       nativeTab: 1,
       onPress: () => EukiNavigationBridge?.navigateToCalendar(),
     },
     {
       id: 'tracking',
       icon: 'track.png',
-      label: 'Seguimiento',
+      label: translations.nav_track,
       nativeTab: 2,
       onPress: () => EukiNavigationBridge?.navigateToTracking(),
     },
     {
       id: 'info',
       icon: 'infox.png',
-      label: 'Info',
+      label: translations.nav_info,
       // Esta es la tab actual de React Native - no navega
     },
     {
       id: 'privacy',
       icon: 'privacy.png',
-      label: 'Privacidad',
+      label: translations.nav_privacy,
       nativeTab: 4,
       onPress: () => EukiNavigationBridge?.navigateToSettings(),
     },

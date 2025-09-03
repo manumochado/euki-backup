@@ -167,14 +167,6 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
     ? translations.see_results_button 
     : translations.carenav_intro_button;
 
-  // ✅ Mostrar indicador de carga solo si realmente está cargando por primera vez
-  if (isLoading && !hasInitialized.current) {
-    return (
-      <View style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
-        <Text>Cargando...</Text>
-      </View>
-    );
-  }
 
   return (
     <>
@@ -303,7 +295,7 @@ const WelcomePage: FC<WelcomePageProps> = ({ navigation }) => {
           </ExpandedText>
         </View>
 
-        <View style={styles.container}>
+        <View style={[styles.container, { marginBottom: 100 }]}>
           <Button onPress={handlePress}>
             <Text color={Colors.white}>
               {buttonText}

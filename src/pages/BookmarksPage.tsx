@@ -38,10 +38,16 @@ interface SwipeableBookmarkItem {
   isOpen: boolean;
 }
 
-// Función para eliminar enlaces HTML y dejar solo el texto visible
+// Función para eliminar etiquetas HTML y dejar solo el texto visible
 function stripHtmlLinks(text: string): string {
   if (!text) return '';
-  return text.replace(/<a [^>]*>(.*?)<\/a>/gi, '$1');
+  return text
+    .replace(/<a [^>]*>(.*?)<\/a>/gi, '$1') // Eliminar enlaces
+    .replace(/<b>(.*?)<\/b>/gi, '$1') // Eliminar negritas
+    .replace(/<u>(.*?)<\/u>/gi, '$1') // Eliminar subrayados
+    .replace(/<br\s*\/?>/gi, ' ') // Reemplazar <br> con espacio
+    .replace(/\s+/g, ' ') // Normalizar espacios múltiples
+    .trim(); // Eliminar espacios al inicio y final
 }
 
 export const BookmarksPage = () => {
@@ -83,6 +89,14 @@ export const BookmarksPage = () => {
   };
 
   const handleBookmarkPress = (bookmark: BookmarkItem) => {
+    console.log('bookmarkxxxx', bookmark.route, {
+      ...bookmark.params,
+      headerTitle: bookmark.params?.headerTitle || bookmark.title,
+      backTitle: 'back_button',
+      mainImage: bookmark.params?.mainImage,
+      expandedItemId: bookmark.expandedItemId?.toString() || null,
+      fromBookmark: true
+    });
     (navigation.navigate as any)(bookmark.route, {
       ...bookmark.params,
       headerTitle: bookmark.params?.headerTitle || bookmark.title,

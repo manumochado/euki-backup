@@ -33,6 +33,11 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
   const { saveWithKey } = useLocalStorage();
   const mountedRef = useRef(true);
   
+  // Refs para evitar re-renders innecesarios
+  const userLocationRef = useRef<UserLocation | null>(null);
+  const zipErrorRef = useRef<string>('');
+  const isLoadingRef = useRef<boolean>(false);
+  
   // Animaciones para reducir parpadeo
   const fadeAnim = useRef(new Animated.Value(1)).current;
   const errorAnim = useRef(new Animated.Value(0)).current;
@@ -55,15 +60,15 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
       useNativeDriver: true,
     }).start();
     
+    isLoadingRef.current = true;
     setIsLoading(true);
     
     if (zip.length !== 5) {
+      userLocationRef.current = null;
+      zipErrorRef.current = zip.length > 0 ? translations['enter_a_valid_us_zip_code_(5_digits)'] : '';
       setUserLocation(null);
-      setZipError(
-        zip.length > 0
-          ? translations['enter_a_valid_us_zip_code_(5_digits)']
-          : '',
-      );
+      setZipError(zipErrorRef.current);
+      isLoadingRef.current = false;
       setIsLoading(false);
       
       // Animar fade in
@@ -79,27 +84,36 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
       const location = await getZipCodeByZip(zip);
 
       if (!mountedRef.current) {
+        isLoadingRef.current = false;
         setIsLoading(false);
         return;
       }
 
       if (!location) {
-        setZipError(translations['enter_a_valid_us_zip_code_(5_digits)']);
+        zipErrorRef.current = translations['enter_a_valid_us_zip_code_(5_digits)'];
+        userLocationRef.current = null;
+        setZipError(zipErrorRef.current);
         setUserLocation(null);
       } else {
+        userLocationRef.current = location;
+        zipErrorRef.current = '';
         setUserLocation(location);
-        saveWithKey('userLocation', location);
         setZipError('');
+        saveWithKey('userLocation', location);
       }
     } catch (error) {
       if (!mountedRef.current) {
+        isLoadingRef.current = false;
         setIsLoading(false);
         return;
       }
-      setZipError(translations['enter_a_valid_us_zip_code_(5_digits)']);
+      zipErrorRef.current = translations['enter_a_valid_us_zip_code_(5_digits)'];
+      userLocationRef.current = null;
+      setZipError(zipErrorRef.current);
       setUserLocation(null);
     }
     
+    isLoadingRef.current = false;
     setIsLoading(false);
     
     // Animar fade in
@@ -119,13 +133,17 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
       clearTimeout(debounceTimeout.current);
     }
     
-    const shouldValidate = zipCode.length === 5 && !userLocation && !isLoading;
+    // Usar refs para evitar re-renders
+    const shouldValidate = zipCode.length === 5 && !userLocationRef.current && !isLoadingRef.current;
     if (shouldValidate) {
       debounceTimeout.current = setTimeout(() => {
         validateZipCode(zipCode);
       }, 300); // Debounce de 300ms
     } else if (zipCode.length < 5) {
+      userLocationRef.current = null;
+      zipErrorRef.current = '';
       setUserLocation(null);
+      setZipError('');
     }
     
     return () => {
@@ -133,7 +151,7 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
         clearTimeout(debounceTimeout.current);
       }
     };
-  }, [zipCode, validateZipCode, userLocation, isLoading]);
+  }, [zipCode, validateZipCode]);
 
   // Limpiar estado si no hay datos en storage
   useEffect(() => {
@@ -156,6 +174,11 @@ const InitialFormQ2: FC<InitialFormQ2Props> = React.memo(({
 
   const handleOnChange = useCallback((value: string) => {
     setZipCode(value);
+    // Limpiar error cuando el usuario empiece a escribir
+    if (value.length < 5 && zipErrorRef.current) {
+      zipErrorRef.current = '';
+      setZipError('');
+    }
   }, []);
 
   const handleNextClick = useCallback(() => {
@@ -296,7 +319,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   sliderItemFooter: {
-    marginBottom: 60,
+    marginBottom: Platform.OS === 'android' ? 60 : 0,
     gap: 12,
   },
   inputContainer: {

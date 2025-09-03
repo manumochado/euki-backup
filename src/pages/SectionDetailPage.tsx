@@ -130,27 +130,39 @@ const SectionDetailPage = () => {
       />
       <HeaderWithBookmark 
           title={
-            routeParams?.backTitle == 'back_button'
+            routeParams?.backTitle  == 'back_button'  || routeParams?.backTitle == 'symptom_management'
               ? getTranslation(translations, 'back_button')
-              :
-            routeParams?.headerTitle == getTranslation(translations, 'info_section_stis') ? getTranslation(translations, 'i_had_unprotected_sex') : getTranslation(translations, routeParams?.headerTitle)}
+              : routeParams?.headerTitle == getTranslation(translations, 'info_section_stis') 
+                ? getTranslation(translations, 'i_had_unprotected_sex') 
+                : routeParams?.headerTitle == 'stis' 
+                  ? getTranslation(translations, 'nav_info')
+                  : getTranslation(translations, routeParams?.headerTitle)
+          }
         bookmarkData={{
-          title: routeParams?.backTitle && routeParams?.backTitle != 'i_had_unprotected_sex'  ? routeParams?.backTitle : 'nav_info',
+          title: routeParams?.backTitle && (routeParams?.backTitle != 'i_had_unprotected_sex' &&  routeParams?.headerTitle != 'learn_ec' && routeParams?.headerTitle != 'stis') 
+            ? routeParams?.backTitle
+               
+            : routeParams?.headerTitle == 'stis'
+              ? routeParams?.headerTitle
+              : routeParams?.headerTitle == 'learn_ec'
+                ? routeParams?.headerTitle
+                : 'nav_info',
           description: data.description || '',
           route: 'SectionDetail',
           params: {
             headerTitle: routeParams?.headerTitle
-            ? routeParams?.backTitle == 'symptom_management' 
-              ? 'symptom_management'
-            : routeParams?.backTitle == 'menstruation_related_disorders'
-              ? 'menstruation_related_disorders'
-            : routeParams?.backTitle == 'menstruation_faqs'
-              ? 'menstruation_faqs'
-
-            : routeParams?.headerTitle == 'info_section_stis' 
-               ? 'i_had_unprotected_sex' 
-               : routeParams?.headerTitle
-            : data.backTitle,
+              ? routeParams?.backTitle == 'symptom_management' 
+                 ? 'symptom_management'
+                 : routeParams?.backTitle == 'menstruation_related_disorders'
+                   ? 'menstruation_related_disorders'
+                   : routeParams?.backTitle == 'menstruation_faqs'
+                      ? 'menstruation_faqs'
+                      : routeParams?.headerTitle == 'info_section_stis' 
+                         ? 'i_had_unprotected_sex' 
+                         : routeParams?.backTitle == 'learn_ec'
+                           ? data.backTitle
+                           : routeParams?.headerTitle
+              : data.backTitle,
             backTitle: 'back_button',
             mainImage: getImagePath(data.mainImage),
             description: data.description,
@@ -172,14 +184,17 @@ const SectionDetailPage = () => {
               routeParams?.headerTitle
                 ? routeParams?.backTitle == 'symptom_management' 
                   ? 'symptom_management'
-                : routeParams?.backTitle == 'menstruation_related_disorders'
-                  ? 'menstruation_related_disorders'
-                : routeParams?.backTitle == 'menstruation_faqs'
-                  ? 'menstruation_faqs'
-
-                : routeParams?.headerTitle == 'info_section_stis' 
-                   ? 'i_had_unprotected_sex' 
-                   : routeParams?.headerTitle
+                  : routeParams?.backTitle == 'menstruation_related_disorders'
+                     ? 'menstruation_related_disorders'
+                     : routeParams?.backTitle == 'menstruation_faqs'
+                       ? 'menstruation_faqs'
+                       : routeParams?.headerTitle == 'info_section_stis' 
+                         ? 'i_had_unprotected_sex' 
+                         : routeParams?.backTitle == 'stis'
+                           ? 'stis'
+                           : routeParams?.backTitle == 'learn_ec'
+                            ? data.backTitle
+                           : routeParams?.headerTitle
                 : data.backTitle
             ))
             }

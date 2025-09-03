@@ -3,9 +3,9 @@ import { AppRootShema } from '@/schemas/appRouterShemas';
 
 function cleanParams(obj: Record<string, any>) {
   const cleaned = Object.fromEntries(Object.entries(obj).filter(([_, v]) => v !== undefined));
-  // Remover backTitle de la comparación para hacerla más flexible
-  const { backTitle, ...paramsWithoutBackTitle } = cleaned;
-  return paramsWithoutBackTitle;
+  // Remover campos que varían por idioma y backTitle de la comparación
+  const { backTitle, buttonText, source, ...paramsWithoutLanguageDependent } = cleaned;
+  return paramsWithoutLanguageDependent;
 }
 
 export async function isBookmarkInStorage(
@@ -23,6 +23,13 @@ export async function isBookmarkInStorage(
     const { mainImage, ...paramsWithoutImage } = bookmarkData.params || {};
     const cleanedParams = cleanParams(paramsWithoutImage);
     
+    console.log('🔍 Buscando bookmark con datos:', {
+      route: bookmarkData.route,
+      params: bookmarkData.params,
+      cleanedParams,
+      expandedItemId: bookmarkData.expandedItemId
+    });
+    
     let found = false;
     Object.keys(bookmarksObj).forEach(key => {
       if (typeof key !== 'string' || !key.startsWith(`${bookmarkData.route}-`)) return;
@@ -33,8 +40,16 @@ export async function isBookmarkInStorage(
           const { mainImage, ...cleanParamsFromStorage } = rawParams;
           const cleanedParamsFromStorage = cleanParams(cleanParamsFromStorage);
           
+          console.log('📋 Comparando (sin expandedItemId):', {
+            key,
+            cleanedParamsFromStorage,
+            cleanedParams,
+            paramsMatch: JSON.stringify(cleanedParamsFromStorage) === JSON.stringify(cleanedParams)
+          });
+          
           if (JSON.stringify(cleanedParamsFromStorage) === JSON.stringify(cleanedParams)) {
             found = true;
+            console.log('✅ Bookmark encontrado (sin expandedItemId)');
           }
         } else {
           const lastDashIndex = key.lastIndexOf('-');
@@ -48,19 +63,34 @@ export async function isBookmarkInStorage(
           const cleanedParamsFromStorage = cleanParams(cleanParamsFromStorage);
           
           const expandedItemIdStr = bookmarkData.expandedItemId ?? 'null';
+          
+          console.log('📋 Comparando (con expandedItemId):', {
+            key,
+            cleanedParamsFromStorage,
+            cleanedParams,
+            expandedItemIdFromKey,
+            expandedItemIdStr,
+            paramsMatch: JSON.stringify(cleanedParamsFromStorage) === JSON.stringify(cleanedParams),
+            expandedItemIdMatch: expandedItemIdFromKey === expandedItemIdStr
+          });
+          
           if (
             JSON.stringify(cleanedParamsFromStorage) === JSON.stringify(cleanedParams) &&
             expandedItemIdFromKey === expandedItemIdStr
           ) {
             found = true;
+            console.log('✅ Bookmark encontrado (con expandedItemId)');
           }
         }
       } catch (e) {
-        // skip
+        console.log('❌ Error al procesar key:', key, e);
       }
     });
+    
+    console.log('🔍 Resultado de búsqueda:', found);
     return found;
   } catch (error) {
+    console.log('❌ Error general en isBookmarkInStorage:', error);
     return false;
   }
 }

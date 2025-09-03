@@ -95,7 +95,7 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
     <>
       
       <View style={Platform.OS === 'ios' ? styles.headerIos : styles.headerAndroid}>
-        <View style={styles.headerLeft}>
+        <View style={[styles.headerLeft, !centerTitle && { flex: 2 }]}>
           {!hideBackButton && (
             <Pressable 
               onPress={() => navigation.goBack()}
@@ -111,9 +111,18 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
           )}
           <Pressable 
             onPress={hideBackButton ? undefined : () => navigation.goBack()} 
-            style={[styles.headerTitle, hideBackButton && styles.headerTitleWithoutBack]}
+            style={[
+              styles.headerTitle, 
+              hideBackButton && styles.headerTitleWithoutBack,
+              !centerTitle && styles.headerTitleFullWidth,
+              !centerTitle && { marginRight: 0 }
+            ]}
           >
-            <Text numberOfLines={1} ellipsizeMode="tail" style={styles.titleText}>
+            <Text 
+              style={styles.titleText}
+              numberOfLines={1}
+              ellipsizeMode="tail"
+            >
               {fromSurvey 
                 ? getTranslation(translations, 'quiz') 
                 : fromSearch ? getTranslation(translations, 'back_button') : title}
@@ -130,7 +139,7 @@ export const HeaderWithBookmark: React.FC<HeaderWithBookmarkProps> = ({
           )}
         </View>
         
-        <View style={styles.headerRight}>
+        <View style={[styles.headerRight, !centerTitle && { flex: 0.5 }]}>
           {!hideBookmarkButton && (
             showDoneInstead ? (
               <Pressable 
@@ -191,15 +200,21 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   headerTitle: {
+    marginBottom: 5,
     fontSize: 17,
     fontFamily: 'System',
     color: '#000000',
     flex: 1,
     marginRight: 16,
     marginLeft: -10,
+    minWidth: 0,
   },
   headerTitleWithoutBack: {
     marginLeft: 16,
+  },
+  headerTitleFullWidth: {
+    flex: 1,
+    maxWidth: '100%',
   },
   backButton: {
     width: 40,
@@ -230,7 +245,8 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     lineHeight: 24,
     fontSize: 16,
-    color: '#000000'
+    color: '#000000',
+    flexShrink: 1,
   },
   headerCenter: {
     flex: 2,

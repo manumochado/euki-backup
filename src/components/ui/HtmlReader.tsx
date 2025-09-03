@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, Platform } from 'react-native';
 import HTMLView from 'react-native-htmlview';
 import { useNavigation } from '@react-navigation/native';
 import { INTERNAL_LINKS } from '@/constants/internalLinks';
@@ -19,18 +19,16 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({
   const [popupVisible, setPopupVisible] = useState(false);
   const [popupText, setPopupText] = useState('');
 
-  // Función para normalizar texto (remover tildes y símbolos)
   const normalizeText = (text: string): string => {
     return text
       .toLowerCase()
       .trim()
       .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '') // Remover tildes
-      .replace(/[^\w\s-]/g, '') // Remover símbolos excepto guiones y espacios
-      .replace(/\s+/g, ' '); // Normalizar espacios
+      .replace(/[\u0300-\u036f]/g, '') 
+      .replace(/[^\w\s-]/g, '')
+      .replace(/\s+/g, ' '); 
   };
 
-  // Función para encontrar la ruta basada en el texto y contexto
   const findLinkForText = (text: string, context?: string): { path: string; params?: any } | null => {
     if (!text || typeof text !== 'string') {
       return null;
@@ -39,22 +37,17 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({
     const normalizedText = normalizeText(text);
     const normalizedContext = context ? normalizeText(context) : '';
     
-    
-    
-    // Primero buscar frases específicas (isPhrase: true)
     const phraseLink = INTERNAL_LINKS.find((link: any) => {
       if (!link || !link.text || typeof link.text !== 'string') return false;
       
       if (link.isPhrase) {
         const linkNormalized = normalizeText(link.text);
         
-        // Si tenemos contexto, simplemente verificar si la frase está contenida
         if (normalizedContext) {
           const isContained = normalizedContext.includes(linkNormalized);
           return isContained;
         }
         
-        // Fallback: verificar si el texto está contenido en la frase
         return linkNormalized.includes(normalizedText);
       }
       return false;
@@ -64,7 +57,6 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({
       return { path: phraseLink.path, params: phraseLink.params };
     }
     
-    // Luego buscar palabras únicas (coincidencia exacta)
     const wordLink = INTERNAL_LINKS.find((link: any) => {
       if (!link || !link.text || typeof link.text !== 'string') return false;
       return !link.isPhrase && normalizeText(link.text) === normalizedText;
@@ -77,7 +69,6 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({
     return null;
   };
 
-  // ✅ Función para manejar símbolos de información
   const handleInfoSymbol = (context: string) => {
     console.log('🔍 [HtmlReader] Buscando info para contexto:', context);
     
@@ -98,35 +89,22 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({
   const processHtmlWithBullets = (htmlText: string) => {
     if (!htmlText) return '';
     
-    // ARREGLAR NÚMERO DIVIDIDO ANTES QUE NADA
     let processedText = htmlText;
     
     
-    // Múltiples patrones para capturar números de teléfono divididos
     const beforeReplace = processedText;
     
-    // Patrones para (510) 674-1414
     processedText = processedText.replace(/<u>\(510\)\s*674<\/u>\s*1414/g, '<u>(510) 674-1414</u>');
     processedText = processedText.replace(/<u>\(510\)\s*674<\/u>1414/g, '<u>(510) 674-1414</u>');
     processedText = processedText.replace(/\(510\)\s*674\s*1414/g, '<u>(510) 674-1414</u>');
     processedText = processedText.replace(/\(510\)\s*674.*?1414/g, '<u>(510) 674-1414</u>');
-    
-    // Patrones para 1-800-772-9100 (formato largo)
     processedText = processedText.replace(/1[\s\-]?800[\s\-]?772[\s\-]?9100/g, '<u>1-800-772-9100</u>');
     processedText = processedText.replace(/<u>1[\s\-]?800[\s\-]?772<\/u>[\s\-]?9100/g, '<u>1-800-772-9100</u>');
-    
-    // Patrón general para números 1-XXX-XXX-XXXX
     processedText = processedText.replace(/1[\s\-](\d{3})[\s\-](\d{3})[\s\-](\d{4})/g, '<u>1-$1-$2-$3</u>');
-    
-    // ✅ PROCESAR SÍMBOLOS ⓘ - Convertir a elementos clickeables
     processedText = processedText.replace(/ⓘ/g, '<span class="info-symbol">ⓘ</span>');
-
-    
     processedText = processedText
-      .replace(/\\n-/g, '\n<li>')
-      .replace(/\\n/g, '\n');
+        .replace(/\n\n/g, '\n<br><br>\n'); // Convertir \n\n en \n<br>\n
     
-    // Convertir marcadores -palabra- en etiquetas <u> (SOLO marcadores aislados, no palabras como day-to-day)
     const beforeMarkersReplace = processedText;
     processedText = processedText.replace(/\s-([^-\n\s]{1,30})-\s/g, (match, content) => {
       
@@ -138,6 +116,7 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({
     }
     
     const lines = processedText.split('\n');
+    
     const processedLines = lines
       .map((line, index) => {
         const trimmedLine = line.trim();
@@ -146,7 +125,7 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({
         if (trimmedLine.startsWith('-')) {
           const content = trimmedLine.substring(1).trim();
           return `<li>${content}</li>`;
-        } else if (trimmedLine && !trimmedLine.includes('<li>')) {
+        } else if (trimmedLine && !trimmedLine.includes('<li>') && !trimmedLine.includes('<p>') && !trimmedLine.includes('<br>')) {
           return `<p>${trimmedLine}</p>`;
         }
         return trimmedLine;
@@ -346,9 +325,12 @@ export const HtmlRender: React.FC<HtmlRenderProps> = ({
         <View key={index} style={styles.bulletContainer}>
           {defaultRenderer(node.children, parent)}
         </View>
-      );
-    }
-    // ✅ Manejar símbolos de información
+              );
+      }
+      if (node.name === 'br') {
+        return <View key={index} style={{ height: 16 }} />;
+      }
+      // ✅ Manejar símbolos de información
     if (node.name === 'span' && node.attribs && node.attribs.class === 'info-symbol') {
       // Obtener el contexto del párrafo padre
       let contextText = '';
@@ -445,10 +427,11 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   bulletContainer: {
-    marginVertical: 8,
+    marginVertical: 12,
   },
   bullet: {
-    fontSize: 20,
+    marginTop: Platform.OS === 'android' ? 4 : 8,
+    fontSize: Platform.OS === 'android' ? 30 : 35,
     color: '#333333',
     marginRight: 8,
     lineHeight: 24,
@@ -460,6 +443,9 @@ const styles = StyleSheet.create({
     color: '#333333',
     lineHeight: 24,
   },
+  paragraphContainer: {
+    marginBottom: 4,
+  },
   paragraphText: {
     fontFamily: 'SFProText-Regular',
     fontWeight: '400',
@@ -467,6 +453,7 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     letterSpacing: 0,
     color: '#000000',
+    flexWrap: 'wrap',
   },
   link: {
     fontFamily: 'SFProText-Regular',
