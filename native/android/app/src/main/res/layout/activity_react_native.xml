@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/activity_react_native"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <FrameLayout
+        android:id="@+id/react_native_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- NavBar REMOVIDA COMPLETAMENTE - CUALQUIER NAVBAR CAUSA PARPADEOS
+    <com.kollectivemobile.euki.ui.common.views.StaticNavBar
+        android:id="@+id/bottom_nav_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:background="@android:color/transparent" />
+    -->
+
+</RelativeLayout> 
